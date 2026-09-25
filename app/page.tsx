@@ -33,7 +33,7 @@ export default function Home(){
      <Badge className="mb-5 bg-cyan-300/10 text-cyan-200">YOUR LEARNING PATH</Badge><p className="mb-2 text-sm text-slate-400">Good evening, Prof Nath</p>
      <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Build the skill.<br/><span className="text-cyan-300">Prove it with projects.</span></h1>
      <p className="mt-5 max-w-xl leading-7 text-slate-400">Continue Python Foundations and unlock your next practical cybersecurity challenge.</p>
-     <Button asChild className="mt-7 h-11 rounded-xl bg-cyan-300 px-5 font-semibold text-[#06101d] hover:bg-cyan-200"><a href="#learn"><Play className="fill-current"/>Continue learning</a></Button>
+     <Button asChild className="mt-7 h-11 rounded-xl bg-cyan-300 px-5 font-semibold text-[#06101d] hover:bg-cyan-200"><a href="/learn"><Play className="fill-current"/>Start real lessons</a></Button>
     </div>
     <div className="grid grid-cols-2 gap-4"><Stat icon={Flame} value="7" label="Day streak" color="text-orange-300"/><Stat icon={Clock3} value="6.4h" label="Time learned" color="text-cyan-300"/><Stat icon={Trophy} value="420" label="XP earned" color="text-yellow-300"/><Stat icon={Check} value="12" label="Lessons done" color="text-emerald-300"/></div>
    </section>

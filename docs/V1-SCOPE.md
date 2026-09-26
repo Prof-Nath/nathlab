@@ -66,15 +66,29 @@ Welcome and media support pass, 26 September 2026:
 
 ### Content-readiness gate
 
-The existing working learning flow is still tailored to six Module 1 lessons.
-Before bulk-filling 25 modules, generalize course/module/lesson identifiers,
-prerequisites, completion counts and assessment configuration so content does
-not require navigation and API rewrites each time. Keep current progress IDs.
-Define a reusable lesson schema and original-content review checklist, then
-prove the engine with a second module and migration/learning tests. Basic project
-submission/review tracking and a shared access-entitlement model should follow.
-Curriculum planning and lesson drafts can proceed during this work; payment,
-AI and native mobile apps are not prerequisites for writing accurate lessons.
+Multi-module pass, 27 September 2026:
+
+- The curriculum registry now owns module/lesson identity, prerequisites, project
+  briefs, lesson content, reasoning count and drill mapping. Navigation, totals,
+  practice and server checkpoint rules read this registry.
+- Python Module 2 adds five original lessons on for/range, while, accumulators,
+  break/continue and an expense-tracker project. There are 11 published lessons
+  across two modules; the full planned Python curriculum is not yet published.
+- Permanent lesson IDs are used by links and updates. Existing Module 1 IDs,
+  saved work and numeric links remain compatible. An additive resume-ID column
+  preserves earlier records and supports future changes in display order.
+- Module 2 unlocks after Module 1's last checkpoint. The final project requires
+  three reasoning checks; requirements no longer assume two checks per lesson.
+- Browser drills load a module catalog. The same restricted Python runner still
+  executes practice locally; this has not introduced verified server grading.
+- `docs/COURSE-AUTHORING.md` defines the lesson schema, original-content checklist,
+  registration steps, tests and current limitations. `/api/v1/curriculum` exposes
+  the published outline for future clients.
+
+The next content work can use this structure without rewriting module navigation.
+Basic project submission/review tracking and shared access entitlements remain
+unfinished. Payment, AI and native mobile apps are not prerequisites for drafting
+accurate lessons. Every later learning tool still needs its own reviewed adapter.
 
 ### Honest launch backlog
 

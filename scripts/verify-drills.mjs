@@ -1,7 +1,8 @@
 import {Worker} from "node:worker_threads";
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
-const drills=JSON.parse(await readFile(new URL("../public/drills/module1.json",import.meta.url)));
+const files=JSON.parse(await readFile(new URL("../public/drills/catalog.json",import.meta.url)));
+const drills=(await Promise.all(files.map(file=>readFile(new URL("../public"+file,import.meta.url)).then(JSON.parse)))).flat();
 const solutions=[
  "original = starting_count\ncounter = starting_count + 3\nprint(original)\nprint(counter)",
  'asset_code = "007"\nupdates = 3\ndelay = 0.5\nonline = False\nprint(asset_code)\nprint(updates)\nprint(delay)\nprint(online)',
@@ -10,6 +11,13 @@ const solutions=[
  'if score < 0 or score > 100:\n    print("Invalid score")\nelif score >= 80:\n    print("Distinction")\nelif score >= 50:\n    print("Pass")\nelse:\n    print("Retry")',
  'username = input()\ntry:\n    age = int(input())\nexcept ValueError:\n    print("Invalid age")\nelse:\n    if age < 0 or age > 120:\n        print("Invalid age")\n    elif username == "admin" and age >= 18:\n        print("Access granted")\n    else:\n        print("Access denied")'
 ];
+solutions.push(
+ 'for chair in range(1, chair_count + 1):\n    print(chair)\nprint("Ready")',
+ 'remaining = start\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1\nprint("Done")',
+ 'count = 0\ntotal = 0\nfor value in range(1, limit + 1):\n    if value % 2 == 0:\n        count = count + 1\n        total = total + value\nprint(count)\nprint(total)',
+ 'while True:\n    text = input()\n    if text == "done":\n        break\n    try:\n        amount = int(text)\n    except ValueError:\n        print("Invalid")\n        continue\n    if amount < 0:\n        print("Invalid")\n        continue\n    print("Accepted")\nprint("Finished")',
+ 'total = 0\nentries = 0\nwhile True:\n    text = input()\n    if text == "done":\n        break\n    try:\n        amount = int(text)\n    except ValueError:\n        print("Invalid amount")\n        continue\n    if amount < 0:\n        print("Invalid amount")\n        continue\n    total = total + amount\n    entries = entries + 1\nprint("Total:", total)\nprint("Entries:", entries)\nprint("Remaining:", budget - total)'
+);
 let worker=new Worker(new URL("./drill-worker-test.mjs",import.meta.url));
 function run(index,code,mode="check",inputs=[]){
  return new Promise((resolve,reject)=>{
@@ -34,12 +42,24 @@ try{
   assert.ok(blank.results.every(r=>!r.passed),"A blank solution must fail");
  }
  const wrongType=await run(1,solutions[1].replace("online = False",'online = "False"'));
+ const newLessons=JSON.parse(await readFile(new URL("../lib/learning/module2.json",import.meta.url)));
+ let teachingExamples=0;
+ for(let i=0;i<newLessons.length;i++){
+  const content=newLessons[i].content;
+  for(const example of [...content.examples,{code:content.guided.solution,output:content.guided.output,inputs:content.guided.inputs}]){
+   const result=await run(6+i,example.code,"run",example.inputs||[]);
+   assert.equal(result.error,null);assert.equal(result.results[0].error,null);
+   assert.equal(result.results[0].actual,example.output,"Incorrect teaching output in "+newLessons[i].id);teachingExamples++;
+  }
+ }
  assert.ok(wrongType.results[0].issues.some(x=>x.includes("online")));
  const wrongBoundary=await run(5,solutions[5].replace("age >= 18","age > 18"));
  assert.equal(wrongBoundary.results.find(x=>x.label==="admin, 18").passed,false);
  const wrongLogic=await run(5,solutions[5].replace('username == "admin" and age >= 18','username == "admin" or age >= 18'));
  assert.equal(wrongLogic.results.find(x=>x.label==="guest, 20").passed,false);
  const custom=await run(2,solutions[2],"run",["24"]);
+ const offByOne=await run(6,solutions[6].replace("chair_count + 1","chair_count"));assert.ok(offByOne.results.some(r=>!r.passed));
+ const zeroRejected=await run(10,solutions[10].replace("amount < 0","amount <= 0"));assert.equal(zeroRejected.results.find(r=>r.label==="Zero is an entry").passed,false);
  assert.equal(custom.results[0].actual,"Next: 25");
  const syntax=await run(0,"if");
  assert.match(syntax.error,/SyntaxError/);
@@ -63,5 +83,5 @@ try{
   });
   worker.postMessage({id:drills[0].id,code:"while True: pass",mode:"run",inputs:[]});
  });
- console.log("Passed: "+tests+" real Python test cases; wrong/blank solutions, types, boundaries, input, errors, output limits and worker termination.");
+ console.log("Passed: "+tests+" real Python test cases and "+teachingExamples+" teaching examples; wrong/blank solutions, types, boundaries, input, errors, output limits and worker termination.");
 }finally{await worker.terminate()}

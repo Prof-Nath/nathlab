@@ -30,7 +30,7 @@ Supply accurate synchronized captions and a full transcript, including important
 }
 ```
 
-The example is a schema illustration, not an existing media file. Set the duration and review date from the actual reviewed recording. For a lesson use `{"kind":"lesson","id":"python-foundations-1-1"}` through `python-foundations-1-6`. Only published records appear to learners or in `GET /api/v1/media`; planned briefs remain excluded from that response. The same versioned endpoint can supply a future app. Video playback position is not yet synchronized across devices.
+The example is a schema illustration, not an existing media file. Set the duration and review date from the actual reviewed recording. For a lesson use its permanent curriculum ID, for example `{"kind":"lesson","id":"python-foundations-1-1"}`. The media preflight checks IDs against the curriculum registry. Only published records appear to learners or in `GET /api/v1/media`; planned briefs remain excluded from that response. The same versioned endpoint can supply a future app. Video playback position is not yet synchronized across devices.
 
 ## Welcome illustration
 

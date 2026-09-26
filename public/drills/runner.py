@@ -1,4 +1,4 @@
-"""Module 1 browser drill runner. Limited language features, not a certification grader."""
+"""Beginner Python drill runner. Limited language features, not a certification grader."""
 import ast
 import builtins
 import json
@@ -19,7 +19,7 @@ def run_drill(payload):
                      ast.With, ast.AsyncWith, ast.AsyncFunctionDef, ast.Await)
         for node in ast.walk(tree):
             if isinstance(node, forbidden):
-                raise ValueError("This Module 1 editor supports core Python only: imports, attributes and classes are not enabled.")
+                raise ValueError("This beginner editor supports core Python only: imports, attributes and classes are not enabled.")
             if isinstance(node, ast.Name) and node.id.startswith("_"):
                 raise ValueError("Names beginning with an underscore are reserved in this editor.")
         compiled = compile(tree, "drill.py", "exec")

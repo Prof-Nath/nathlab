@@ -1,0 +1,1 @@
+ALTER TABLE `learning_state` ADD `resume_lesson_id` text;

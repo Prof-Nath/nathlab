@@ -67,7 +67,10 @@ account email. Do not turn production owner checks off to make testing easier.
 | Lesson steps | app/learn/page.tsx and deep-lesson.tsx |
 | Skill introductions | app/start/page.tsx |
 | Skill catalog and discovery content | lib/learning/catalog.ts |
-| Lesson summaries and checkpoints | lib/learning/lessons.ts |
+| Modules, prerequisites and permanent IDs | lib/learning/curriculum.ts |
+| Module 1 summaries and checkpoints | lib/learning/module1-lessons.ts |
+| Module 2 teaching and checkpoints | lib/learning/module2.json |
+| Lesson format and review checklist | docs/COURSE-AUTHORING.md |
 | Learning state API | app/api/v1/learning/route.ts |
 | V1 stages and V2 backlog | docs/V1-SCOPE.md |
 | XP and streak rules | lib/learning/rewards.ts |
@@ -76,7 +79,7 @@ account email. Do not turn production owner checks off to make testing easier.
 | Welcome flow and illustration | app/welcome/ and public/images/welcome-guide.png |
 | Video records and production instructions | lib/learning/media.json and docs/VIDEO-LESSONS.md |
 | Detailed lesson content | app/learn/enrichment.json |
-| Coding drill questions and test cases | public/drills/module1.json |
+| Coding drills and module catalog | public/drills/module1.json, module2.json and catalog.json |
 | Drill editor | app/learn/drill.tsx |
 | Python runner | public/drills/runner.py and python-worker.js |
 | Menu, shared header and learner greeting | app/site-shell.tsx |
@@ -92,7 +95,7 @@ domain is a separate hosting step; the course content can remain intact.
 
 ## What is connected
 
-- Six Python lessons with coding drills and account-backed checkpoints/drafts.
+- Eleven Python lessons in two modules, with coding drills and account-backed checkpoints/drafts.
 - Explore Mode for ten skills, a saved primary path and Focus Mode.
 - Introductions to Python, cybersecurity, web development and UI/UX.
 - Account-backed learner names, LinkedIn profile links and analytics consent.
@@ -118,6 +121,7 @@ Keep the same backend/account identity when changing a domain.
 
     pnpm exec tsc --noEmit
     node scripts/verify-media.mjs
+    node scripts/verify-curriculum.mjs
     node scripts/verify-drills.mjs
     node scripts/verify-rewards.mjs
     pnpm build

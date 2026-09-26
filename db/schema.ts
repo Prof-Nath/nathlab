@@ -17,7 +17,7 @@ export const activity=sqliteTable("activity",{
 },t=>[index("activity_day_kind").on(t.day,t.kind),index("activity_user").on(t.userId)]);
 export const learningState=sqliteTable("learning_state",{
  userId:text("user_id").primaryKey(),primarySkill:text("primary_skill"),
- resumeLesson:integer("resume_lesson").notNull().default(0),updatedAt:text("updated_at").notNull()
+ resumeLesson:integer("resume_lesson").notNull().default(0),resumeLessonId:text("resume_lesson_id"),updatedAt:text("updated_at").notNull()
 });
 export const lessonProgress=sqliteTable("lesson_progress",{
  userId:text("user_id").notNull(),lessonId:text("lesson_id").notNull(),

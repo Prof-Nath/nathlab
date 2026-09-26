@@ -1,6 +1,7 @@
 import {readFile,stat} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {resolve} from "node:path";
+import {curriculum} from "./load-course-source.mjs";
 const media=JSON.parse(await readFile("lib/learning/media.json","utf8"));
 const knownSkills=new Set(["python","cybersecurity","web","data-analysis","data-science","ai","cloud","sql","design","gis"]);
 const ids=new Set(),placements=new Set();
@@ -14,7 +15,7 @@ for(const item of media){
  assert.ok(item.id&&!ids.has(item.id),"Duplicate or missing video id");ids.add(item.id);
  assert.ok(typeof item.title==="string"&&item.title.trim(),"Missing video title");
  const p=item.placement;assert.ok(p&&["skill","lesson"].includes(p.kind),"Invalid placement");
- assert.ok(p.kind==="skill"?knownSkills.has(p.id):/^python-foundations-1-[1-6]$/.test(p.id),"Unknown lesson or skill");
+ assert.ok(p.kind==="skill"?knownSkills.has(p.id):curriculum.courseLessons.some(l=>l.id===p.id),"Unknown lesson or skill");
  const key=p.kind+":"+p.id;assert.ok(!placements.has(key),"Only one walkthrough per placement");placements.add(key);
  if(item.status==="planned"){assert.ok(item.brief&&item.targetMinutes>0);continue}
  assert.equal(item.status,"published","Unknown publication state");

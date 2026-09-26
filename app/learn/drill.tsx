@@ -3,11 +3,11 @@ import {useEffect,useRef,useState} from "react";
 import {Play,Square,CheckCheck,Download,Lightbulb} from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {AlertDialog,AlertDialogTrigger,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertDialogDescription,AlertDialogFooter,AlertDialogCancel,AlertDialogAction} from "@/components/ui/alert-dialog";
-import drills from "../../public/drills/module1.json";
+import {courseLessons} from "@/lib/learning/curriculum";
 
 type Result={label:string;actual:string;expected:string;error:string|null;issues:string[];passed:boolean};
 export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onReport,onPassed}:{index:number;initialDraft?:string|null;initialPassed?:boolean;onDirty:(dirty:boolean)=>void;onSave?:(code:string)=>Promise<void>;onReport?:(results:Result[])=>Promise<void>;onPassed:()=>void}){
- const drill=drills[index];
+ const drill=courseLessons[index].drill;
  const [code,setCode]=useState(initialDraft??drill.starter);
  const [inputs,setInputs]=useState(drill.cases[0].inputs.join("\n"));
  const [phase,setPhase]=useState<"idle"|"loading"|"running">("idle");
@@ -75,7 +75,7 @@ export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onR
  }
  const busy=phase!=="idle"||saving;
  return <section id="coding-drill" className="drill-panel scroll-mt-24" aria-labelledby="drill-title">
-  <div className="flex flex-wrap items-center justify-between gap-3"><p className="eyebrow">HANDS-ON DRILL · {index+1}/6</p><span className={passed?"text-emerald-300":"text-slate-300"}>{passed?"Previously passed · practise again":"Required for new checkpoints"}</span></div>
+  <div className="flex flex-wrap items-center justify-between gap-3"><p className="eyebrow">HANDS-ON DRILL</p><span className={passed?"text-emerald-300":"text-slate-300"}>{passed?"Previously passed · practise again":"Required for new checkpoints"}</span></div>
   <h2 id="drill-title" className="mt-3 text-2xl font-bold">{drill.title}</h2>
   <p className="mt-3 leading-7 text-slate-300">{drill.brief}</p>
   <details className="mt-4 rounded-xl border border-white/10 p-4"><summary className="cursor-pointer font-medium">See the {drill.cases.length} test cases</summary><div className="mt-3 space-y-3">{drill.cases.map(c=><div key={c.label}><b className="text-sm text-cyan-200">{c.label}</b><pre className="mt-1 whitespace-pre-wrap rounded-lg bg-black/20 p-3 text-sm">{c.expected}</pre></div>)}</div></details>

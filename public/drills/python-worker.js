@@ -2,12 +2,14 @@
 let python;
 let drills;
 const ready = (async () => {
-  const [runnerResponse, dataResponse] = await Promise.all([
-    fetch("/drills/runner.py"), fetch("/drills/module1.json")
+  const [runnerResponse, catalogResponse] = await Promise.all([
+    fetch("/drills/runner.py"), fetch("/drills/catalog.json")
   ]);
-  if (!runnerResponse.ok || !dataResponse.ok) throw new Error("Could not load the drill files.");
+  if (!runnerResponse.ok || !catalogResponse.ok) throw new Error("Could not load the drill files.");
   const runner = await runnerResponse.text();
-  drills = await dataResponse.json();
+  const files = await catalogResponse.json();
+  const groups = await Promise.all(files.map(async file => {const response=await fetch(file);if(!response.ok)throw new Error("Could not load a drill module.");return response.json()}));
+  drills = groups.flat();
   importScripts("/vendor/pyodide/pyodide.js");
   python = await loadPyodide({ indexURL: "/vendor/pyodide/", jsglobals: {} });
   python.runPython(runner);

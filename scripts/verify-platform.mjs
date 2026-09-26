@@ -2,6 +2,7 @@ import {createRequire} from "node:module";
 import {readFile,readdir} from "node:fs/promises";
 import {resolve} from "node:path";
 import assert from "node:assert/strict";
+import {curriculum} from "./load-course-source.mjs";
 const require=createRequire(import.meta.url);
 const wranglerRequire=createRequire(require.resolve("wrangler/package.json"));
 const {Miniflare}=wranglerRequire("miniflare");
@@ -23,10 +24,13 @@ async function request(path,method="GET",body,identity=learner,origin=root){
 try{
  const db=await mf.getD1Database("DB");
  for(const file of (await readdir("drizzle")).filter(f=>f.endsWith(".sql")).sort()){
+  if(file.startsWith("0003_"))await db.prepare("INSERT INTO learning_state (user_id,resume_lesson,updated_at) VALUES ('migration-learner',5,'2026-01-01')").run();
   const migration=await readFile("drizzle/"+file,"utf8");
   for(const sql of migration.split("--> statement-breakpoint").map(x=>x.trim()).filter(Boolean))await db.prepare(sql).run();
  }
  assert.equal((await request("/api/owner","GET",undefined,{})).status,403);
+ const migrated=await request("/api/v1/learning","GET",undefined,{"oai-authenticated-user-id":"migration-learner","oai-authenticated-user-email":"migration@example.test"});
+ assert.equal(migrated.data.state.resume_lesson,5);assert.equal(migrated.data.state.resume_lesson_id,"python-foundations-1-6");
  assert.equal((await request("/api/owner")).status,403);
  assert.equal((await request("/api/account","POST",{name:"Dev",linkedin:"",analyticsConsent:false},{})).status,401);
  assert.equal((await request("/api/account","POST",{name:"Dev",linkedin:"",analyticsConsent:false},learner,"https://evil.test")).status,403);
@@ -136,6 +140,35 @@ try{
  for(const metric of ["todayXP","weekXP","monthXP","totalXP","currentStreak","longestStreak"])assert.equal((await request(board+"?metric="+metric,"GET",undefined,owner)).status,200);
  assert.equal((await request(board+"?metric=invalid","GET",undefined,owner)).status,400);
  assert.equal((await mf.dispatchFetch(root+"/api/v1/leaderboard")).status,404);
+ // Module boundary and permanent-ID requests, with independent account data.
+ const moduleUser={"oai-authenticated-user-id":"module-learner","oai-authenticated-user-email":"module@example.test"};
+ const modulePost=body=>request(api,"POST",body,moduleUser);
+ await modulePost({action:"focus",skill:"python"});
+ const second=curriculum.modules[1];
+ assert.equal((await modulePost({action:"resume",lessonId:second.lessons[0].id})).status,403);
+ assert.equal((await modulePost({action:"resume",lessonId:"missing"})).status,400);
+ for(let i=0;i<6;i++)assert.equal((await modulePost({action:"import",index:i,completed:true,code:"# earlier work",confirmMine:true})).status,200);
+ assert.equal((await modulePost({action:"import",lessonId:second.lessons[0].id,completed:true,code:"",confirmMine:true})).status,400);
+ for(const lesson of second.lessons){
+  const resume=await modulePost({action:"resume",lessonId:lesson.id});assert.equal(resume.status,200);assert.equal(resume.data.state.resume_lesson_id,lesson.id);
+  assert.equal((await modulePost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct})).status,422);
+  assert.equal((await modulePost({action:"draft",lessonId:lesson.id,code:"# persistent loop draft",revision:0})).status,200);
+  assert.equal((await modulePost({action:"draft",lessonId:lesson.id,code:"# stale draft",revision:0})).status,409);
+  const reports=lesson.drill.cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}));
+  assert.equal((await modulePost({action:"drill",lessonId:lesson.id,results:reports})).status,200);
+  for(let q=0;q<lesson.content.checks.length;q++){
+   if(q===2)assert.equal((await modulePost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct})).status,422);
+   assert.equal((await modulePost({action:"reasoning",lessonId:lesson.id,question:q,answer:lesson.content.checks[q].answer})).status,200);
+  }
+  const result=await modulePost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct});assert.equal(result.status,200);assert.equal(result.data.earnedXP,50);
+  assert.ok(result.data.progress.find(p=>p.lesson_id===lesson.id).completed_at);
+  assert.equal((await modulePost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct})).data.earnedXP,0);
+ }
+ const afterModules=(await request(api,"GET",undefined,moduleUser)).data;
+ assert.equal(afterModules.progress.filter(p=>p.completed_at).length,11);
+ assert.equal(afterModules.state.resume_lesson_id,second.projectLessonId);
+ assert.ok(!(await request(api)).data.progress.some(p=>p.lesson_id===second.projectLessonId));
+ assert.equal((await request(rewards,"GET",undefined,moduleUser)).data.summary.totalXP,250);
  const mediaResponse=await request("/api/v1/media");assert.equal(mediaResponse.status,200);assert.ok(mediaResponse.data.videos.every(v=>v.status==="published"&&!v.brief));
  const unauthorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:learner});assert.ok((await unauthorizedMedia.text()).includes("Owner access required"));
  const authorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:owner});assert.ok((await authorizedMedia.text()).includes("Visual lesson production"));

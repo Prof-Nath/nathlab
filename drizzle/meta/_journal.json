@@ -22,6 +22,13 @@
       "when": 1790445575704,
       "tag": "0002_harsh_gorgon",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1790463812514,
+      "tag": "0003_smart_secret_warriors",
+      "breakpoints": true
     }
   ]
 }

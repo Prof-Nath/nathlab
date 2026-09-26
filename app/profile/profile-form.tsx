@@ -17,7 +17,7 @@ export function ProfileForm({welcome=false}:{welcome?:boolean}){
  return <section className={"panel profile-panel "+(welcome?"welcome-panel mb-8":"")}>
   <div className="welcome-symbol"><TerminalSquare size={30}/></div>
   <p className="eyebrow mt-5">{welcome?"YOUR FIRST STEP":"YOUR LEARNING IDENTITY"}</p>
-  <h1 className="mt-3 text-3xl font-bold">{welcome?"Hi, Dev. What should we call you?":"Make yourself at home."}</h1>
+  <h1 className="mt-3 text-3xl font-bold">{welcome?"Welcome, Dev. What should we call you?":"Make yourself at home."}</h1>
   <p className="mt-3 max-w-2xl leading-7 text-slate-300">Choose the name you want to see while you learn. A first name or nickname is enough. You can change it whenever you like.</p>
   <form onSubmit={submit} className="mt-6 max-w-xl space-y-5">
    <div><label htmlFor="learner-name" className="mb-2 block">Your learner name</label><Input id="learner-name" required maxLength={50} value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Prof Nath" autoComplete="nickname" className="h-12 text-base"/></div>

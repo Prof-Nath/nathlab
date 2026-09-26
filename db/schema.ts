@@ -26,3 +26,11 @@ export const lessonProgress=sqliteTable("lesson_progress",{
  drillPassed:integer("drill_passed").notNull().default(0),
  completedAt:text("completed_at"),source:text("source").notNull().default("practice"),updatedAt:text("updated_at").notNull()
 },t=>[primaryKey({columns:[t.userId,t.lessonId]})]);
+export const learningRewards=sqliteTable("learning_rewards",{
+ userId:text("user_id").notNull(),activityId:text("activity_id").notNull(),
+ points:integer("points").notNull(),createdAt:text("created_at").notNull()
+},t=>[primaryKey({columns:[t.userId,t.activityId]}),index("rewards_user_created_at").on(t.userId,t.createdAt)]);
+export const learningPreferences=sqliteTable("learning_preferences",{
+ userId:text("user_id").primaryKey(),timezone:text("timezone").notNull().default("UTC"),
+ motivation:integer("motivation").notNull().default(1),updatedAt:text("updated_at").notNull()
+});

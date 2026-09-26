@@ -77,6 +77,17 @@ try{
  const complete=await post({action:"checkpoint",index:0,choice:2});assert.equal(complete.status,200);
  const completedAt=complete.data.progress[0].completed_at;assert.ok(completedAt);
  assert.equal((await post({action:"checkpoint",index:0,choice:2})).data.progress[0].completed_at,completedAt);
+ assert.equal(complete.data.earnedXP,50);
+ assert.equal((await post({action:"checkpoint",index:0,choice:2})).data.earnedXP,0);
+ const rewards="/api/v1/rewards";
+ assert.equal((await request(rewards,"GET",undefined,{})).status,401);
+ assert.equal((await request(rewards)).data.summary.totalXP,50);
+ assert.equal((await request(rewards)).data.summary.currentStreak,1);
+ assert.equal((await request(rewards,"GET",undefined,other)).data.summary.totalXP,0);
+ assert.equal((await request(rewards,"POST",{timezone:"Africa/Lagos",motivation:false},learner,"https://evil.test")).status,403);
+ assert.equal((await request(rewards,"POST",{timezone:"invalid",motivation:true})).status,400);
+ assert.equal((await request(rewards,"POST",{timezone:"Africa/Lagos",motivation:false,totalXP:90000})).data.summary.totalXP,50);
+ assert.equal((await request(rewards)).data.preferences.motivation,false);
  assert.equal((await post({action:"resume",index:1})).data.state.resume_lesson,1);
  await post({action:"focus",skill:"design"});
  assert.equal((await post({action:"draft",index:1,code:"blocked",revision:0})).status,403);
@@ -85,6 +96,7 @@ try{
  assert.equal((await post({action:"import",index:1,completed:true,code:"legacy",confirmMine:false})).status,400);
  assert.equal((await post({action:"import",index:1,completed:true,code:"legacy",confirmMine:true})).status,200);
  assert.equal((await request(api)).data.progress.find(p=>p.lesson_id==="python-foundations-1-2").source,"legacy-import");
+ assert.equal((await request(rewards)).data.summary.totalXP,50);
  await post({action:"import",index:0,completed:false,code:"must not overwrite",confirmMine:true});
  assert.equal((await request(api)).data.progress[0].draft,"print(1)");
  const adminLearning=await request("/api/owner","GET",undefined,owner);
@@ -94,6 +106,27 @@ try{
  assert.equal((await post({action:"resume",index:99})).status,400);
  assert.equal((await post(null)).status,400);
  assert.equal((await request(api)).data.state.resume_lesson,1);
+ // Concurrent retries must award a new checkpoint only once.
+ for(let question=0;question<2;question++)await post({action:"reasoning",index:2,question,answer:content[2].checks[question].answer});
+ await post({action:"drill",index:2,results:drills[2].cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}))});
+ const race=await Promise.all([post({action:"checkpoint",index:2,choice:1}),post({action:"checkpoint",index:2,choice:1})]);
+ assert.ok(race.every(r=>r.status===200));assert.equal(race.reduce((n,r)=>n+r.data.earnedXP,0),50);
+ assert.equal((await request(rewards)).data.summary.totalXP,100);
+ // Already-completed records from before rewards existed cannot receive retroactive XP.
+ const old="2020-01-01T00:00:00.000Z";
+ await db.prepare("INSERT INTO lesson_progress (user_id,lesson_id,reasoning_mask,drill_passed,completed_at,updated_at) VALUES (?,?,3,1,?,?)").bind("test-learner","python-foundations-1-4",old,old).run();
+ assert.equal((await post({action:"checkpoint",index:3,choice:1})).data.earnedXP,0);
+ assert.equal((await request(rewards)).data.summary.totalXP,100);
+ const board="/api/v1/owner/leaderboard";
+ assert.equal((await request(board)).status,403);
+ assert.equal((await request(board,"GET",undefined,{})).status,403);
+ const ranking=await request(board,"GET",undefined,owner);
+ assert.equal(ranking.status,200);assert.equal(ranking.data.publicEnabled,false);
+ assert.equal(ranking.data.rows[0].totalXP,100);assert.equal(ranking.data.rows[0].rank,1);
+ assert.ok(!("email" in ranking.data.rows[0]));
+ for(const metric of ["todayXP","weekXP","monthXP","totalXP","currentStreak","longestStreak"])assert.equal((await request(board+"?metric="+metric,"GET",undefined,owner)).status,200);
+ assert.equal((await request(board+"?metric=invalid","GET",undefined,owner)).status,400);
+ assert.equal((await mf.dispatchFetch(root+"/api/v1/leaderboard")).status,404);
  for(const path of ["/","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/my-learning","/practice"]){
   const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
  }

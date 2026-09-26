@@ -15,6 +15,13 @@
       "when": 1790427100730,
       "tag": "0001_flaky_timeslip",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1790445575704,
+      "tag": "0002_harsh_gorgon",
+      "breakpoints": true
     }
   ]
 }

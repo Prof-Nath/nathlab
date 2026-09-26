@@ -3,6 +3,7 @@ import {skills,lessonId} from "@/lib/learning/catalog";
 import {lessons} from "@/lib/learning/lessons";
 import enrichment from "@/app/learn/enrichment.json";
 import drills from "@/public/drills/module1.json";
+import {CHECKPOINT_XP} from "@/lib/learning/rewards";
 export const dynamic="force-dynamic";
 async function snapshot(userId:string){
  const db=database();
@@ -23,6 +24,7 @@ export async function POST(request:Request){
   let v;try{v=JSON.parse(raw)}catch{return json({error:"Invalid learning update."},400)}
   if(!v||typeof v!=="object"||Array.isArray(v))return json({error:"Invalid learning update."},400);
   const db=database(),uid=user.userId,now=new Date().toISOString();
+  let earnedXP=0;
   if(v.action==="focus"){
    if(!skills.some(s=>s.id===v.skill))return json({error:"Choose a skill from the catalog."},400);
    await db.prepare("INSERT INTO learning_state (user_id,primary_skill,updated_at) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET primary_skill=excluded.primary_skill,updated_at=excluded.updated_at").bind(uid,v.skill,now).run();
@@ -65,10 +67,16 @@ export async function POST(request:Request){
    await db.prepare("UPDATE lesson_progress SET drill_passed=1,updated_at=? WHERE user_id=? AND lesson_id=?").bind(now,uid,id).run();
   }else{
    if(v.choice!==lessons[i].correct)return json({error:"Not yet. Review the explanation and try again."},422);
-   const result=await db.prepare("UPDATE lesson_progress SET completed_at=COALESCE(completed_at,?),updated_at=? WHERE user_id=? AND lesson_id=? AND reasoning_mask=3 AND drill_passed=1").bind(now,now,uid,id).run();
+   // Insert reward before completion in one transaction. The unique activity key
+   // and completed_at predicate prevent duplicate or retroactive XP.
+   const [award,result]=await db.batch([
+    db.prepare("INSERT OR IGNORE INTO learning_rewards (user_id,activity_id,points,created_at) SELECT user_id,lesson_id,?,? FROM lesson_progress WHERE user_id=? AND lesson_id=? AND completed_at IS NULL AND reasoning_mask=3 AND drill_passed=1").bind(CHECKPOINT_XP,now,uid,id),
+    db.prepare("UPDATE lesson_progress SET source=CASE WHEN completed_at IS NULL THEN 'practice' ELSE source END,completed_at=COALESCE(completed_at,?),updated_at=? WHERE user_id=? AND lesson_id=? AND reasoning_mask=3 AND drill_passed=1").bind(now,now,uid,id),
+    db.prepare("UPDATE learning_state SET resume_lesson=MAX(resume_lesson,?),updated_at=? WHERE user_id=? AND EXISTS (SELECT 1 FROM lesson_progress WHERE user_id=? AND lesson_id=? AND completed_at IS NOT NULL)").bind(Math.min(i+1,5),now,uid,uid,id)
+   ]);
    if(!result.meta.changes)return json({error:"Pass both reasoning checks and the coding drill first."},422);
-   await db.prepare("UPDATE learning_state SET resume_lesson=MAX(resume_lesson,?),updated_at=? WHERE user_id=?").bind(Math.min(i+1,5),now,uid).run();
+   earnedXP=award.meta.changes?CHECKPOINT_XP:0;
   }
-  return json(await snapshot(uid));
+  return json({...await snapshot(uid),earnedXP});
  }catch(e){return unavailable(e)}
 }

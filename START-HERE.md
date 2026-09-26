@@ -70,6 +70,9 @@ account email. Do not turn production owner checks off to make testing easier.
 | Lesson summaries and checkpoints | lib/learning/lessons.ts |
 | Learning state API | app/api/v1/learning/route.ts |
 | V1 stages and V2 backlog | docs/V1-SCOPE.md |
+| XP and streak rules | lib/learning/rewards.ts |
+| Learning activity and preferences | app/learning-activity.tsx |
+| Private owner rankings | app/admin/leaderboard.tsx |
 | Detailed lesson content | app/learn/enrichment.json |
 | Coding drill questions and test cases | public/drills/module1.json |
 | Drill editor | app/learn/drill.tsx |
@@ -101,7 +104,7 @@ domain is a separate hosting step; the course content can remain intact.
 - Nath AI's tutoring service.
 - External-account login beyond the current Sites sign-in.
 - LinkedIn OAuth and job-application integrations.
-- XP, streaks, private owner leaderboard and paid entitlement controls.
+- Public leaderboard controls, reminder delivery and paid entitlement controls.
 
 Profile, primary path, lesson position, checkpoints and saved code drafts are
 stored in the account database. Use Save draft, or pass Check drill, to save
@@ -113,6 +116,7 @@ Keep the same backend/account identity when changing a domain.
 
     pnpm exec tsc --noEmit
     node scripts/verify-drills.mjs
+    node scripts/verify-rewards.mjs
     pnpm build
     node scripts/verify-platform.mjs
 

@@ -46,6 +46,34 @@ owner data protected; migration applies to the existing database.
 
 ## Remaining V1 stages
 
+Rewards setup pass, 26 September 2026:
+
+- A new, first-time completed checkpoint earns 50 practice XP. Reward insertion
+  and checkpoint completion share a database transaction; a unique activity key
+  prevents duplicate points. No retroactive awards for completed/imported work.
+- Daily goals count one newly completed checkpoint. Revisits and repeated answers
+  do not extend streaks. As more modules become available, add reviewed meaningful
+  practice activities; do not award XP for clicks or elapsed screen time.
+- Account timezone preferences group UTC event timestamps into learning dates.
+  Changing timezone regroups history but never adds XP. Weeks start Monday.
+  Current/longest streak, today/week/total XP, learning days and recent activity
+  are computed from the reward ledger. Default timezone is UTC until selected.
+- A brief, nonblocking dashboard encouragement uses actual activity. It fades
+  after about three seconds; its text remains available in the explanation.
+  Learners can disable it. Reduced motion is respected.
+- Owner-only rankings support daily, weekly, monthly and total XP, current and
+  longest streak. No email addresses appear. Ranking XP periods use UTC; streaks
+  use saved learner timezones. Results are limited to 100 displayed learners.
+- Public leaderboard remains OFF with no public route. The owner sees account
+  count and the 500-account minimum. The actual public enable control remains
+  deferred until scoring review and display-name/privacy controls are ready;
+  500 accounts alone must never publish rankings.
+- The leaderboard is formative practice, not verified competitive scoring.
+  Browser drill reports remain client-provided. No credentials depend on XP.
+
+Remaining reward work includes milestone celebrations, additional meaningful
+review activities, reminder settings/delivery and public leaderboard controls.
+
 Organization pass, 26 September 2026:
 
 - Main navigation separates Dashboard, Explore, My Learning, and Practice &

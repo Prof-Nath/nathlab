@@ -18,7 +18,7 @@ export default function Learn(){
  const {data,loading,error,reload,mutate}=useLearning();
  const [index,setIndex]=useState(0),[choice,setChoice]=useState<number|null>(null),[result,setResult]=useState<"right"|"wrong"|null>(null),[drawer,setDrawer]=useState(false);
  const [practiceReady,setPracticeReady]=useState(false),[drillReady,setDrillReady]=useState(false),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false);
- const [step,setStep]=useState("learn");
+ const [step,setStep]=useState("learn"),[earnedXP,setEarnedXP]=useState(0);
  const initialized=useRef(false);
  function goStep(value:string){setStep(value);const url=new URL(window.location.href);url.searchParams.set("step",value);url.searchParams.set("lesson",String(index));url.hash="";history.replaceState(null,"",url);document.getElementById("lesson-steps")?.scrollIntoView({block:"start"});}
  const focused=data?.signedIn&&data.state?.primary_skill==="python";
@@ -46,14 +46,14 @@ export default function Learn(){
   if(i===index){setDrawer(false);return}
   if(i===0||(focused&&(completed.includes(i-1)||completed.includes(i)))){
    setMessage("");if(focused){try{await mutate({action:"resume",index:i})}catch(e){setMessage(e instanceof Error?e.message:"Could not save your place.");return}}
-   setPracticeReady(false);setDrillReady(false);setIndex(i);setStep("learn");const url=new URL(window.location.href);url.searchParams.set("lesson",String(i));url.searchParams.set("step","learn");url.hash="";history.replaceState(null,"",url);setChoice(null);setResult(null);setDrawer(false);window.scrollTo({top:0});
+   setPracticeReady(false);setDrillReady(false);setIndex(i);setStep("learn");const url=new URL(window.location.href);url.searchParams.set("lesson",String(i));url.searchParams.set("step","learn");url.hash="";history.replaceState(null,"",url);setChoice(null);setResult(null);setEarnedXP(0);setDrawer(false);window.scrollTo({top:0});
   }
  }
  async function submit(){
   if(choice===null||!(practiceReady||row?.reasoning_mask===3)||!(drillReady||row?.drill_passed))return;
   setMessage("");setBusy(true);
   try{
-   if(focused){await mutate({action:"checkpoint",index,choice});setResult("right")}
+   if(focused){const saved=await mutate({action:"checkpoint",index,choice});setEarnedXP(saved.earnedXP||0);setResult("right")}
    else setResult(choice===lesson.correct?"right":"wrong");
   }catch(e){setResult("wrong");setMessage(e instanceof Error?e.message:"Could not save your result.")}
   finally{setBusy(false)}
@@ -89,6 +89,7 @@ export default function Learn(){
     </TabsContent><TabsContent value="checkpoint" forceMount className="data-[state=inactive]:hidden">
     <section className="rounded-[24px] border border-violet-300/20 bg-[linear-gradient(150deg,#15162d,#0c1728)] p-5 sm:p-7"><div className="flex items-center justify-between"><p className="eyebrow text-violet-300">KNOWLEDGE CHECK</p><span className="text-sm text-slate-500">Required</span></div><h2 className="mt-4 whitespace-pre-line text-xl font-semibold leading-8">{lesson.question}</h2><div className="mt-5 grid gap-3">{lesson.options.map((o,i)=><button key={o} aria-pressed={choice===i} onClick={()=>{setChoice(i);setResult(null)}} className={`rounded-xl border p-4 text-left transition ${choice===i?"border-violet-300 bg-violet-300/10":"border-white/10 bg-black/10 hover:border-white/20"}`}><span className="mr-3 text-slate-500">{String.fromCharCode(65+i)}.</span>{o}</button>)}</div>
      {result&&<div className={`mt-5 rounded-xl border p-4 ${result==="right"?"border-emerald-300/20 bg-emerald-300/8 text-emerald-100":"border-orange-300/20 bg-orange-300/8 text-orange-100"}`}><b>{result==="right"?"Correct. Knowledge checks passed.":"Not yet. Try again."}</b><p className="mt-1 text-sm leading-6 opacity-80">{result==="right"?lesson.explanation:"Review the explanation and compare every option carefully."}</p></div>}
+     {result==="right"&&earnedXP>0&&<p role="status" className="reward-celebration mt-4 rounded-xl border border-cyan-300/30 bg-cyan-300/10 p-4 text-cyan-100">+{earnedXP} XP. A new checkpoint completed. Your learning day counts toward your streak.</p>}
      {!(practiceReady||row?.reasoning_mask===3)&&<p className="mt-4 text-sm text-slate-300">First pass both reasoning checks in Practice, then check this answer.</p>}
      {!(drillReady||row?.drill_passed)&&<p className="mt-3 text-sm text-slate-300">Pass the coding drill in Practice before completing this checkpoint.</p>}
      <Button variant="outline" className="mt-4" onClick={()=>goStep("practice")}>Return to practice</Button>

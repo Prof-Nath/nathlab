@@ -8,6 +8,8 @@ import {LegacyProgress} from "./legacy-progress";
 import {DeepLesson} from "./deep-lesson";
 import {Drill} from "./drill";
 import {SiteHeader} from "@/app/site-shell";
+import {LessonVideo} from "@/app/lesson-video";
+import {videoFor} from "@/lib/learning/media";
 
 import {lessons} from "@/lib/learning/lessons";
 import {lessonId} from "@/lib/learning/catalog";
@@ -41,6 +43,7 @@ export default function Learn(){
   }
  },[data]);
  const lesson=lessons[index];
+ const video=videoFor("lesson",lessonId(index));
  async function selectLesson(i:number){
   if(dirty){setMessage("Save or download your draft before changing lessons.");return}
   if(i===index){setDrawer(false);return}
@@ -78,6 +81,7 @@ export default function Learn(){
     <Tabs value={step} onValueChange={goStep}><TabsList id="lesson-steps" aria-label="Lesson steps" className="mb-5 w-full scroll-mt-36"><TabsTrigger value="learn">1. Learn</TabsTrigger><TabsTrigger value="practice">2. Practice</TabsTrigger><TabsTrigger value="checkpoint">3. Checkpoint</TabsTrigger></TabsList><TabsContent value="learn" forceMount className="data-[state=inactive]:hidden">
     {index===0&&<section className="panel mb-8"><p className="eyebrow">BEFORE YOUR FIRST LINE OF CODE</p><h2 className="mt-3 text-xl font-bold">What is programming?</h2><p className="mt-3 leading-7 text-slate-300">Programming is writing precise instructions a computer can follow. Think of calculating a shopping bill: the prices are input, adding them is processing, and the total is output. Python is a language for writing those steps.</p><a href="/start#python" className="mt-4 inline-block text-cyan-300 underline">Read the full beginner introduction and try a tiny example</a></section>}
     <section className="mb-8 rounded-2xl border border-white/8 bg-[#0c1728] p-5"><h2 className="flex items-center gap-2 font-semibold"><BookOpen className="text-cyan-300" size={19}/>By the end, you can</h2><ul className="mt-3 grid gap-2 text-sm text-slate-400 sm:grid-cols-2">{lesson.objectives.map(o=><li key={o} className="flex gap-2"><Check className="mt-0.5 text-emerald-300" size={16}/>{o}</li>)}</ul></section>
+    {video&&<LessonVideo key={video.id} video={video} active={step==="learn"}/>}
     <section className="lesson"><p>{lesson.intro}</p><h2>{lesson.heading}</h2><p>{lesson.detail}</p><pre><code>{lesson.code}</code></pre><h2>Remember these points</h2><ul>{lesson.points.map(p=><li key={p}>{p}</li>)}</ul><div className="note"><Lightbulb size={20}/><p>{lesson.tip}</p></div></section>
     <DeepLesson key={"concept-"+index} index={index} section="learn" onPracticePassed={()=>{}}/>
     <Button className="mt-6" onClick={()=>goStep("practice")}>Try the practice<ChevronRight/></Button>

@@ -1,0 +1,39 @@
+# Visual lesson production
+
+Current state: player and placement support are implemented; four tutorial briefs are planned. There are **no published recordings yet**. The owner can inspect `/admin/media`. This is a production list, not an upload or video-generation service.
+
+## Teaching and review
+
+Use original scripts grounded in the lesson's learning objective. Explain why the idea matters, show an everyday example, trace a small demonstration, and finish with an activity. Aim for about 5–15 minutes when useful; clarity matters more than length. Narration and diagrams can replace an on-camera presenter. Verify every code example and its output. Do not copy other courses or treat an AI-generated script as reviewed instruction.
+
+Supply accurate synchronized captions and a full transcript, including important visual information. Test the recording on a phone and desktop, on a slow connection, with captions on and sound off. Native controls and transcripts must remain keyboard accessible. The player does not autoplay or download video before the learner starts it. Switching out of the Learn tab pauses playback. Watching never awards checkpoint credit or XP.
+
+## Adding a reviewed recording
+
+1. Save an optimized MP4 or WebM in `public/media/`. Save a WebVTT caption file beside it. Keep filenames simple. Include a small optional poster image. Large-scale video storage/CDN is a later hosting decision; do not bundle a large course library into the application.
+2. In `lib/learning/media.json`, replace the corresponding planned item with the structure below. Use a real reviewed recording, not a placeholder. Retain its stable `id` and `placement`.
+3. Run `node scripts/verify-media.mjs` before the normal build and platform checks. The preflight catches missing media, captions, transcript, review date and invalid placements; it cannot judge teaching accuracy or synchronization.
+4. Review the player in its skill/lesson location, then publish through the normal Sites source and deployment workflow.
+
+```json
+{
+  "id": "python-introduction",
+  "placement": {"kind": "skill", "id": "python"},
+  "title": "What is programming? Meet Python",
+  "status": "published",
+  "src": "/media/python-introduction.mp4",
+  "poster": "/media/python-introduction.webp",
+  "captions": [{"src": "/media/python-introduction.en.vtt", "language": "en", "label": "English"}],
+  "transcript": "Replace this with the complete reviewed narration and descriptions of important visuals.",
+  "durationSeconds": 360,
+  "reviewedOn": "2026-09-26"
+}
+```
+
+The example is a schema illustration, not an existing media file. Set the duration and review date from the actual reviewed recording. For a lesson use `{"kind":"lesson","id":"python-foundations-1-1"}` through `python-foundations-1-6`. Only published records appear to learners or in `GET /api/v1/media`; planned briefs remain excluded from that response. The same versioned endpoint can supply a future app. Video playback position is not yet synchronized across devices.
+
+## Welcome illustration
+
+`public/images/welcome-guide.png` was generated with the built-in image-generation tool on 2026-09-26. It has genuine transparency and no brand text so it can survive a rename. The animation is a short CSS entrance/tilt of the illustration, with reduced-motion support; it is not a talking avatar or video.
+
+Prompt: One original small friendly robot learning companion for a premium adult technology-learning website, mature and approachable, warm expressive eyes, hand raised in welcome, compact laptop beside it. Polished soft matte 3D illustration, restrained industrial design, rounded forms, full body and laptop visible in a square composition with transparent margins. Soft studio illumination, calm personality, deep navy body and cyan accents, readable on dark navy. Genuinely transparent alpha background; no floor, environment, text, logo, brand details, watermark or checkerboard.

@@ -16,7 +16,7 @@ const root="https://nathlab.test";
 const owner={"oai-authenticated-user-id":"test-owner","oai-authenticated-user-email":"ajibolaseyi.62@gmail.com"};
 const learner={"oai-authenticated-user-id":"test-learner","oai-authenticated-user-email":"learner@example.test"};
 async function request(path,method="GET",body,identity=learner,origin=root){
- const r=await mf.dispatchFetch(root+path,{method,headers:{...identity,...(method==="POST"?{"Content-Type":"application/json","Origin":origin}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+ const r=await mf.dispatchFetch(root+path,{method,headers:{...identity,...(["POST","PATCH"].includes(method)?{"Content-Type":"application/json","Origin":origin}:{})},body:body===undefined?undefined:JSON.stringify(body)});
  const raw=await r.text();let data;try{data=JSON.parse(raw)}catch{throw new Error(path+" returned "+r.status+": "+raw.slice(0,500))}
  return {status:r.status,data,cache:r.headers.get("cache-control")};
 }
@@ -35,6 +35,15 @@ try{
  assert.equal((await request("/api/activity","POST",event())).data.recorded,false);
  assert.equal((await request("/api/account","POST",{name:"Ada",linkedin:"https://www.linkedin.com/in/ada",analyticsConsent:true})).status,200);
  const profile=await request("/api/account");assert.equal(profile.data.profile.name,"Ada");assert.match(profile.cache,/no-store/);
+ assert.equal((await request("/api/account","PATCH",{name:"Dev"},{})).status,401);
+ assert.equal((await request("/api/account","PATCH",{name:"Dev"},learner,"https://evil.test")).status,403);
+ for(const name of ["", "x".repeat(51),"<script>",null])assert.equal((await request("/api/account","PATCH",{name})).status,400);
+ assert.equal((await request("/api/account","PATCH",{name:" Ada "})).status,200);
+ const renamed=(await request("/api/account")).data.profile;
+ assert.equal(renamed.name,"Ada");assert.equal(renamed.linkedin,profile.data.profile.linkedin);assert.equal(renamed.analytics_consent,1);
+ const newcomer={"oai-authenticated-user-id":"welcome-test","oai-authenticated-user-email":"welcome@example.test"};
+ assert.equal((await request("/api/account","PATCH",{name:"Sam",analyticsConsent:true,linkedin:"ignored"},newcomer)).status,200);
+ const fresh=(await request("/api/account","GET",undefined,newcomer)).data.profile;assert.equal(fresh.name,"Sam");assert.equal(fresh.analytics_consent,0);assert.equal(fresh.linkedin,"");
  const e=event();assert.equal((await request("/api/activity","POST",e)).data.recorded,true);
  await request("/api/activity","POST",e);
  assert.equal((await request("/api/newsletter","POST",{active:true,consent:false})).status,400);
@@ -127,9 +136,12 @@ try{
  for(const metric of ["todayXP","weekXP","monthXP","totalXP","currentStreak","longestStreak"])assert.equal((await request(board+"?metric="+metric,"GET",undefined,owner)).status,200);
  assert.equal((await request(board+"?metric=invalid","GET",undefined,owner)).status,400);
  assert.equal((await mf.dispatchFetch(root+"/api/v1/leaderboard")).status,404);
- for(const path of ["/","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/my-learning","/practice"]){
+ const mediaResponse=await request("/api/v1/media");assert.equal(mediaResponse.status,200);assert.ok(mediaResponse.data.videos.every(v=>v.status==="published"&&!v.brief));
+ const unauthorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:learner});assert.ok((await unauthorizedMedia.text()).includes("Owner access required"));
+ const authorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:owner});assert.ok((await authorizedMedia.text()).includes("Visual lesson production"));
+ for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/my-learning","/practice"]){
   const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
  }
  assert.equal((await mf.dispatchFetch(root+"/explore/not-a-skill")).status,404);
- console.log("Platform checks passed: migrations, identity isolation, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter and 12 page renders.");
+ console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter and 13 page renders.");
 }finally{await mf.dispose()}

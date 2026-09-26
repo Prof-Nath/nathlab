@@ -44,7 +44,54 @@ history after switching; signed-in isolation; server checkpoint prerequisites;
 wrong answers rejected; retries and load errors visible; stale drafts rejected;
 owner data protected; migration applies to the existing database.
 
-## Remaining V1 stages
+## Setup progress and remaining V1 stages
+
+Welcome and media support pass, 26 September 2026:
+
+- Dedicated `/welcome` route with original welcome illustration, brief entrance
+  animation, reduced-motion support, preferred-name entry and a route to Explore.
+  The dashboard invites learners without a profile; existing learners can replay
+  the welcome from Profile. It is not a forced tour.
+- Name-only account updates preserve LinkedIn and analytics settings. Replaying
+  the welcome does not clear learning progress or replace the chosen path.
+- Shared video records support lesson/skill placement, native player controls,
+  captions and transcript, optional poster, retry and no autoplay. Leaving the
+  Learn tab pauses playback. Watching does not complete a checkpoint.
+- Owner-only `/admin/media` shows four production briefs. No tutorial recordings
+  have been created or published. The source-managed list has no upload controls.
+- `/api/v1/media` returns only published media, usable by future app clients.
+  Preflight validates required media assets and caption/transcript metadata.
+- YouTube embedding remains an option to evaluate for our own introductions;
+  it is not implemented by this native-video support pass.
+
+### Content-readiness gate
+
+The existing working learning flow is still tailored to six Module 1 lessons.
+Before bulk-filling 25 modules, generalize course/module/lesson identifiers,
+prerequisites, completion counts and assessment configuration so content does
+not require navigation and API rewrites each time. Keep current progress IDs.
+Define a reusable lesson schema and original-content review checklist, then
+prove the engine with a second module and migration/learning tests. Basic project
+submission/review tracking and a shared access-entitlement model should follow.
+Curriculum planning and lesson drafts can proceed during this work; payment,
+AI and native mobile apps are not prerequisites for writing accurate lessons.
+
+### Honest launch backlog
+
+Current priority foundations are partial, not complete: independent accounts
+and mobile authentication; subscription/entitlement enforcement; extensible
+multi-module learning; owner course editing and staff roles; real project
+submissions, review and assessment evidence; exact resume positions; additional
+activity rewards and milestones; reminders; operational hardening and manual
+responsive/accessibility checks remain. Before paid/public launch, add reliable
+payments, privacy/account controls, monitoring, rate limits and tested restores.
+
+The broader master prompt also includes the still-unbuilt Nath AI service,
+portfolio/skill passport, certificates, sponsorship/support area, specialized
+labs, newsletter delivery and Android/iOS clients. Opportunity listings and
+advanced institutional/regional plans were explicitly future work. The support
+area is in the master vision and has not been delivered; its scheduling remains
+open rather than silently treating it as completed or removed from V1.
 
 Rewards setup pass, 26 September 2026:
 

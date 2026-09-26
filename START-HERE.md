@@ -73,6 +73,8 @@ account email. Do not turn production owner checks off to make testing easier.
 | XP and streak rules | lib/learning/rewards.ts |
 | Learning activity and preferences | app/learning-activity.tsx |
 | Private owner rankings | app/admin/leaderboard.tsx |
+| Welcome flow and illustration | app/welcome/ and public/images/welcome-guide.png |
+| Video records and production instructions | lib/learning/media.json and docs/VIDEO-LESSONS.md |
 | Detailed lesson content | app/learn/enrichment.json |
 | Coding drill questions and test cases | public/drills/module1.json |
 | Drill editor | app/learn/drill.tsx |
@@ -115,6 +117,7 @@ Keep the same backend/account identity when changing a domain.
 ## Checks
 
     pnpm exec tsc --noEmit
+    node scripts/verify-media.mjs
     node scripts/verify-drills.mjs
     node scripts/verify-rewards.mjs
     pnpm build

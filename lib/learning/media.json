@@ -1,0 +1,6 @@
+[
+  {"id":"python-introduction","placement":{"kind":"skill","id":"python"},"title":"What is programming? Meet Python","status":"planned","brief":"Use a shopping receipt to explain input, processing and output. Narrate a small Python demonstration, then invite the learner to change it.","targetMinutes":6},
+  {"id":"python-values","placement":{"kind":"lesson","id":"python-foundations-1-1"},"title":"Variables: keeping track of changing values","status":"planned","brief":"Show a name pointing to a value, then reassign it. Trace two short examples and explain that a variable is not a permanently fixed box.","targetMinutes":7},
+  {"id":"python-decisions","placement":{"kind":"lesson","id":"python-foundations-1-5"},"title":"Conditions: choosing what happens next","status":"planned","brief":"Animate the branches of an age check. Trace values below, at and above the boundary, then demonstrate the Python code and a small learner challenge.","targetMinutes":8},
+  {"id":"cybersecurity-introduction","placement":{"kind":"skill","id":"cybersecurity"},"title":"What does cybersecurity protect?","status":"planned","brief":"Use a fictional school to introduce confidentiality, integrity and availability. Demonstrate safe account protection and explain authorized practice boundaries.","targetMinutes":7}
+]

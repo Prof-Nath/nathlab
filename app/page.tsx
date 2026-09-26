@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import {PageFrame,Greeting} from "./site-shell";
-import {ProfileForm} from "./profile/profile-form";
+import {WelcomeInvite} from "./welcome/welcome-flow";
 import {LearningActivity} from "./learning-activity";
 import {brand} from "@/lib/site-config";
 import {useLearning} from "@/lib/learning/use-learning";
@@ -14,7 +14,7 @@ export default function Home(){
  const {data,loading,error,reload}=useLearning(),skill=skillById(data?.state?.primary_skill);
  const completed=data?.progress.filter(p=>p.completed_at).length||0;
  const [answer,setAnswer]=useState(""),[feedback,setFeedback]=useState("");
- return <PageFrame><ProfileForm welcome/>
+ return <PageFrame><WelcomeInvite/>
  <div className="mb-6 flex flex-wrap items-center justify-between gap-4"><p className="text-slate-300"><Greeting/></p><a href="/explore" className="text-sm text-cyan-300">Explore all skills ↗</a></div>
  {loading?<section className="panel" role="status">Loading your learning space…</section>:error?<section className="panel" role="alert"><p>{error}</p><Button className="mt-4" onClick={()=>void reload()}>Retry</Button></section>:!skill?<section className="panel border-cyan-300/20 bg-[linear-gradient(135deg,#101f37,#0b1628)]"><p className="eyebrow">YOUR NEXT STEP</p><h1 className="mt-4 text-3xl font-bold sm:text-5xl">Find your first focus.</h1><p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">Explore what each skill is used for, try an introductory activity and choose the path you want to study first.</p><Button asChild className="mt-6"><a href="/explore">Explore the skill catalog<ArrowRight/></a></Button><a href="/learn?sample=1" className="mt-5 block text-cyan-300 underline">Try a Python lesson</a></section>:<>
  <section className="panel border-cyan-300/20 bg-[linear-gradient(135deg,#101f37,#0b1628)]"><p className="eyebrow">FOCUS MODE · YOUR PRIMARY PATH</p><h1 className="mt-3 text-3xl font-bold sm:text-5xl">{skill.name}</h1><p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">{skill.available?completed===6?"Module 1 checkpoints complete. Review your independent project and explain the decisions you made.":"One idea at a time. Read the explanation, practise it, then pass the checkpoint to move forward.":"Start with the introduction and its practice question. Your complete learning path is still in preparation."}</p><div className="mt-6 flex flex-wrap items-center gap-5"><Button asChild><a href={skill.available?completed===6?"/learn?lesson=5":"/learn":"/explore/"+skill.id}>{skill.available?completed===6?"Review my project":"Continue learning":"Read the introduction"}<ArrowRight/></a></Button><a href="/explore" className="text-sm text-cyan-300 underline">Change primary path</a></div></section>

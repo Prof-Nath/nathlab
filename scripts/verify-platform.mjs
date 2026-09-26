@@ -94,9 +94,9 @@ try{
  assert.equal((await post({action:"resume",index:99})).status,400);
  assert.equal((await post(null)).status,400);
  assert.equal((await request(api)).data.state.resume_lesson,1);
- for(const path of ["/","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis"]){
+ for(const path of ["/","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/my-learning","/practice"]){
   const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
  }
  assert.equal((await mf.dispatchFetch(root+"/explore/not-a-skill")).status,404);
- console.log("Platform checks passed: migrations, identity isolation, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter and 10 page renders.");
+ console.log("Platform checks passed: migrations, identity isolation, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter and 12 page renders.");
 }finally{await mf.dispose()}

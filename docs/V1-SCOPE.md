@@ -15,7 +15,8 @@ projects and assessment must replace passive page completion.
 Free learning must be useful. Paid features must add substantial value.
 Encouragement must never shame learners or pressure unhealthy screen time.
 Names, visual identity and domain may change without replacing course content.
-NathLab and Nath AI are working names.
+NathLab is the platform's working name. Keep the tutor name Nath AI when the
+platform is renamed.
 
 ## Stage 1: exploration and learning persistence
 
@@ -44,6 +45,18 @@ wrong answers rejected; retries and load errors visible; stale drafts rejected;
 owner data protected; migration applies to the existing database.
 
 ## Remaining V1 stages
+
+Organization pass, 26 September 2026:
+
+- Main navigation separates Dashboard, Explore, My Learning, and Practice &
+  Projects; account resources and owner tools have separate menu groups.
+- My Learning owns the module and lesson list; the dashboard offers a next action
+  and compact links instead of duplicating the full lesson list.
+- Practice lists drills, saved drafts and unlock status. The project tab holds
+  the current brief and rubric, with honest notice that uploads are not connected.
+- Lessons have Learn, Practice and Checkpoint tabs. Panels remain mounted so
+  moving between steps does not discard the current editor or reasoning answers.
+- Existing lesson identifiers, progress records and backend checks are unchanged.
 
 1. Learning quality and curriculum: expand Python from beginner to intermediate
    through loops, functions, collections, errors, files, modules, environments,

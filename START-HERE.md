@@ -62,6 +62,9 @@ account email. Do not turn production owner checks off to make testing easier.
 | Logo icon | public/favicon.svg and app/site-shell.tsx |
 | Colour, spacing and animations | app/globals.css |
 | Dashboard | app/page.tsx |
+| Module and lesson navigation | app/my-learning/page.tsx |
+| Drills and project brief | app/practice/page.tsx |
+| Lesson steps | app/learn/page.tsx and deep-lesson.tsx |
 | Skill introductions | app/start/page.tsx |
 | Skill catalog and discovery content | lib/learning/catalog.ts |
 | Lesson summaries and checkpoints | lib/learning/lessons.ts |

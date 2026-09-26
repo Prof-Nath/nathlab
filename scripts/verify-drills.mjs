@@ -1,0 +1,67 @@
+import {Worker} from "node:worker_threads";
+import {readFile} from "node:fs/promises";
+import assert from "node:assert/strict";
+const drills=JSON.parse(await readFile(new URL("../public/drills/module1.json",import.meta.url)));
+const solutions=[
+ "original = starting_count\ncounter = starting_count + 3\nprint(original)\nprint(counter)",
+ 'asset_code = "007"\nupdates = 3\ndelay = 0.5\nonline = False\nprint(asset_code)\nprint(updates)\nprint(delay)\nprint(online)',
+ 'try:\n    age = int(input())\nexcept ValueError:\n    print("Invalid age")\nelse:\n    if age < 0:\n        print("Invalid age")\n    else:\n        print(f"Next: {age + 1}")',
+ "minutes = seconds // 60\nremaining = seconds % 60\nprint(minutes)\nprint(remaining)",
+ 'if score < 0 or score > 100:\n    print("Invalid score")\nelif score >= 80:\n    print("Distinction")\nelif score >= 50:\n    print("Pass")\nelse:\n    print("Retry")',
+ 'username = input()\ntry:\n    age = int(input())\nexcept ValueError:\n    print("Invalid age")\nelse:\n    if age < 0 or age > 120:\n        print("Invalid age")\n    elif username == "admin" and age >= 18:\n        print("Access granted")\n    else:\n        print("Access denied")'
+];
+let worker=new Worker(new URL("./drill-worker-test.mjs",import.meta.url));
+function run(index,code,mode="check",inputs=[]){
+ return new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>{cleanup();reject(new Error("Test timed out"))},30000);
+  function cleanup(){clearTimeout(timeout);worker.off("message",message);worker.off("error",error)}
+  function error(err){cleanup();reject(err)}
+  function message(data){if(data.type==="running")return;cleanup();resolve(data)}
+  worker.on("message",message);worker.on("error",error);
+  worker.postMessage({id:drills[index].id,code,mode,inputs});
+ });
+}
+try{
+ let tests=0;
+ for(let i=0;i<drills.length;i++){
+  const good=await run(i,solutions[i]);
+  assert.equal(good.type,"result",JSON.stringify(good));
+  assert.equal(good.error,null);
+  assert.equal(good.results.length,drills[i].cases.length);
+  assert.ok(good.results.every(r=>r.passed),JSON.stringify(good));
+  tests+=good.results.length;
+  const blank=await run(i,"# no solution");
+  assert.ok(blank.results.every(r=>!r.passed),"A blank solution must fail");
+ }
+ const wrongType=await run(1,solutions[1].replace("online = False",'online = "False"'));
+ assert.ok(wrongType.results[0].issues.some(x=>x.includes("online")));
+ const wrongBoundary=await run(5,solutions[5].replace("age >= 18","age > 18"));
+ assert.equal(wrongBoundary.results.find(x=>x.label==="admin, 18").passed,false);
+ const wrongLogic=await run(5,solutions[5].replace('username == "admin" and age >= 18','username == "admin" or age >= 18'));
+ assert.equal(wrongLogic.results.find(x=>x.label==="guest, 20").passed,false);
+ const custom=await run(2,solutions[2],"run",["24"]);
+ assert.equal(custom.results[0].actual,"Next: 25");
+ const syntax=await run(0,"if");
+ assert.match(syntax.error,/SyntaxError/);
+ const missing=await run(0,"print(unknown)");
+ assert.match(missing.results[0].error,/NameError on line 1/);
+ const eof=await run(2,"input(); input()","run",["18"]);
+ assert.match(eof.results[0].error,/EOFError/);
+ const cap=await run(0,'print("x" * 9000)');
+ assert.match(cap.results[0].error,/DrillLimitError/);
+ const imports=await run(0,"import js");
+ assert.match(imports.error,/not enabled/);
+ const escape=await run(0,"print(int.__class__)");
+ assert.match(escape.error,/not enabled/);
+ // Prove the UI's chosen termination strategy can stop a stuck interpreter.
+ await new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>reject(new Error("Infinite-loop test did not start")),30000);
+  worker.once("message",async data=>{
+   clearTimeout(timeout);
+   if(data.type!=="running"){reject(new Error("Expected running"));return}
+   setTimeout(async()=>{await worker.terminate();resolve()},100);
+  });
+  worker.postMessage({id:drills[0].id,code:"while True: pass",mode:"run",inputs:[]});
+ });
+ console.log("Passed: "+tests+" real Python test cases; wrong/blank solutions, types, boundaries, input, errors, output limits and worker termination.");
+}finally{await worker.terminate()}

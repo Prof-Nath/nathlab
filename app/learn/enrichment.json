@@ -488,7 +488,7 @@
         "title": "Evidence belongs beside the code",
         "paragraphs": [
           "Save a test log with three columns: inputs, expected outcome and actual outcome. Include success, denial, invalid text, empty text, negative age and upper-bound tests. Record the command used to run your file and a short explanation of the hardest bug you fixed.",
-          "The website checks the concept questions and output predictions below. It does not execute or certify your uploaded Python project. Finish the independent code and compare it with the rubric on your own machine. A correct quiz answer is evidence of understanding a question, not proof that your project runs."
+          "The website checks concept questions, output predictions and code entered in the coding drill. The drill runs the admission rule against the listed test cases. It does not review your README or certify the whole project. Finish your independent work and compare it with the rubric."
         ]
       },
       {

@@ -22,8 +22,10 @@ async function request(path,method="GET",body,identity=learner,origin=root){
 }
 try{
  const db=await mf.getD1Database("DB");
- const migration=await readFile("drizzle/0000_bright_virginia_dare.sql","utf8");
- for(const sql of migration.split("--> statement-breakpoint").map(x=>x.trim()).filter(Boolean))await db.prepare(sql).run();
+ for(const file of (await readdir("drizzle")).filter(f=>f.endsWith(".sql")).sort()){
+  const migration=await readFile("drizzle/"+file,"utf8");
+  for(const sql of migration.split("--> statement-breakpoint").map(x=>x.trim()).filter(Boolean))await db.prepare(sql).run();
+ }
  assert.equal((await request("/api/owner","GET",undefined,{})).status,403);
  assert.equal((await request("/api/owner")).status,403);
  assert.equal((await request("/api/account","POST",{name:"Dev",linkedin:"",analyticsConsent:false},{})).status,401);
@@ -48,8 +50,53 @@ try{
  stats=await request("/api/owner","GET",undefined,owner);
  assert.equal(stats.data.counts.subscribers,0);assert.equal(stats.data.recent[0].email,null);
  assert.equal((await request("/api/newsletter","POST",null)).status,400);
- for(const path of ["/","/start","/learn","/profile","/newsletter","/admin","/privacy"]){
+ const api="/api/v1/learning",post=body=>request(api,"POST",body);
+ assert.equal((await request(api,"GET",undefined,{})).data.signedIn,false);
+ assert.equal((await request(api,"POST",{action:"focus",skill:"python"},{})).status,401);
+ assert.equal((await request(api,"POST",{action:"focus",skill:"python"},learner,"https://evil.test")).status,403);
+ assert.equal((await post({action:"focus",skill:"invented"})).status,400);
+ assert.equal((await post({action:"draft",index:0,code:"print(1)",revision:0})).status,403);
+ assert.equal((await post({action:"focus",skill:"python"})).data.state.primary_skill,"python");
+ assert.equal((await post({action:"resume",index:1})).status,403);
+ assert.equal((await post({action:"draft",index:0,code:"print(1)",revision:0})).status,200);
+ assert.equal((await post({action:"draft",index:0,code:"newer edit",revision:0})).status,409);
+ assert.equal((await request(api)).data.progress[0].draft,"print(1)");
+ const other={"oai-authenticated-user-id":"other-learner","oai-authenticated-user-email":"other@example.test"};
+ assert.equal((await request(api,"GET",undefined,other)).data.progress.length,0);
+ await request(api,"POST",{action:"focus",skill:"sql"},other);
+ assert.equal((await request(api,"POST",{action:"draft",index:0,code:"overwrite",revision:1,userId:"test-learner"},other)).status,403);
+ assert.equal((await post({action:"checkpoint",index:0,choice:2})).status,422);
+ assert.equal((await post({action:"reasoning",index:0,question:0,answer:"wrong"})).status,422);
+ const content=JSON.parse(await readFile("app/learn/enrichment.json","utf8"));
+ const drills=JSON.parse(await readFile("public/drills/module1.json","utf8"));
+ for(let question=0;question<2;question++)assert.equal((await post({action:"reasoning",index:0,question,answer:content[0].checks[question].answer})).status,200);
+ assert.equal((await post({action:"drill",index:0,results:[]})).status,422);
+ const results=drills[0].cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}));
+ assert.equal((await post({action:"drill",index:0,results})).status,200);
+ assert.equal((await post({action:"checkpoint",index:0,choice:0})).status,422);
+ const complete=await post({action:"checkpoint",index:0,choice:2});assert.equal(complete.status,200);
+ const completedAt=complete.data.progress[0].completed_at;assert.ok(completedAt);
+ assert.equal((await post({action:"checkpoint",index:0,choice:2})).data.progress[0].completed_at,completedAt);
+ assert.equal((await post({action:"resume",index:1})).data.state.resume_lesson,1);
+ await post({action:"focus",skill:"design"});
+ assert.equal((await post({action:"draft",index:1,code:"blocked",revision:0})).status,403);
+ await post({action:"focus",skill:"python"});
+ assert.equal((await request(api)).data.progress[0].completed_at,completedAt);
+ assert.equal((await post({action:"import",index:1,completed:true,code:"legacy",confirmMine:false})).status,400);
+ assert.equal((await post({action:"import",index:1,completed:true,code:"legacy",confirmMine:true})).status,200);
+ assert.equal((await request(api)).data.progress.find(p=>p.lesson_id==="python-foundations-1-2").source,"legacy-import");
+ await post({action:"import",index:0,completed:false,code:"must not overwrite",confirmMine:true});
+ assert.equal((await request(api)).data.progress[0].draft,"print(1)");
+ const adminLearning=await request("/api/owner","GET",undefined,owner);
+ assert.equal(adminLearning.data.learning.completed,2);
+ assert.equal(adminLearning.data.learning.imported,1);
+ assert.equal(adminLearning.data.paths.find(p=>p.primary_skill==="python").learners,1);
+ assert.equal((await post({action:"resume",index:99})).status,400);
+ assert.equal((await post(null)).status,400);
+ assert.equal((await request(api)).data.state.resume_lesson,1);
+ for(const path of ["/","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis"]){
   const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
  }
- console.log("Platform checks passed: owner access, profile persistence, origin protection, consent, click deduplication, newsletter subscribe/unsubscribe, identity removal and seven page renders.");
+ assert.equal((await mf.dispatchFetch(root+"/explore/not-a-skill")).status,404);
+ console.log("Platform checks passed: migrations, identity isolation, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter and 10 page renders.");
 }finally{await mf.dispose()}

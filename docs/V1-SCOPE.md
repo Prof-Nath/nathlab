@@ -1,0 +1,121 @@
+# NathLab V1 build specification
+
+Accepted 26 September 2026 from Prof Nath's master prompt. Future ideas belong
+in V2 unless they fix a V1 defect. This is a staged build, not a declaration
+that the full master prompt has been implemented.
+
+## Product commitments
+
+Broad platform. Focused learner. Explore freely; commit deliberately.
+Learn → Try → Challenge → Build → Prove → Share.
+One account owns every skill, project, progress record and future entitlement.
+The desktop website is the complete workspace; mobile prioritizes convenience.
+Short explanations, everyday examples, guided practice, independent challenges,
+projects and assessment must replace passive page completion.
+Free learning must be useful. Paid features must add substantial value.
+Encouragement must never shame learners or pressure unhealthy screen time.
+Names, visual identity and domain may change without replacing course content.
+NathLab and Nath AI are working names.
+
+## Stage 1: exploration and learning persistence
+
+Implemented in this change:
+
+- Ten discoverable skills, each with a plain-language introduction, real-world
+  use, career context, tools, difficulty, planned journey, project and mini activity.
+- Published Python Module 1 is explicitly distinguished from future courses.
+- A saved primary skill, focused dashboard and deliberate switching without
+  deleting past work. Other introductions remain accessible.
+- Existing six Python units, reasoning checks, actual browser Python drills,
+  independent project brief and ordered knowledge checkpoints are preserved.
+- Account-backed progress, last opened lesson, code drafts and browser practice
+  results. Drafts save explicitly and after passing a drill; they are not autosaved
+  on every keystroke. Optimistic draft revisions prevent silent overwrites.
+- Explicit import of earlier device practice. Original records remain local.
+  Imports do not count as verified assessment evidence.
+- Owner-only aggregate path selections and checkpoint counts.
+- Correct working assistant name, Nath AI. No simulated AI responses.
+- Optional video/transcript fields in catalog data; no videos produced yet.
+- Versioned learning API and additive database migration.
+
+Acceptance: unauthenticated sample access; one chosen primary path; preserved
+history after switching; signed-in isolation; server checkpoint prerequisites;
+wrong answers rejected; retries and load errors visible; stale drafts rejected;
+owner data protected; migration applies to the existing database.
+
+## Remaining V1 stages
+
+1. Learning quality and curriculum: expand Python from beginner to intermediate
+   through loops, functions, collections, errors, files, modules, environments,
+   testing, debugging, OOP, APIs, databases and independent capstones. Review
+   original content against authoritative sources. Add assessments with
+   rubrics and human/project review; do not promise employment from attendance.
+   Cybersecurity follows computing/network/Linux foundations and legal,
+   isolated defensive practice. Every new skill uses the same progression model.
+2. Rewards: account event ledger, idempotent XP, learner-timezone daily activity,
+   current/longest streak, today/week/total XP, goals and milestones. A meaningful
+   completed activity protects the streak. Imported/browser reports must not
+   be treated as trustworthy public competitive scores.
+3. Private leaderboard: owner-only daily/weekly/monthly/total XP and streak
+   rankings. Public OFF by default. Enforce at least 500 registered accounts
+   on the server AND an explicit owner toggle before public release; reaching
+   the threshold never enables it automatically. Use display names.
+4. Access and subscriptions: shared entitlement service, clear free foundations
+   and samples, paid full paths/advanced projects/assessments/labs, additional
+   active paths and tutor limits. Payment provider and pricing remain undecided.
+   No paid flags accepted from a browser; verified payment events are required.
+5. Media and motivation: concise visual introductions/demonstrations with
+   captions/transcripts, playback position, short contextual motivation that
+   does not block learning, reduced-motion support and reminder preferences.
+6. Platform hardening: staff role permissions; rate limits; monitoring and
+   structured errors; backups with tested restores; staging/production
+   separation; accessibility and slow-connection QA; documented operations.
+   Existing Sites identity is used now. Independent public authentication,
+   password handling and mobile-client token flows are not implemented.
+
+## Architecture boundaries
+
+Start as a modular monolith. Authentication, learning, projects, payments,
+AI, notifications, analytics and administration remain logical modules.
+Web and future Android/iOS apps must use the same backend and account identity.
+Current /api/v1/learning owns learning state. Other existing endpoints remain
+unversioned and require an orderly compatibility migration before mobile use.
+Stable lesson identifiers do not contain display-brand names.
+
+Current practice code executes in a restricted Pyodide browser worker. The
+server validates reasoning answers and knowledge prerequisites, but browser
+drill reports and imported progress are user-controlled. They are suitable
+for formative practice, not verified credentials, paid exams or public rankings.
+Before those features launch, add isolated server grading and assessment review.
+
+Current learning position is the lesson, not exact scroll, video time or
+editor cursor. Saved drafts sync, unsaved edits do not. Future exact-resume
+support must add typed positions without replacing existing records.
+
+## Prepared for later / V2 backlog
+
+- Nath AI: lesson, primary path, submitted work, attempts, struggles, goals and
+  projects as context. Hint-first tutoring with explicit answer disclosure.
+- Specialized playgrounds: HTML/CSS/JS with browser preview, SQL databases,
+  datasets/charts, and isolated authorized security labs.
+- Project portfolio and public/private skill passport: demonstrated abilities,
+  projects, reviewed assessments and certificates; evidence before badges.
+- Personalized opt-in reminders, web notifications, later mobile push.
+- Android and iOS clients sharing account, courses, progress, XP, subscriptions,
+  projects, certificates, AI context, notifications and analytics.
+- Separate partner inquiries, learner/cohort scholarships and sponsorship,
+  platform support and donations, with transparent use of funds.
+- Opportunity ecosystem: internships, scholarships, hackathons, entry-level jobs,
+  training and hiring relationships; no fabricated listings.
+- Student/regional pricing, scholarships, sponsored accounts, monthly/annual
+  plans and organization packages after core payment reliability.
+- Public launch, global payments, independent login and a final domain/brand.
+- Newsletter delivery; LinkedIn account linking (the current profile URL is
+  only a saved link).
+
+## Maintenance rule
+
+Each stage needs a concrete working result, appropriate checks and an honest
+release note. Do not display invented usage counts, mastery, projects completed,
+video availability, certification, AI responses or subscription success.
+Do not claim all future skills are published because their catalog cards exist.

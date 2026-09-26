@@ -63,7 +63,10 @@ account email. Do not turn production owner checks off to make testing easier.
 | Colour, spacing and animations | app/globals.css |
 | Dashboard | app/page.tsx |
 | Skill introductions | app/start/page.tsx |
-| Lesson summaries and checkpoints | app/learn/page.tsx |
+| Skill catalog and discovery content | lib/learning/catalog.ts |
+| Lesson summaries and checkpoints | lib/learning/lessons.ts |
+| Learning state API | app/api/v1/learning/route.ts |
+| V1 stages and V2 backlog | docs/V1-SCOPE.md |
 | Detailed lesson content | app/learn/enrichment.json |
 | Coding drill questions and test cases | public/drills/module1.json |
 | Drill editor | app/learn/drill.tsx |
@@ -81,7 +84,8 @@ domain is a separate hosting step; the course content can remain intact.
 
 ## What is connected
 
-- Six Python lessons with coding drills.
+- Six Python lessons with coding drills and account-backed checkpoints/drafts.
+- Explore Mode for ten skills, a saved primary path and Focus Mode.
 - Introductions to Python, cybersecurity, web development and UI/UX.
 - Account-backed learner names, LinkedIn profile links and analytics consent.
 - Newsletter subscription and unsubscribe records for the signed-in email.
@@ -91,14 +95,16 @@ domain is a separate hosting step; the course content can remain intact.
 
 - Newsletter delivery and the sender's email domain.
 - Payments and paid subscriptions.
-- Karmen's AI service.
+- Nath AI's tutoring service.
 - External-account login beyond the current Sites sign-in.
 - LinkedIn OAuth and job-application integrations.
-- Cross-device lesson and drill progress. These currently remain in the browser.
+- XP, streaks, private owner leaderboard and paid entitlement controls.
 
-Profile data and newsletter preferences are stored in the database. Existing
-lesson progress and draft code are stored in the browser. Changing a domain
-will not automatically move that browser data; plan a migration first.
+Profile, primary path, lesson position, checkpoints and saved code drafts are
+stored in the account database. Use Save draft, or pass Check drill, to save
+code edits. Unsaved edits stay on the current page. Earlier device-only practice
+can be explicitly imported from the lessons page. It stays labelled as imported.
+Keep the same backend/account identity when changing a domain.
 
 ## Checks
 

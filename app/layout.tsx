@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import {SiteProvider} from "./site-shell";
+import {brand} from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "NathLab | Learn. Build. Prove.",
+  title: brand.name+" | "+brand.tagline,
   description: "Practical technology learning through guided lessons, assignments and projects.",
   icons: {
     icon: "/favicon.svg",

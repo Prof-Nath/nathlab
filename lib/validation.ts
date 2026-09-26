@@ -1,4 +1,5 @@
-export const activityTargets=["/","/start","/start#python","/start#cybersecurity","/start#web","/start#design","/learn","/profile","/newsletter","/privacy","/learn#coding-drill"];
+import {skills} from "./learning/catalog";
+export const activityTargets=["/","/explore",...skills.map(s=>"/explore/"+s.id),"/start","/start#python","/start#cybersecurity","/start#web","/start#design","/learn","/profile","/newsletter","/privacy","/learn#coding-drill"];
 export function profileInput(value:unknown){
  const v=value as Record<string,unknown>;
  if(!v||typeof v.name!=="string"||typeof v.linkedin!=="string"||typeof v.analyticsConsent!=="boolean")throw new Error("Please complete the profile fields.");

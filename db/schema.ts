@@ -1,4 +1,4 @@
-import {sqliteTable,text,integer,index} from "drizzle-orm/sqlite-core";
+import {sqliteTable,text,integer,index,primaryKey} from "drizzle-orm/sqlite-core";
 export const profiles=sqliteTable("profiles",{
  userId:text("user_id").primaryKey(),email:text("email").notNull(),
  name:text("name").notNull(),linkedin:text("linkedin").notNull().default(""),
@@ -15,3 +15,14 @@ export const activity=sqliteTable("activity",{
  kind:text("kind").notNull(),target:text("target").notNull(),
  day:text("day").notNull(),createdAt:text("created_at").notNull()
 },t=>[index("activity_day_kind").on(t.day,t.kind),index("activity_user").on(t.userId)]);
+export const learningState=sqliteTable("learning_state",{
+ userId:text("user_id").primaryKey(),primarySkill:text("primary_skill"),
+ resumeLesson:integer("resume_lesson").notNull().default(0),updatedAt:text("updated_at").notNull()
+});
+export const lessonProgress=sqliteTable("lesson_progress",{
+ userId:text("user_id").notNull(),lessonId:text("lesson_id").notNull(),
+ draft:text("draft"),revision:integer("revision").notNull().default(0),
+ reasoningMask:integer("reasoning_mask").notNull().default(0),
+ drillPassed:integer("drill_passed").notNull().default(0),
+ completedAt:text("completed_at"),source:text("source").notNull().default("practice"),updatedAt:text("updated_at").notNull()
+},t=>[primaryKey({columns:[t.userId,t.lessonId]})]);

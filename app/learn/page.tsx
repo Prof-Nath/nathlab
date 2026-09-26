@@ -1,7 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
 import {ArrowLeft,BookOpen,Check,ChevronLeft,ChevronRight,Lightbulb,LockKeyhole,Menu,PlayCircle,TerminalSquare,X} from "lucide-react";
-import Link from "next/link";
 import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button";
 import {Progress} from "@/components/ui/progress";
@@ -25,9 +24,9 @@ export default function Learn(){
  function next(){if(index<lessons.length-1&&completed.includes(index))selectLesson(index+1)}
  return <main className="min-h-screen bg-[#07101f] text-slate-100">
   <header className="sticky top-0 z-40 border-b border-white/8 bg-[#07101f]/95 backdrop-blur"><div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-4 sm:px-7">
-   <div className="flex items-center gap-3"><button onClick={()=>setDrawer(true)} className="lg:hidden" aria-label="Open lessons"><Menu/></button><Link href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-300 text-[#07101f]"><TerminalSquare size={20}/></span><b>Nath<span className="text-cyan-300">Lab</span></b></Link></div>
+   <div className="flex items-center gap-3"><button onClick={()=>setDrawer(true)} className="lg:hidden" aria-label="Open lessons"><Menu/></button><a href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-300 text-[#07101f]"><TerminalSquare size={20}/></span><b>Nath<span className="text-cyan-300">Lab</span></b></a></div>
    <div className="hidden w-64 items-center gap-3 sm:flex"><Progress value={progress} className="h-2 bg-white/8 [&>div]:bg-cyan-300"/><span className="text-sm text-slate-400">{progress}%</span></div>
-   <Button asChild variant="outline" className="border-white/10 bg-white/5 text-white"><Link href="/"><ArrowLeft/>Dashboard</Link></Button>
+   <a href="/" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-white/10 bg-white/5 px-4 text-sm font-medium text-white transition hover:bg-white/10"><ArrowLeft size={16}/>Dashboard</a>
   </div></header>
   <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[310px_1fr]">
    <aside className={`fixed inset-y-0 left-0 z-50 w-[310px] overflow-y-auto border-r border-white/8 bg-[#0a1424] p-5 transition lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-64px)] lg:translate-x-0 ${drawer?"translate-x-0":"-translate-x-full"}`}>

@@ -1,0 +1,55 @@
+import {createRequire} from "node:module";
+import {readFile,readdir} from "node:fs/promises";
+import {resolve} from "node:path";
+import assert from "node:assert/strict";
+const require=createRequire(import.meta.url);
+const wranglerRequire=createRequire(require.resolve("wrangler/package.json"));
+const {Miniflare}=wranglerRequire("miniflare");
+const moduleFiles=(await readdir("dist/server",{recursive:true})).filter(path=>/\.m?js$/.test(path)&&path!=="index.js");
+const mf=new Miniflare({
+ modulesRoot:resolve("dist/server"),
+ modules:["index.js",...moduleFiles].map(path=>({type:"ESModule",path:resolve("dist/server",path)})),
+ compatibilityDate:"2026-05-15",compatibilityFlags:["nodejs_compat"],
+ d1Databases:["DB"],cf:false
+});
+const root="https://nathlab.test";
+const owner={"oai-authenticated-user-id":"test-owner","oai-authenticated-user-email":"ajibolaseyi.62@gmail.com"};
+const learner={"oai-authenticated-user-id":"test-learner","oai-authenticated-user-email":"learner@example.test"};
+async function request(path,method="GET",body,identity=learner,origin=root){
+ const r=await mf.dispatchFetch(root+path,{method,headers:{...identity,...(method==="POST"?{"Content-Type":"application/json","Origin":origin}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+ const raw=await r.text();let data;try{data=JSON.parse(raw)}catch{throw new Error(path+" returned "+r.status+": "+raw.slice(0,500))}
+ return {status:r.status,data,cache:r.headers.get("cache-control")};
+}
+try{
+ const db=await mf.getD1Database("DB");
+ const migration=await readFile("drizzle/0000_bright_virginia_dare.sql","utf8");
+ for(const sql of migration.split("--> statement-breakpoint").map(x=>x.trim()).filter(Boolean))await db.prepare(sql).run();
+ assert.equal((await request("/api/owner","GET",undefined,{})).status,403);
+ assert.equal((await request("/api/owner")).status,403);
+ assert.equal((await request("/api/account","POST",{name:"Dev",linkedin:"",analyticsConsent:false},{})).status,401);
+ assert.equal((await request("/api/account","POST",{name:"Dev",linkedin:"",analyticsConsent:false},learner,"https://evil.test")).status,403);
+ assert.equal((await request("/api/account","POST",{name:"Dev",linkedin:"javascript:alert(1)",analyticsConsent:false})).status,400);
+ const event=()=>({id:crypto.randomUUID(),visitorId:crypto.randomUUID(),kind:"click",target:"/learn"});
+ assert.equal((await request("/api/activity","POST",event())).data.recorded,false);
+ assert.equal((await request("/api/account","POST",{name:"Ada",linkedin:"https://www.linkedin.com/in/ada",analyticsConsent:true})).status,200);
+ const profile=await request("/api/account");assert.equal(profile.data.profile.name,"Ada");assert.match(profile.cache,/no-store/);
+ const e=event();assert.equal((await request("/api/activity","POST",e)).data.recorded,true);
+ await request("/api/activity","POST",e);
+ assert.equal((await request("/api/newsletter","POST",{active:true,consent:false})).status,400);
+ assert.equal((await request("/api/newsletter","POST",{active:true,consent:true,email:"someone-else@example.test"})).status,200);
+ let stats=await request("/api/owner","GET",undefined,owner);
+ assert.equal(stats.status,200);assert.equal(stats.data.counts.subscribers,1);
+ assert.equal(stats.data.subscribers[0].email,"learner@example.test");
+ assert.equal(stats.data.links[0].clicks,1);assert.equal(stats.data.recent[0].name,"Ada");
+ assert.equal((await request("/api/owner","GET",undefined,{"oai-authenticated-user-id":"local_seedy","oai-authenticated-user-email":"seedy@sites.test"})).status,403);
+ await request("/api/newsletter","POST",{active:false});
+ await request("/api/account","POST",{name:"Ada",linkedin:"",analyticsConsent:false});
+ assert.equal((await request("/api/activity","POST",event())).data.recorded,false);
+ stats=await request("/api/owner","GET",undefined,owner);
+ assert.equal(stats.data.counts.subscribers,0);assert.equal(stats.data.recent[0].email,null);
+ assert.equal((await request("/api/newsletter","POST",null)).status,400);
+ for(const path of ["/","/start","/learn","/profile","/newsletter","/admin","/privacy"]){
+  const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
+ }
+ console.log("Platform checks passed: owner access, profile persistence, origin protection, consent, click deduplication, newsletter subscribe/unsubscribe, identity removal and seven page renders.");
+}finally{await mf.dispose()}

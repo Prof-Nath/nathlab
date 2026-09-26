@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import {SiteProvider} from "./site-shell";
 
 export const metadata: Metadata = {
   title: "NathLab | Learn. Build. Prove.",
@@ -17,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased"><SiteProvider>{children}</SiteProvider></body>
     </html>
   );
 }

@@ -6,6 +6,7 @@ import {Button} from "@/components/ui/button";
 import {Progress} from "@/components/ui/progress";
 import {DeepLesson} from "./deep-lesson";
 import {Drill} from "./drill";
+import {SiteHeader} from "@/app/site-shell";
 
 type Lesson={title:string;minutes:number;objectives:string[];intro:string;heading:string;detail:string;code:string;points:string[];tip:string;question:string;options:string[];correct:number;explanation:string};
 const lessons:Lesson[]=[
@@ -26,11 +27,7 @@ export default function Learn(){
  function submit(){if(choice===null||!practiceReady||!drillReady)return;if(choice===lesson.correct){setResult("right");const next=[...new Set([...completed,index])].sort();setCompleted(next);try{localStorage.setItem("nathlab-module1",JSON.stringify(next))}catch{setSaveError(true)}}else setResult("wrong")}
  function next(){if(index<lessons.length-1&&completed.includes(index))selectLesson(index+1)}
  return <main className="min-h-screen bg-[#07101f] text-slate-100">
-  <header className="sticky top-0 z-40 border-b border-white/8 bg-[#07101f]/95 backdrop-blur"><div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-4 sm:px-7">
-   <div className="flex items-center gap-3"><button onClick={()=>setDrawer(true)} className="lg:hidden" aria-label="Open lessons"><Menu/></button><a href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-300 text-[#07101f]"><TerminalSquare size={20}/></span><b>Nath<span className="text-cyan-300">Lab</span></b></a></div>
-   <div className="hidden w-64 items-center gap-3 sm:flex"><Progress value={progress} className="h-2 bg-white/8 [&>div]:bg-cyan-300"/><span className="text-sm text-slate-400">{progress}%</span></div>
-   <a href="/" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-white/10 bg-white/5 px-4 text-sm font-medium text-white transition hover:bg-white/10"><ArrowLeft size={16}/>Dashboard</a>
-  </div></header>
+  <SiteHeader/>
   <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[310px_1fr]">
    <aside className={`fixed inset-y-0 left-0 z-50 w-[310px] overflow-y-auto border-r border-white/8 bg-[#0a1424] p-5 transition lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-64px)] lg:translate-x-0 ${drawer?"translate-x-0":"-translate-x-full"}`}>
     <div className="mb-6 flex justify-between"><div><p className="eyebrow">PYTHON FOUNDATIONS</p><h2 className="mt-2 text-xl font-bold">Module 1 · Foundations</h2><p className="mt-2 text-sm text-slate-500">{completed.length} of {lessons.length} checkpoints passed</p><p className="mt-2 text-sm text-slate-400">Earlier checkpoints are preserved. Revisit their new coding drills for practice.</p></div><button onClick={()=>setDrawer(false)} className="lg:hidden"><X/></button></div>
@@ -38,7 +35,9 @@ export default function Learn(){
    </aside>
    {drawer&&<button onClick={()=>setDrawer(false)} className="fixed inset-0 z-40 bg-black/60 lg:hidden" aria-label="Close lessons"/>}
    <article className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-8 lg:py-12">
+    <div className="mb-6 flex items-center justify-between"><a href="/" className="inline-flex items-center gap-2 text-sm text-cyan-300"><ArrowLeft size={16}/>Back to dashboard</a><Button variant="outline" className="lg:hidden" onClick={()=>setDrawer(true)}><Menu size={16}/>Lessons</Button></div>
     <div className="mb-8"><div className="flex items-center gap-3"><Badge className="bg-cyan-300/10 text-cyan-200">LESSON {index+1} OF {lessons.length}</Badge><span className="text-sm text-slate-500">{lesson.minutes} min</span></div><h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">{lesson.title}</h1><a href="#coding-drill" className="mt-4 inline-block text-sm text-cyan-300 underline underline-offset-4">Jump to coding drill</a></div>
+    {index===0&&<section className="panel mb-8"><p className="eyebrow">BEFORE YOUR FIRST LINE OF CODE</p><h2 className="mt-3 text-xl font-bold">What is programming?</h2><p className="mt-3 leading-7 text-slate-300">Programming is writing precise instructions a computer can follow. Think of calculating a shopping bill: the prices are input, adding them is processing, and the total is output. Python is a language for writing those steps.</p><a href="/start#python" className="mt-4 inline-block text-cyan-300 underline">Read the full beginner introduction and try a tiny example</a></section>}
     <section className="mb-8 rounded-2xl border border-white/8 bg-[#0c1728] p-5"><h2 className="flex items-center gap-2 font-semibold"><BookOpen className="text-cyan-300" size={19}/>By the end, you can</h2><ul className="mt-3 grid gap-2 text-sm text-slate-400 sm:grid-cols-2">{lesson.objectives.map(o=><li key={o} className="flex gap-2"><Check className="mt-0.5 text-emerald-300" size={16}/>{o}</li>)}</ul></section>
     <section className="lesson"><p>{lesson.intro}</p><h2>{lesson.heading}</h2><p>{lesson.detail}</p><pre><code>{lesson.code}</code></pre><h2>Remember these points</h2><ul>{lesson.points.map(p=><li key={p}>{p}</li>)}</ul><div className="note"><Lightbulb size={20}/><p>{lesson.tip}</p></div></section>
     <DeepLesson key={index} index={index} onPracticePassed={()=>setPracticeReady(true)}/>

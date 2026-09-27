@@ -26,7 +26,7 @@ for(const module of modules){
 }
 assert.equal(usedDrills.size,drills.length,"Every browser drill must belong to a lesson");
 for(let i=0;i<6;i++)assert.equal(lessonId(i),"python-foundations-1-"+(i+1),"Existing progress IDs must remain unchanged");
-const last=courseLessons.length-1;assert.equal(requiredMask(last),7,"The project needs all three reasoning checks");
+const last=lessonIndex("python-repetition-2-project");assert.equal(requiredMask(last),7,"The project needs all three reasoning checks");
 const fixture={signedIn:true,state:{primary_skill:"python",resume_lesson:0,resume_lesson_id:lessonId(6)},progress:courseLessons.slice(0,6).map(l=>({lesson_id:l.id,completed_at:"2026-01-01"}))};
 assert.equal(navigation.resumeIndex(fixture),6,"Stable resume ID takes precedence over legacy numeric position");
 assert.equal(navigation.lessonStatus(fixture,6).unlocked,true);assert.equal(navigation.lessonStatus(fixture,7).unlocked,false);
@@ -34,4 +34,10 @@ assert.equal(navigation.lessonStatus({...fixture,state:{...fixture.state,primary
 assert.equal(navigation.lessonStatus(null,0).unlocked,true);assert.equal(navigation.lessonStatus(null,6).unlocked,false);
 assert.match(navigation.lessonLink(6),/lessonId=python-repetition-2-for/);
 assert.equal(lessonIndex("missing"),-1);
+const startIndex=lessonIndex(curriculum.firstLessonId);
+assert.equal(navigation.resumeIndex(null),startIndex);
+assert.equal(curriculum.adjacentLessonIndex(lessonIndex("python-start-card"),1),0);
+assert.equal(curriculum.adjacentLessonIndex(10,1),-1,"End of the existing path must not loop back to Start Here");
+assert.equal(navigation.lessonStatus(null,startIndex).unlocked,true);
+assert.equal(navigation.lessonStatus(null,startIndex+1).unlocked,false);
 console.log(`Curriculum checks passed: ${modules.length} modules, ${courseLessons.length} stable lessons, prerequisites, content requirements, drill mapping and saved positions.`);

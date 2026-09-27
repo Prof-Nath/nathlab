@@ -1,6 +1,8 @@
 # Adding a module without rewriting the learning flow
 
-The working course registry is `lib/learning/curriculum.ts`. It supplies module navigation, lesson content, project briefs, prerequisites, progress totals and server checkpoint rules. Current publication contains Python foundations (six lessons) and loops/repetition (five lessons). Other skills are introductions only. This is not the full planned Python course.
+The working course registry is `lib/learning/curriculum.ts`. It supplies module navigation, lesson content, project briefs, prerequisites, progress totals and server checkpoint rules. Current publication contains Start Here (three lessons), Python foundations (six lessons) and loops/repetition (five lessons). Other skills are introductions only. This is not the full planned Python course.
+
+The `modules` array controls presentation order. `courseLessons` preserves legacy numeric compatibility; do not reorder its existing entries. Use `adjacentLessonIndex` for next/previous learning navigation, not numeric addition. New accounts begin at `firstLessonId`. Older accounts keep their saved position, and Start Here does not retroactively lock their foundation lessons.
 
 ## Stable identity
 

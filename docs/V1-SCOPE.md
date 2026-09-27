@@ -66,6 +66,23 @@ Welcome and media support pass, 26 September 2026:
 
 ### Content-readiness gate
 
+Beginner entry pass, 27 September 2026:
+
+- Start Here adds three short lessons: run and change a print instruction,
+  read and repair an error, then build a three-line learner card independently.
+- First-time learning accounts start here. Existing accounts keep their saved
+  position; the introductory lessons are a recommended entry rather than a
+  retroactive prerequisite for Module 1.
+- The introductory editor hides unused input/indentation controls and puts
+  the drill before the other practice. One reasoning question per lesson keeps
+  this first experience small. Each completed checkpoint still earns 50 XP once.
+- Display order and next/previous navigation are independent of legacy numeric
+  lesson IDs. Start Here leads to Module 1 without changing existing records.
+- Fourteen lessons are now published: three introductory lessons plus six
+  foundation lessons and five loop lessons. These are not the full Python course.
+- Manual beginner observation, accessibility and touch testing remain necessary;
+  automated code/output checks do not establish teaching effectiveness.
+
 Multi-module pass, 27 September 2026:
 
 - The curriculum registry now owns module/lesson identity, prerequisites, project

@@ -144,7 +144,7 @@ try{
  const moduleUser={"oai-authenticated-user-id":"module-learner","oai-authenticated-user-email":"module@example.test"};
  const modulePost=body=>request(api,"POST",body,moduleUser);
  await modulePost({action:"focus",skill:"python"});
- const second=curriculum.modules[1];
+ const second=curriculum.modules.find(m=>m.id==="python-repetition-2");
  assert.equal((await modulePost({action:"resume",lessonId:second.lessons[0].id})).status,403);
  assert.equal((await modulePost({action:"resume",lessonId:"missing"})).status,400);
  for(let i=0;i<6;i++)assert.equal((await modulePost({action:"import",index:i,completed:true,code:"# earlier work",confirmMine:true})).status,200);
@@ -169,6 +169,24 @@ try{
  assert.equal(afterModules.state.resume_lesson_id,second.projectLessonId);
  assert.ok(!(await request(api)).data.progress.some(p=>p.lesson_id===second.projectLessonId));
  assert.equal((await request(rewards,"GET",undefined,moduleUser)).data.summary.totalXP,250);
+ const starterUser={"oai-authenticated-user-id":"starter-learner","oai-authenticated-user-email":"starter@example.test"};
+ const starterPost=body=>request(api,"POST",body,starterUser);
+ const starting=await starterPost({action:"focus",skill:"python"});
+ assert.equal(starting.data.state.resume_lesson_id,"python-start-hello");
+ assert.equal((await starterPost({action:"resume",lessonId:"python-start-card"})).status,403);
+ const intro=curriculum.modules.find(m=>m.id==="python-start");
+ for(const lesson of intro.lessons){
+  assert.equal((await starterPost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct})).status,422);
+  for(let q=0;q<lesson.content.checks.length;q++)assert.equal((await starterPost({action:"reasoning",lessonId:lesson.id,question:q,answer:lesson.content.checks[q].answer})).status,200);
+  assert.equal((await starterPost({action:"drill",lessonId:lesson.id,results:lesson.drill.cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}))})).status,200);
+  assert.equal((await starterPost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct})).data.earnedXP,50);
+ }
+ assert.equal((await request(api,"GET",undefined,starterUser)).data.state.resume_lesson_id,"python-foundations-1-1");
+ assert.equal((await starterPost({action:"checkpoint",lessonId:"python-start-card",choice:0})).data.earnedXP,0);
+ assert.equal((await request(rewards,"GET",undefined,starterUser)).data.summary.totalXP,150);
+ // Existing learners' path switching must not replace their saved position with the new intro.
+ await modulePost({action:"focus",skill:"design"});await modulePost({action:"focus",skill:"python"});
+ assert.equal((await request(api,"GET",undefined,moduleUser)).data.state.resume_lesson_id,second.projectLessonId);
  const mediaResponse=await request("/api/v1/media");assert.equal(mediaResponse.status,200);assert.ok(mediaResponse.data.videos.every(v=>v.status==="published"&&!v.brief));
  const unauthorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:learner});assert.ok((await unauthorizedMedia.text()).includes("Owner access required"));
  const authorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:owner});assert.ok((await authorizedMedia.text()).includes("Visual lesson production"));

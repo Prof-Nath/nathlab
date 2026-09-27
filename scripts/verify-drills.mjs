@@ -18,6 +18,7 @@ solutions.push(
  'while True:\n    text = input()\n    if text == "done":\n        break\n    try:\n        amount = int(text)\n    except ValueError:\n        print("Invalid")\n        continue\n    if amount < 0:\n        print("Invalid")\n        continue\n    print("Accepted")\nprint("Finished")',
  'total = 0\nentries = 0\nwhile True:\n    text = input()\n    if text == "done":\n        break\n    try:\n        amount = int(text)\n    except ValueError:\n        print("Invalid amount")\n        continue\n    if amount < 0:\n        print("Invalid amount")\n        continue\n    total = total + amount\n    entries = entries + 1\nprint("Total:", total)\nprint("Entries:", entries)\nprint("Remaining:", budget - total)'
 );
+solutions.push('print("Hello")','print("I can fix this")','print("Name: Dev")\nprint("Skill: Python")\nprint("Goal: Keep learning")');
 let worker=new Worker(new URL("./drill-worker-test.mjs",import.meta.url));
 function run(index,code,mode="check",inputs=[]){
  return new Promise((resolve,reject)=>{
@@ -42,7 +43,7 @@ try{
   assert.ok(blank.results.every(r=>!r.passed),"A blank solution must fail");
  }
  const wrongType=await run(1,solutions[1].replace("online = False",'online = "False"'));
- const newLessons=JSON.parse(await readFile(new URL("../lib/learning/module2.json",import.meta.url)));
+ const newLessons=[...JSON.parse(await readFile(new URL("../lib/learning/module2.json",import.meta.url))),...JSON.parse(await readFile(new URL("../lib/learning/start-here.json",import.meta.url)))];
  let teachingExamples=0;
  for(let i=0;i<newLessons.length;i++){
   const content=newLessons[i].content;
@@ -62,6 +63,8 @@ try{
  const zeroRejected=await run(10,solutions[10].replace("amount < 0","amount <= 0"));assert.equal(zeroRejected.results.find(r=>r.label==="Zero is an entry").passed,false);
  assert.equal(custom.results[0].actual,"Next: 25");
  const syntax=await run(0,"if");
+ const firstError=await run(12,drills[12].starter);assert.match(firstError.error,/SyntaxError/);
+ const wrongCard=await run(13,'print("Skill: Python")\nprint("Name: Dev")\nprint("Goal: Keep learning")');assert.equal(wrongCard.results[0].passed,false);
  assert.match(syntax.error,/SyntaxError/);
  const missing=await run(0,"print(unknown)");
  assert.match(missing.results[0].error,/NameError on line 1/);

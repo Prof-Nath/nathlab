@@ -95,7 +95,7 @@ domain is a separate hosting step; the course content can remain intact.
 
 ## What is connected
 
-- Eleven Python lessons in two modules, with coding drills and account-backed checkpoints/drafts.
+- Fourteen Python lessons: Start Here, foundations and loops, with coding drills and account-backed checkpoints/drafts.
 - Explore Mode for ten skills, a saved primary path and Focus Mode.
 - Introductions to Python, cybersecurity, web development and UI/UX.
 - Account-backed learner names, LinkedIn profile links and analytics consent.

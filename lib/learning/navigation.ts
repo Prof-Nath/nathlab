@@ -1,4 +1,4 @@
-import {lessonId,courseLessons,lessonIndex} from "./curriculum";
+import {lessonId,courseLessons,lessonIndex,firstLessonId,adjacentLessonIndex} from "./curriculum";
 import type {LearningData} from "./types";
 export function lessonStatus(data:LearningData|null,index:number){
  const row=data?.progress.find(p=>p.lesson_id===lessonId(index));
@@ -12,7 +12,8 @@ export function lessonLink(index:number,step:"learn"|"practice"|"checkpoint"="le
 }
 export function resumeIndex(data:LearningData|null){
  const saved=data?.state?.resume_lesson_id;
- const index=saved?lessonIndex(saved):data?.state?.resume_lesson??0;
- if(index>=0&&lessonStatus(data,index).complete&&lessonStatus(data,index+1).unlocked)return index+1;
+ const index=saved?lessonIndex(saved):data?.state?.resume_lesson??lessonIndex(firstLessonId);
+ const next=adjacentLessonIndex(index,1);
+ if(index>=0&&lessonStatus(data,index).complete&&next>=0&&lessonStatus(data,next).unlocked)return next;
  return index>=0&&lessonStatus(data,index).unlocked?index:courseLessons.findIndex((_,i)=>lessonStatus(data,i).unlocked&&!lessonStatus(data,i).complete);
 }

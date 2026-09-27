@@ -14,13 +14,13 @@ import {videoFor} from "@/lib/learning/media";
 import {lessons} from "@/lib/learning/lessons";
 import {lessonId} from "@/lib/learning/catalog";
 import {useLearning} from "@/lib/learning/use-learning";
-import {courseLessons,modules,moduleFor,lessonIndex,requiredMask} from "@/lib/learning/curriculum";
+import {courseLessons,modules,moduleFor,lessonIndex,requiredMask,firstLessonId,adjacentLessonIndex,moduleLabel} from "@/lib/learning/curriculum";
 import {lessonStatus,lessonLink,resumeIndex} from "@/lib/learning/navigation";
 
 
 export default function Learn(){
  const {data,loading,error,reload,mutate}=useLearning();
- const [index,setIndex]=useState(0),[choice,setChoice]=useState<number|null>(null),[result,setResult]=useState<"right"|"wrong"|null>(null),[drawer,setDrawer]=useState(false);
+ const [index,setIndex]=useState(lessonIndex(firstLessonId)),[choice,setChoice]=useState<number|null>(null),[result,setResult]=useState<"right"|"wrong"|null>(null),[drawer,setDrawer]=useState(false);
  const [practiceReady,setPracticeReady]=useState(false),[drillReady,setDrillReady]=useState(false),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false);
  const [step,setStep]=useState("learn"),[earnedXP,setEarnedXP]=useState(0);
  const initialized=useRef(false);
@@ -36,16 +36,17 @@ export default function Learn(){
  useEffect(()=>{
   if(!data||initialized.current)return;initialized.current=true;
   const params=new URLSearchParams(window.location.search),requested=params.has("lessonId")?lessonIndex(params.get("lessonId")!):params.has("lesson")?Number(params.get("lesson")):Math.max(0,resumeIndex(data));
-  const target=params.has("sample")?0:requested;
+  const target=params.has("sample")?lessonIndex(firstLessonId):requested;
   const requestedStep=window.location.hash==="#coding-drill"?"practice":params.get("step");
   if(requestedStep&&["learn","practice","checkpoint"].includes(requestedStep))setStep(requestedStep);
-  if(focused&&Number.isInteger(target)&&target>=0&&target<lessons.length&&lessonStatus(data,target).unlocked){
+  if(Number.isInteger(target)&&target>=0&&target<lessons.length&&lessonStatus(data,target).unlocked){
    setIndex(target);
-   if(params.has("lesson")||params.has("lessonId"))void mutate({action:"resume",lessonId:lessonId(target)}).catch(e=>setMessage(e instanceof Error?e.message:"Could not save your place."));
+   if(focused&&(params.has("lesson")||params.has("lessonId")))void mutate({action:"resume",lessonId:lessonId(target)}).catch(e=>setMessage(e instanceof Error?e.message:"Could not save your place."));
   }
  },[data]);
  const lesson=lessons[index];
- const module=moduleFor(index),modulePosition=modules.indexOf(module)+1,lessonPosition=module.lessons.findIndex(l=>l.id===lessonId(index))+1;
+ const module=moduleFor(index),lessonPosition=module.lessons.findIndex(l=>l.id===lessonId(index))+1;
+ const beginner=!!courseLessons[index].drill.beginner;
  const mask=requiredMask(index),checkCount=courseLessons[index].content.checks.length;
  const video=videoFor("lesson",lessonId(index));
  async function selectLesson(i:number){
@@ -65,19 +66,20 @@ export default function Learn(){
   }catch(e){setResult("wrong");setMessage(e instanceof Error?e.message:"Could not save your result.")}
   finally{setBusy(false)}
  }
- function next(){if(index<lessons.length-1&&completed.includes(index))void selectLesson(index+1)}
+ const nextIndex=adjacentLessonIndex(index,1),previousIndex=adjacentLessonIndex(index,-1);
+ function next(){if(nextIndex>=0&&completed.includes(index))void selectLesson(nextIndex)}
  if(loading||!data)return <main><SiteHeader/><section className="panel mx-auto mt-8 max-w-3xl">{error?<><p role="alert">{error}</p><Button onClick={()=>void reload()}>Retry</Button></>:<p role="status">Loading your saved lessons…</p>}</section></main>;
  return <main className="min-h-screen bg-[#07101f] text-slate-100">
   <SiteHeader/>
   <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[310px_1fr]">
    <aside className={`fixed inset-y-0 left-0 z-50 w-[310px] overflow-y-auto border-r border-white/8 bg-[#0a1424] p-5 transition lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-64px)] lg:translate-x-0 ${drawer?"translate-x-0":"-translate-x-full"}`}>
     <div className="mb-6 flex justify-between"><div><p className="eyebrow">PYTHON LEARNING PATH</p><h2 className="mt-2 text-xl font-bold">Your modules</h2><p className="mt-2 text-sm text-slate-400">{completed.length} of {lessons.length} available checkpoints passed</p></div><button onClick={()=>setDrawer(false)} className="lg:hidden" aria-label="Close lesson menu"><X/></button></div>
-    <div className="space-y-5">{modules.map((m,mi)=><section key={m.id}><h3 className="mb-3 text-sm font-semibold text-cyan-200">{mi+1}. {m.title}</h3><div className="space-y-2">{m.lessons.map((entry,li)=>{const i=lessonIndex(entry.id),l=entry.lesson,unlocked=lessonStatus(data,i).unlocked;return <button key={entry.id} onClick={()=>selectLesson(i)} disabled={!unlocked} aria-current={i===index?"step":undefined} className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition ${i===index?"border-cyan-300/25 bg-cyan-300/8":"border-transparent hover:bg-white/5"} ${!unlocked?"cursor-not-allowed opacity-45":""}`}><span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${completed.includes(i)?"bg-emerald-300/10 text-emerald-300":i===index?"bg-cyan-300 text-[#07101f]":"bg-white/5 text-slate-500"}`}>{completed.includes(i)?<Check size={17}/>:unlocked?<PlayCircle size={17}/>:<LockKeyhole size={15}/>}</span><span><b className="block text-sm">{li+1}. {l.title}</b><span className="text-sm text-slate-400">{l.minutes} minutes</span></span></button>})}</div></section>)}</div>
+    <div className="space-y-5">{modules.map((m,mi)=><section key={m.id}><h3 className="mb-3 text-sm font-semibold text-cyan-200">{moduleLabel(m)}{m.id!=="python-start"?" · "+m.title:""}</h3><div className="space-y-2">{m.lessons.map((entry,li)=>{const i=lessonIndex(entry.id),l=entry.lesson,unlocked=lessonStatus(data,i).unlocked;return <button key={entry.id} onClick={()=>selectLesson(i)} disabled={!unlocked} aria-current={i===index?"step":undefined} className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition ${i===index?"border-cyan-300/25 bg-cyan-300/8":"border-transparent hover:bg-white/5"} ${!unlocked?"cursor-not-allowed opacity-45":""}`}><span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${completed.includes(i)?"bg-emerald-300/10 text-emerald-300":i===index?"bg-cyan-300 text-[#07101f]":"bg-white/5 text-slate-500"}`}>{completed.includes(i)?<Check size={17}/>:unlocked?<PlayCircle size={17}/>:<LockKeyhole size={15}/>}</span><span><b className="block text-sm">{li+1}. {l.title}</b><span className="text-sm text-slate-400">{l.minutes} minutes</span></span></button>})}</div></section>)}</div>
    </aside>
    {drawer&&<button onClick={()=>setDrawer(false)} className="fixed inset-0 z-40 bg-black/60 lg:hidden" aria-label="Close lessons"/>}
    <article className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-8 lg:py-12">
     <div className="mb-6 flex items-center justify-between"><a href="/my-learning" className="inline-flex items-center gap-2 text-sm text-cyan-300"><ArrowLeft size={16}/>My Learning</a><Button variant="outline" className="lg:hidden" onClick={()=>setDrawer(true)}><Menu size={16}/>Lessons</Button></div>
-    <div className="mb-8"><p className="mb-3 text-sm text-cyan-200">Module {modulePosition} · {module.title}</p><div className="flex items-center gap-3"><Badge className="bg-cyan-300/10 text-cyan-200">LESSON {lessonPosition} OF {module.lessons.length}</Badge><span className="text-sm text-slate-400">{lesson.minutes} min</span></div><h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">{lesson.title}</h1><p className="mt-4 text-slate-400">Learn the idea, practise it, then check your understanding.</p></div>
+    <div className="mb-8"><p className="mb-3 text-sm text-cyan-200">{moduleLabel(module)}{module.id!=="python-start"?" · "+module.title:""}</p><div className="flex items-center gap-3"><Badge className="bg-cyan-300/10 text-cyan-200">LESSON {lessonPosition} OF {module.lessons.length}</Badge><span className="text-sm text-slate-400">{lesson.minutes} min</span></div><h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">{lesson.title}</h1><p className="mt-4 text-slate-400">Learn the idea, practise it, then check your understanding.</p></div>
     {focused&&<LegacyProgress onImport={mutate}/>}
     {!focused&&<section className="panel mb-6 border-cyan-300/20"><p className="text-lg font-semibold">Free lesson preview</p><p className="mt-2 leading-7 text-slate-300">Try this lesson and its drill. Choose Python as your primary path to study the available free modules and save progress to your account.</p><a className="mt-4 inline-block text-cyan-300 underline" href="/explore/python">Choose the Python path</a></section>}
     {row?.source==="legacy-import"&&<p className="mb-4 text-sm text-slate-400">Earlier device practice imported. Repeat the drills to check your understanding.</p>}
@@ -91,8 +93,9 @@ export default function Learn(){
     <Button className="mt-6" onClick={()=>goStep("practice")}>Try the practice<ChevronRight/></Button>
     </TabsContent><TabsContent value="practice" forceMount className="data-[state=inactive]:hidden">
     <p className="rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-4 leading-7 text-slate-300">Work through the classwork, answer all {checkCount} reasoning checks and pass the coding drill. Your final knowledge question is in the Checkpoint step.</p>
+    {beginner&&(<Drill key={"drill-"+index} index={index} initialDraft={focused?row?.draft:null} initialPassed={focused?!!row?.drill_passed:false} onDirty={setDirty} onSave={focused?async(code)=>{await mutate({action:"draft",lessonId:lessonId(index),code,revision:row?.revision||0})}:undefined} onReport={focused?async(results)=>{await mutate({action:"drill",lessonId:lessonId(index),results})}:undefined} onPassed={()=>setDrillReady(true)}/>)}
     <DeepLesson key={index} index={index} section="practice" initialMask={focused?row?.reasoning_mask||0:0} onCheck={focused?async(question,answer)=>{await mutate({action:"reasoning",lessonId:lessonId(index),question,answer})}:undefined} onPracticePassed={()=>setPracticeReady(true)}/>
-    <Drill key={"drill-"+index} index={index} initialDraft={focused?row?.draft:null} initialPassed={focused?!!row?.drill_passed:false} onDirty={setDirty} onSave={focused?async(code)=>{await mutate({action:"draft",lessonId:lessonId(index),code,revision:row?.revision||0})}:undefined} onReport={focused?async(results)=>{await mutate({action:"drill",lessonId:lessonId(index),results})}:undefined} onPassed={()=>setDrillReady(true)}/>
+    {!beginner&&(<Drill key={"drill-"+index} index={index} initialDraft={focused?row?.draft:null} initialPassed={focused?!!row?.drill_passed:false} onDirty={setDirty} onSave={focused?async(code)=>{await mutate({action:"draft",lessonId:lessonId(index),code,revision:row?.revision||0})}:undefined} onReport={focused?async(results)=>{await mutate({action:"drill",lessonId:lessonId(index),results})}:undefined} onPassed={()=>setDrillReady(true)}/>)}
     <Button className="mt-6" onClick={()=>goStep("checkpoint")}>Open checkpoint<ChevronRight/></Button>
     </TabsContent><TabsContent value="checkpoint" forceMount className="data-[state=inactive]:hidden">
     <section className="rounded-[24px] border border-violet-300/20 bg-[linear-gradient(150deg,#15162d,#0c1728)] p-5 sm:p-7"><div className="flex items-center justify-between"><p className="eyebrow text-violet-300">KNOWLEDGE CHECK</p><span className="text-sm text-slate-500">Required</span></div><h2 className="mt-4 whitespace-pre-line text-xl font-semibold leading-8">{lesson.question}</h2><div className="mt-5 grid gap-3">{lesson.options.map((o,i)=><button key={o} aria-pressed={choice===i} onClick={()=>{setChoice(i);setResult(null)}} className={`rounded-xl border p-4 text-left transition ${choice===i?"border-violet-300 bg-violet-300/10":"border-white/10 bg-black/10 hover:border-white/20"}`}><span className="mr-3 text-slate-500">{String.fromCharCode(65+i)}.</span>{o}</button>)}</div>
@@ -101,12 +104,12 @@ export default function Learn(){
      {!(practiceReady||row?.reasoning_mask===mask)&&<p className="mt-4 text-sm text-slate-300">First pass all {checkCount} reasoning checks in Practice, then check this answer.</p>}
      {!(drillReady||row?.drill_passed)&&<p className="mt-3 text-sm text-slate-300">Pass the coding drill in Practice before completing this checkpoint.</p>}
      <Button variant="outline" className="mt-4" onClick={()=>goStep("practice")}>Return to practice</Button>
-     <div className="mt-5 flex flex-wrap justify-end gap-3"><Button onClick={submit} disabled={busy||choice===null||!(practiceReady||row?.reasoning_mask===mask)||!(drillReady||row?.drill_passed)} className="bg-violet-400 text-[#090b18] hover:bg-violet-300">Check answer</Button>{completed.includes(index)&&index<lessons.length-1&&<Button onClick={next} className="bg-cyan-300 text-[#07101f] hover:bg-cyan-200">{lessonPosition===module.lessons.length?"Start next module":"Next lesson"}<ChevronRight/></Button>}</div>
-     {completed.includes(index)&&lessonPosition===module.lessons.length&&<p className="mt-5 text-emerald-200">Module checkpoints complete. Finish your independent project, README and test log, and review them against the rubric. <a className="underline" href={"/practice?view=project&module="+module.id}>Open project brief</a></p>}
+     <div className="mt-5 flex flex-wrap justify-end gap-3"><Button onClick={submit} disabled={busy||choice===null||!(practiceReady||row?.reasoning_mask===mask)||!(drillReady||row?.drill_passed)} className="bg-violet-400 text-[#090b18] hover:bg-violet-300">Check answer</Button>{completed.includes(index)&&nextIndex>=0&&<Button onClick={next} className="bg-cyan-300 text-[#07101f] hover:bg-cyan-200">{lessonPosition===module.lessons.length?"Start next module":"Next lesson"}<ChevronRight/></Button>}</div>
+     {completed.includes(index)&&lessonPosition===module.lessons.length&&<p className="mt-5 text-emerald-200">{beginner?"Start Here complete. Keep a copy of your learner card, then continue to Foundations.":"Module checkpoints complete. Finish your independent project, README and test log, and review them against the rubric."} <a className="underline" href={"/practice?view=project&module="+module.id}>Open project brief</a></p>}
      {!focused&&result==="right"&&<a className="mt-4 block text-cyan-300 underline" href="/explore/python">Choose Python to save progress and continue</a>}
     </section>
     </TabsContent></Tabs>
-    <div className="mt-8 flex items-center justify-between"><Button variant="ghost" disabled={index===0} onClick={()=>selectLesson(index-1)}><ChevronLeft/>Previous</Button><span className="text-xs text-slate-500 sm:text-sm">{focused?"Checkpoints saved to your account":"Preview · progress lasts for this session"}</span></div>
+    <div className="mt-8 flex items-center justify-between"><Button variant="ghost" disabled={previousIndex<0||!lessonStatus(data,previousIndex).unlocked} onClick={()=>selectLesson(previousIndex)}><ChevronLeft/>Previous</Button><span className="text-xs text-slate-500 sm:text-sm">{focused?"Checkpoints saved to your account":"Preview · progress lasts for this session"}</span></div>
    </article>
   </div>
  </main>

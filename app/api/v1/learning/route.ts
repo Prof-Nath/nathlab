@@ -1,6 +1,6 @@
 import {database,identity,json,sameOrigin,unavailable} from "@/lib/server";
 import {skills} from "@/lib/learning/catalog";
-import {courseLessons,lessonId,lessonIndex,requiredMask} from "@/lib/learning/curriculum";
+import {courseLessons,lessonId,lessonIndex,requiredMask,firstLessonId,adjacentLessonIndex} from "@/lib/learning/curriculum";
 import {CHECKPOINT_XP} from "@/lib/learning/rewards";
 export const dynamic="force-dynamic";
 async function snapshot(userId:string){
@@ -26,7 +26,7 @@ export async function POST(request:Request){
   let earnedXP=0;
   if(v.action==="focus"){
    if(!skills.some(s=>s.id===v.skill))return json({error:"Choose a skill from the catalog."},400);
-   await db.prepare("INSERT INTO learning_state (user_id,primary_skill,updated_at) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET primary_skill=excluded.primary_skill,updated_at=excluded.updated_at").bind(uid,v.skill,now).run();
+   await db.prepare("INSERT INTO learning_state (user_id,primary_skill,resume_lesson,resume_lesson_id,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET primary_skill=excluded.primary_skill,updated_at=excluded.updated_at").bind(uid,v.skill,lessonIndex(firstLessonId),firstLessonId,now).run();
    return json(await snapshot(uid));
   }
   const state=await db.prepare("SELECT primary_skill FROM learning_state WHERE user_id=?").bind(uid).first();
@@ -68,7 +68,7 @@ export async function POST(request:Request){
    await db.prepare("UPDATE lesson_progress SET drill_passed=1,updated_at=? WHERE user_id=? AND lesson_id=?").bind(now,uid,id).run();
   }else{
    if(v.choice!==record.lesson.correct)return json({error:"Not yet. Review the explanation and try again."},422);
-   const next=courseLessons[i+1]?.skillId===record.skillId?i+1:i;
+   const adjacent=adjacentLessonIndex(i,1),next=adjacent>=0&&courseLessons[adjacent].skillId===record.skillId?adjacent:i;
    // Insert reward before completion in one transaction. The unique activity key
    // and completed_at predicate prevent duplicate or retroactive XP.
    const [award,result]=await db.batch([

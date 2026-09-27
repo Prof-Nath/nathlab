@@ -1,3 +1,4 @@
+import { moduleAccessible } from "./module-gates";
 import {
   lessonId,
   courseLessons,
@@ -15,6 +16,7 @@ export function lessonStatus(data: LearningData | null, index: number) {
     !!lesson &&
     (lesson.preview ||
       (!!focused &&
+        moduleAccessible(data, lesson.moduleId) &&
         lesson.prerequisites.every((id) =>
           data?.progress.some((p) => p.lesson_id === id && p.completed_at),
         )));

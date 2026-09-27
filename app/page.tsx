@@ -6,6 +6,7 @@ import { LearningActivity } from "./learning-activity";
 import { brand } from "@/lib/site-config";
 import { useLearning } from "@/lib/learning/use-learning";
 import { skillById } from "@/lib/learning/catalog";
+import { assessmentLink } from "@/lib/learning/module-gates";
 import { modulesFor } from "@/lib/learning/curriculum";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -27,6 +28,14 @@ export default function Home() {
   const completed = entries.filter((l) =>
     data?.progress.some((p) => p.lesson_id === l.id && p.completed_at),
   ).length;
+  const pendingAssessment = modules.find(
+    (m) =>
+      m.id !== "python-start" &&
+      m.lessons.every((l) =>
+        data?.progress.some((p) => p.lesson_id === l.id && p.completed_at),
+      ) &&
+      !data?.assessments?.some((a) => a.module_id === m.id && a.completed_at),
+  );
   const finished = total > 0 && completed === total;
   const [answer, setAnswer] = useState(""),
     [feedback, setFeedback] = useState("");
@@ -84,9 +93,11 @@ export default function Home() {
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
               {skill.available
-                ? finished
-                  ? "Available module checkpoints complete. Review your independent project and explain the decisions you made."
-                  : "One idea at a time. Read the explanation, practise it, then pass the checkpoint to move forward."
+                ? pendingAssessment
+                  ? "Your next step is a five-task module assessment. Bring together what you learned, then open the next module."
+                  : finished
+                    ? "Available module checkpoints complete. Review your independent project and explain the decisions you made."
+                    : "One idea at a time. Read the explanation, practise it, then pass the checkpoint to move forward."
                 : "Start with the introduction and its practice question. Your complete learning path is still in preparation."}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
@@ -94,16 +105,20 @@ export default function Home() {
                 <a
                   href={
                     skill.available
-                      ? finished
-                        ? "/practice?view=project"
-                        : "/learn"
+                      ? pendingAssessment
+                        ? assessmentLink(pendingAssessment.id)
+                        : finished
+                          ? "/practice?view=project"
+                          : "/learn"
                       : "/explore/" + skill.id
                   }
                 >
                   {skill.available
-                    ? finished
-                      ? "Review my project"
-                      : "Continue learning"
+                    ? pendingAssessment
+                      ? "Open module assessment"
+                      : finished
+                        ? "Review my project"
+                        : "Continue learning"
                     : "Read the introduction"}
                   <ArrowRight />
                 </a>

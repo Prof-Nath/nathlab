@@ -1,4 +1,5 @@
 "use client";
+import { assessmentLink } from "@/lib/learning/module-gates";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -356,6 +357,25 @@ export default function Learn() {
               Learn the idea, practise it, then check your understanding.
             </p>
           </div>
+          {focused &&
+            completed.includes(index) &&
+            lessonPosition === module.lessons.length &&
+            module.id !== "python-start" && (
+              <section className="panel mb-6 border-cyan-300/25">
+                <h2 className="font-semibold">
+                  Your next step: module assessment
+                </h2>
+                <p className="my-3 text-slate-300">
+                  Finish five tasks that bring this module’s ideas together.
+                  Previously earned access and lesson progress stay with you.
+                </p>
+                <Button asChild>
+                  <a href={assessmentLink(module.id)}>
+                    Open module assessment →
+                  </a>
+                </Button>
+              </section>
+            )}
           {focused && <LegacyProgress onImport={mutate} />}
           {!focused && (
             <section className="panel mb-6 border-cyan-300/20">
@@ -776,24 +796,35 @@ export default function Learn() {
                   >
                     {busy ? "Saving answer…" : "Check answer"}
                   </Button>
-                  {completed.includes(index) && nextIndex >= 0 && (
-                    <Button
-                      onClick={next}
-                      className="bg-cyan-300 text-primary-foreground hover:bg-cyan-200"
-                    >
-                      {lessonPosition === module.lessons.length
-                        ? "Start next module"
-                        : "Next lesson"}
-                      <ChevronRight />
-                    </Button>
-                  )}
+                  {completed.includes(index) &&
+                    lessonPosition === module.lessons.length &&
+                    module.id !== "python-start" && (
+                      <Button asChild>
+                        <a href={assessmentLink(module.id)}>
+                          Open module assessment →
+                        </a>
+                      </Button>
+                    )}
+                  {completed.includes(index) &&
+                    nextIndex >= 0 &&
+                    lessonStatus(data, nextIndex).unlocked && (
+                      <Button
+                        onClick={next}
+                        className="bg-cyan-300 text-primary-foreground hover:bg-cyan-200"
+                      >
+                        {lessonPosition === module.lessons.length
+                          ? "Start next module"
+                          : "Next lesson"}
+                        <ChevronRight />
+                      </Button>
+                    )}
                 </div>
                 {completed.includes(index) &&
                   lessonPosition === module.lessons.length && (
                     <p className="mt-5 text-emerald-200">
                       {beginner
                         ? "Start Here complete. Keep a copy of your learner card, then continue to Foundations."
-                        : "Module checkpoints complete. Finish your independent project, README and test log, and review them against the rubric."}{" "}
+                        : "Lesson checkpoints complete. Pass the five-task module assessment, then finish your independent project, README and test log."}{" "}
                       <a
                         className="underline"
                         href={"/practice?view=project&module=" + module.id}

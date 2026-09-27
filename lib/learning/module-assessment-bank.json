@@ -1,0 +1,2881 @@
+[
+  {
+    "moduleId": "python-foundations-1",
+    "title": "Foundations",
+    "variants": [
+      {
+        "code": "points = 3\npoints = points + 4\nprint(points)\nprint(points >= 8)",
+        "answer": "7\nFalse"
+      },
+      {
+        "code": "points = 4\npoints = points + 4\nprint(points)\nprint(points >= 8)",
+        "answer": "8\nTrue"
+      },
+      {
+        "code": "points = 5\npoints = points + 4\nprint(points)\nprint(points >= 8)",
+        "answer": "9\nTrue"
+      },
+      {
+        "code": "points = 6\npoints = points + 4\nprint(points)\nprint(points >= 8)",
+        "answer": "10\nTrue"
+      },
+      {
+        "code": "points = 7\npoints = points + 4\nprint(points)\nprint(points >= 8)",
+        "answer": "11\nTrue"
+      },
+      {
+        "code": "points = 8\npoints = points + 4\nprint(points)\nprint(points >= 8)",
+        "answer": "12\nTrue"
+      },
+      {
+        "code": "points = 9\npoints = points + 4\nprint(points)\nprint(points >= 8)",
+        "answer": "13\nTrue"
+      },
+      {
+        "code": "points = 10\npoints = points + 4\nprint(points)\nprint(points >= 8)",
+        "answer": "14\nTrue"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "age comes from input(). Why can age >= 18 fail?",
+        "options": [
+          "Convert the text with int before comparing it to a number.",
+          "Put quotation marks around 18 and compare alphabetically.",
+          "Use print(age) to change its type."
+        ],
+        "hint": "input returns text; printing a value does not convert it."
+      },
+      {
+        "prompt": "A rule accepts scores of 10 or more. Which pair best checks the boundary?",
+        "options": [
+          "9 and 10",
+          "20 and 30",
+          "1 and 2"
+        ],
+        "hint": "Choose values immediately on either side of the accepted boundary."
+      },
+      {
+        "prompt": "A form needs a learner name and a numeric score. Which approach preserves their meaning?",
+        "options": [
+          "Keep the name as text and convert the score to a number.",
+          "Convert both fields to integers.",
+          "Treat any nonempty score text as a passing score."
+        ],
+        "hint": "A name and a score represent different kinds of data."
+      }
+    ],
+    "drill": {
+      "id": "python-foundations-1-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Use name and score. Print I am followed by the name, then print Ready when score is at least 10 or Practise otherwise, on a new line. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Your badge",
+          "setup": {
+            "name": "{{learner}}",
+            "score": 10
+          },
+          "inputs": [],
+          "expected": "I am {{learner}}\nReady"
+        },
+        {
+          "label": "Below boundary",
+          "setup": {
+            "name": "Ada",
+            "score": 9
+          },
+          "inputs": [],
+          "expected": "I am Ada\nPractise"
+        },
+        {
+          "label": "Above boundary",
+          "setup": {
+            "name": "Tolu",
+            "score": 15
+          },
+          "inputs": [],
+          "expected": "I am Tolu\nReady"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-repetition-2",
+    "title": "Loops and repetition",
+    "variants": [
+      {
+        "code": "total = 0\nfor value in range(1, 3):\n    if value % 2 == 0:\n        total += value\nprint(total)",
+        "answer": "2"
+      },
+      {
+        "code": "total = 0\nfor value in range(1, 4):\n    if value % 2 == 0:\n        total += value\nprint(total)",
+        "answer": "2"
+      },
+      {
+        "code": "total = 0\nfor value in range(1, 5):\n    if value % 2 == 0:\n        total += value\nprint(total)",
+        "answer": "6"
+      },
+      {
+        "code": "total = 0\nfor value in range(1, 6):\n    if value % 2 == 0:\n        total += value\nprint(total)",
+        "answer": "6"
+      },
+      {
+        "code": "total = 0\nfor value in range(1, 7):\n    if value % 2 == 0:\n        total += value\nprint(total)",
+        "answer": "12"
+      },
+      {
+        "code": "total = 0\nfor value in range(1, 8):\n    if value % 2 == 0:\n        total += value\nprint(total)",
+        "answer": "12"
+      },
+      {
+        "code": "total = 0\nfor value in range(1, 9):\n    if value % 2 == 0:\n        total += value\nprint(total)",
+        "answer": "20"
+      },
+      {
+        "code": "total = 0\nfor value in range(1, 10):\n    if value % 2 == 0:\n        total += value\nprint(total)",
+        "answer": "20"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A while loop checks attempts < 3 but never changes attempts. What fixes the cause?",
+        "options": [
+          "Increment attempts inside the loop after each attempt.",
+          "Print attempts again.",
+          "Set attempts to zero on every iteration."
+        ],
+        "hint": "Ask which value makes the loop condition eventually become false."
+      },
+      {
+        "prompt": "A function totals values in a list. Which case reveals an unsafe assumption that an item always exists?",
+        "options": [
+          "An empty list",
+          "A list with three positive values",
+          "The same successful list twice"
+        ],
+        "hint": "Check behavior when the loop body never runs."
+      },
+      {
+        "prompt": "You need the total of accepted entries. Where should total = 0 go?",
+        "options": [
+          "Before the loop, so accepted values accumulate.",
+          "Inside the loop before every addition.",
+          "After the result is printed."
+        ],
+        "hint": "Resetting the accumulator inside the loop discards earlier work."
+      }
+    ],
+    "drill": {
+      "id": "python-repetition-2-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given readings, total only values from 0 through 100 inclusive. Print the total, then the number of rejected values on another line. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Mixed",
+          "setup": {
+            "readings": [
+              10,
+              -1,
+              100,
+              101
+            ]
+          },
+          "inputs": [],
+          "expected": "110\n2"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "readings": []
+          },
+          "inputs": [],
+          "expected": "0\n0"
+        },
+        {
+          "label": "Boundaries",
+          "setup": {
+            "readings": [
+              0,
+              100
+            ]
+          },
+          "inputs": [],
+          "expected": "100\n0"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-text-3",
+    "title": "Strings and text processing",
+    "variants": [
+      {
+        "code": "label = \"BOX-3A\"\nprint(label[:3])\nprint(label[-2:])",
+        "answer": "BOX\n3A"
+      },
+      {
+        "code": "label = \"BOX-4A\"\nprint(label[:3])\nprint(label[-2:])",
+        "answer": "BOX\n4A"
+      },
+      {
+        "code": "label = \"BOX-5A\"\nprint(label[:3])\nprint(label[-2:])",
+        "answer": "BOX\n5A"
+      },
+      {
+        "code": "label = \"BOX-6A\"\nprint(label[:3])\nprint(label[-2:])",
+        "answer": "BOX\n6A"
+      },
+      {
+        "code": "label = \"BOX-7A\"\nprint(label[:3])\nprint(label[-2:])",
+        "answer": "BOX\n7A"
+      },
+      {
+        "code": "label = \"BOX-8A\"\nprint(label[:3])\nprint(label[-2:])",
+        "answer": "BOX\n8A"
+      },
+      {
+        "code": "label = \"BOX-9A\"\nprint(label[:3])\nprint(label[-2:])",
+        "answer": "BOX\n9A"
+      },
+      {
+        "code": "label = \"BOX-10A\"\nprint(label[:3])\nprint(label[-2:])",
+        "answer": "BOX\n0A"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "name.strip() runs, but name still has surrounding spaces. What is missing?",
+        "options": [
+          "Assign the returned string to a name.",
+          "Call print before strip.",
+          "Use name[0] = an empty string."
+        ],
+        "hint": "Strings do not change in place."
+      },
+      {
+        "prompt": "A code must be LAB- followed by two ASCII digits. Which test catches prefix-only validation?",
+        "options": [
+          "LAB-x7",
+          "LAB-07",
+          "LAB-99"
+        ],
+        "hint": "Keep the prefix valid while making the suffix invalid."
+      },
+      {
+        "prompt": "How should a search handle names without changing the displayed spelling?",
+        "options": [
+          "Preserve the display value and create a separate casefolded comparison value.",
+          "Lowercase every stored display name permanently.",
+          "Remove all internal spaces from every name."
+        ],
+        "hint": "Search normalization and respectful display are separate decisions."
+      }
+    ],
+    "drill": {
+      "id": "python-text-3-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "For each supplied code in codes, count valid references: LAB- followed by exactly two ASCII digits. Print the count. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Mixed",
+          "setup": {
+            "codes": [
+              "LAB-07",
+              "LAB-x7",
+              "BOX-07",
+              "LAB-7"
+            ]
+          },
+          "inputs": [],
+          "expected": "1"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "codes": []
+          },
+          "inputs": [],
+          "expected": "0"
+        },
+        {
+          "label": "Strict digits",
+          "setup": {
+            "codes": [
+              "LAB-00",
+              "LAB-99",
+              "LAB-²7"
+            ]
+          },
+          "inputs": [],
+          "expected": "2"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-sequences-4",
+    "title": "Lists, tuples and changing data",
+    "variants": [
+      {
+        "code": "original = [3, 2]\ncopy = original.copy()\ncopy.append(9)\nprint(len(original))\nprint(sum(copy))",
+        "answer": "2\n14"
+      },
+      {
+        "code": "original = [4, 2]\ncopy = original.copy()\ncopy.append(9)\nprint(len(original))\nprint(sum(copy))",
+        "answer": "2\n15"
+      },
+      {
+        "code": "original = [5, 2]\ncopy = original.copy()\ncopy.append(9)\nprint(len(original))\nprint(sum(copy))",
+        "answer": "2\n16"
+      },
+      {
+        "code": "original = [6, 2]\ncopy = original.copy()\ncopy.append(9)\nprint(len(original))\nprint(sum(copy))",
+        "answer": "2\n17"
+      },
+      {
+        "code": "original = [7, 2]\ncopy = original.copy()\ncopy.append(9)\nprint(len(original))\nprint(sum(copy))",
+        "answer": "2\n18"
+      },
+      {
+        "code": "original = [8, 2]\ncopy = original.copy()\ncopy.append(9)\nprint(len(original))\nprint(sum(copy))",
+        "answer": "2\n19"
+      },
+      {
+        "code": "original = [9, 2]\ncopy = original.copy()\ncopy.append(9)\nprint(len(original))\nprint(sum(copy))",
+        "answer": "2\n20"
+      },
+      {
+        "code": "original = [10, 2]\ncopy = original.copy()\ncopy.append(9)\nprint(len(original))\nprint(sum(copy))",
+        "answer": "2\n21"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "tasks = tasks.sort() leaves tasks as None. Why?",
+        "options": [
+          "sort changes the list and returns None; use sorted for a new list.",
+          "sort can only sort numbers.",
+          "None means the list is sorted alphabetically."
+        ],
+        "hint": "Distinguish a mutating operation from its return value."
+      },
+      {
+        "prompt": "A planner should remove duplicate tasks while keeping first-seen order. Which input tests both requirements?",
+        "options": [
+          "Read, Code, Read",
+          "Read, Code",
+          "Read alone"
+        ],
+        "hint": "The repeated item must occur after another item."
+      },
+      {
+        "prompt": "You must edit a flat list while keeping the original list. What should you do?",
+        "options": [
+          "Create a copy before editing.",
+          "Assign a second name to the same list.",
+          "Use is to copy the values."
+        ],
+        "hint": "Two names can refer to the same mutable object."
+      }
+    ],
+    "drill": {
+      "id": "python-sequences-4-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given tasks, strip whitespace, ignore blank tasks, remove duplicates while keeping first-seen order, and print each retained task on a separate line. If none remain, print No tasks. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Mixed",
+          "setup": {
+            "tasks": [
+              " Read ",
+              "Code",
+              "Read",
+              " "
+            ]
+          },
+          "inputs": [],
+          "expected": "Read\nCode"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "tasks": []
+          },
+          "inputs": [],
+          "expected": "No tasks"
+        },
+        {
+          "label": "Order",
+          "setup": {
+            "tasks": [
+              "B",
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "inputs": [],
+          "expected": "B\nA\nC"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-mappings-5",
+    "title": "Dictionaries, sets and structured records",
+    "variants": [
+      {
+        "code": "counts = {\"read\": 3}\ncounts[\"code\"] = 2\ncounts[\"read\"] += 1\nprint(counts[\"read\"])\nprint(len(counts))",
+        "answer": "4\n2"
+      },
+      {
+        "code": "counts = {\"read\": 4}\ncounts[\"code\"] = 2\ncounts[\"read\"] += 1\nprint(counts[\"read\"])\nprint(len(counts))",
+        "answer": "5\n2"
+      },
+      {
+        "code": "counts = {\"read\": 5}\ncounts[\"code\"] = 2\ncounts[\"read\"] += 1\nprint(counts[\"read\"])\nprint(len(counts))",
+        "answer": "6\n2"
+      },
+      {
+        "code": "counts = {\"read\": 6}\ncounts[\"code\"] = 2\ncounts[\"read\"] += 1\nprint(counts[\"read\"])\nprint(len(counts))",
+        "answer": "7\n2"
+      },
+      {
+        "code": "counts = {\"read\": 7}\ncounts[\"code\"] = 2\ncounts[\"read\"] += 1\nprint(counts[\"read\"])\nprint(len(counts))",
+        "answer": "8\n2"
+      },
+      {
+        "code": "counts = {\"read\": 8}\ncounts[\"code\"] = 2\ncounts[\"read\"] += 1\nprint(counts[\"read\"])\nprint(len(counts))",
+        "answer": "9\n2"
+      },
+      {
+        "code": "counts = {\"read\": 9}\ncounts[\"code\"] = 2\ncounts[\"read\"] += 1\nprint(counts[\"read\"])\nprint(len(counts))",
+        "answer": "10\n2"
+      },
+      {
+        "code": "counts = {\"read\": 10}\ncounts[\"code\"] = 2\ncounts[\"read\"] += 1\nprint(counts[\"read\"])\nprint(len(counts))",
+        "answer": "11\n2"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "counts[item] += 1 fails for a new item. What is a suitable fix?",
+        "options": [
+          "Use counts.get(item, 0) + 1 when assigning the new count.",
+          "Use a set because sets store counts.",
+          "Delete all existing keys first."
+        ],
+        "hint": "A missing dictionary key has no starting count."
+      },
+      {
+        "prompt": "A stock lookup must distinguish missing products from products with zero stock. Which pair tests this?",
+        "options": [
+          "An existing key with value 0 and an absent key",
+          "Two absent keys",
+          "Two keys with positive values"
+        ],
+        "hint": "Zero is a valid stored value, not evidence of a missing key."
+      },
+      {
+        "prompt": "You need unique member IDs with fast membership checks. Which collection fits?",
+        "options": [
+          "A set",
+          "A numeric counter alone",
+          "A string containing all names without separators"
+        ],
+        "hint": "Choose a collection whose meaning matches uniqueness."
+      }
+    ],
+    "drill": {
+      "id": "python-mappings-5-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given purchases (product names), count each product. Print product:count lines in sorted product order, or No purchases when empty. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Repeated",
+          "setup": {
+            "purchases": [
+              "pen",
+              "book",
+              "pen"
+            ]
+          },
+          "inputs": [],
+          "expected": "book:1\npen:2"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "purchases": []
+          },
+          "inputs": [],
+          "expected": "No purchases"
+        },
+        {
+          "label": "Single",
+          "setup": {
+            "purchases": [
+              "tape"
+            ]
+          },
+          "inputs": [],
+          "expected": "tape:1"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-functions-6",
+    "title": "Functions and reusable logic",
+    "variants": [
+      {
+        "code": "def add_fee(price, fee=2):\n    return price + fee\nvalue = add_fee(3)\nprint(value * 2)",
+        "answer": "10"
+      },
+      {
+        "code": "def add_fee(price, fee=2):\n    return price + fee\nvalue = add_fee(4)\nprint(value * 2)",
+        "answer": "12"
+      },
+      {
+        "code": "def add_fee(price, fee=2):\n    return price + fee\nvalue = add_fee(5)\nprint(value * 2)",
+        "answer": "14"
+      },
+      {
+        "code": "def add_fee(price, fee=2):\n    return price + fee\nvalue = add_fee(6)\nprint(value * 2)",
+        "answer": "16"
+      },
+      {
+        "code": "def add_fee(price, fee=2):\n    return price + fee\nvalue = add_fee(7)\nprint(value * 2)",
+        "answer": "18"
+      },
+      {
+        "code": "def add_fee(price, fee=2):\n    return price + fee\nvalue = add_fee(8)\nprint(value * 2)",
+        "answer": "20"
+      },
+      {
+        "code": "def add_fee(price, fee=2):\n    return price + fee\nvalue = add_fee(9)\nprint(value * 2)",
+        "answer": "22"
+      },
+      {
+        "code": "def add_fee(price, fee=2):\n    return price + fee\nvalue = add_fee(10)\nprint(value * 2)",
+        "answer": "24"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A helper prints a total, and its caller receives None. What should the helper do to provide the value?",
+        "options": [
+          "Return the total.",
+          "Print the total twice.",
+          "Rename the function result."
+        ],
+        "hint": "Output on screen and a returned value serve different purposes."
+      },
+      {
+        "prompt": "A function uses a mutable list as its default parameter. Which test can reveal shared state?",
+        "options": [
+          "Call it twice without supplying the list and compare the results.",
+          "Call it only once with an explicit list.",
+          "Only check the function name."
+        ],
+        "hint": "A default object can survive between calls."
+      },
+      {
+        "prompt": "Which design is easiest to reuse and test?",
+        "options": [
+          "A calculation accepts inputs and returns a result; the caller handles display.",
+          "Every helper asks for input and prints immediately.",
+          "Every result is stored in an unrelated global variable."
+        ],
+        "hint": "Separate computation from interaction."
+      }
+    ],
+    "drill": {
+      "id": "python-functions-6-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Define discounted(price, percent) returning the discounted price. Use it for each pair in orders and print each result with two decimal places. If orders is empty, print No orders. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Discounts",
+          "setup": {
+            "orders": [
+              [
+                100,
+                10
+              ],
+              [
+                50,
+                0
+              ]
+            ]
+          },
+          "inputs": [],
+          "expected": "90.00\n50.00"
+        },
+        {
+          "label": "Free",
+          "setup": {
+            "orders": [
+              [
+                40,
+                100
+              ]
+            ]
+          },
+          "inputs": [],
+          "expected": "0.00"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "orders": []
+          },
+          "inputs": [],
+          "expected": "No orders"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-problem-solving-7",
+    "title": "Problem solving and your first independent build",
+    "variants": [
+      {
+        "code": "people = 3\nsize = 3\nprint(people // size)\nprint(people % size)",
+        "answer": "1\n0"
+      },
+      {
+        "code": "people = 4\nsize = 3\nprint(people // size)\nprint(people % size)",
+        "answer": "1\n1"
+      },
+      {
+        "code": "people = 5\nsize = 3\nprint(people // size)\nprint(people % size)",
+        "answer": "1\n2"
+      },
+      {
+        "code": "people = 6\nsize = 3\nprint(people // size)\nprint(people % size)",
+        "answer": "2\n0"
+      },
+      {
+        "code": "people = 7\nsize = 3\nprint(people // size)\nprint(people % size)",
+        "answer": "2\n1"
+      },
+      {
+        "code": "people = 8\nsize = 3\nprint(people // size)\nprint(people % size)",
+        "answer": "2\n2"
+      },
+      {
+        "code": "people = 9\nsize = 3\nprint(people // size)\nprint(people % size)",
+        "answer": "3\n0"
+      },
+      {
+        "code": "people = 10\nsize = 3\nprint(people // size)\nprint(people % size)",
+        "answer": "3\n1"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A group allocator drops the leftover people after integer division. What is missing?",
+        "options": [
+          "Handle the remainder explicitly.",
+          "Convert every number to text.",
+          "Repeat the same division without storing it."
+        ],
+        "hint": "Division provides a quotient and a remainder."
+      },
+      {
+        "prompt": "Groups hold four people. Which pair most directly checks the transition to another group?",
+        "options": [
+          "4 and 5 people",
+          "1 and 2 people",
+          "8 and 12 people only"
+        ],
+        "hint": "Test just at and just beyond the group capacity."
+      },
+      {
+        "prompt": "Before coding an unclear requirement, what is the useful next step?",
+        "options": [
+          "Write input/output examples and settle the boundary rules.",
+          "Write the longest possible solution.",
+          "Choose variable names without defining expected behavior."
+        ],
+        "hint": "Examples make ambiguous rules visible."
+      }
+    ],
+    "drill": {
+      "id": "python-problem-solving-7-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given people and capacity, print Invalid if people is negative or capacity is at most zero. Otherwise print the minimum number of groups needed, including a partial group. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Remainder",
+          "setup": {
+            "people": 9,
+            "capacity": 4
+          },
+          "inputs": [],
+          "expected": "3"
+        },
+        {
+          "label": "Zero",
+          "setup": {
+            "people": 0,
+            "capacity": 4
+          },
+          "inputs": [],
+          "expected": "0"
+        },
+        {
+          "label": "Invalid",
+          "setup": {
+            "people": 3,
+            "capacity": 0
+          },
+          "inputs": [],
+          "expected": "Invalid"
+        },
+        {
+          "label": "Exact",
+          "setup": {
+            "people": 8,
+            "capacity": 4
+          },
+          "inputs": [],
+          "expected": "2"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-workspace-8",
+    "title": "Your computer, terminal and Git",
+    "variants": [
+      {
+        "code": "files = [\"main.py\", \"notes.txt\", \"test_3.py\"]\ncount = 0\nfor name in files:\n    if name.endswith(\".py\"):\n        count += 1\nprint(count)",
+        "answer": "2"
+      },
+      {
+        "code": "files = [\"main.py\", \"notes.txt\", \"test_4.py\"]\ncount = 0\nfor name in files:\n    if name.endswith(\".py\"):\n        count += 1\nprint(count)",
+        "answer": "2"
+      },
+      {
+        "code": "files = [\"main.py\", \"notes.txt\", \"test_5.py\"]\ncount = 0\nfor name in files:\n    if name.endswith(\".py\"):\n        count += 1\nprint(count)",
+        "answer": "2"
+      },
+      {
+        "code": "files = [\"main.py\", \"notes.txt\", \"test_6.py\"]\ncount = 0\nfor name in files:\n    if name.endswith(\".py\"):\n        count += 1\nprint(count)",
+        "answer": "2"
+      },
+      {
+        "code": "files = [\"main.py\", \"notes.txt\", \"test_7.py\"]\ncount = 0\nfor name in files:\n    if name.endswith(\".py\"):\n        count += 1\nprint(count)",
+        "answer": "2"
+      },
+      {
+        "code": "files = [\"main.py\", \"notes.txt\", \"test_8.py\"]\ncount = 0\nfor name in files:\n    if name.endswith(\".py\"):\n        count += 1\nprint(count)",
+        "answer": "2"
+      },
+      {
+        "code": "files = [\"main.py\", \"notes.txt\", \"test_9.py\"]\ncount = 0\nfor name in files:\n    if name.endswith(\".py\"):\n        count += 1\nprint(count)",
+        "answer": "2"
+      },
+      {
+        "code": "files = [\"main.py\", \"notes.txt\", \"test_10.py\"]\ncount = 0\nfor name in files:\n    if name.endswith(\".py\"):\n        count += 1\nprint(count)",
+        "answer": "2"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A README command works only from the author’s personal folder. What should be improved?",
+        "options": [
+          "Use documented project-relative paths and test from a fresh copy.",
+          "Tell every learner to rename their computer account.",
+          "Remove the README."
+        ],
+        "hint": "Reproducibility must not depend on your private directory layout."
+      },
+      {
+        "prompt": "Which check best tests whether a repository is reproducible?",
+        "options": [
+          "Follow setup and run instructions in a fresh copy.",
+          "Check that a screenshot exists.",
+          "Count commits without running anything."
+        ],
+        "hint": "Test the instructions as another person would use them."
+      },
+      {
+        "prompt": "You accidentally committed a real API key. What comes first?",
+        "options": [
+          "Revoke or rotate it through its provider, then clean the repository history appropriately.",
+          "Only add its filename to .gitignore.",
+          "Rename the key variable."
+        ],
+        "hint": "Ignoring a file cannot undo an exposed credential."
+      }
+    ],
+    "drill": {
+      "id": "python-workspace-8-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "This browser task reviews filenames, not Git itself. Given files, print sorted .py filenames except names beginning with secret_. Print No source if none remain. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Mixed",
+          "setup": {
+            "files": [
+              "test.py",
+              "secret_keys.py",
+              "README.md",
+              "main.py"
+            ]
+          },
+          "inputs": [],
+          "expected": "main.py,test.py"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "files": []
+          },
+          "inputs": [],
+          "expected": "No source"
+        },
+        {
+          "label": "Extension",
+          "setup": {
+            "files": [
+              "script.py.txt",
+              "secret_x.py"
+            ]
+          },
+          "inputs": [],
+          "expected": "No source"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-errors-9",
+    "title": "Errors, validation and debugging",
+    "variants": [
+      {
+        "code": "try:\n    value = int(\"3\")\n    print(value + 1)\nexcept ValueError:\n    print(\"Bad input\")\nfinally:\n    print(\"Done\")",
+        "answer": "4\nDone"
+      },
+      {
+        "code": "try:\n    value = int(\"4\")\n    print(value + 1)\nexcept ValueError:\n    print(\"Bad input\")\nfinally:\n    print(\"Done\")",
+        "answer": "5\nDone"
+      },
+      {
+        "code": "try:\n    value = int(\"5\")\n    print(value + 1)\nexcept ValueError:\n    print(\"Bad input\")\nfinally:\n    print(\"Done\")",
+        "answer": "6\nDone"
+      },
+      {
+        "code": "try:\n    value = int(\"6\")\n    print(value + 1)\nexcept ValueError:\n    print(\"Bad input\")\nfinally:\n    print(\"Done\")",
+        "answer": "7\nDone"
+      },
+      {
+        "code": "try:\n    value = int(\"7\")\n    print(value + 1)\nexcept ValueError:\n    print(\"Bad input\")\nfinally:\n    print(\"Done\")",
+        "answer": "8\nDone"
+      },
+      {
+        "code": "try:\n    value = int(\"8\")\n    print(value + 1)\nexcept ValueError:\n    print(\"Bad input\")\nfinally:\n    print(\"Done\")",
+        "answer": "9\nDone"
+      },
+      {
+        "code": "try:\n    value = int(\"9\")\n    print(value + 1)\nexcept ValueError:\n    print(\"Bad input\")\nfinally:\n    print(\"Done\")",
+        "answer": "10\nDone"
+      },
+      {
+        "code": "try:\n    value = int(\"10\")\n    print(value + 1)\nexcept ValueError:\n    print(\"Bad input\")\nfinally:\n    print(\"Done\")",
+        "answer": "11\nDone"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "except Exception: pass hides a misspelled variable. How should error handling change?",
+        "options": [
+          "Catch only expected failures near the operation that can fail.",
+          "Catch BaseException everywhere instead.",
+          "Delete every diagnostic message."
+        ],
+        "hint": "An unexpected programming defect should remain visible."
+      },
+      {
+        "prompt": "A count must be a nonnegative integer. Which input passes conversion but fails the range rule?",
+        "options": [
+          "-1",
+          "three",
+          "An empty string"
+        ],
+        "hint": "Parsing and validation are different checks."
+      },
+      {
+        "prompt": "A bug occurs only on empty input. What should accompany the fix?",
+        "options": [
+          "A regression test using empty input.",
+          "Only a screenshot of a normal input.",
+          "A broad exception handler that hides the symptom."
+        ],
+        "hint": "Preserve a repeatable example of the failure."
+      }
+    ],
+    "drill": {
+      "id": "python-errors-9-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given values as text, accept only integers from 0 through 120. Print the sum of accepted values and then the count of rejected values, on separate lines. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Mixed",
+          "setup": {
+            "values": [
+              "0",
+              "120",
+              "-1",
+              "bad"
+            ]
+          },
+          "inputs": [],
+          "expected": "120\n2"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "values": []
+          },
+          "inputs": [],
+          "expected": "0\n0"
+        },
+        {
+          "label": "Outside",
+          "setup": {
+            "values": [
+              "121",
+              "3.5",
+              "10"
+            ]
+          },
+          "inputs": [],
+          "expected": "10\n2"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-files-10",
+    "title": "Files, paths and safe persistence",
+    "variants": [
+      {
+        "code": "text = \"Read\\n\\nCode 3\\n\"\nlines = text.splitlines()\nprint(len(lines))\ncount = 0\nfor line in lines:\n    if line.strip():\n        count += 1\nprint(count)",
+        "answer": "3\n2"
+      },
+      {
+        "code": "text = \"Read\\n\\nCode 4\\n\"\nlines = text.splitlines()\nprint(len(lines))\ncount = 0\nfor line in lines:\n    if line.strip():\n        count += 1\nprint(count)",
+        "answer": "3\n2"
+      },
+      {
+        "code": "text = \"Read\\n\\nCode 5\\n\"\nlines = text.splitlines()\nprint(len(lines))\ncount = 0\nfor line in lines:\n    if line.strip():\n        count += 1\nprint(count)",
+        "answer": "3\n2"
+      },
+      {
+        "code": "text = \"Read\\n\\nCode 6\\n\"\nlines = text.splitlines()\nprint(len(lines))\ncount = 0\nfor line in lines:\n    if line.strip():\n        count += 1\nprint(count)",
+        "answer": "3\n2"
+      },
+      {
+        "code": "text = \"Read\\n\\nCode 7\\n\"\nlines = text.splitlines()\nprint(len(lines))\ncount = 0\nfor line in lines:\n    if line.strip():\n        count += 1\nprint(count)",
+        "answer": "3\n2"
+      },
+      {
+        "code": "text = \"Read\\n\\nCode 8\\n\"\nlines = text.splitlines()\nprint(len(lines))\ncount = 0\nfor line in lines:\n    if line.strip():\n        count += 1\nprint(count)",
+        "answer": "3\n2"
+      },
+      {
+        "code": "text = \"Read\\n\\nCode 9\\n\"\nlines = text.splitlines()\nprint(len(lines))\ncount = 0\nfor line in lines:\n    if line.strip():\n        count += 1\nprint(count)",
+        "answer": "3\n2"
+      },
+      {
+        "code": "text = \"Read\\n\\nCode 10\\n\"\nlines = text.splitlines()\nprint(len(lines))\ncount = 0\nfor line in lines:\n    if line.strip():\n        count += 1\nprint(count)",
+        "answer": "3\n2"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A file opened with mode w loses earlier entries. Which mode fits adding a journal entry?",
+        "options": [
+          "Append mode, with an explicit newline policy.",
+          "Write mode again, before reading the old file.",
+          "Read mode followed by print to the screen."
+        ],
+        "hint": "Choose whether you intend to replace or extend content."
+      },
+      {
+        "prompt": "Which case checks whether your reader handles an absent file?",
+        "options": [
+          "A path that does not exist",
+          "A valid file containing one line",
+          "The same valid file twice"
+        ],
+        "hint": "Expected filesystem failures need their own tests."
+      },
+      {
+        "prompt": "Why specify text encoding when reading a file?",
+        "options": [
+          "To make decoding expectations explicit and reproducible.",
+          "To guarantee every possible file contains valid text.",
+          "To prevent all permission errors."
+        ],
+        "hint": "Encoding describes interpretation of bytes, not access permissions."
+      }
+    ],
+    "drill": {
+      "id": "python-files-10-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "This task uses supplied text; it does not access files. Count nonblank lines in text and collect their stripped values. Print the count, then the values joined by |, or Empty when there are none. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Lines",
+          "setup": {
+            "text": " Read\n\n Code \n"
+          },
+          "inputs": [],
+          "expected": "2\nRead|Code"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "text": ""
+          },
+          "inputs": [],
+          "expected": "0\nEmpty"
+        },
+        {
+          "label": "Unicode",
+          "setup": {
+            "text": "Sèyí\nAda"
+          },
+          "inputs": [],
+          "expected": "2\nSèyí|Ada"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-formats-11",
+    "title": "CSV, JSON and data quality",
+    "variants": [
+      {
+        "code": "record = {\"name\": \"Pen\", \"quantity\": 3}\ncopy = dict(record)\ncopy[\"quantity\"] += 2\nprint(record[\"quantity\"])\nprint(copy[\"quantity\"])",
+        "answer": "3\n5"
+      },
+      {
+        "code": "record = {\"name\": \"Pen\", \"quantity\": 4}\ncopy = dict(record)\ncopy[\"quantity\"] += 2\nprint(record[\"quantity\"])\nprint(copy[\"quantity\"])",
+        "answer": "4\n6"
+      },
+      {
+        "code": "record = {\"name\": \"Pen\", \"quantity\": 5}\ncopy = dict(record)\ncopy[\"quantity\"] += 2\nprint(record[\"quantity\"])\nprint(copy[\"quantity\"])",
+        "answer": "5\n7"
+      },
+      {
+        "code": "record = {\"name\": \"Pen\", \"quantity\": 6}\ncopy = dict(record)\ncopy[\"quantity\"] += 2\nprint(record[\"quantity\"])\nprint(copy[\"quantity\"])",
+        "answer": "6\n8"
+      },
+      {
+        "code": "record = {\"name\": \"Pen\", \"quantity\": 7}\ncopy = dict(record)\ncopy[\"quantity\"] += 2\nprint(record[\"quantity\"])\nprint(copy[\"quantity\"])",
+        "answer": "7\n9"
+      },
+      {
+        "code": "record = {\"name\": \"Pen\", \"quantity\": 8}\ncopy = dict(record)\ncopy[\"quantity\"] += 2\nprint(record[\"quantity\"])\nprint(copy[\"quantity\"])",
+        "answer": "8\n10"
+      },
+      {
+        "code": "record = {\"name\": \"Pen\", \"quantity\": 9}\ncopy = dict(record)\ncopy[\"quantity\"] += 2\nprint(record[\"quantity\"])\nprint(copy[\"quantity\"])",
+        "answer": "9\n11"
+      },
+      {
+        "code": "record = {\"name\": \"Pen\", \"quantity\": 10}\ncopy = dict(record)\ncopy[\"quantity\"] += 2\nprint(record[\"quantity\"])\nprint(copy[\"quantity\"])",
+        "answer": "10\n12"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Splitting CSV rows with split(\",\") breaks a quoted field containing a comma. What should you use?",
+        "options": [
+          "A CSV parser that understands quoting.",
+          "Remove all commas from the file.",
+          "Assume the first split result is always enough."
+        ],
+        "hint": "A delimiter inside a quoted field is data."
+      },
+      {
+        "prompt": "A quantity schema accepts integers but rejects booleans. Which test exposes isinstance(value, int) accepting too much?",
+        "options": [
+          "True",
+          "3",
+          "0"
+        ],
+        "hint": "Python booleans are a subclass of int."
+      },
+      {
+        "prompt": "How should a trustworthy import report handle rejected rows?",
+        "options": [
+          "Report accepted and rejected counts with useful reasons.",
+          "Silently drop rejected rows and claim all rows imported.",
+          "Treat malformed quantities as zero without a stated rule."
+        ],
+        "hint": "A report should make data loss visible."
+      }
+    ],
+    "drill": {
+      "id": "python-formats-11-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given records, accept a record only if its name is nonblank text and quantity is a nonnegative int, not a bool. Print the accepted quantity total and rejected row count on separate lines. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Mixed",
+          "setup": {
+            "records": [
+              {
+                "name": "Pen",
+                "quantity": 2
+              },
+              {
+                "name": "Book",
+                "quantity": true
+              },
+              {}
+            ]
+          },
+          "inputs": [],
+          "expected": "2\n2"
+        },
+        {
+          "label": "Zero",
+          "setup": {
+            "records": [
+              {
+                "name": "Tape",
+                "quantity": 0
+              }
+            ]
+          },
+          "inputs": [],
+          "expected": "0\n0"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "records": []
+          },
+          "inputs": [],
+          "expected": "0\n0"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-packages-12",
+    "title": "Modules, libraries and environments",
+    "variants": [
+      {
+        "code": "def total(values):\n    return sum(values)\nif __name__ == \"__main__\":\n    print(total([3, 2]))",
+        "answer": "5"
+      },
+      {
+        "code": "def total(values):\n    return sum(values)\nif __name__ == \"__main__\":\n    print(total([4, 2]))",
+        "answer": "6"
+      },
+      {
+        "code": "def total(values):\n    return sum(values)\nif __name__ == \"__main__\":\n    print(total([5, 2]))",
+        "answer": "7"
+      },
+      {
+        "code": "def total(values):\n    return sum(values)\nif __name__ == \"__main__\":\n    print(total([6, 2]))",
+        "answer": "8"
+      },
+      {
+        "code": "def total(values):\n    return sum(values)\nif __name__ == \"__main__\":\n    print(total([7, 2]))",
+        "answer": "9"
+      },
+      {
+        "code": "def total(values):\n    return sum(values)\nif __name__ == \"__main__\":\n    print(total([8, 2]))",
+        "answer": "10"
+      },
+      {
+        "code": "def total(values):\n    return sum(values)\nif __name__ == \"__main__\":\n    print(total([9, 2]))",
+        "answer": "11"
+      },
+      {
+        "code": "def total(values):\n    return sum(values)\nif __name__ == \"__main__\":\n    print(total([10, 2]))",
+        "answer": "12"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Importing your module unexpectedly starts an interactive prompt. How can you separate script behavior?",
+        "options": [
+          "Put entry-point interaction behind the __name__ == \"__main__\" guard.",
+          "Run input twice during import.",
+          "Rename the file every time it is imported."
+        ],
+        "hint": "Import should expose reusable definitions without unnecessary interaction."
+      },
+      {
+        "prompt": "Which check exposes an undocumented dependency?",
+        "options": [
+          "Install and run in a clean environment using only the documented dependencies.",
+          "Run only in the author’s existing environment.",
+          "Count import statements without testing setup."
+        ],
+        "hint": "An existing environment can hide missing setup steps."
+      },
+      {
+        "prompt": "Why keep a virtual environment out of source control?",
+        "options": [
+          "Record dependencies and recreate the environment instead of sharing machine-specific installed files.",
+          "Because Python programs cannot use dependencies.",
+          "Because a screenshot contains every dependency."
+        ],
+        "hint": "Share the recipe for the environment, not one machine’s installed directory."
+      }
+    ],
+    "drill": {
+      "id": "python-packages-12-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given required and installed package-name lists, print sorted missing packages joined by commas, or Ready. This checks supplied names, not a real environment. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Missing",
+          "setup": {
+            "required": [
+              "pytest",
+              "httpx",
+              "pytest"
+            ],
+            "installed": [
+              "pytest"
+            ]
+          },
+          "inputs": [],
+          "expected": "httpx"
+        },
+        {
+          "label": "Ready",
+          "setup": {
+            "required": [
+              "pytest"
+            ],
+            "installed": [
+              "pytest"
+            ]
+          },
+          "inputs": [],
+          "expected": "Ready"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "required": [],
+            "installed": []
+          },
+          "inputs": [],
+          "expected": "Ready"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-tests-13",
+    "title": "Automated testing and regression checks",
+    "variants": [
+      {
+        "code": "def double(value):\n    return value * 2\nchecks = [(0, 0), (3, 3 * 2)]\nfor value, expected in checks:\n    print(double(value) == expected)",
+        "answer": "True\nTrue"
+      },
+      {
+        "code": "def double(value):\n    return value * 2\nchecks = [(0, 0), (4, 4 * 2)]\nfor value, expected in checks:\n    print(double(value) == expected)",
+        "answer": "True\nTrue"
+      },
+      {
+        "code": "def double(value):\n    return value * 2\nchecks = [(0, 0), (5, 5 * 2)]\nfor value, expected in checks:\n    print(double(value) == expected)",
+        "answer": "True\nTrue"
+      },
+      {
+        "code": "def double(value):\n    return value * 2\nchecks = [(0, 0), (6, 6 * 2)]\nfor value, expected in checks:\n    print(double(value) == expected)",
+        "answer": "True\nTrue"
+      },
+      {
+        "code": "def double(value):\n    return value * 2\nchecks = [(0, 0), (7, 7 * 2)]\nfor value, expected in checks:\n    print(double(value) == expected)",
+        "answer": "True\nTrue"
+      },
+      {
+        "code": "def double(value):\n    return value * 2\nchecks = [(0, 0), (8, 8 * 2)]\nfor value, expected in checks:\n    print(double(value) == expected)",
+        "answer": "True\nTrue"
+      },
+      {
+        "code": "def double(value):\n    return value * 2\nchecks = [(0, 0), (9, 9 * 2)]\nfor value, expected in checks:\n    print(double(value) == expected)",
+        "answer": "True\nTrue"
+      },
+      {
+        "code": "def double(value):\n    return value * 2\nchecks = [(0, 0), (10, 10 * 2)]\nfor value, expected in checks:\n    print(double(value) == expected)",
+        "answer": "True\nTrue"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A test compares a function to the same incorrect formula used in its implementation. What is the problem?",
+        "options": [
+          "It can repeat the defect instead of checking an independently established requirement.",
+          "Tests must never contain expected values.",
+          "Any passing test proves all cases."
+        ],
+        "hint": "Derive expected results from the requirement."
+      },
+      {
+        "prompt": "A helper must reject negative counts. Which assertion directly checks that requirement?",
+        "options": [
+          "Verify that a negative input raises the documented exception.",
+          "Check only that zero returns zero.",
+          "Check that the function name contains count."
+        ],
+        "hint": "Exercise the failure behavior itself."
+      },
+      {
+        "prompt": "What makes a regression test useful?",
+        "options": [
+          "It fails for the original defect and passes after the intended fix.",
+          "It passes regardless of the output.",
+          "It skips the input that exposed the bug."
+        ],
+        "hint": "The test should distinguish the broken behavior from the repaired behavior."
+      }
+    ],
+    "drill": {
+      "id": "python-tests-13-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given cases as [actual, expected] pairs, print the zero-based indexes of failed cases joined by commas, or All passed. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Failures",
+          "setup": {
+            "cases": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "inputs": [],
+          "expected": "1,2"
+        },
+        {
+          "label": "All",
+          "setup": {
+            "cases": [
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "inputs": [],
+          "expected": "All passed"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "cases": []
+          },
+          "inputs": [],
+          "expected": "All passed"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-objects-14",
+    "title": "Objects, classes and composition",
+    "variants": [
+      {
+        "code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n    def add(self):\n        self.value += 1\na = Counter(3)\nb = Counter(0)\na.add()\nprint(a.value)\nprint(b.value)",
+        "answer": "4\n0"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n    def add(self):\n        self.value += 1\na = Counter(4)\nb = Counter(0)\na.add()\nprint(a.value)\nprint(b.value)",
+        "answer": "5\n0"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n    def add(self):\n        self.value += 1\na = Counter(5)\nb = Counter(0)\na.add()\nprint(a.value)\nprint(b.value)",
+        "answer": "6\n0"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n    def add(self):\n        self.value += 1\na = Counter(6)\nb = Counter(0)\na.add()\nprint(a.value)\nprint(b.value)",
+        "answer": "7\n0"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n    def add(self):\n        self.value += 1\na = Counter(7)\nb = Counter(0)\na.add()\nprint(a.value)\nprint(b.value)",
+        "answer": "8\n0"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n    def add(self):\n        self.value += 1\na = Counter(8)\nb = Counter(0)\na.add()\nprint(a.value)\nprint(b.value)",
+        "answer": "9\n0"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n    def add(self):\n        self.value += 1\na = Counter(9)\nb = Counter(0)\na.add()\nprint(a.value)\nprint(b.value)",
+        "answer": "10\n0"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n    def add(self):\n        self.value += 1\na = Counter(10)\nb = Counter(0)\na.add()\nprint(a.value)\nprint(b.value)",
+        "answer": "11\n0"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Two instances unexpectedly share one mutable class-level list. What usually fixes instance-owned data?",
+        "options": [
+          "Create a separate list on each instance in __init__.",
+          "Append to the shared list more often.",
+          "Rename the instances but keep the shared state."
+        ],
+        "hint": "Ask whether the state belongs to the class or to each instance."
+      },
+      {
+        "prompt": "A loan object must reject borrowing an already loaned item. Which sequence tests that?",
+        "options": [
+          "Borrow it, then try to borrow it again.",
+          "Create the object and print its name.",
+          "Return an item that was never borrowed only."
+        ],
+        "hint": "Test a transition from an already occupied state."
+      },
+      {
+        "prompt": "A service needs a logger supplied from outside. Which approach fits composition?",
+        "options": [
+          "Pass a logger object to the service and delegate logging to it.",
+          "Inherit from every logger implementation at once.",
+          "Duplicate logging code in every method."
+        ],
+        "hint": "Composition joins collaborating objects without pretending they are the same kind of thing."
+      }
+    ],
+    "drill": {
+      "id": "python-objects-14-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "This browser task models object state with a boolean; it does not run classes. Start with loaned=False. Process actions borrow and return. For each, print OK and change state if valid, or Denied otherwise. Unknown actions are denied. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Repeat",
+          "setup": {
+            "actions": [
+              "borrow",
+              "borrow",
+              "return"
+            ]
+          },
+          "inputs": [],
+          "expected": "OK\nDenied\nOK"
+        },
+        {
+          "label": "Return first",
+          "setup": {
+            "actions": [
+              "return",
+              "borrow"
+            ]
+          },
+          "inputs": [],
+          "expected": "Denied\nOK"
+        },
+        {
+          "label": "Unknown",
+          "setup": {
+            "actions": [
+              "other"
+            ]
+          },
+          "inputs": [],
+          "expected": "Denied"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-expressive-15",
+    "title": "Readable, expressive Python",
+    "variants": [
+      {
+        "code": "values = [1, 3, 2]\nresult = [value * 2 for value in values if value > 2]\nprint(result)",
+        "answer": "[6]"
+      },
+      {
+        "code": "values = [1, 4, 2]\nresult = [value * 2 for value in values if value > 2]\nprint(result)",
+        "answer": "[8]"
+      },
+      {
+        "code": "values = [1, 5, 2]\nresult = [value * 2 for value in values if value > 2]\nprint(result)",
+        "answer": "[10]"
+      },
+      {
+        "code": "values = [1, 6, 2]\nresult = [value * 2 for value in values if value > 2]\nprint(result)",
+        "answer": "[12]"
+      },
+      {
+        "code": "values = [1, 7, 2]\nresult = [value * 2 for value in values if value > 2]\nprint(result)",
+        "answer": "[14]"
+      },
+      {
+        "code": "values = [1, 8, 2]\nresult = [value * 2 for value in values if value > 2]\nprint(result)",
+        "answer": "[16]"
+      },
+      {
+        "code": "values = [1, 9, 2]\nresult = [value * 2 for value in values if value > 2]\nprint(result)",
+        "answer": "[18]"
+      },
+      {
+        "code": "values = [1, 10, 2]\nresult = [value * 2 for value in values if value > 2]\nprint(result)",
+        "answer": "[20]"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "items.sort(key=lambda item: item[\"score\"]) is followed by result = items.sort(...). Why is result None?",
+        "options": [
+          "sort mutates the list; use sorted when you need a returned list.",
+          "Lambda functions always return None.",
+          "A dictionary cannot have a score key."
+        ],
+        "hint": "The key callback and the sorting operation have different return contracts."
+      },
+      {
+        "prompt": "A filter keeps positive values. Which list tests negative, zero and positive behavior together?",
+        "options": [
+          "[-1, 0, 1]",
+          "[1, 2, 3]",
+          "[5, 5, 5]"
+        ],
+        "hint": "Boundary cases distinguish > from >=."
+      },
+      {
+        "prompt": "A comprehension contains several nested conditions and side effects. What is often clearer?",
+        "options": [
+          "Use an explicit loop with named intermediate values.",
+          "Compress it into fewer characters at any cost.",
+          "Hide all conditions in a variable named x."
+        ],
+        "hint": "Concise code is useful only when its meaning remains clear."
+      }
+    ],
+    "drill": {
+      "id": "python-expressive-15-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given items with name and score, keep scores at least cutoff. Print retained names sorted by descending score, breaking ties by name. Print None when no item qualifies. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Tie",
+          "setup": {
+            "items": [
+              {
+                "name": "Zara",
+                "score": 8
+              },
+              {
+                "name": "Ada",
+                "score": 8
+              },
+              {
+                "name": "Tolu",
+                "score": 9
+              }
+            ],
+            "cutoff": 8
+          },
+          "inputs": [],
+          "expected": "Tolu,Ada,Zara"
+        },
+        {
+          "label": "None",
+          "setup": {
+            "items": [
+              {
+                "name": "Ada",
+                "score": 2
+              }
+            ],
+            "cutoff": 3
+          },
+          "inputs": [],
+          "expected": "None"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "items": [],
+            "cutoff": 0
+          },
+          "inputs": [],
+          "expected": "None"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-streaming-16",
+    "title": "Iterators, generators and resource use",
+    "variants": [
+      {
+        "code": "def values():\n    yield 3\n    yield 3 + 1\nstream = values()\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))",
+        "answer": "3\n[4]\n[]"
+      },
+      {
+        "code": "def values():\n    yield 4\n    yield 4 + 1\nstream = values()\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))",
+        "answer": "4\n[5]\n[]"
+      },
+      {
+        "code": "def values():\n    yield 5\n    yield 5 + 1\nstream = values()\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))",
+        "answer": "5\n[6]\n[]"
+      },
+      {
+        "code": "def values():\n    yield 6\n    yield 6 + 1\nstream = values()\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))",
+        "answer": "6\n[7]\n[]"
+      },
+      {
+        "code": "def values():\n    yield 7\n    yield 7 + 1\nstream = values()\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))",
+        "answer": "7\n[8]\n[]"
+      },
+      {
+        "code": "def values():\n    yield 8\n    yield 8 + 1\nstream = values()\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))",
+        "answer": "8\n[9]\n[]"
+      },
+      {
+        "code": "def values():\n    yield 9\n    yield 9 + 1\nstream = values()\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))",
+        "answer": "9\n[10]\n[]"
+      },
+      {
+        "code": "def values():\n    yield 10\n    yield 10 + 1\nstream = values()\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))",
+        "answer": "10\n[11]\n[]"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A generator produces results once but is empty on a second pass. Why?",
+        "options": [
+          "It has been exhausted; create a new iterator or deliberately materialize results.",
+          "A generator always restarts automatically.",
+          "Printing a list deletes the generator function."
+        ],
+        "hint": "Distinguish the reusable generator function from one iterator instance."
+      },
+      {
+        "prompt": "Which case checks handling of exhaustion immediately?",
+        "options": [
+          "An empty iterator",
+          "A long iterator with many values",
+          "A list that is never consumed"
+        ],
+        "hint": "Consider what next does when no value exists."
+      },
+      {
+        "prompt": "You need to process a huge file without loading all lines. Which pattern fits?",
+        "options": [
+          "Iterate through it with deliberate resource cleanup.",
+          "Read all bytes into a list unconditionally.",
+          "Duplicate the full file in memory before processing."
+        ],
+        "hint": "Streaming trades immediate storage for gradual consumption."
+      }
+    ],
+    "drill": {
+      "id": "python-streaming-16-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given values and limit, consume at most limit values using an iterator, stopping safely at exhaustion. Treat nonpositive limit as zero. Print their total. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Partial",
+          "setup": {
+            "values": [
+              3,
+              4,
+              5
+            ],
+            "limit": 2
+          },
+          "inputs": [],
+          "expected": "7"
+        },
+        {
+          "label": "Exhausted",
+          "setup": {
+            "values": [
+              7
+            ],
+            "limit": 3
+          },
+          "inputs": [],
+          "expected": "7"
+        },
+        {
+          "label": "Zero",
+          "setup": {
+            "values": [
+              7
+            ],
+            "limit": 0
+          },
+          "inputs": [],
+          "expected": "0"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-stdlib-17",
+    "title": "The standard library in everyday work",
+    "variants": [
+      {
+        "code": "from decimal import Decimal\nprice = Decimal(\"3.10\")\nprint(price + Decimal(\"0.20\"))",
+        "answer": "3.30"
+      },
+      {
+        "code": "from decimal import Decimal\nprice = Decimal(\"4.10\")\nprint(price + Decimal(\"0.20\"))",
+        "answer": "4.30"
+      },
+      {
+        "code": "from decimal import Decimal\nprice = Decimal(\"5.10\")\nprint(price + Decimal(\"0.20\"))",
+        "answer": "5.30"
+      },
+      {
+        "code": "from decimal import Decimal\nprice = Decimal(\"6.10\")\nprint(price + Decimal(\"0.20\"))",
+        "answer": "6.30"
+      },
+      {
+        "code": "from decimal import Decimal\nprice = Decimal(\"7.10\")\nprint(price + Decimal(\"0.20\"))",
+        "answer": "7.30"
+      },
+      {
+        "code": "from decimal import Decimal\nprice = Decimal(\"8.10\")\nprint(price + Decimal(\"0.20\"))",
+        "answer": "8.30"
+      },
+      {
+        "code": "from decimal import Decimal\nprice = Decimal(\"9.10\")\nprint(price + Decimal(\"0.20\"))",
+        "answer": "9.30"
+      },
+      {
+        "code": "from decimal import Decimal\nprice = Decimal(\"10.10\")\nprint(price + Decimal(\"0.20\"))",
+        "answer": "10.30"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Decimal(0.1) contains a surprising approximation. What input is preferable for exact decimal text?",
+        "options": [
+          "Decimal(\"0.1\")",
+          "str(0.1 + 0.2) as a general guarantee of correctness",
+          "Round every intermediate value without a stated policy"
+        ],
+        "hint": "A float can already contain an approximation before Decimal sees it."
+      },
+      {
+        "prompt": "A date report spans midnight across timezones. Which test is most useful?",
+        "options": [
+          "An instant near midnight converted into the report’s intended timezone.",
+          "Only midday in the author’s local timezone.",
+          "Only compare formatted month names."
+        ],
+        "hint": "The calendar date depends on the timezone."
+      },
+      {
+        "prompt": "What should operational logs avoid?",
+        "options": [
+          "Passwords, tokens and unnecessary personal data.",
+          "All useful error context.",
+          "Timestamps and event names in every situation."
+        ],
+        "hint": "Make logs useful without exposing secrets."
+      }
+    ],
+    "drill": {
+      "id": "python-stdlib-17-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Amounts are integer cents, avoiding floating-point rounding here. Given amounts, print the total as units.cents with exactly two digits after the decimal point. All values are nonnegative. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Carry",
+          "setup": {
+            "amounts": [
+              199,
+              1,
+              250
+            ]
+          },
+          "inputs": [],
+          "expected": "4.50"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "amounts": []
+          },
+          "inputs": [],
+          "expected": "0.00"
+        },
+        {
+          "label": "Small",
+          "setup": {
+            "amounts": [
+              1,
+              2
+            ]
+          },
+          "inputs": [],
+          "expected": "0.03"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-database-18",
+    "title": "SQLite and persistent records",
+    "variants": [
+      {
+        "code": "rows = [(\"Ada\", 3), (\"Tolu\", 2)]\nprint(sum(quantity for name, quantity in rows))\nprint(len(rows))",
+        "answer": "5\n2"
+      },
+      {
+        "code": "rows = [(\"Ada\", 4), (\"Tolu\", 2)]\nprint(sum(quantity for name, quantity in rows))\nprint(len(rows))",
+        "answer": "6\n2"
+      },
+      {
+        "code": "rows = [(\"Ada\", 5), (\"Tolu\", 2)]\nprint(sum(quantity for name, quantity in rows))\nprint(len(rows))",
+        "answer": "7\n2"
+      },
+      {
+        "code": "rows = [(\"Ada\", 6), (\"Tolu\", 2)]\nprint(sum(quantity for name, quantity in rows))\nprint(len(rows))",
+        "answer": "8\n2"
+      },
+      {
+        "code": "rows = [(\"Ada\", 7), (\"Tolu\", 2)]\nprint(sum(quantity for name, quantity in rows))\nprint(len(rows))",
+        "answer": "9\n2"
+      },
+      {
+        "code": "rows = [(\"Ada\", 8), (\"Tolu\", 2)]\nprint(sum(quantity for name, quantity in rows))\nprint(len(rows))",
+        "answer": "10\n2"
+      },
+      {
+        "code": "rows = [(\"Ada\", 9), (\"Tolu\", 2)]\nprint(sum(quantity for name, quantity in rows))\nprint(len(rows))",
+        "answer": "11\n2"
+      },
+      {
+        "code": "rows = [(\"Ada\", 10), (\"Tolu\", 2)]\nprint(sum(quantity for name, quantity in rows))\nprint(len(rows))",
+        "answer": "12\n2"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A query concatenates a user name into SQL text. What is the correct repair?",
+        "options": [
+          "Use query parameters for values.",
+          "Escape only the first quotation mark manually.",
+          "Remove all spaces from the user name."
+        ],
+        "hint": "Keep SQL syntax separate from user-supplied values."
+      },
+      {
+        "prompt": "A transfer must update two balances together. Which test checks atomicity?",
+        "options": [
+          "Force the second update to fail and verify neither change commits.",
+          "Check only a successful first update.",
+          "Print the SQL without executing it."
+        ],
+        "hint": "A partial transfer must not remain committed."
+      },
+      {
+        "prompt": "A report needs deterministic row order. What should its query include?",
+        "options": [
+          "An explicit ORDER BY matching the requirement.",
+          "An assumption that insertion order is permanent.",
+          "Only a LIMIT without ordering."
+        ],
+        "hint": "Without an ordering requirement, returned row order is not guaranteed."
+      }
+    ],
+    "drill": {
+      "id": "python-database-18-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "This supplied-record task does not access a database. Given rows with category and amount, aggregate totals by category. Print sorted category:total lines, or No rows. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Groups",
+          "setup": {
+            "rows": [
+              {
+                "category": "B",
+                "amount": 2
+              },
+              {
+                "category": "A",
+                "amount": 3
+              },
+              {
+                "category": "B",
+                "amount": 4
+              }
+            ]
+          },
+          "inputs": [],
+          "expected": "A:3\nB:6"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "rows": []
+          },
+          "inputs": [],
+          "expected": "No rows"
+        },
+        {
+          "label": "Zero",
+          "setup": {
+            "rows": [
+              {
+                "category": "A",
+                "amount": 0
+              }
+            ]
+          },
+          "inputs": [],
+          "expected": "A:0"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-api-19",
+    "title": "HTTP, APIs and unreliable networks",
+    "variants": [
+      {
+        "code": "responses = [200, 503, 200, 404]\nprint(sum(1 for status in responses if 200 <= status < 300))\nprint(3 * 2)",
+        "answer": "2\n6"
+      },
+      {
+        "code": "responses = [200, 503, 200, 404]\nprint(sum(1 for status in responses if 200 <= status < 300))\nprint(4 * 2)",
+        "answer": "2\n8"
+      },
+      {
+        "code": "responses = [200, 503, 200, 404]\nprint(sum(1 for status in responses if 200 <= status < 300))\nprint(5 * 2)",
+        "answer": "2\n10"
+      },
+      {
+        "code": "responses = [200, 503, 200, 404]\nprint(sum(1 for status in responses if 200 <= status < 300))\nprint(6 * 2)",
+        "answer": "2\n12"
+      },
+      {
+        "code": "responses = [200, 503, 200, 404]\nprint(sum(1 for status in responses if 200 <= status < 300))\nprint(7 * 2)",
+        "answer": "2\n14"
+      },
+      {
+        "code": "responses = [200, 503, 200, 404]\nprint(sum(1 for status in responses if 200 <= status < 300))\nprint(8 * 2)",
+        "answer": "2\n16"
+      },
+      {
+        "code": "responses = [200, 503, 200, 404]\nprint(sum(1 for status in responses if 200 <= status < 300))\nprint(9 * 2)",
+        "answer": "2\n18"
+      },
+      {
+        "code": "responses = [200, 503, 200, 404]\nprint(sum(1 for status in responses if 200 <= status < 300))\nprint(10 * 2)",
+        "answer": "2\n20"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "An HTTP request can hang indefinitely. What should be made explicit?",
+        "options": [
+          "Timeouts and deliberate handling of expected failures.",
+          "Assume the network always responds.",
+          "Retry forever without delay."
+        ],
+        "hint": "External dependencies can fail or stall."
+      },
+      {
+        "prompt": "Which case exposes an unsafe retry of a non-idempotent operation?",
+        "options": [
+          "The server commits the operation but the response is lost.",
+          "The request never leaves the client and no work occurs.",
+          "A read-only request returns a cached response."
+        ],
+        "hint": "Repeating a request can duplicate work after an ambiguous outcome."
+      },
+      {
+        "prompt": "A response has status 200 but invalid JSON fields. What should the client do?",
+        "options": [
+          "Validate the response structure before using it.",
+          "Trust any response with a successful HTTP status.",
+          "Treat missing fields as verified values."
+        ],
+        "hint": "Transport success does not prove the data meets your schema."
+      }
+    ],
+    "drill": {
+      "id": "python-api-19-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "This task classifies supplied status codes; it sends no requests. Print OK for 2xx, Retry for 429 or 5xx, and Stop otherwise, one result per status. This is a stated exercise policy, not a universal retry rule. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Mixed",
+          "setup": {
+            "statuses": [
+              200,
+              429,
+              503,
+              404
+            ]
+          },
+          "inputs": [],
+          "expected": "OK\nRetry\nRetry\nStop"
+        },
+        {
+          "label": "Boundaries",
+          "setup": {
+            "statuses": [
+              199,
+              299,
+              300,
+              499,
+              599,
+              600
+            ]
+          },
+          "inputs": [],
+          "expected": "Stop\nOK\nStop\nStop\nRetry\nStop"
+        },
+        {
+          "label": "Created",
+          "setup": {
+            "statuses": [
+              201
+            ]
+          },
+          "inputs": [],
+          "expected": "OK"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-automation-20",
+    "title": "Command-line tools and careful automation",
+    "variants": [
+      {
+        "code": "files = [\"a.txt\", \"b.txt\", \"c.txt\"]\nlimit = 3 - 2\nprint(files[:limit])",
+        "answer": "['a.txt']"
+      },
+      {
+        "code": "files = [\"a.txt\", \"b.txt\", \"c.txt\"]\nlimit = 4 - 2\nprint(files[:limit])",
+        "answer": "['a.txt', 'b.txt']"
+      },
+      {
+        "code": "files = [\"a.txt\", \"b.txt\", \"c.txt\"]\nlimit = 5 - 2\nprint(files[:limit])",
+        "answer": "['a.txt', 'b.txt', 'c.txt']"
+      },
+      {
+        "code": "files = [\"a.txt\", \"b.txt\", \"c.txt\"]\nlimit = 6 - 2\nprint(files[:limit])",
+        "answer": "['a.txt', 'b.txt', 'c.txt']"
+      },
+      {
+        "code": "files = [\"a.txt\", \"b.txt\", \"c.txt\"]\nlimit = 7 - 2\nprint(files[:limit])",
+        "answer": "['a.txt', 'b.txt', 'c.txt']"
+      },
+      {
+        "code": "files = [\"a.txt\", \"b.txt\", \"c.txt\"]\nlimit = 8 - 2\nprint(files[:limit])",
+        "answer": "['a.txt', 'b.txt', 'c.txt']"
+      },
+      {
+        "code": "files = [\"a.txt\", \"b.txt\", \"c.txt\"]\nlimit = 9 - 2\nprint(files[:limit])",
+        "answer": "['a.txt', 'b.txt', 'c.txt']"
+      },
+      {
+        "code": "files = [\"a.txt\", \"b.txt\", \"c.txt\"]\nlimit = 10 - 2\nprint(files[:limit])",
+        "answer": "['a.txt', 'b.txt', 'c.txt']"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A cleanup tool deletes files before showing its plan. What safer design should come first?",
+        "options": [
+          "Offer a dry run and validate the exact target scope before applying changes.",
+          "Delete the whole parent directory to simplify the code.",
+          "Suppress all filesystem errors."
+        ],
+        "hint": "Preview intended changes before irreversible actions."
+      },
+      {
+        "prompt": "Which input tests a path boundary for a tool restricted to one folder?",
+        "options": [
+          "A path attempting to escape that folder.",
+          "Only a simple filename inside it.",
+          "Only the tool’s help flag."
+        ],
+        "hint": "A restriction must be enforced, not merely described."
+      },
+      {
+        "prompt": "Why prefer an argument list when invoking a subprocess?",
+        "options": [
+          "It avoids accidental shell interpretation when a shell is unnecessary.",
+          "It guarantees the target program is safe in every case.",
+          "It removes the need to check exit status."
+        ],
+        "hint": "Separate arguments from shell syntax."
+      }
+    ],
+    "drill": {
+      "id": "python-automation-20-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given filenames, report sorted names ending .tmp and not beginning keep_. Print each planned name on its own line, or Nothing to do. This is a dry-run planner and must not delete files. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Plan",
+          "setup": {
+            "filenames": [
+              "b.tmp",
+              "keep_a.tmp",
+              "a.tmp",
+              "notes.txt"
+            ]
+          },
+          "inputs": [],
+          "expected": "a.tmp\nb.tmp"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "filenames": []
+          },
+          "inputs": [],
+          "expected": "Nothing to do"
+        },
+        {
+          "label": "Protected",
+          "setup": {
+            "filenames": [
+              "keep_b.tmp",
+              "x.tmp.txt"
+            ]
+          },
+          "inputs": [],
+          "expected": "Nothing to do"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-maintenance-21",
+    "title": "Types, refactoring and collaboration",
+    "variants": [
+      {
+        "code": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([3, 1]))",
+        "answer": "4"
+      },
+      {
+        "code": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([4, 1]))",
+        "answer": "5"
+      },
+      {
+        "code": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([5, 1]))",
+        "answer": "6"
+      },
+      {
+        "code": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([6, 1]))",
+        "answer": "7"
+      },
+      {
+        "code": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([7, 1]))",
+        "answer": "8"
+      },
+      {
+        "code": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([8, 1]))",
+        "answer": "9"
+      },
+      {
+        "code": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([9, 1]))",
+        "answer": "10"
+      },
+      {
+        "code": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([10, 1]))",
+        "answer": "11"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A type annotation says int, but a runtime string still arrives. What is missing at the input boundary?",
+        "options": [
+          "Runtime parsing and validation where needed.",
+          "More annotations as a guarantee of runtime rejection.",
+          "A variable name containing int."
+        ],
+        "hint": "Annotations alone do not enforce runtime types."
+      },
+      {
+        "prompt": "A refactor should preserve behavior. Which evidence is useful?",
+        "options": [
+          "The same meaningful tests pass before and after, including failure cases.",
+          "Only fewer lines of code.",
+          "Only a new folder structure."
+        ],
+        "hint": "Refactoring changes structure while preserving the intended contract."
+      },
+      {
+        "prompt": "A reviewer requests a change. What response demonstrates maintainability?",
+        "options": [
+          "Explain the decision, implement the agreed change and update relevant tests.",
+          "Hide the old behavior and remove failing tests.",
+          "Accept every suggestion without understanding it."
+        ],
+        "hint": "Connect the change to its requirement and evidence."
+      }
+    ],
+    "drill": {
+      "id": "python-maintenance-21-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given before and after mappings of setting names to values, print sorted keys that were added, removed or changed, joined by commas. Print Unchanged if none differ. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Diff",
+          "setup": {
+            "before": {
+              "a": 1,
+              "b": 2
+            },
+            "after": {
+              "a": 3,
+              "c": 2
+            }
+          },
+          "inputs": [],
+          "expected": "a,b,c"
+        },
+        {
+          "label": "Same",
+          "setup": {
+            "before": {
+              "a": 1
+            },
+            "after": {
+              "a": 1
+            }
+          },
+          "inputs": [],
+          "expected": "Unchanged"
+        },
+        {
+          "label": "None value",
+          "setup": {
+            "before": {
+              "a": null
+            },
+            "after": {}
+          },
+          "inputs": [],
+          "expected": "a"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-concurrency-22",
+    "title": "Concurrency and async foundations",
+    "variants": [
+      {
+        "code": "jobs = [3, 2, 1]\nprint(sum(jobs))\nprint(max(jobs))",
+        "answer": "6\n3"
+      },
+      {
+        "code": "jobs = [4, 2, 1]\nprint(sum(jobs))\nprint(max(jobs))",
+        "answer": "7\n4"
+      },
+      {
+        "code": "jobs = [5, 2, 1]\nprint(sum(jobs))\nprint(max(jobs))",
+        "answer": "8\n5"
+      },
+      {
+        "code": "jobs = [6, 2, 1]\nprint(sum(jobs))\nprint(max(jobs))",
+        "answer": "9\n6"
+      },
+      {
+        "code": "jobs = [7, 2, 1]\nprint(sum(jobs))\nprint(max(jobs))",
+        "answer": "10\n7"
+      },
+      {
+        "code": "jobs = [8, 2, 1]\nprint(sum(jobs))\nprint(max(jobs))",
+        "answer": "11\n8"
+      },
+      {
+        "code": "jobs = [9, 2, 1]\nprint(sum(jobs))\nprint(max(jobs))",
+        "answer": "12\n9"
+      },
+      {
+        "code": "jobs = [10, 2, 1]\nprint(sum(jobs))\nprint(max(jobs))",
+        "answer": "13\n10"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "An async task calls a blocking sleep and stalls other tasks. What should change?",
+        "options": [
+          "Use an appropriate nonblocking wait or move blocking work off the event loop.",
+          "Create more blocking sleeps.",
+          "Rename the function with async in its name."
+        ],
+        "hint": "Concurrency depends on where execution yields."
+      },
+      {
+        "prompt": "Which test exposes unbounded concurrency?",
+        "options": [
+          "A large job list while measuring the maximum number of in-flight operations.",
+          "A single successful job only.",
+          "Only the source-file name."
+        ],
+        "hint": "Check resource usage under many simultaneous jobs."
+      },
+      {
+        "prompt": "A concurrent batch has partial failures. What should the report preserve?",
+        "options": [
+          "Which items succeeded, which failed and how retries are handled.",
+          "Only a single success flag for the whole batch.",
+          "Discard all successful results without explanation."
+        ],
+        "hint": "Partial completion needs item-level accounting."
+      }
+    ],
+    "drill": {
+      "id": "python-concurrency-22-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "This is a batch-report exercise, not concurrent execution. Given results with id and ok, print sorted failed IDs joined by commas, or All succeeded. A duplicate failed ID should appear only once. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Partial",
+          "setup": {
+            "results": [
+              {
+                "id": "B",
+                "ok": false
+              },
+              {
+                "id": "A",
+                "ok": true
+              },
+              {
+                "id": "B",
+                "ok": false
+              }
+            ]
+          },
+          "inputs": [],
+          "expected": "B"
+        },
+        {
+          "label": "Success",
+          "setup": {
+            "results": [
+              {
+                "id": "A",
+                "ok": true
+              }
+            ]
+          },
+          "inputs": [],
+          "expected": "All succeeded"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "results": []
+          },
+          "inputs": [],
+          "expected": "All succeeded"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-delivery-23",
+    "title": "Packaging, checks and delivery",
+    "variants": [
+      {
+        "code": "version = (3, 2, 0)\nprint(\".\".join(str(part) for part in version))",
+        "answer": "3.2.0"
+      },
+      {
+        "code": "version = (4, 2, 0)\nprint(\".\".join(str(part) for part in version))",
+        "answer": "4.2.0"
+      },
+      {
+        "code": "version = (5, 2, 0)\nprint(\".\".join(str(part) for part in version))",
+        "answer": "5.2.0"
+      },
+      {
+        "code": "version = (6, 2, 0)\nprint(\".\".join(str(part) for part in version))",
+        "answer": "6.2.0"
+      },
+      {
+        "code": "version = (7, 2, 0)\nprint(\".\".join(str(part) for part in version))",
+        "answer": "7.2.0"
+      },
+      {
+        "code": "version = (8, 2, 0)\nprint(\".\".join(str(part) for part in version))",
+        "answer": "8.2.0"
+      },
+      {
+        "code": "version = (9, 2, 0)\nprint(\".\".join(str(part) for part in version))",
+        "answer": "9.2.0"
+      },
+      {
+        "code": "version = (10, 2, 0)\nprint(\".\".join(str(part) for part in version))",
+        "answer": "10.2.0"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A package works from its source directory but fails after installation. What should the release check include?",
+        "options": [
+          "Build the distribution and test an installation in a clean environment.",
+          "Only rerun it from the source directory.",
+          "Rename the archive without installing it."
+        ],
+        "hint": "Test the artifact users will actually install."
+      },
+      {
+        "prompt": "Which case can expose a missing packaged data file?",
+        "options": [
+          "Install the built artifact somewhere outside the source tree and run the feature that uses the file.",
+          "Read the source file directly from the repository.",
+          "Only inspect the project logo."
+        ],
+        "hint": "The source tree can hide packaging omissions."
+      },
+      {
+        "prompt": "What should a useful release note describe?",
+        "options": [
+          "User-visible changes, relevant compatibility changes and known limitations.",
+          "Only the number of files edited.",
+          "A guarantee that no defect can exist."
+        ],
+        "hint": "Help users decide how the release affects them."
+      }
+    ],
+    "drill": {
+      "id": "python-delivery-23-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given expected and packaged filename lists, print sorted missing files joined by commas, or Package complete. This inventory does not verify installation or behavior. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Missing",
+          "setup": {
+            "expected": [
+              "main.py",
+              "data.json"
+            ],
+            "packaged": [
+              "main.py"
+            ]
+          },
+          "inputs": [],
+          "expected": "data.json"
+        },
+        {
+          "label": "Complete",
+          "setup": {
+            "expected": [
+              "main.py"
+            ],
+            "packaged": [
+              "main.py",
+              "README.md"
+            ]
+          },
+          "inputs": [],
+          "expected": "Package complete"
+        },
+        {
+          "label": "Empty",
+          "setup": {
+            "expected": [],
+            "packaged": []
+          },
+          "inputs": [],
+          "expected": "Package complete"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-capstone-24",
+    "title": "Independent capstone and review",
+    "variants": [
+      {
+        "code": "tasks = {\"build\": True, \"test\": False, \"document\": True}\nremaining = [name for name, done in tasks.items() if not done]\nprint(remaining)\nprint(3 - len(remaining))",
+        "answer": "['test']\n2"
+      },
+      {
+        "code": "tasks = {\"build\": True, \"test\": False, \"document\": True}\nremaining = [name for name, done in tasks.items() if not done]\nprint(remaining)\nprint(4 - len(remaining))",
+        "answer": "['test']\n3"
+      },
+      {
+        "code": "tasks = {\"build\": True, \"test\": False, \"document\": True}\nremaining = [name for name, done in tasks.items() if not done]\nprint(remaining)\nprint(5 - len(remaining))",
+        "answer": "['test']\n4"
+      },
+      {
+        "code": "tasks = {\"build\": True, \"test\": False, \"document\": True}\nremaining = [name for name, done in tasks.items() if not done]\nprint(remaining)\nprint(6 - len(remaining))",
+        "answer": "['test']\n5"
+      },
+      {
+        "code": "tasks = {\"build\": True, \"test\": False, \"document\": True}\nremaining = [name for name, done in tasks.items() if not done]\nprint(remaining)\nprint(7 - len(remaining))",
+        "answer": "['test']\n6"
+      },
+      {
+        "code": "tasks = {\"build\": True, \"test\": False, \"document\": True}\nremaining = [name for name, done in tasks.items() if not done]\nprint(remaining)\nprint(8 - len(remaining))",
+        "answer": "['test']\n7"
+      },
+      {
+        "code": "tasks = {\"build\": True, \"test\": False, \"document\": True}\nremaining = [name for name, done in tasks.items() if not done]\nprint(remaining)\nprint(9 - len(remaining))",
+        "answer": "['test']\n8"
+      },
+      {
+        "code": "tasks = {\"build\": True, \"test\": False, \"document\": True}\nremaining = [name for name, done in tasks.items() if not done]\nprint(remaining)\nprint(10 - len(remaining))",
+        "answer": "['test']\n9"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A capstone is too broad to finish. What is a useful repair?",
+        "options": [
+          "Define a small end-to-end scope with measurable acceptance criteria.",
+          "Add several unrelated features before testing.",
+          "Remove all acceptance criteria."
+        ],
+        "hint": "A complete narrow outcome is easier to demonstrate than many unfinished features."
+      },
+      {
+        "prompt": "Which review checks more than a polished screenshot?",
+        "options": [
+          "A fresh setup, runnable tests, a failure demonstration and an explanation of a change.",
+          "Only the project title.",
+          "Only the number of source files."
+        ],
+        "hint": "Evidence should let another person reproduce and inspect the work."
+      },
+      {
+        "prompt": "How should substantial assistance be handled in a portfolio project?",
+        "options": [
+          "Record it and demonstrate that you can explain, modify and test the result.",
+          "Hide it and claim every contribution as independent.",
+          "Avoid understanding any borrowed code."
+        ],
+        "hint": "Ownership is demonstrated through understanding and transparent contribution."
+      }
+    ],
+    "drill": {
+      "id": "python-capstone-24-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given milestones as [name, done] pairs in priority order, print the first unfinished name, or Ready for review. This helps plan work; it does not review a project. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Next",
+          "setup": {
+            "milestones": [
+              [
+                "scope",
+                true
+              ],
+              [
+                "test",
+                false
+              ],
+              [
+                "docs",
+                false
+              ]
+            ]
+          },
+          "inputs": [],
+          "expected": "test"
+        },
+        {
+          "label": "Ready",
+          "setup": {
+            "milestones": [
+              [
+                "test",
+                true
+              ]
+            ]
+          },
+          "inputs": [],
+          "expected": "Ready for review"
+        },
+        {
+          "label": "First",
+          "setup": {
+            "milestones": [
+              [
+                "scope",
+                false
+              ],
+              [
+                "test",
+                false
+              ]
+            ]
+          },
+          "inputs": [],
+          "expected": "scope"
+        }
+      ]
+    }
+  },
+  {
+    "moduleId": "python-assessment-25",
+    "title": "Assessment, portfolio and your next path",
+    "variants": [
+      {
+        "code": "scores = {\"correctness\": 3, \"testing\": 1, \"explanation\": 2}\nprint(sorted(name for name, score in scores.items() if score < 2))",
+        "answer": "['testing']"
+      },
+      {
+        "code": "scores = {\"correctness\": 4, \"testing\": 1, \"explanation\": 2}\nprint(sorted(name for name, score in scores.items() if score < 2))",
+        "answer": "['testing']"
+      },
+      {
+        "code": "scores = {\"correctness\": 5, \"testing\": 1, \"explanation\": 2}\nprint(sorted(name for name, score in scores.items() if score < 2))",
+        "answer": "['testing']"
+      },
+      {
+        "code": "scores = {\"correctness\": 6, \"testing\": 1, \"explanation\": 2}\nprint(sorted(name for name, score in scores.items() if score < 2))",
+        "answer": "['testing']"
+      },
+      {
+        "code": "scores = {\"correctness\": 7, \"testing\": 1, \"explanation\": 2}\nprint(sorted(name for name, score in scores.items() if score < 2))",
+        "answer": "['testing']"
+      },
+      {
+        "code": "scores = {\"correctness\": 8, \"testing\": 1, \"explanation\": 2}\nprint(sorted(name for name, score in scores.items() if score < 2))",
+        "answer": "['testing']"
+      },
+      {
+        "code": "scores = {\"correctness\": 9, \"testing\": 1, \"explanation\": 2}\nprint(sorted(name for name, score in scores.items() if score < 2))",
+        "answer": "['testing']"
+      },
+      {
+        "code": "scores = {\"correctness\": 10, \"testing\": 1, \"explanation\": 2}\nprint(sorted(name for name, score in scores.items() if score < 2))",
+        "answer": "['testing']"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "A certificate claim is based only on browser-reported practice checks. What should change?",
+        "options": [
+          "Describe it as practice completion until independent assessment or trusted review is available.",
+          "Claim it verifies every professional skill.",
+          "Hide the assessment method."
+        ],
+        "hint": "The strength of the claim must match the evidence."
+      },
+      {
+        "prompt": "Which task best tests transfer beyond memorizing a solution?",
+        "options": [
+          "A new problem using taught concepts, with clear requirements and a fair rubric.",
+          "The same answer copied into the same prompt.",
+          "An unrelated advanced tool that was never taught."
+        ],
+        "hint": "Transfer means applying familiar ideas in a new situation."
+      },
+      {
+        "prompt": "After core Python, how should a learner choose the next step?",
+        "options": [
+          "Choose a target role, identify evidence gaps and build a focused project.",
+          "Assume all Python-related jobs require identical knowledge.",
+          "Stop practising because a lesson counter is full."
+        ],
+        "hint": "Use a specific goal to guide deeper study."
+      }
+    ],
+    "drill": {
+      "id": "python-assessment-25-assessment-v1",
+      "title": "Build a solution that handles every case",
+      "brief": "Given required dimension names and scores, treat a missing score as 0. Print sorted unique required dimensions below 2, joined by commas, or Meets supplied rubric. This checks supplied scores, not the actual project. Keep the supplied values unchanged.",
+      "starter": "# Use the supplied values.\n# Write your own solution below.\n",
+      "hints": [
+        "Break the task into input, decision and output.",
+        "Try the empty or invalid case as well as the usual case."
+      ],
+      "cases": [
+        {
+          "label": "Gap",
+          "setup": {
+            "required": [
+              "correctness",
+              "testing"
+            ],
+            "scores": {
+              "correctness": 3,
+              "testing": 1
+            }
+          },
+          "inputs": [],
+          "expected": "testing"
+        },
+        {
+          "label": "Missing",
+          "setup": {
+            "required": [
+              "testing",
+              "explanation"
+            ],
+            "scores": {
+              "testing": 2
+            }
+          },
+          "inputs": [],
+          "expected": "explanation"
+        },
+        {
+          "label": "Meets",
+          "setup": {
+            "required": [
+              "testing"
+            ],
+            "scores": {
+              "testing": 2
+            }
+          },
+          "inputs": [],
+          "expected": "Meets supplied rubric"
+        }
+      ]
+    }
+  }
+]

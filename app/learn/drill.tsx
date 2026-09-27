@@ -13,7 +13,7 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
 } from "@/components/ui/alert-dialog";
-import { courseLessons } from "@/lib/learning/curriculum";
+import { courseLessons, type CodingDrill } from "@/lib/learning/curriculum";
 import { pythonLiteral } from "@/lib/learning/python-literal";
 
 type Result = {
@@ -26,6 +26,7 @@ type Result = {
 };
 export function Drill({
   index,
+  customDrill,
   initialDraft,
   initialRevision = 0,
   initialPassed = false,
@@ -36,6 +37,7 @@ export function Drill({
   onPassed,
 }: {
   index: number;
+  customDrill?: CodingDrill;
   initialDraft?: string | null;
   initialRevision?: number;
   initialPassed?: boolean;
@@ -49,7 +51,7 @@ export function Drill({
   ) => Promise<number>;
   onPassed: () => void;
 }) {
-  const drill = courseLessons[index].drill;
+  const drill = customDrill ?? courseLessons[index].drill;
   const [code, setCode] = useState(initialDraft ?? drill.starter);
   const [inputs, setInputs] = useState(drill.cases[0].inputs.join("\n"));
   const [phase, setPhase] = useState<"idle" | "loading" | "running">("idle");
@@ -233,6 +235,7 @@ export function Drill({
         }
       };
       worker.current.postMessage({
+        customDrill,
         id: drill.id,
         code,
         mode: action,

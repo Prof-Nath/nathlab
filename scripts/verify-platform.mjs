@@ -25,9 +25,21 @@ try{
  const db=await mf.getD1Database("DB");
  for(const file of (await readdir("drizzle")).filter(f=>f.endsWith(".sql")).sort()){
   if(file.startsWith("0003_"))await db.prepare("INSERT INTO learning_state (user_id,resume_lesson,updated_at) VALUES ('migration-learner',5,'2026-01-01')").run();
+  if(file.startsWith("0005_")){
+   await db.prepare("INSERT INTO learning_state(user_id,primary_skill,resume_lesson,updated_at) VALUES('gate-legacy','python',6,'2026-01-01')").run();
+   await db.prepare("INSERT INTO lesson_progress(user_id,lesson_id,completed_at,updated_at) VALUES('gate-legacy','python-foundations-1-6','2026-01-01','2026-01-01')").run();
+  }
   const migration=await readFile("drizzle/"+file,"utf8");
   for(const sql of migration.split("--> statement-breakpoint").map(x=>x.trim()).filter(Boolean))await db.prepare(sql).run();
  }
+ const oldUser={"oai-authenticated-user-id":"gate-legacy","oai-authenticated-user-email":"legacy@example.test"};
+ const legacy=(await request("/api/v1/learning","GET",undefined,oldUser)).data;
+ assert.equal(legacy.state.gate_floor,2);assert.equal(legacy.state.gate_policy,1);
+ await db.prepare("INSERT INTO lesson_progress(user_id,lesson_id,updated_at) VALUES('gate-legacy','python-text-3-slices','2026-01-02')").run();
+ assert.equal((await request("/api/v1/learning","GET",undefined,oldUser)).data.state.gate_floor,2);
+ assert.equal((await request("/api/v1/learning","POST",{action:"resume",lessonId:"python-repetition-2-for"},oldUser)).status,200);
+ await db.prepare("DELETE FROM lesson_progress WHERE user_id='gate-legacy'").run();
+ await db.prepare("DELETE FROM learning_state WHERE user_id='gate-legacy'").run();
  assert.equal((await request("/api/owner","GET",undefined,{})).status,403);
  const migrated=await request("/api/v1/learning","GET",undefined,{"oai-authenticated-user-id":"migration-learner","oai-authenticated-user-email":"migration@example.test"});
  assert.equal(migrated.data.state.resume_lesson,5);assert.equal(migrated.data.state.resume_lesson_id,"python-foundations-1-6");
@@ -176,11 +188,46 @@ try{
  // Module boundary and permanent-ID requests, with independent account data.
  const moduleUser={"oai-authenticated-user-id":"module-learner","oai-authenticated-user-email":"module@example.test"};
  const modulePost=body=>request(api,"POST",body,moduleUser);
+ const bank=JSON.parse(await readFile("lib/learning/module-assessment-bank.json","utf8"));
+ const assessmentAPI="/api/v1/assessments";
+ const assess=body=>request(assessmentAPI,"POST",body,moduleUser);
+ async function passAssessment(id){
+  const entry=bank.find(a=>a.moduleId===id);
+  let response=await assess({action:"start",moduleId:id,name:"Tolu's Dev"});assert.equal(response.status,200,JSON.stringify(response));
+  const initial=response.data;
+  const retry=(await assess({action:"start",moduleId:id,name:"Changed name"})).data;
+  assert.equal(retry.trace,initial.trace);assert.equal(retry.learnerName,"Tolu's Dev");
+  assert.ok(!("answer" in initial)&&!initial.questions.some(q=>"hint" in q));
+  const trace=entry.variants.find(v=>v.code===initial.trace);
+  assert.equal((await assess({action:"answer",moduleId:id,task:0,answer:"wrong"})).status,422);
+  assert.equal((await assess({action:"answer",moduleId:id,task:0,answer:trace.answer})).status,200);
+  for(let task=1;task<4;task++){
+   const choice=initial.questions[task-1].options.indexOf(entry.questions[task-1].options[0]);
+   assert.equal((await assess({action:"answer",moduleId:id,task,choice})).status,200);
+  }
+  let saved=(await request(assessmentAPI+"?module="+id,"GET",undefined,moduleUser)).data;
+  assert.equal(saved.passedMask,15);assert.equal(saved.completedAt,null);
+  const current=curriculum.modules.findIndex(m=>m.id===id), next=curriculum.modules[current+1];
+  if(next)assert.equal((await modulePost({action:"resume",lessonId:next.lessons[0].id})).status,403,"Four tasks must not open next module");
+  const results=saved.drill.cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}));
+  assert.equal((await assess({action:"drill",moduleId:id,code:"# draft",revision:0,results:[]})).status,422);
+  assert.equal((await assess({action:"draft",moduleId:id,code:"# first",revision:0})).status,200);
+  assert.equal((await assess({action:"drill",moduleId:id,code:"# stale",revision:0,results})).status,409);
+  const final={action:"drill",moduleId:id,code:"# tested",revision:1,results};
+  const done=await assess(final);assert.equal(done.status,200);assert.equal(done.data.passedMask,31);assert.ok(done.data.completedAt);
+  const again=await assess(final);assert.equal(again.status,200);assert.equal(again.data.completedAt,done.data.completedAt);assert.equal(again.data.revision,done.data.revision);
+  if(next)assert.equal((await modulePost({action:"resume",lessonId:next.lessons[0].id})).status,200,"Five saved passes must open next module");
+ }
+ assert.equal((await request(assessmentAPI+"?module=python-foundations-1","GET",undefined,{})).status,401);
+ assert.equal((await assess({action:"start",moduleId:"python-foundations-1",name:"Dev"})).status,403);
+
  await modulePost({action:"focus",skill:"python"});
  const second=curriculum.modules.find(m=>m.id==="python-repetition-2");
  assert.equal((await modulePost({action:"resume",lessonId:second.lessons[0].id})).status,403);
  assert.equal((await modulePost({action:"resume",lessonId:"missing"})).status,400);
  for(let i=0;i<6;i++)assert.equal((await modulePost({action:"import",index:i,completed:true,code:"# earlier work",confirmMine:true})).status,200);
+ assert.equal((await modulePost({action:"resume",lessonId:second.lessons[0].id})).status,403);
+ await passAssessment("python-foundations-1");
  assert.equal((await modulePost({action:"import",lessonId:second.lessons[0].id,completed:true,code:"",confirmMine:true})).status,400);
  for(const lesson of second.lessons){
   const resume=await modulePost({action:"resume",lessonId:lesson.id});assert.equal(resume.status,200);assert.equal(resume.data.state.resume_lesson_id,lesson.id);
@@ -199,9 +246,10 @@ try{
  }
  const afterModules=(await request(api,"GET",undefined,moduleUser)).data;
  assert.equal(afterModules.progress.filter(p=>p.completed_at).length,11);
- assert.equal(afterModules.state.resume_lesson_id,"python-text-3-slices");
+ assert.equal(afterModules.state.resume_lesson_id,second.lessons.at(-1).id);
  assert.ok(!(await request(api)).data.progress.some(p=>p.lesson_id===second.projectLessonId));
  assert.equal((await request(rewards,"GET",undefined,moduleUser)).data.summary.totalXP,250);
+ await passAssessment(second.id);
  // Continue through every newly published prerequisite and checkpoint.
  for(const module of curriculum.modules.slice(3)){
   for(const lesson of module.lessons){
@@ -214,7 +262,7 @@ try{
    const saved=(await request(api,"GET",undefined,moduleUser)).data.progress.find(p=>p.lesson_id===lesson.id);
    assert.equal(saved.reasoning_mask,(1<<lesson.content.checks.length)-1);assert.equal(saved.drill_passed,1);
    const done=await modulePost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct});assert.equal(done.status,200,lesson.id);assert.equal(done.data.earnedXP,50);
-  }
+  }  await passAssessment(module.id);
  }
  // Reproduce the reported foundation drill -> reasoning -> checkpoint journey.
  const tester={"oai-authenticated-user-id":"checkpoint-regression","oai-authenticated-user-email":"checkpoint@example.test"};
@@ -266,9 +314,9 @@ try{
  const mediaResponse=await request("/api/v1/media");assert.equal(mediaResponse.status,200);assert.ok(mediaResponse.data.videos.every(v=>v.status==="published"&&!v.brief));
  const unauthorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:learner});assert.ok((await unauthorizedMedia.text()).includes("Owner access required"));
  const authorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:owner});assert.ok((await authorizedMedia.text()).includes("Visual lesson production"));
- for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/curriculum/python","/my-learning","/practice","/appearance","/feedback","/admin/feedback","/updates"]){
+ for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/curriculum/python","/my-learning","/practice","/assessment","/appearance","/feedback","/admin/feedback","/updates"]){
   const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
  }
  assert.equal((await mf.dispatchFetch(root+"/explore/not-a-skill")).status,404);
- console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints and 18 page renders.");
+ console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints 25 module assessments and 19 page renders.");
 }finally{await mf.dispose()}

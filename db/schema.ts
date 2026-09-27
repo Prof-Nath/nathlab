@@ -42,6 +42,8 @@ export const learningState = sqliteTable("learning_state", {
   primarySkill: text("primary_skill"),
   resumeLesson: integer("resume_lesson").notNull().default(0),
   resumeLessonId: text("resume_lesson_id"),
+  gatePolicy: integer("gate_policy").notNull().default(0),
+  gateFloor: integer("gate_floor").notNull().default(1),
   updatedAt: text("updated_at").notNull(),
 });
 export const lessonProgress = sqliteTable(
@@ -129,4 +131,21 @@ export const noticeReads = sqliteTable(
     readAt: text("read_at").notNull(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.noticeId] })],
+);
+
+export const moduleAssessments = sqliteTable(
+  "module_assessments",
+  {
+    userId: text("user_id").notNull(),
+    moduleId: text("module_id").notNull(),
+    variant: integer("variant").notNull(),
+    learnerName: text("learner_name").notNull(),
+    passedMask: integer("passed_mask").notNull().default(0),
+    attempts: integer("attempts").notNull().default(0),
+    draft: text("draft").notNull().default(""),
+    revision: integer("revision").notNull().default(0),
+    completedAt: text("completed_at"),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.moduleId] })],
 );

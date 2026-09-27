@@ -27,8 +27,12 @@ for(const module of modules){
 assert.equal(usedDrills.size,drills.length,"Every browser drill must belong to a lesson");
 for(let i=0;i<6;i++)assert.equal(lessonId(i),"python-foundations-1-"+(i+1),"Existing progress IDs must remain unchanged");
 const last=lessonIndex("python-repetition-2-project");assert.equal(requiredMask(last),7,"The project needs all three reasoning checks");
-const fixture={signedIn:true,state:{primary_skill:"python",resume_lesson:0,resume_lesson_id:lessonId(6)},progress:courseLessons.slice(0,6).map(l=>({lesson_id:l.id,completed_at:"2026-01-01"}))};
+const fixture={signedIn:true,state:{primary_skill:"python",gate_floor:2,resume_lesson:0,resume_lesson_id:lessonId(6)},progress:courseLessons.slice(0,6).map(l=>({lesson_id:l.id,completed_at:"2026-01-01"}))};
 assert.equal(navigation.resumeIndex(fixture),6,"Stable resume ID takes precedence over legacy numeric position");
+const newLearner={...fixture,state:{...fixture.state,gate_floor:1}};
+assert.equal(navigation.lessonStatus(newLearner,6).unlocked,false,"Lesson completion alone must not bypass a module assessment");
+assert.equal(navigation.lessonStatus({...newLearner,assessments:[{module_id:"python-foundations-1",passed_mask:15,completed_at:null}]},6).unlocked,false);
+assert.equal(navigation.lessonStatus({...newLearner,assessments:[{module_id:"python-foundations-1",passed_mask:31,completed_at:"2026-01-01"}]},6).unlocked,true);
 assert.equal(navigation.lessonStatus(fixture,6).unlocked,true);assert.equal(navigation.lessonStatus(fixture,7).unlocked,false);
 assert.equal(navigation.lessonStatus({...fixture,state:{...fixture.state,primary_skill:"design"}},6).unlocked,false);
 assert.equal(navigation.lessonStatus(null,0).unlocked,true);assert.equal(navigation.lessonStatus(null,6).unlocked,false);

@@ -266,3 +266,18 @@ and future private GitHub setup. No GitHub account or connector has been created
 Next curriculum phase remains separate: design and implement 5–7 varied module
 assessment tasks, increasing difficulty and supporting personalized input. Plan
 compatibility for earned progress before introducing additional module gates.
+
+
+## Module assessment release (27 September 2026)
+
+Implemented the next curriculum phase: five varied tasks for each of the 25 core
+Python modules (125 tasks), eight saved output-tracing variants per module,
+shuffled choice order, a display-name-aware first coding task and 25 original
+coding challenges. New learners pass all five tasks to open the next module.
+Existing access is preserved without inventing assessment passes. The server
+checks progression, stores attempts/drafts and prevents stale overwrites.
+My Learning and completed module lessons link to the assessment workspace.
+
+These are learning checks, not verified credentials. Advanced local projects,
+project review, video production and full device testing remain pending.
+See MODULE-ASSESSMENTS.md for the data model and validation details.

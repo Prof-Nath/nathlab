@@ -1,4 +1,5 @@
 "use client";
+import { assessmentLink } from "@/lib/learning/module-gates";
 import { PageFrame } from "@/app/site-shell";
 import { useLearning } from "@/lib/learning/use-learning";
 import { skillById } from "@/lib/learning/catalog";
@@ -19,6 +20,12 @@ export default function MyLearning() {
   const completed = entries.filter(
     (l) => lessonStatus(data, lessonIndex(l.id)).complete,
   ).length;
+  const pendingAssessment = modules.find(
+    (m) =>
+      m.id !== "python-start" &&
+      m.lessons.every((l) => lessonStatus(data, lessonIndex(l.id)).complete) &&
+      !data?.assessments?.some((a) => a.module_id === m.id && a.completed_at),
+  );
   const finished = entries.length > 0 && completed === entries.length;
   return (
     <PageFrame>
@@ -159,6 +166,28 @@ export default function MyLearning() {
                         );
                       })}
                     </ol>
+                    {module.id !== "python-start" && (
+                      <div className="mt-5 rounded-xl border border-border p-4">
+                        <h3 className="font-semibold">
+                          Five-task module assessment
+                        </h3>
+                        <p className="my-2 text-sm text-slate-300">
+                          {data?.assessments?.some(
+                            (a) => a.module_id === module.id && a.completed_at,
+                          )
+                            ? "All five tasks passed."
+                            : done === module.lessons.length
+                              ? "Lesson checkpoints complete. Trace, debug, test, decide and build."
+                              : "Complete this module’s lesson checkpoints to begin."}
+                        </p>
+                        <a
+                          className="text-cyan-300 underline"
+                          href={assessmentLink(module.id)}
+                        >
+                          Open module assessment →
+                        </a>
+                      </div>
+                    )}
                     <a
                       href={"/practice?view=project&module=" + module.id}
                       className="mt-4 inline-block text-cyan-300 underline"
@@ -173,18 +202,32 @@ export default function MyLearning() {
               <section className="panel border-cyan-300/25">
                 <p className="eyebrow">YOUR NEXT ACTION</p>
                 <h2 className="mt-3 text-xl font-semibold">
-                  {finished
-                    ? "Build beyond the checkpoints"
-                    : "Keep your next step small."}
+                  {pendingAssessment
+                    ? "Put this module into practice"
+                    : finished
+                      ? "Build beyond the checkpoints"
+                      : "Keep your next step small."}
                 </h2>
                 <p className="my-4 leading-7 text-slate-300">
                   {finished
                     ? "Review your independent projects and explain the decisions you made."
-                    : "Read, practise and pass each checkpoint. The next module unlocks after the required earlier lesson."}
+                    : "Read, practise and pass each checkpoint. Pass all five module assessment tasks to unlock the next module."}
                 </p>
                 <Button asChild className="w-full">
-                  <a href={finished ? "/practice?view=project" : "/learn"}>
-                    {finished ? "Review project briefs" : "Continue learning"}
+                  <a
+                    href={
+                      pendingAssessment
+                        ? assessmentLink(pendingAssessment.id)
+                        : finished
+                          ? "/practice?view=project"
+                          : "/learn"
+                    }
+                  >
+                    {pendingAssessment
+                      ? "Open module assessment"
+                      : finished
+                        ? "Review project briefs"
+                        : "Continue learning"}
                   </a>
                 </Button>
               </section>

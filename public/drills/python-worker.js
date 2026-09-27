@@ -18,7 +18,7 @@ self.onmessage = async ({ data }) => {
   const { id, code, mode, inputs } = data;
   try {
     await ready;
-    const drill = drills.find(d => d.id === id);
+    const drill = data.customDrill ?? drills.find(d => d.id === id);
     if (!drill || !["run", "check"].includes(mode)) throw new Error("Unknown drill.");
     self.postMessage({ type: "running" });
     const cases = mode === "check" ? drill.cases : [{

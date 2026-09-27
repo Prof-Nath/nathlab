@@ -1,3 +1,4 @@
+import { gateState, canStudyModule } from "@/lib/learning/gate-server";
 import {
   database,
   identity,
@@ -18,16 +19,17 @@ import { CHECKPOINT_XP } from "@/lib/learning/rewards";
 export const dynamic = "force-dynamic";
 async function snapshot(userId: string) {
   const db = database();
-  const [state, rows] = await Promise.all([
-    db
-      .prepare(
-        "SELECT primary_skill,resume_lesson,resume_lesson_id FROM learning_state WHERE user_id=?",
-      )
-      .bind(userId)
-      .first(),
+  const [state, rows, assessments] = await Promise.all([
+    gateState(userId),
     db
       .prepare(
         "SELECT lesson_id,draft,revision,reasoning_mask,drill_passed,completed_at,source FROM lesson_progress WHERE user_id=?",
+      )
+      .bind(userId)
+      .all(),
+    db
+      .prepare(
+        "SELECT module_id,passed_mask,completed_at FROM module_assessments WHERE user_id=?",
       )
       .bind(userId)
       .all(),
@@ -46,6 +48,7 @@ async function snapshot(userId: string) {
         }
       : null,
     progress: rows.results,
+    assessments: assessments.results,
   };
 }
 export async function GET() {
@@ -86,16 +89,13 @@ export async function POST(request: Request) {
         return json({ error: "Choose a skill from the catalog." }, 400);
       await db
         .prepare(
-          "INSERT INTO learning_state (user_id,primary_skill,resume_lesson,resume_lesson_id,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET primary_skill=excluded.primary_skill,updated_at=excluded.updated_at",
+          "INSERT INTO learning_state (user_id,primary_skill,resume_lesson,resume_lesson_id,updated_at,gate_policy,gate_floor) VALUES (?,?,?,?,?,1,1) ON CONFLICT(user_id) DO UPDATE SET primary_skill=excluded.primary_skill,updated_at=excluded.updated_at",
         )
         .bind(uid, v.skill, lessonIndex(firstLessonId), firstLessonId, now)
         .run();
       return json(await snapshot(uid));
     }
-    const state = await db
-      .prepare("SELECT primary_skill FROM learning_state WHERE user_id=?")
-      .bind(uid)
-      .first();
+    const state = await gateState(uid);
     // The legacy numeric request remains supported; new clients use stable IDs.
     const i =
       typeof v.lessonId === "string" ? lessonIndex(v.lessonId) : v.index;
@@ -108,6 +108,13 @@ export async function POST(request: Request) {
       return json(
         {
           error: "Choose this skill as your primary path to save its lessons.",
+        },
+        403,
+      );
+    if (!(await canStudyModule(uid, record.moduleId, state)))
+      return json(
+        {
+          error: "Pass all five tasks in the previous module assessment first.",
         },
         403,
       );
@@ -285,7 +292,9 @@ export async function POST(request: Request) {
         );
       const adjacent = adjacentLessonIndex(i, 1),
         next =
-          adjacent >= 0 && courseLessons[adjacent].skillId === record.skillId
+          adjacent >= 0 &&
+          courseLessons[adjacent].skillId === record.skillId &&
+          (await canStudyModule(uid, courseLessons[adjacent].moduleId, state))
             ? adjacent
             : i;
       // Insert reward before completion in one transaction. The unique activity key

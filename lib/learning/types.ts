@@ -13,7 +13,14 @@ export type LearningData = {
     primary_skill: string | null;
     resume_lesson: number;
     resume_lesson_id?: string | null;
+    gate_floor?: number;
+    gate_policy?: number;
   } | null;
   progress: ProgressRow[];
+  assessments?: {
+    module_id: string;
+    passed_mask: number;
+    completed_at: string | null;
+  }[];
   earnedXP?: number;
 };

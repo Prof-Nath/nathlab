@@ -4,6 +4,7 @@ import {Play,Square,CheckCheck,Download,Lightbulb} from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {AlertDialog,AlertDialogTrigger,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertDialogDescription,AlertDialogFooter,AlertDialogCancel,AlertDialogAction} from "@/components/ui/alert-dialog";
 import {courseLessons} from "@/lib/learning/curriculum";
+import {pythonLiteral} from "@/lib/learning/python-literal";
 
 type Result={label:string;actual:string;expected:string;error:string|null;issues:string[];passed:boolean};
 export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onReport,onPassed}:{index:number;initialDraft?:string|null;initialPassed?:boolean;onDirty:(dirty:boolean)=>void;onSave?:(code:string)=>Promise<void>;onReport?:(results:Result[])=>Promise<void>;onPassed:()=>void}){
@@ -57,7 +58,7 @@ export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onR
        try{
         if(onSave&&!(await save(savedCode.current||code)))return;
         if(onReport)await onReport(data.results);
-        setPassed(true);onPassed();setMessage(onReport?"Drill passed and saved. Continue to the knowledge check.":"Drill passed in this preview.");
+        setPassed(true);onPassed();setMessage(onReport?"Coding drill passed and saved. Complete the separate written reasoning checks, then open Checkpoint.":"Drill passed in this preview.");
        }catch(e){setMessage(e instanceof Error?e.message:"Could not save your drill. Run Check drill again to retry.")}
        finally{setSaving(false)}
       }
@@ -68,17 +69,17 @@ export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onR
   }catch{fail("This browser could not open the Python runner. Download your code to keep practising locally.")}
  }
  function download(){
-  const setup=Object.entries(drill.cases[0].setup).map(([name,value])=>name+" = "+JSON.stringify(value)).join("\n");
+  const setup=Object.entries(drill.cases[0].setup).map(([name,value])=>name+" = "+pythonLiteral(value)).join("\n");
   const downloadCode=(setup?"# Example values for a local run\n"+setup+"\n\n":"")+code;
   const url=URL.createObjectURL(new Blob([downloadCode],{type:"text/x-python"}));
   const a=document.createElement("a");a.href=url;a.download=drill.id+".py";a.click();setDirty(false);onDirty(false);setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  const busy=phase!=="idle"||saving;
- return <section id="coding-drill" className="drill-panel scroll-mt-24" aria-labelledby="drill-title">
+ return <section id="coding-drill" tabIndex={-1} className="drill-panel scroll-mt-40" aria-labelledby="drill-title">
   <div className="flex flex-wrap items-center justify-between gap-3"><p className="eyebrow">HANDS-ON DRILL</p><span className={passed?"text-emerald-300":"text-slate-300"}>{passed?"Previously passed · practise again":"Required for new checkpoints"}</span></div>
   <h2 id="drill-title" className="mt-3 text-2xl font-bold">{drill.title}</h2>
   <p className="mt-3 leading-7 text-slate-300">{drill.brief}</p>
-  <details className="mt-4 rounded-xl border border-white/10 p-4"><summary className="cursor-pointer font-medium">See the {drill.cases.length} test cases</summary><div className="mt-3 space-y-3">{drill.cases.map(c=><div key={c.label}><b className="text-sm text-cyan-200">{c.label}</b><pre className="mt-1 whitespace-pre-wrap rounded-lg bg-black/20 p-3 text-sm">{c.expected}</pre></div>)}</div></details>
+  <details className="mt-4 rounded-xl border border-white/10 p-4"><summary className="cursor-pointer font-medium">See the {drill.cases.length} test cases</summary><div className="mt-3 space-y-3">{drill.cases.map(c=><div key={c.label}><b className="text-sm text-cyan-200">{c.label}</b>{Object.keys(c.setup).length>0&&<pre className="mt-2 overflow-auto rounded-lg bg-black/20 p-3 text-sm">{Object.entries(c.setup).map(([name,value])=>name+" = "+pythonLiteral(value)).join("\n")}</pre>}<pre className="mt-1 whitespace-pre-wrap rounded-lg bg-black/20 p-3 text-sm">{c.expected}</pre></div>)}</div></details>
   <div className="mt-5 overflow-hidden rounded-2xl border border-cyan-300/20 bg-[#050c17]">
    <div className="flex items-center justify-between border-b border-white/10 px-4 py-3"><label htmlFor="drill-code" className="font-mono text-sm text-cyan-200">drill.py</label><span className="text-sm text-slate-400">Python 3</span></div>
    <textarea id="drill-code" value={code} onChange={e=>edit(e.target.value)} disabled={busy} spellCheck={false} autoCapitalize="off" autoCorrect="off" rows={drill.beginner?5:14} maxLength={16000} aria-describedby="drill-editor-help" className={"drill-editor"+(drill.beginner?" min-h-[160px]":"")} />
@@ -90,7 +91,7 @@ export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onR
   <p className="mt-2 text-sm leading-6 text-slate-400">Run code uses the first case’s supplied variables and your input above. Check drill uses all listed cases automatically. input() prompts are omitted so you can compare the printed results.</p>
   </>}
   <div className="mt-5 flex flex-wrap gap-3"><Button disabled={busy||!code.trim()} onClick={()=>execute("run")} variant="outline"><Play size={16}/>Run code</Button><Button disabled={busy||!code.trim()} onClick={()=>execute("check")} className="bg-cyan-300 text-[#07101f] hover:bg-cyan-200"><CheckCheck size={17}/>Check drill</Button>{busy&&<Button onClick={stop} variant="outline"><Square size={16}/>Stop</Button>}{onSave&&<Button variant="outline" disabled={busy} onClick={()=>void save(code)}>{saving?"Saving…":"Save draft"}</Button>}<AlertDialog><AlertDialogTrigger asChild><Button variant="ghost" disabled={busy}>Reset</Button></AlertDialogTrigger><AlertDialogContent className="bg-[#0c1728]"><AlertDialogHeader><AlertDialogTitle>Reset the editor?</AlertDialogTitle><AlertDialogDescription>This replaces the code in this editor with the starter. Download your work first if you want to keep it. Your saved account draft stays unchanged until you save again.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep editing</AlertDialogCancel><AlertDialogAction onClick={()=>edit(drill.starter)}>Reset code</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog><Button variant="ghost" onClick={download}><Download size={16}/>Download code</Button></div>
-  <p className="mt-4 text-sm leading-6 text-slate-400">Python loads on your first run (about 14 MB). Your code runs on this device. {drill.beginner?"No installation is needed. Use Stop if you need to interrupt a run.":"This beginner editor supports core Python; imports, file access, classes and attribute access are not enabled."}</p>
+  <p className="mt-4 text-sm leading-6 text-slate-400">Python loads on your first run (about 14 MB). Your code runs on this device. {drill.beginner?"No installation is needed. Use Stop if you need to interrupt a run.":"This editor supports core Python and selected text/collection methods. Imports, files, classes and external services require the local exercises. The browser drill checks only its stated task."}</p>
   <div role="status" aria-live="polite" className="mt-4 whitespace-pre-wrap text-base text-cyan-100">{phase==="loading"?"Loading Python… you can stop at any time.":phase==="running"?"Running your code…":message}</div>
   {results.length>0&&<div className="mt-4 space-y-3">{results.map((r,i)=><div key={i} className={"rounded-xl border p-4 "+(r.passed?"border-emerald-300/25":"border-orange-300/30")}><b>{mode==="check"?(r.passed?"Passed · ":"Needs work · "):""}{r.label}</b><p className="mt-3 text-sm text-slate-400">Your output</p><pre className="drill-output">{r.actual||"(no output)"}</pre>{r.error&&<pre className="drill-output text-orange-200">{r.error}</pre>}{r.issues.map(issue=><p key={issue} className="mt-2 text-sm text-orange-200">{issue}</p>)}{mode==="check"&&!r.passed&&<><p className="mt-3 text-sm text-slate-400">Expected output</p><pre className="drill-output">{r.expected}</pre></>}</div>)}</div>}
   <div className="mt-5 space-y-2">{drill.hints.map((hint,i)=><details key={hint} className="rounded-xl border border-white/10 p-4"><summary className="cursor-pointer font-medium"><Lightbulb className="mr-2 inline text-amber-200" size={17}/>Hint {i+1}</summary><p className="mt-3 leading-7 text-slate-300">{hint}</p></details>)}</div>

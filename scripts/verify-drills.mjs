@@ -19,6 +19,8 @@ solutions.push(
  'total = 0\nentries = 0\nwhile True:\n    text = input()\n    if text == "done":\n        break\n    try:\n        amount = int(text)\n    except ValueError:\n        print("Invalid amount")\n        continue\n    if amount < 0:\n        print("Invalid amount")\n        continue\n    total = total + amount\n    entries = entries + 1\nprint("Total:", total)\nprint("Entries:", entries)\nprint("Remaining:", budget - total)'
 );
 solutions.push('print("Hello")','print("I can fix this")','print("Name: Dev")\nprint("Skill: Python")\nprint("Goal: Keep learning")');
+const extendedSolutions=JSON.parse(await readFile(new URL("./extended-solutions.json",import.meta.url)));
+solutions.push(...drills.slice(solutions.length).map(drill=>extendedSolutions[drill.id]));
 let worker=new Worker(new URL("./drill-worker-test.mjs",import.meta.url));
 function run(index,code,mode="check",inputs=[]){
  return new Promise((resolve,reject)=>{

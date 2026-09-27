@@ -1,12 +1,12 @@
 # Python curriculum V1: authoring and assessment standard
 
-Reviewed: 27 September 2026. Status: curriculum map, not a completed course.
+Reviewed: 27 September 2026. Status: first written course release; videos, independent project review and verified final assessment remain pending.
 
 ## Scope and source of truth
 
 `lib/learning/python-roadmap.json` is the canonical plan: Start Here followed by 25 numbered core modules. It contains ordered topics, observable outcomes, drills, an independent challenge, a project brief, evidence criteria, review guidance, recommended prerequisites and source references for every module. `/curriculum/python` renders that plan. Availability is derived from the published course registry, not stored as an optimistic planning flag.
 
-Start Here and Modules 1–2 are published, with 14 lessons altogether. Modules 3–25 are planned. A topic in the map is not necessarily one lesson: split topics when cognitive load requires it. Do not invent a final lesson count or promise a completion date before authoring and beginner testing.
+Start Here and all 25 core modules now contain written teaching material, with 83 lessons altogether. Modules 3–25 add 69 lessons, each with an example, guided concept drill, independent assignment and a knowledge check. Later modules require local practical work; their browser drills do not claim to execute databases, APIs, classes or packaging. A topic in the map is not necessarily one lesson: split topics when cognitive load requires it. Do not invent a final lesson count or promise a completion date before authoring and beginner testing.
 
 The target is independent intermediate Python ability with a clear next specialization. It is not exhaustive mastery of the language, a guarantee of employment, or preparation for every Python-related role. Metaclasses, native extensions, deep interpreter internals, production distributed systems and framework-specific professional practice belong in specialist paths or optional later material.
 
@@ -55,16 +55,16 @@ Current limitation: browser-reported drill results support practice; they are no
 | Course stage | Required delivery work before lessons can launch |
 | --- | --- |
 | Start Here, 1–2 | Existing browser environment and checkpoints. Continue beginner usability checks. |
-| 3–7 | Expand browser practice for required string/collection methods and functions. Preserve isolation, time limits and reset behavior; do not simply remove execution restrictions. |
-| 8 | Provide separate tested Windows and Linux/macOS setup instructions, keyboard/terminal vocabulary and a recovery guide. |
-| 9–17 | Provide downloadable synthetic fixtures, expected results and local run instructions. Add submission/review support before claiming reviewed project completion. |
+| 3–7 | Selected string/collection methods and core functions are enabled. Imports, class definitions, file access, arbitrary attributes and the JS bridge remain unavailable. Preserve worker isolation and time limits. |
+| 8 | Written command variants and terminal vocabulary are present. Device-specific install walkthroughs still need beginner testing and expansion. |
+| 9–17 | Inline synthetic examples, expected results and local assignments are present. Expand downloadable project fixture packs and add submission/review support before claiming reviewed project completion. |
 | 18–20 | Use temporary databases, offline API fixtures and dedicated disposable file directories. No personal files, real credentials or paid API account required for core exercises. |
 | 21–23 | Provide small reviewable repositories, deterministic concurrency fixtures, reproducible environments and local packaging instructions. |
 | 24–25 | Deliver capstone review, evidence storage and final practical assessment before offering verified completion. |
 
 ## Production order
 
-The next module to author is Module 3, Strings and text processing. Its six topic groups are already listed in the map. First verify editor support for the exact examples and tasks; then write and test the lessons. Follow with collections and functions, then the first cumulative independent build. Publish coherent modules progressively without exposing empty lesson pages.
+The first written pass is available across all modules. Next, run beginner usability sessions, expand any compressed topic that causes confusion, produce the planned videos, and connect project submissions and review. The course authoring source is scripts/author-python-course.py; it generates extended-modules.json, extended.json and the verification solutions. Keep those generated artifacts aligned. New broad coverage does not establish job readiness without independent evidence.
 
 Suggested selected visual explanations: program flow and variables; loop state tracing; references and mutation; print versus return; reading a traceback; files and working directories; request/response; and the capstone walkthrough. These are production briefs, not generated videos. Keep original scripts and visuals. YouTube or another host is a delivery choice, not the source of the curriculum.
 

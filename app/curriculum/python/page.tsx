@@ -23,10 +23,10 @@ export default function PythonCurriculum(){
 
   <section aria-label="Course availability" className="panel mt-8 border-cyan-300/25">
    <div className="flex flex-wrap items-start justify-between gap-5">
-    <div><h2 className="text-xl font-semibold">Available now</h2><p className="mt-2 text-slate-300">{roadmapCounts.availableLessons} lessons across Start Here and Modules 1–2.</p></div>
+    <div><h2 className="text-xl font-semibold">Available now</h2><p className="mt-2 text-slate-300">{roadmapCounts.availableLessons} lessons across Start Here and all {roadmapCounts.coreModules} core modules.</p></div>
     <span className="rounded-full border border-cyan-300/30 px-4 py-2 text-sm text-cyan-200">Curriculum plan · Version {pythonRoadmap.version}</span>
    </div>
-   <p className="mt-4 leading-7 text-slate-300">Modules marked <strong className="text-white">Planned</strong> are outlines, not lessons you can open yet. The project rubrics describe the intended standard; project review and the final assessment are still to come. Your progress percentage counts published lessons only.</p>
+   <p className="mt-4 leading-7 text-slate-300">The written course and concept checks are available. Later modules include local practical assignments. Independent project review, verified final assessment and videos are still to come. Checkpoint completion records practice, not a verified professional qualification.</p>
   </section>
 
   <nav aria-label="Curriculum stages" className="my-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -46,7 +46,7 @@ export default function PythonCurriculum(){
        </span>
       </AccordionTrigger>
       <AccordionContent className="pb-7 text-base leading-7">
-       <p className="mb-6 rounded-xl bg-white/5 p-4 text-slate-300">{environmentLabels[entry.environment]}{entry.environment==="browser-upgrade"?". These lessons require capabilities that are not yet enabled in the current editor.":entry.environment==="local"?". Module 8 will introduce setup step by step; later work uses your own practice files and provided datasets.":". No software installation needed to begin."}</p>
+       <p className="mb-6 rounded-xl bg-white/5 p-4 text-slate-300">{environmentLabels[entry.environment]}{entry.environment==="browser-upgrade"?". These lessons require capabilities that are not yet enabled in the current editor.":entry.environment==="local"?". Module 8 introduces local setup. The written examples and assignments guide practice in your own Python environment; browser drills check specific supporting concepts.":". No software installation needed to begin."}</p>
        <div className="grid gap-7 md:grid-cols-2">
         <div><h3 className="flex items-center gap-2 font-semibold"><BookOpen size={18} className="text-cyan-300"/>Topics in order</h3><ol className="mt-3 list-decimal space-y-2 pl-5 text-slate-300 marker:text-slate-500">{entry.topics.map(topic=><li key={topic}>{topic}</li>)}</ol></div>
         <div><h3 className="font-semibold">You should be able to…</h3><List items={entry.outcomes}/></div>
@@ -78,6 +78,6 @@ export default function PythonCurriculum(){
    <p className="mt-4 text-sm leading-6 text-slate-400">Specialist paths are introductions or future content. Choose one next direction when you are ready.</p>
   </section>
 
-  <footer className="mt-10 border-t border-white/10 pt-6"><h2 className="text-lg font-semibold">References behind the plan</h2><p className="mt-2 leading-7 text-slate-400">Original lesson and project plans, checked against official Python, packaging, testing and Git references. The official Python tutorial assumes some programming experience; this path adds a beginner introduction and more guided practice. Reviewed {pythonRoadmap.reviewedOn}.</p><ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2">{pythonRoadmap.sources.map(source=><li key={source.id}><a href={source.url} className="text-cyan-300 underline underline-offset-4">{source.title}</a></li>)}</ul></footer>
+  <footer className="mt-10 border-t border-white/10 pt-6"><h2 className="text-lg font-semibold">References behind the plan</h2><p className="mt-2 leading-7 text-slate-400">Original lessons and project briefs, checked against official Python, packaging, testing and Git references. The official Python tutorial assumes some programming experience; this path adds a beginner introduction and more guided practice. Reviewed {pythonRoadmap.reviewedOn}.</p><ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2">{pythonRoadmap.sources.map(source=><li key={source.id}><a href={source.url} className="text-cyan-300 underline underline-offset-4">{source.title}</a></li>)}</ul></footer>
  </PageFrame>;
 }

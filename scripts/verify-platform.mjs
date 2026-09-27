@@ -166,9 +166,23 @@ try{
  }
  const afterModules=(await request(api,"GET",undefined,moduleUser)).data;
  assert.equal(afterModules.progress.filter(p=>p.completed_at).length,11);
- assert.equal(afterModules.state.resume_lesson_id,second.projectLessonId);
+ assert.equal(afterModules.state.resume_lesson_id,"python-text-3-slices");
  assert.ok(!(await request(api)).data.progress.some(p=>p.lesson_id===second.projectLessonId));
  assert.equal((await request(rewards,"GET",undefined,moduleUser)).data.summary.totalXP,250);
+ // Continue through every newly published prerequisite and checkpoint.
+ for(const module of curriculum.modules.slice(3)){
+  for(const lesson of module.lessons){
+   assert.equal((await modulePost({action:"resume",lessonId:lesson.id})).status,200,lesson.id);
+   const reports=lesson.drill.cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}));
+   const drilled=await modulePost({action:"drill",lessonId:lesson.id,results:reports});assert.equal(drilled.status,200);
+   assert.equal(drilled.data.progress.find(p=>p.lesson_id===lesson.id).reasoning_mask,0);
+   assert.equal((await modulePost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct})).status,422,"Code alone must not bypass reasoning");
+   for(let q=0;q<lesson.content.checks.length;q++)assert.equal((await modulePost({action:"reasoning",lessonId:lesson.id,question:q,answer:lesson.content.checks[q].answer})).status,200);
+   const saved=(await request(api,"GET",undefined,moduleUser)).data.progress.find(p=>p.lesson_id===lesson.id);
+   assert.equal(saved.reasoning_mask,(1<<lesson.content.checks.length)-1);assert.equal(saved.drill_passed,1);
+   const done=await modulePost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct});assert.equal(done.status,200,lesson.id);assert.equal(done.data.earnedXP,50);
+  }
+ }
  const starterUser={"oai-authenticated-user-id":"starter-learner","oai-authenticated-user-email":"starter@example.test"};
  const starterPost=body=>request(api,"POST",body,starterUser);
  const starting=await starterPost({action:"focus",skill:"python"});
@@ -186,13 +200,13 @@ try{
  assert.equal((await request(rewards,"GET",undefined,starterUser)).data.summary.totalXP,150);
  // Existing learners' path switching must not replace their saved position with the new intro.
  await modulePost({action:"focus",skill:"design"});await modulePost({action:"focus",skill:"python"});
- assert.equal((await request(api,"GET",undefined,moduleUser)).data.state.resume_lesson_id,second.projectLessonId);
+ assert.equal((await request(api,"GET",undefined,moduleUser)).data.state.resume_lesson_id,curriculum.courseLessons.at(-1).id);
  const mediaResponse=await request("/api/v1/media");assert.equal(mediaResponse.status,200);assert.ok(mediaResponse.data.videos.every(v=>v.status==="published"&&!v.brief));
  const unauthorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:learner});assert.ok((await unauthorizedMedia.text()).includes("Owner access required"));
  const authorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:owner});assert.ok((await authorizedMedia.text()).includes("Visual lesson production"));
- for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/my-learning","/practice"]){
+ for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/curriculum/python","/my-learning","/practice"]){
   const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
  }
  assert.equal((await mf.dispatchFetch(root+"/explore/not-a-skill")).status,404);
- console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter and 13 page renders.");
+ console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints and 14 page renders.");
 }finally{await mf.dispose()}

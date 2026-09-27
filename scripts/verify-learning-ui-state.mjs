@@ -1,0 +1,22 @@
+import {readFile} from 'node:fs/promises';
+import ts from 'typescript';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+async function load(file){const code=ts.transpileModule(await readFile(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;return import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))}
+const {serialUpdate}=await load('lib/learning/serial-updates.ts');
+const queue={current:Promise.resolve()},events=[];
+let release;const hold=new Promise(resolve=>release=resolve);
+const first=serialUpdate(queue,async()=>{events.push('save start');await hold;events.push('save done');return 1});
+const refresh=serialUpdate(queue,async()=>{events.push('refresh');return 2});
+const second=serialUpdate(queue,async()=>{events.push('reasoning');return 3});
+await Promise.resolve();await Promise.resolve();
+assert.deepEqual(events,['save start']);release();
+assert.deepEqual(await Promise.all([first,refresh,second]),[1,2,3]);
+assert.deepEqual(events,['save start','save done','refresh','reasoning']);
+await assert.rejects(serialUpdate(queue,async()=>{throw new Error('offline')}));
+assert.equal(await serialUpdate(queue,async()=>4),4,'A failed save must not poison retries');
+const {pythonLiteral}=await load('lib/learning/python-literal.ts');
+const value={active:true,note:null,items:[false,'Ada',2]};
+const run=spawnSync('python',['-c','import json\nvalue = '+pythonLiteral(value)+'\nprint(json.dumps(value))'],{encoding:'utf8'});
+assert.equal(run.status,0,run.stderr);assert.deepEqual(JSON.parse(run.stdout),value);
+console.log('Progress ordering, failure recovery and valid Python downloads passed.');

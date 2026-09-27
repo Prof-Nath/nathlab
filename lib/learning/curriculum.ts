@@ -5,6 +5,8 @@ import repetition from "./module2.json";
 import repetitionDrills from "../../public/drills/module2.json";
 import introduction from "./start-here.json";
 import introductionDrills from "../../public/drills/start-here.json";
+import extended from "./extended-modules.json";
+import extendedDrills from "../../public/drills/extended.json";
 export type Enrichment={sections:{title:string;paragraphs:string[]}[];examples:{title:string;code:string;output:string;walk:string[]}[];mistakes:string[];guided:{task:string;hints:string[];solution:string;output:string;inputs?:string[]};assignment:string;rubric:string[];checks:{prompt:string;code?:string;answer:string;hint:string;why:string}[];sources:string[][]};
 export type DrillCase={label:string;setup:Record<string,unknown>;inputs:string[];expected:string;variables?:Record<string,{type:string;value:unknown}>};
 export type CodingDrill={id:string;title:string;brief:string;starter:string;hints:string[];cases:DrillCase[];beginner?:boolean};
@@ -17,10 +19,11 @@ const existingModules:CourseModule[]=[
 ];
 const startingModule:CourseModule={id:"python-start",skillId:"python",title:"Start Here",summary:"Your first code, your first fix and a small project. No installation or previous knowledge needed.",projectTitle:"My first learner card",projectLessonId:"python-start-card",lessons:introduction.map(item=>({id:item.id,skillId:"python",moduleId:"python-start",prerequisites:item.prerequisites,preview:item.id==="python-start-hello",lesson:item.lesson,content:item.content,drill:introductionDrills.find(d=>d.id===item.drillId)!}))};
 // Preserve the published numeric compatibility order. Display order is separate.
-export const courseLessons=[...existingModules.flatMap(module=>module.lessons),...startingModule.lessons];
-export const modules=[startingModule,...existingModules];
+const extendedModules:CourseModule[]=extended.map(module=>({id:module.id,skillId:"python",title:module.title,summary:module.outcome,projectTitle:module.project.title,projectLessonId:module.projectLessonId,lessons:module.lessons.map(lesson=>({...lesson,drill:extendedDrills.find(drill=>drill.id===lesson.drillId)!}))}));
+export const courseLessons=[...existingModules.flatMap(module=>module.lessons),...startingModule.lessons,...extendedModules.flatMap(module=>module.lessons)];
+export const modules=[startingModule,...existingModules,...extendedModules];
 export const firstLessonId=startingModule.lessons[0].id;
-export const moduleLabel=(module:CourseModule)=>module.id==="python-start"?"Start Here":"Module "+(existingModules.indexOf(module)+1);
+export const moduleLabel=(module:CourseModule)=>module.id==="python-start"?"Start Here":"Module "+modules.indexOf(module);
 const learningOrder=modules.flatMap(module=>module.lessons.map(l=>l.id));
 export function adjacentLessonIndex(index:number,direction:1|-1){const position=learningOrder.indexOf(courseLessons[index]?.id);return courseLessons.findIndex(l=>l.id===learningOrder[position+direction])}
 export const lessons=courseLessons.map(item=>item.lesson);

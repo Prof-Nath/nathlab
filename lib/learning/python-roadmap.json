@@ -191,7 +191,7 @@
           "Tests distinguish case-sensitive and normalized comparisons"
         ]
       },
-      "review": "Reuse loops and values. This module is the next content release.",
+      "review": "Reuse loops and values. Use the worked examples, then complete the label formatter independently.",
       "environment": "browser-upgrade",
       "sources": [
         "tutorial"

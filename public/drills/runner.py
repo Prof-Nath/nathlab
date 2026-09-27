@@ -3,6 +3,7 @@ import ast
 import builtins
 import json
 import traceback
+import copy
 
 class DrillLimitError(Exception):
     pass
@@ -15,11 +16,21 @@ def run_drill(payload):
         tree = ast.parse(code, filename="drill.py")
         # Limit this beginner workspace to taught syntax. No imports, file access,
         # JS bridge, dynamic execution or introspection are exposed to learner code.
-        forbidden = (ast.Import, ast.ImportFrom, ast.Attribute, ast.ClassDef,
+        forbidden = (ast.Import, ast.ImportFrom, ast.ClassDef,
                      ast.With, ast.AsyncWith, ast.AsyncFunctionDef, ast.Await)
+        allowed_methods = {"strip", "lstrip", "rstrip", "lower", "upper", "casefold",
+                           "split", "splitlines", "join", "replace", "startswith", "endswith",
+                           "isdigit", "isalpha", "isalnum", "append", "extend", "insert",
+                           "pop", "remove", "sort", "reverse", "count", "index", "copy",
+                           "get", "keys", "values", "items", "update", "add", "discard",
+                           "union", "intersection", "difference"}
+        method_calls = {id(node.func) for node in ast.walk(tree)
+                        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)}
         for node in ast.walk(tree):
             if isinstance(node, forbidden):
-                raise ValueError("This beginner editor supports core Python only: imports, attributes and classes are not enabled.")
+                raise ValueError("This practice editor supports core Python only: imports, file access and classes are not enabled. Run those lesson examples locally.")
+            if isinstance(node, ast.Attribute) and (node.attr not in allowed_methods or id(node) not in method_calls):
+                raise ValueError("This attribute is not enabled. Only supported text and collection method calls are available.")
             if isinstance(node, ast.Name) and node.id.startswith("_"):
                 raise ValueError("Names beginning with an underscore are reserved in this editor.")
         compiled = compile(tree, "drill.py", "exec")
@@ -49,10 +60,11 @@ def run_drill(payload):
         names = ("int", "float", "str", "bool", "type", "len", "abs", "round",
                  "min", "max", "sum", "range", "enumerate", "list", "tuple",
                  "dict", "set", "zip", "sorted", "all", "any",
+                 "iter", "next", "isinstance", "StopIteration", "IndexError", "KeyError",
                  "ValueError", "TypeError", "Exception", "ZeroDivisionError")
         permitted = {name: getattr(builtins, name) for name in names}
         permitted.update(print=drill_print, input=drill_input)
-        namespace = {"__builtins__": permitted, **case.get("setup", {})}
+        namespace = {"__builtins__": permitted, **copy.deepcopy(case.get("setup", {}))}
         error = None
         issues = []
         try:

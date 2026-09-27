@@ -37,7 +37,8 @@ assert.equal(lessonIndex("missing"),-1);
 const startIndex=lessonIndex(curriculum.firstLessonId);
 assert.equal(navigation.resumeIndex(null),startIndex);
 assert.equal(curriculum.adjacentLessonIndex(lessonIndex("python-start-card"),1),0);
-assert.equal(curriculum.adjacentLessonIndex(10,1),-1,"End of the existing path must not loop back to Start Here");
+assert.equal(curriculum.adjacentLessonIndex(10,1),lessonIndex("python-text-3-slices"),"Module 2 should continue to Module 3");
+assert.equal(curriculum.adjacentLessonIndex(courseLessons.length-1,1),-1);
 assert.equal(navigation.lessonStatus(null,startIndex).unlocked,true);
 assert.equal(navigation.lessonStatus(null,startIndex+1).unlocked,false);
 console.log(`Curriculum checks passed: ${modules.length} modules, ${courseLessons.length} stable lessons, prerequisites, content requirements, drill mapping and saved positions.`);
@@ -53,7 +54,7 @@ for(const [number,module] of roadmap.modules.entries()){
  for(const ref of module.sources)assert.ok(sourceIds.has(ref),"Missing curriculum source");
  assert.ok(module.outcomes.length>=3&&module.drills.length>=3&&module.project.criteria.length>=3);
  assert.ok(["browser","browser-upgrade","local"].includes(module.environment));
- if(number>2)assert.ok(!modules.some(m=>m.id===module.id),"Planned module was incorrectly published");
+ assert.ok(modules.some(m=>m.id===module.id),"Course module missing");
  plannedIds.add(module.id);
 }
 for(const module of modules)assert.ok(plannedIds.has(module.id),"Published module missing from curriculum map");

@@ -14,8 +14,8 @@ async function asset(path,extensions){
 for(const item of media){
  assert.ok(item.id&&!ids.has(item.id),"Duplicate or missing video id");ids.add(item.id);
  assert.ok(typeof item.title==="string"&&item.title.trim(),"Missing video title");
- const p=item.placement;assert.ok(p&&["skill","lesson"].includes(p.kind),"Invalid placement");
- assert.ok(p.kind==="skill"?knownSkills.has(p.id):curriculum.courseLessons.some(l=>l.id===p.id),"Unknown lesson or skill");
+ const p=item.placement;assert.ok(p&&["skill","lesson","module"].includes(p.kind),"Invalid placement");
+ assert.ok(p.kind==="skill"?knownSkills.has(p.id):p.kind==="module"?curriculum.modules.some(m=>m.id===p.id):curriculum.courseLessons.some(l=>l.id===p.id),"Unknown lesson or skill");
  const key=p.kind+":"+p.id;assert.ok(!placements.has(key),"Only one walkthrough per placement");placements.add(key);
  if(item.status==="planned"){assert.ok(item.brief&&item.targetMinutes>0);continue}
  assert.equal(item.status,"published","Unknown publication state");

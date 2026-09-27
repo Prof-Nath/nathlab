@@ -1,0 +1,3037 @@
+[
+  {
+    "id": "python-text-3-slices-v1",
+    "title": "Read and slice text practice",
+    "brief": "The supplied label is a string. Print its first three characters, then its last two characters, on separate lines. For an empty label print Empty label instead. Do not change label.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use indexes for one character and slices for a range of characters.",
+      "Index 4 is included; index 7 is excluded."
+    ],
+    "cases": [
+      {
+        "label": "Normal",
+        "setup": {
+          "label": "LAB-204"
+        },
+        "inputs": [],
+        "expected": "LAB\n04"
+      },
+      {
+        "label": "Short",
+        "setup": {
+          "label": "Hi"
+        },
+        "inputs": [],
+        "expected": "Hi\nHi"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "label": ""
+        },
+        "inputs": [],
+        "expected": "Empty label"
+      }
+    ]
+  },
+  {
+    "id": "python-text-3-methods-v1",
+    "title": "Clean, compare and format text practice",
+    "brief": "The supplied raw_name is text. Normalize repeated whitespace to one space. Print the cleaned name, or Missing name when it contains no words.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Call string methods to create cleaned text while preserving the original.",
+      "The f-string embeds clean in the displayed message."
+    ],
+    "cases": [
+      {
+        "label": "Extra spaces",
+        "setup": {
+          "raw_name": "  Ada   Bello "
+        },
+        "inputs": [],
+        "expected": "Ada Bello"
+      },
+      {
+        "label": "Unicode",
+        "setup": {
+          "raw_name": "  Sèyí  "
+        },
+        "inputs": [],
+        "expected": "Sèyí"
+      },
+      {
+        "label": "Whitespace only",
+        "setup": {
+          "raw_name": "   "
+        },
+        "inputs": [],
+        "expected": "Missing name"
+      }
+    ]
+  },
+  {
+    "id": "python-text-3-project-v1",
+    "title": "Build a contact-label formatter practice",
+    "brief": "Use supplied name and reference. Normalize the name’s whitespace. A valid reference is GRP- followed by exactly two ASCII digits. Print Name | Reference if both fields are valid; otherwise print Invalid label.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Separate cleaning, validation and presentation in a text-processing task.",
+      "This first check does not yet check that the suffix contains digits."
+    ],
+    "cases": [
+      {
+        "label": "Valid",
+        "setup": {
+          "name": " Ada  Bello ",
+          "reference": "GRP-07"
+        },
+        "inputs": [],
+        "expected": "Ada Bello | GRP-07"
+      },
+      {
+        "label": "Bad suffix",
+        "setup": {
+          "name": "Ada",
+          "reference": "GRP-x7"
+        },
+        "inputs": [],
+        "expected": "Invalid label"
+      },
+      {
+        "label": "Blank",
+        "setup": {
+          "name": " ",
+          "reference": "GRP-07"
+        },
+        "inputs": [],
+        "expected": "Invalid label"
+      },
+      {
+        "label": "Short",
+        "setup": {
+          "name": "Ada",
+          "reference": "GRP-7"
+        },
+        "inputs": [],
+        "expected": "Invalid label"
+      }
+    ]
+  },
+  {
+    "id": "python-sequences-4-lists-v1",
+    "title": "Store and update a sequence practice",
+    "brief": "Given tasks, make a copy, append Review, and print the copied list joined by commas. Keep tasks unchanged.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Choose lists for ordered collections that need changes.",
+      "The original a still has two items."
+    ],
+    "cases": [
+      {
+        "label": "Two tasks",
+        "setup": {
+          "tasks": [
+            "Read",
+            "Code"
+          ]
+        },
+        "inputs": [],
+        "expected": "Read,Code,Review"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "tasks": []
+        },
+        "inputs": [],
+        "expected": "Review"
+      },
+      {
+        "label": "Existing review",
+        "setup": {
+          "tasks": [
+            "Review"
+          ]
+        },
+        "inputs": [],
+        "expected": "Review,Review"
+      }
+    ]
+  },
+  {
+    "id": "python-sequences-4-tuples-v1",
+    "title": "Unpack, pair and order values practice",
+    "brief": "Given names, print numbered names in sorted order, one per line. When empty, print No learners. Keep names unchanged.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use tuples, enumerate and zip to describe structured iteration.",
+      "names itself keeps its original first item."
+    ],
+    "cases": [
+      {
+        "label": "Unsorted",
+        "setup": {
+          "names": [
+            "Zara",
+            "Ada"
+          ]
+        },
+        "inputs": [],
+        "expected": "1 Ada\n2 Zara"
+      },
+      {
+        "label": "One",
+        "setup": {
+          "names": [
+            "Kai"
+          ]
+        },
+        "inputs": [],
+        "expected": "1 Kai"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "names": []
+        },
+        "inputs": [],
+        "expected": "No learners"
+      }
+    ]
+  },
+  {
+    "id": "python-sequences-4-project-v1",
+    "title": "Build an ordered study planner practice",
+    "brief": "Given tasks, strip surrounding spaces, discard blank tasks and keep the first occurrence of each exact cleaned value. Print values joined by commas, or No tasks. Preserve tasks.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Build a fresh result rather than mutating the input during iteration.",
+      "The final read is already present and is skipped."
+    ],
+    "cases": [
+      {
+        "label": "Repeats",
+        "setup": {
+          "tasks": [
+            " read ",
+            "code",
+            "read"
+          ]
+        },
+        "inputs": [],
+        "expected": "read,code"
+      },
+      {
+        "label": "Blanks",
+        "setup": {
+          "tasks": [
+            " ",
+            ""
+          ]
+        },
+        "inputs": [],
+        "expected": "No tasks"
+      },
+      {
+        "label": "Case matters",
+        "setup": {
+          "tasks": [
+            "Read",
+            "read"
+          ]
+        },
+        "inputs": [],
+        "expected": "Read,read"
+      }
+    ]
+  },
+  {
+    "id": "python-mappings-5-dicts-v1",
+    "title": "Look up and update records practice",
+    "brief": "Given stock and product, print the stored quantity when the key exists, otherwise Unknown product. Do not change stock.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use dictionaries to connect meaningful keys with values.",
+      "Membership tests whether a key exists."
+    ],
+    "cases": [
+      {
+        "label": "Zero is known",
+        "setup": {
+          "stock": {
+            "pen": 0
+          },
+          "product": "pen"
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Absent",
+        "setup": {
+          "stock": {},
+          "product": "book"
+        },
+        "inputs": [],
+        "expected": "Unknown product"
+      },
+      {
+        "label": "Positive",
+        "setup": {
+          "stock": {
+            "book": 4
+          },
+          "product": "book"
+        },
+        "inputs": [],
+        "expected": "4"
+      }
+    ]
+  },
+  {
+    "id": "python-mappings-5-sets-v1",
+    "title": "Compare groups and count values practice",
+    "brief": "Given requested, count exact item names and print sorted lines in the form name:count. For no requests print No requests. Preserve requested.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use sets for membership and dictionaries for counts.",
+      "Sorting makes the display deterministic."
+    ],
+    "cases": [
+      {
+        "label": "Repeats",
+        "setup": {
+          "requested": [
+            "pen",
+            "book",
+            "pen"
+          ]
+        },
+        "inputs": [],
+        "expected": "book:1\npen:2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "requested": []
+        },
+        "inputs": [],
+        "expected": "No requests"
+      },
+      {
+        "label": "Case",
+        "setup": {
+          "requested": [
+            "Pen",
+            "pen"
+          ]
+        },
+        "inputs": [],
+        "expected": "Pen:1\npen:1"
+      }
+    ]
+  },
+  {
+    "id": "python-mappings-5-project-v1",
+    "title": "Build an inventory report practice",
+    "brief": "Given valid records as [name, quantity] pairs, combine quantities by exact name. Print sorted name:total lines or Empty inventory. Inputs are already validated for this drill.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Validate records before grouping them into a summary.",
+      "The book record belongs to a different key."
+    ],
+    "cases": [
+      {
+        "label": "Merge",
+        "setup": {
+          "records": [
+            [
+              "pen",
+              2
+            ],
+            [
+              "pen",
+              3
+            ],
+            [
+              "book",
+              1
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "book:1\npen:5"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "records": []
+        },
+        "inputs": [],
+        "expected": "Empty inventory"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "records": [
+            [
+              "pen",
+              0
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "pen:0"
+      }
+    ]
+  },
+  {
+    "id": "python-functions-6-return-v1",
+    "title": "Functions, arguments and returned values practice",
+    "brief": "Define a function total_with_fee(amount, fee) that returns their sum. Print its result for the supplied amount and fee.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Separate what a function returns from what it prints.",
+      "The caller adds one and prints 9."
+    ],
+    "cases": [
+      {
+        "label": "Normal",
+        "setup": {
+          "amount": 20,
+          "fee": 3
+        },
+        "inputs": [],
+        "expected": "23"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "amount": 0,
+          "fee": 0
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Different",
+        "setup": {
+          "amount": 7,
+          "fee": 2
+        },
+        "inputs": [],
+        "expected": "9"
+      }
+    ]
+  },
+  {
+    "id": "python-functions-6-scope-v1",
+    "title": "Scope, defaults and predictable state practice",
+    "brief": "Write a function add_tax(amount, rate=0) returning amount + amount * rate. Print add_tax(amount, rate=rate) using the supplied numeric values.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Keep helper functions independent of accidental shared state.",
+      "The second result contains no item from the first call."
+    ],
+    "cases": [
+      {
+        "label": "Tax",
+        "setup": {
+          "amount": 100,
+          "rate": 0.1
+        },
+        "inputs": [],
+        "expected": "110.0"
+      },
+      {
+        "label": "No tax",
+        "setup": {
+          "amount": 20,
+          "rate": 0
+        },
+        "inputs": [],
+        "expected": "20"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "amount": 0,
+          "rate": 0.2
+        },
+        "inputs": [],
+        "expected": "0.0"
+      }
+    ]
+  },
+  {
+    "id": "python-functions-6-project-v1",
+    "title": "Refactor a calculator into small functions practice",
+    "brief": "Define accepted_total(values) to sum only nonnegative numbers. Print its result for supplied values, preserving the list.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Give each function a clear responsibility and preserve behavior while refactoring.",
+      "None communicates that the empty list has no average under this contract."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "values": [
+            4,
+            -2,
+            3
+          ]
+        },
+        "inputs": [],
+        "expected": "7"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "values": []
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "All negative",
+        "setup": {
+          "values": [
+            -3,
+            -1
+          ]
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-problem-solving-7-decompose-v1",
+    "title": "Turn a brief into a plan practice",
+    "brief": "Given count and a positive capacity, print the number of groups needed, including a final partial group. count is nonnegative.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Specify inputs, outputs and rules before choosing code.",
+      "Two full groups and one remaining learner account for all seven."
+    ],
+    "cases": [
+      {
+        "label": "Partial",
+        "setup": {
+          "count": 7,
+          "capacity": 3
+        },
+        "inputs": [],
+        "expected": "3"
+      },
+      {
+        "label": "Exact",
+        "setup": {
+          "count": 6,
+          "capacity": 3
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "count": 0,
+          "capacity": 3
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-problem-solving-7-algorithms-v1",
+    "title": "Search, costs and recursion practice",
+    "brief": "Given items and target, print the first matching index or -1 when absent. Write the search loop yourself.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Compare simple approaches and give recursive work a stopping rule.",
+      "The calls stop rather than recursing forever."
+    ],
+    "cases": [
+      {
+        "label": "First match",
+        "setup": {
+          "items": [
+            "a",
+            "b",
+            "b"
+          ],
+          "target": "b"
+        },
+        "inputs": [],
+        "expected": "1"
+      },
+      {
+        "label": "Missing",
+        "setup": {
+          "items": [
+            "a"
+          ],
+          "target": "z"
+        },
+        "inputs": [],
+        "expected": "-1"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "items": [],
+          "target": "a"
+        },
+        "inputs": [],
+        "expected": "-1"
+      }
+    ]
+  },
+  {
+    "id": "python-problem-solving-7-project-v1",
+    "title": "Build and defend a group allocator practice",
+    "brief": "Given learners and positive capacity, form groups in original order. Print each group joined by commas. Print No learners for an empty input. Use a loop and slices.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Translate a contract into a working algorithm and test its invariants.",
+      "The final group may be smaller than the capacity."
+    ],
+    "cases": [
+      {
+        "label": "Partial",
+        "setup": {
+          "learners": [
+            "A",
+            "B",
+            "C"
+          ],
+          "capacity": 2
+        },
+        "inputs": [],
+        "expected": "A,B\nC"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "learners": [],
+          "capacity": 2
+        },
+        "inputs": [],
+        "expected": "No learners"
+      },
+      {
+        "label": "One group",
+        "setup": {
+          "learners": [
+            "A"
+          ],
+          "capacity": 3
+        },
+        "inputs": [],
+        "expected": "A"
+      }
+    ]
+  },
+  {
+    "id": "python-workspace-8-terminal-v1",
+    "title": "Understand files, folders and the terminal practice",
+    "brief": "This browser drill checks filename reasoning only. Given filenames, print the number ending exactly in .py. No local files are inspected.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Know which program and working directory a command uses.",
+      "suffix reports the extension."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "filenames": [
+            "hello.py",
+            "notes.txt",
+            "bad.py.txt"
+          ]
+        },
+        "inputs": [],
+        "expected": "1"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "filenames": []
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Two",
+        "setup": {
+          "filenames": [
+            "a.py",
+            "b.py"
+          ]
+        },
+        "inputs": [],
+        "expected": "2"
+      }
+    ]
+  },
+  {
+    "id": "python-workspace-8-git-v1",
+    "title": "Track changes with Git practice",
+    "brief": "Given change descriptions, print each nonblank stripped description on its own line, or No changes. This supports writing a readable commit summary; it does not run Git.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Inspect changes before recording a meaningful checkpoint.",
+      "This Python example formats a change summary; Git commands run in the shell."
+    ],
+    "cases": [
+      {
+        "label": "Changes",
+        "setup": {
+          "changes": [
+            " fix input ",
+            "",
+            "add test"
+          ]
+        },
+        "inputs": [],
+        "expected": "fix input\nadd test"
+      },
+      {
+        "label": "Blank",
+        "setup": {
+          "changes": [
+            " "
+          ]
+        },
+        "inputs": [],
+        "expected": "No changes"
+      },
+      {
+        "label": "One",
+        "setup": {
+          "changes": [
+            "docs"
+          ]
+        },
+        "inputs": [],
+        "expected": "docs"
+      }
+    ]
+  },
+  {
+    "id": "python-workspace-8-project-v1",
+    "title": "Make a project another person can run practice",
+    "brief": "Given filenames, report missing README.md and main.py in sorted comma-separated order, or Ready. This is a file-list check only.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Document setup and sample behavior from a fresh folder.",
+      "The example checks names, not file contents."
+    ],
+    "cases": [
+      {
+        "label": "Complete",
+        "setup": {
+          "filenames": [
+            "README.md",
+            "main.py"
+          ]
+        },
+        "inputs": [],
+        "expected": "Ready"
+      },
+      {
+        "label": "Missing docs",
+        "setup": {
+          "filenames": [
+            "main.py"
+          ]
+        },
+        "inputs": [],
+        "expected": "README.md"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "filenames": []
+        },
+        "inputs": [],
+        "expected": "README.md,main.py"
+      }
+    ]
+  },
+  {
+    "id": "python-errors-9-exceptions-v1",
+    "title": "Read errors and handle expected failures practice",
+    "brief": "Given text, convert it to an integer and print double the value. Print Invalid integer when int raises ValueError.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Catch specific expected exceptions and leave unexpected defects visible.",
+      "Only the expected conversion failure is handled."
+    ],
+    "cases": [
+      {
+        "label": "Valid",
+        "setup": {
+          "text": "12"
+        },
+        "inputs": [],
+        "expected": "24"
+      },
+      {
+        "label": "Bad",
+        "setup": {
+          "text": "twelve"
+        },
+        "inputs": [],
+        "expected": "Invalid integer"
+      },
+      {
+        "label": "Negative",
+        "setup": {
+          "text": "-2"
+        },
+        "inputs": [],
+        "expected": "-4"
+      }
+    ]
+  },
+  {
+    "id": "python-errors-9-validate-v1",
+    "title": "Validate at the boundary and debug the cause practice",
+    "brief": "Given text, print Valid only when it converts to an integer between 0 and 120 inclusive. Otherwise print Invalid.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Separate malformed input from values that break a business rule.",
+      "The caller catches the expected validation error and displays its message."
+    ],
+    "cases": [
+      {
+        "label": "Upper boundary",
+        "setup": {
+          "text": "120"
+        },
+        "inputs": [],
+        "expected": "Valid"
+      },
+      {
+        "label": "Outside",
+        "setup": {
+          "text": "121"
+        },
+        "inputs": [],
+        "expected": "Invalid"
+      },
+      {
+        "label": "Malformed",
+        "setup": {
+          "text": "x"
+        },
+        "inputs": [],
+        "expected": "Invalid"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "text": "0"
+        },
+        "inputs": [],
+        "expected": "Valid"
+      }
+    ]
+  },
+  {
+    "id": "python-errors-9-project-v1",
+    "title": "Preserve valid work when an entry fails practice",
+    "brief": "Given entries as strings, accept nonnegative integers. Print their total, then the rejected count. Preserve entries.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Reject individual bad entries without discarding earlier accepted values.",
+      "The total and accepted count answer different questions."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "entries": [
+            "4",
+            "bad",
+            "-1",
+            "0"
+          ]
+        },
+        "inputs": [],
+        "expected": "4\n2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "entries": []
+        },
+        "inputs": [],
+        "expected": "0\n0"
+      },
+      {
+        "label": "All valid",
+        "setup": {
+          "entries": [
+            "2",
+            "3"
+          ]
+        },
+        "inputs": [],
+        "expected": "5\n0"
+      }
+    ]
+  },
+  {
+    "id": "python-files-10-paths-v1",
+    "title": "Read and write text with explicit paths practice",
+    "brief": "The browser cannot open your files. Given file_text, count nonblank lines and print the count. Use splitlines and strip.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use pathlib and a context manager to handle a file deliberately.",
+      "Reading and splitting its text produces two lines."
+    ],
+    "cases": [
+      {
+        "label": "Blank line",
+        "setup": {
+          "file_text": "Read\n\nCode\n"
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "file_text": ""
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Whitespace",
+        "setup": {
+          "file_text": "   \nDone"
+        },
+        "inputs": [],
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "python-files-10-bytes-v1",
+    "title": "Handle encodings, missing files and cleanup practice",
+    "brief": "Given available and requested filename lists, print requested names missing from available, joined by commas, or None missing. This checks planning logic, not the actual filesystem.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Distinguish text from bytes and recover only from expected file failures.",
+      "Decoding with the matching encoding recovers the text."
+    ],
+    "cases": [
+      {
+        "label": "Missing",
+        "setup": {
+          "available": [
+            "a.txt"
+          ],
+          "requested": [
+            "a.txt",
+            "b.txt"
+          ]
+        },
+        "inputs": [],
+        "expected": "b.txt"
+      },
+      {
+        "label": "All present",
+        "setup": {
+          "available": [
+            "a.txt"
+          ],
+          "requested": [
+            "a.txt"
+          ]
+        },
+        "inputs": [],
+        "expected": "None missing"
+      },
+      {
+        "label": "No requests",
+        "setup": {
+          "available": [],
+          "requested": []
+        },
+        "inputs": [],
+        "expected": "None missing"
+      }
+    ]
+  },
+  {
+    "id": "python-files-10-project-v1",
+    "title": "Build a persistent study journal practice",
+    "brief": "Given stored_text and new_entry, reject blank entries by printing Invalid entry. Otherwise print the existing nonblank-entry count plus one. This does not write a file.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Choose a storage format and verify that entries survive a restart.",
+      "Reading it back finds both entries."
+    ],
+    "cases": [
+      {
+        "label": "Append",
+        "setup": {
+          "stored_text": "Read\nCode\n",
+          "new_entry": "Review"
+        },
+        "inputs": [],
+        "expected": "3"
+      },
+      {
+        "label": "First",
+        "setup": {
+          "stored_text": "",
+          "new_entry": "Read"
+        },
+        "inputs": [],
+        "expected": "1"
+      },
+      {
+        "label": "Blank",
+        "setup": {
+          "stored_text": "Read",
+          "new_entry": " "
+        },
+        "inputs": [],
+        "expected": "Invalid entry"
+      }
+    ]
+  },
+  {
+    "id": "python-formats-11-csv-v1",
+    "title": "Read CSV without breaking quoted fields practice",
+    "brief": "Given headers, print Missing: followed by missing required names name and quantity in that order, separated by commas. Print Headers valid when both exist.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use a format-aware reader instead of manually splitting on commas.",
+      "The quantity string is converted before arithmetic."
+    ],
+    "cases": [
+      {
+        "label": "Valid",
+        "setup": {
+          "headers": [
+            "quantity",
+            "name"
+          ]
+        },
+        "inputs": [],
+        "expected": "Headers valid"
+      },
+      {
+        "label": "One missing",
+        "setup": {
+          "headers": [
+            "name"
+          ]
+        },
+        "inputs": [],
+        "expected": "Missing:quantity"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "headers": []
+        },
+        "inputs": [],
+        "expected": "Missing:name,quantity"
+      }
+    ]
+  },
+  {
+    "id": "python-formats-11-json-v1",
+    "title": "Parse and validate JSON records practice",
+    "brief": "Given record, print Valid when it has a nonempty string name and an integer quantity of at least zero. A boolean is not an accepted quantity. Otherwise print Invalid.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Separate a successful parse from a valid application record.",
+      "Parsing creates values; application rules still need validation."
+    ],
+    "cases": [
+      {
+        "label": "Valid zero",
+        "setup": {
+          "record": {
+            "name": "Pen",
+            "quantity": 0
+          }
+        },
+        "inputs": [],
+        "expected": "Valid"
+      },
+      {
+        "label": "Boolean",
+        "setup": {
+          "record": {
+            "name": "Pen",
+            "quantity": true
+          }
+        },
+        "inputs": [],
+        "expected": "Invalid"
+      },
+      {
+        "label": "Missing",
+        "setup": {
+          "record": {}
+        },
+        "inputs": [],
+        "expected": "Invalid"
+      }
+    ]
+  },
+  {
+    "id": "python-formats-11-project-v1",
+    "title": "Reconcile a data import practice",
+    "brief": "Given total_rows, accepted and rejected counts, print Reconciled only when counts are nonnegative and accepted + rejected equals total_rows. Otherwise print Count mismatch.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Account for every accepted and rejected source record.",
+      "Reconciliation can expose accidentally dropped rows."
+    ],
+    "cases": [
+      {
+        "label": "Matches",
+        "setup": {
+          "total_rows": 5,
+          "accepted": 3,
+          "rejected": 2
+        },
+        "inputs": [],
+        "expected": "Reconciled"
+      },
+      {
+        "label": "Lost row",
+        "setup": {
+          "total_rows": 5,
+          "accepted": 3,
+          "rejected": 1
+        },
+        "inputs": [],
+        "expected": "Count mismatch"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "total_rows": 0,
+          "accepted": 0,
+          "rejected": 0
+        },
+        "inputs": [],
+        "expected": "Reconciled"
+      }
+    ]
+  },
+  {
+    "id": "python-packages-12-imports-v1",
+    "title": "Organize code into modules practice",
+    "brief": "Given module_name, print Run entry only when it equals __main__; otherwise print Import only. This rehearses the guard decision.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Import reusable definitions without unintentionally running the application.",
+      "Importing the module should leave reusable definitions available without this output."
+    ],
+    "cases": [
+      {
+        "label": "Script",
+        "setup": {
+          "module_name": "__main__"
+        },
+        "inputs": [],
+        "expected": "Run entry"
+      },
+      {
+        "label": "Imported",
+        "setup": {
+          "module_name": "helpers"
+        },
+        "inputs": [],
+        "expected": "Import only"
+      },
+      {
+        "label": "Package",
+        "setup": {
+          "module_name": "app.reader"
+        },
+        "inputs": [],
+        "expected": "Import only"
+      }
+    ]
+  },
+  {
+    "id": "python-packages-12-environment-v1",
+    "title": "Use a project environment and record dependencies practice",
+    "brief": "Given required package names and installed package names, print missing names in sorted comma-separated order, or All present. This does not inspect your real environment.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Keep third-party packages isolated from unrelated projects.",
+      "sys.executable helps identify which interpreter is actually running."
+    ],
+    "cases": [
+      {
+        "label": "Missing",
+        "setup": {
+          "required": [
+            "pytest",
+            "requests"
+          ],
+          "installed": [
+            "pytest"
+          ]
+        },
+        "inputs": [],
+        "expected": "requests"
+      },
+      {
+        "label": "Complete",
+        "setup": {
+          "required": [
+            "pytest"
+          ],
+          "installed": [
+            "pytest"
+          ]
+        },
+        "inputs": [],
+        "expected": "All present"
+      },
+      {
+        "label": "None required",
+        "setup": {
+          "required": [],
+          "installed": []
+        },
+        "inputs": [],
+        "expected": "All present"
+      }
+    ]
+  },
+  {
+    "id": "python-packages-12-project-v1",
+    "title": "Deliver a reusable toolkit practice",
+    "brief": "Given quantities, print how many are exact nonnegative integers; exclude booleans.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Separate application boundaries from reusable processing functions.",
+      "A boolean is rejected by the exact-type contract."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "quantities": [
+            0,
+            2,
+            -1,
+            true,
+            "3"
+          ]
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "quantities": []
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Integers",
+        "setup": {
+          "quantities": [
+            1,
+            2,
+            3
+          ]
+        },
+        "inputs": [],
+        "expected": "3"
+      }
+    ]
+  },
+  {
+    "id": "python-tests-13-assertions-v1",
+    "title": "Turn expected behavior into tests practice",
+    "brief": "Given actual and expected, print Pass if equal and Fail otherwise. This small drill rehearses comparison; the assignment requires real tests.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Write assertions that expose a defect before relying on the fix.",
+      "The final message appears only if both assertions succeed."
+    ],
+    "cases": [
+      {
+        "label": "Equal",
+        "setup": {
+          "actual": 3,
+          "expected": 3
+        },
+        "inputs": [],
+        "expected": "Pass"
+      },
+      {
+        "label": "Wrong",
+        "setup": {
+          "actual": 4,
+          "expected": 3
+        },
+        "inputs": [],
+        "expected": "Fail"
+      },
+      {
+        "label": "Type-sensitive value",
+        "setup": {
+          "actual": "3",
+          "expected": 3
+        },
+        "inputs": [],
+        "expected": "Fail"
+      }
+    ]
+  },
+  {
+    "id": "python-tests-13-fixtures-v1",
+    "title": "Keep tests independent and repeatable practice",
+    "brief": "Given results as booleans, print the passed count and failed count on separate lines.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Give each test controlled data instead of relying on personal files or live services.",
+      "A real test framework adds discovery and reporting around such checks."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "results": [
+            true,
+            false,
+            true
+          ]
+        },
+        "inputs": [],
+        "expected": "2\n1"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "results": []
+        },
+        "inputs": [],
+        "expected": "0\n0"
+      },
+      {
+        "label": "Failures",
+        "setup": {
+          "results": [
+            false,
+            false
+          ]
+        },
+        "inputs": [],
+        "expected": "0\n2"
+      }
+    ]
+  },
+  {
+    "id": "python-tests-13-project-v1",
+    "title": "Build a regression suite that protects behavior practice",
+    "brief": "Given checks as a name-to-boolean mapping, print failed names in sorted order separated by commas, or All checks passed.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Choose tests by risk and requirements, not only a coverage percentage.",
+      "A meaningful name helps locate the broken promise."
+    ],
+    "cases": [
+      {
+        "label": "Failure",
+        "setup": {
+          "checks": {
+            "parse": true,
+            "counts": false
+          }
+        },
+        "inputs": [],
+        "expected": "counts"
+      },
+      {
+        "label": "All good",
+        "setup": {
+          "checks": {
+            "parse": true
+          }
+        },
+        "inputs": [],
+        "expected": "All checks passed"
+      },
+      {
+        "label": "Two failures",
+        "setup": {
+          "checks": {
+            "z": false,
+            "a": false
+          }
+        },
+        "inputs": [],
+        "expected": "a,z"
+      }
+    ]
+  },
+  {
+    "id": "python-objects-14-instances-v1",
+    "title": "Create objects with their own state practice",
+    "brief": "Given a record with loaned and a request string, print Allowed only for a borrow request when loaned is False; otherwise print Denied. This rehearses a state rule, not class execution.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use a class to describe related state and behavior when it fits the problem.",
+      "b keeps its own False state."
+    ],
+    "cases": [
+      {
+        "label": "Available",
+        "setup": {
+          "record": {
+            "loaned": false
+          },
+          "request": "borrow"
+        },
+        "inputs": [],
+        "expected": "Allowed"
+      },
+      {
+        "label": "Already loaned",
+        "setup": {
+          "record": {
+            "loaned": true
+          },
+          "request": "borrow"
+        },
+        "inputs": [],
+        "expected": "Denied"
+      },
+      {
+        "label": "Other action",
+        "setup": {
+          "record": {
+            "loaned": false
+          },
+          "request": "remove"
+        },
+        "inputs": [],
+        "expected": "Denied"
+      }
+    ]
+  },
+  {
+    "id": "python-objects-14-composition-v1",
+    "title": "Use dataclasses and composition thoughtfully practice",
+    "brief": "Given kits as lists of item names, print the total number of contained items. Preserve all lists.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Combine small objects without forcing every relationship into inheritance.",
+      "The second kit remains empty."
+    ],
+    "cases": [
+      {
+        "label": "Two kits",
+        "setup": {
+          "kits": [
+            [
+              "meter",
+              "tape"
+            ],
+            [
+              "pump"
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "3"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "kits": []
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Empty kit",
+        "setup": {
+          "kits": [
+            []
+          ]
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-objects-14-project-v1",
+    "title": "Enforce state transitions in a checkout model practice",
+    "brief": "Given loaned and action, print the new loan state for a valid borrow or return; print Invalid transition otherwise. Do not change supplied variables.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Protect the rules when an object moves between states.",
+      "It rejects the invalid transition with a specific error."
+    ],
+    "cases": [
+      {
+        "label": "Borrow",
+        "setup": {
+          "loaned": false,
+          "action": "borrow"
+        },
+        "inputs": [],
+        "expected": "True"
+      },
+      {
+        "label": "Return",
+        "setup": {
+          "loaned": true,
+          "action": "return"
+        },
+        "inputs": [],
+        "expected": "False"
+      },
+      {
+        "label": "Repeat borrow",
+        "setup": {
+          "loaned": true,
+          "action": "borrow"
+        },
+        "inputs": [],
+        "expected": "Invalid transition"
+      }
+    ]
+  },
+  {
+    "id": "python-expressive-15-comprehensions-v1",
+    "title": "Read concise transformations without losing clarity practice",
+    "brief": "Given values, print the list of squares of positive values in original order.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Translate a comprehension into the equivalent loop before using it.",
+      "all on an empty iterable is True, so it does not prove presence."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "values": [
+            -2,
+            0,
+            3,
+            2
+          ]
+        },
+        "inputs": [],
+        "expected": "[9, 4]"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "values": []
+        },
+        "inputs": [],
+        "expected": "[]"
+      },
+      {
+        "label": "Negative",
+        "setup": {
+          "values": [
+            -1
+          ]
+        },
+        "inputs": [],
+        "expected": "[]"
+      }
+    ]
+  },
+  {
+    "id": "python-expressive-15-callbacks-v1",
+    "title": "Pass functions and sort by a rule practice",
+    "brief": "Given records as [name, score] pairs, print names ordered by descending score and then ascending name, joined by commas; print No records if empty.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Treat a function as a value that can describe behavior.",
+      "The original list is not sorted in place."
+    ],
+    "cases": [
+      {
+        "label": "Ties",
+        "setup": {
+          "records": [
+            [
+              "Zara",
+              2
+            ],
+            [
+              "Ada",
+              2
+            ],
+            [
+              "Kai",
+              1
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "Ada,Zara,Kai"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "records": []
+        },
+        "inputs": [],
+        "expected": "No records"
+      },
+      {
+        "label": "Score first",
+        "setup": {
+          "records": [
+            [
+              "A",
+              1
+            ],
+            [
+              "B",
+              3
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "B,A"
+      }
+    ]
+  },
+  {
+    "id": "python-expressive-15-wrappers-v1",
+    "title": "Understand closures, decorators and readable dispatch practice",
+    "brief": "Given value and multiplier, define make_multiplier(factor) returning a nested function. Use it to calculate and print their product.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Trace the ordinary function calls underneath compact syntax.",
+      "Returning its result preserves the calculation."
+    ],
+    "cases": [
+      {
+        "label": "Normal",
+        "setup": {
+          "value": 3,
+          "multiplier": 2
+        },
+        "inputs": [],
+        "expected": "6"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "value": 5,
+          "multiplier": 0
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Negative",
+        "setup": {
+          "value": -2,
+          "multiplier": 3
+        },
+        "inputs": [],
+        "expected": "-6"
+      }
+    ]
+  },
+  {
+    "id": "python-streaming-16-iterators-v1",
+    "title": "Consume iterables and generators deliberately practice",
+    "brief": "Given values, define a generator yielding only nonnegative values. Print the sum of its output.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Understand when values are produced and when an iterator is exhausted.",
+      "The second list call receives no remaining values."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "values": [
+            2,
+            -1,
+            4
+          ]
+        },
+        "inputs": [],
+        "expected": "6"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "values": []
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Negative",
+        "setup": {
+          "values": [
+            -2
+          ]
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-streaming-16-resources-v1",
+    "title": "Manage resources and measure useful work practice",
+    "brief": "Given timings as nonnegative numeric measurements, print their minimum, or No measurements when empty. The measurements are supplied fixtures, not live benchmarks.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Keep resources open for the work that needs them and close them afterward.",
+      "finally performs cleanup afterward."
+    ],
+    "cases": [
+      {
+        "label": "Samples",
+        "setup": {
+          "timings": [
+            0.3,
+            0.2,
+            0.4
+          ]
+        },
+        "inputs": [],
+        "expected": "0.2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "timings": []
+        },
+        "inputs": [],
+        "expected": "No measurements"
+      },
+      {
+        "label": "One",
+        "setup": {
+          "timings": [
+            1.25
+          ]
+        },
+        "inputs": [],
+        "expected": "1.25"
+      }
+    ]
+  },
+  {
+    "id": "python-streaming-16-project-v1",
+    "title": "Build a streaming event summary practice",
+    "brief": "Given events, print sorted event:count lines or No events. Consume a generator in your solution and preserve input.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Keep only the state needed for the report.",
+      "The read count reaches two."
+    ],
+    "cases": [
+      {
+        "label": "Repeated",
+        "setup": {
+          "events": [
+            "read",
+            "write",
+            "read"
+          ]
+        },
+        "inputs": [],
+        "expected": "read:2\nwrite:1"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "events": []
+        },
+        "inputs": [],
+        "expected": "No events"
+      },
+      {
+        "label": "One",
+        "setup": {
+          "events": [
+            "open"
+          ]
+        },
+        "inputs": [],
+        "expected": "open:1"
+      }
+    ]
+  },
+  {
+    "id": "python-stdlib-17-numbers-v1",
+    "title": "Choose explicit rules for money and time practice",
+    "brief": "Given cents as a nonnegative integer, print whole units and remaining cents separated by a colon. This avoids floating-point arithmetic.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Make rounding and time-zone assumptions visible.",
+      "The explicit rounding mode resolves the tie."
+    ],
+    "cases": [
+      {
+        "label": "Typical",
+        "setup": {
+          "cents": 275
+        },
+        "inputs": [],
+        "expected": "2:75"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "cents": 0
+        },
+        "inputs": [],
+        "expected": "0:0"
+      },
+      {
+        "label": "Exact",
+        "setup": {
+          "cents": 300
+        },
+        "inputs": [],
+        "expected": "3:0"
+      }
+    ]
+  },
+  {
+    "id": "python-stdlib-17-utilities-v1",
+    "title": "Use counters, patterns and useful logs practice",
+    "brief": "Given messages as level strings, print the number exactly equal to ERROR and then WARNING.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Choose a standard tool when its behavior fits the task.",
+      "fullmatch checks the complete string."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "messages": [
+            "ERROR",
+            "INFO",
+            "WARNING",
+            "ERROR"
+          ]
+        },
+        "inputs": [],
+        "expected": "2\n1"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "messages": []
+        },
+        "inputs": [],
+        "expected": "0\n0"
+      },
+      {
+        "label": "Case",
+        "setup": {
+          "messages": [
+            "error",
+            "ERROR"
+          ]
+        },
+        "inputs": [],
+        "expected": "1\n0"
+      }
+    ]
+  },
+  {
+    "id": "python-stdlib-17-project-v1",
+    "title": "Produce a consistent transaction report practice",
+    "brief": "Given amounts_cents, sum nonnegative integer amounts and print the total. Negative entries are rejected for this simplified task.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Combine careful representations with traceable diagnostics.",
+      "The report total matches the simple hand calculation."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "amounts_cents": [
+            110,
+            220,
+            -50
+          ]
+        },
+        "inputs": [],
+        "expected": "330"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "amounts_cents": []
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "amounts_cents": [
+            0
+          ]
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-database-18-queries-v1",
+    "title": "Store records in SQLite practice",
+    "brief": "Given rows as [name, quantity] pairs and target, print the total quantity for that exact name. This browser drill models filtering; run the actual SQL exercise locally.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use a table with explicit columns and parameterized values.",
+      "fetchone returns the selected row."
+    ],
+    "cases": [
+      {
+        "label": "Match",
+        "setup": {
+          "rows": [
+            [
+              "Pen",
+              2
+            ],
+            [
+              "Pen",
+              3
+            ],
+            [
+              "Book",
+              4
+            ]
+          ],
+          "target": "Pen"
+        },
+        "inputs": [],
+        "expected": "5"
+      },
+      {
+        "label": "Missing",
+        "setup": {
+          "rows": [
+            [
+              "Book",
+              4
+            ]
+          ],
+          "target": "Pen"
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "rows": [],
+          "target": "Pen"
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-database-18-transactions-v1",
+    "title": "Keep related changes consistent practice",
+    "brief": "Given operations as booleans indicating success, print Commit only if the list is nonempty and every operation succeeded; otherwise print Roll back. This rehearses an all-or-nothing rule.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use transactions and constraints to prevent partial updates.",
+      "The final count confirms no partial pair was kept."
+    ],
+    "cases": [
+      {
+        "label": "Success",
+        "setup": {
+          "operations": [
+            true,
+            true
+          ]
+        },
+        "inputs": [],
+        "expected": "Commit"
+      },
+      {
+        "label": "Partial",
+        "setup": {
+          "operations": [
+            true,
+            false
+          ]
+        },
+        "inputs": [],
+        "expected": "Roll back"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "operations": []
+        },
+        "inputs": [],
+        "expected": "Roll back"
+      }
+    ]
+  },
+  {
+    "id": "python-database-18-project-v1",
+    "title": "Build a persistent equipment tracker practice",
+    "brief": "Given loans as records with item and returned, print sorted active item IDs separated by commas, or No active loans.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Test persistence, constraints and reports together.",
+      "The actual project stores and queries these relationships in SQLite."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "loans": [
+            {
+              "item": 2,
+              "returned": false
+            },
+            {
+              "item": 1,
+              "returned": true
+            }
+          ]
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "loans": []
+        },
+        "inputs": [],
+        "expected": "No active loans"
+      },
+      {
+        "label": "Ordered",
+        "setup": {
+          "loans": [
+            {
+              "item": 3,
+              "returned": false
+            },
+            {
+              "item": 1,
+              "returned": false
+            }
+          ]
+        },
+        "inputs": [],
+        "expected": "1,3"
+      }
+    ]
+  },
+  {
+    "id": "python-api-19-http-v1",
+    "title": "Understand an HTTP request and response practice",
+    "brief": "Given status and has_required_fields, print Use data only for a 2xx status with required fields present; otherwise print Handle response.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Separate transport success from valid application data.",
+      "The field is accessed only after the expected structure is understood."
+    ],
+    "cases": [
+      {
+        "label": "Good",
+        "setup": {
+          "status": 200,
+          "has_required_fields": true
+        },
+        "inputs": [],
+        "expected": "Use data"
+      },
+      {
+        "label": "Wrong schema",
+        "setup": {
+          "status": 200,
+          "has_required_fields": false
+        },
+        "inputs": [],
+        "expected": "Handle response"
+      },
+      {
+        "label": "Server failure",
+        "setup": {
+          "status": 503,
+          "has_required_fields": true
+        },
+        "inputs": [],
+        "expected": "Handle response"
+      }
+    ]
+  },
+  {
+    "id": "python-api-19-failures-v1",
+    "title": "Handle pagination, retries and secrets practice",
+    "brief": "Given statuses and limit, inspect at most limit statuses. Print the first 200 response’s one-based attempt number, or Failed. limit is nonnegative.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Bound repeated work and distinguish recoverable failures.",
+      "Success ends the loop; a production retry policy must be more specific."
+    ],
+    "cases": [
+      {
+        "label": "Recovery",
+        "setup": {
+          "statuses": [
+            503,
+            200
+          ],
+          "limit": 3
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Limit",
+        "setup": {
+          "statuses": [
+            503,
+            503,
+            200
+          ],
+          "limit": 2
+        },
+        "inputs": [],
+        "expected": "Failed"
+      },
+      {
+        "label": "No attempts",
+        "setup": {
+          "statuses": [
+            200
+          ],
+          "limit": 0
+        },
+        "inputs": [],
+        "expected": "Failed"
+      }
+    ]
+  },
+  {
+    "id": "python-api-19-project-v1",
+    "title": "Deliver an API report that works with fixtures practice",
+    "brief": "Given pages as lists of integer IDs, print the count of unique IDs across all pages.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Keep network access separate from parsing, validation and reporting.",
+      "There are three distinct IDs in this fixture."
+    ],
+    "cases": [
+      {
+        "label": "Overlap",
+        "setup": {
+          "pages": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "3"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "pages": []
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Empty page",
+        "setup": {
+          "pages": [
+            [],
+            [
+              4
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "python-automation-20-cli-v1",
+    "title": "Design a command-line interface practice",
+    "brief": "Given default_limit and override, use override unless it is None. Print the selected value. Zero is a valid override.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Make inputs, help and exit behavior understandable.",
+      "The example passes an explicit fixture list instead of reading the real command line."
+    ],
+    "cases": [
+      {
+        "label": "Override",
+        "setup": {
+          "default_limit": 5,
+          "override": 2
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Default",
+        "setup": {
+          "default_limit": 5,
+          "override": null
+        },
+        "inputs": [],
+        "expected": "5"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "default_limit": 5,
+          "override": 0
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-automation-20-safe-actions-v1",
+    "title": "Plan changes before applying automation practice",
+    "brief": "Given requested destination names and existing names, print the requested names that would be new, joined by commas, or No changes. Preserve order and avoid duplicate planned names.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use dry runs, controlled paths and predictable repeated behavior.",
+      "The captured result is displayed after success."
+    ],
+    "cases": [
+      {
+        "label": "Some new",
+        "setup": {
+          "requested": [
+            "a",
+            "b",
+            "b"
+          ],
+          "existing": [
+            "a"
+          ]
+        },
+        "inputs": [],
+        "expected": "b"
+      },
+      {
+        "label": "Already done",
+        "setup": {
+          "requested": [
+            "a"
+          ],
+          "existing": [
+            "a"
+          ]
+        },
+        "inputs": [],
+        "expected": "No changes"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "requested": [],
+          "existing": []
+        },
+        "inputs": [],
+        "expected": "No changes"
+      }
+    ]
+  },
+  {
+    "id": "python-automation-20-project-v1",
+    "title": "Build a restartable batch tool practice",
+    "brief": "Given outcomes containing done, failed or skipped, print the count of each in that order, one per line.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Report outcomes and preserve enough state to recover clearly.",
+      "A real tool also records identifiers and failure reasons."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "outcomes": [
+            "done",
+            "failed",
+            "done",
+            "skipped"
+          ]
+        },
+        "inputs": [],
+        "expected": "2\n1\n1"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "outcomes": []
+        },
+        "inputs": [],
+        "expected": "0\n0\n0"
+      },
+      {
+        "label": "Skipped",
+        "setup": {
+          "outcomes": [
+            "skipped"
+          ]
+        },
+        "inputs": [],
+        "expected": "0\n0\n1"
+      }
+    ]
+  },
+  {
+    "id": "python-maintenance-21-types-v1",
+    "title": "Describe interfaces with type hints practice",
+    "brief": "Given values, define first(values) returning its first value or None. Print the result.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use static checking alongside runtime validation.",
+      "The annotation documents the contract; tests check its behavior."
+    ],
+    "cases": [
+      {
+        "label": "Values",
+        "setup": {
+          "values": [
+            4,
+            5
+          ]
+        },
+        "inputs": [],
+        "expected": "4"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "values": []
+        },
+        "inputs": [],
+        "expected": "None"
+      },
+      {
+        "label": "Zero",
+        "setup": {
+          "values": [
+            0
+          ]
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-maintenance-21-review-v1",
+    "title": "Refactor through focused, reviewable changes practice",
+    "brief": "Given before and after mappings, print Behavior changed if they differ; otherwise print Same recorded results. This compares only the supplied observations.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Preserve tested behavior and explain why a change is needed.",
+      "A real regression suite needs enough cases to cover the relevant contract."
+    ],
+    "cases": [
+      {
+        "label": "Equal",
+        "setup": {
+          "before": {
+            "x": 1
+          },
+          "after": {
+            "x": 1
+          }
+        },
+        "inputs": [],
+        "expected": "Same recorded results"
+      },
+      {
+        "label": "Changed",
+        "setup": {
+          "before": {
+            "x": 1
+          },
+          "after": {
+            "x": 2
+          }
+        },
+        "inputs": [],
+        "expected": "Behavior changed"
+      },
+      {
+        "label": "Removed",
+        "setup": {
+          "before": {
+            "x": 1
+          },
+          "after": {}
+        },
+        "inputs": [],
+        "expected": "Behavior changed"
+      }
+    ]
+  },
+  {
+    "id": "python-maintenance-21-project-v1",
+    "title": "Implement a change in an existing toolkit practice",
+    "brief": "Given scores and minimum, print the number of values at least minimum.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Read the surrounding contract before extending unfamiliar code.",
+      "Existing callers can still use the default behavior."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "scores": [
+            2,
+            5
+          ],
+          "minimum": 3
+        },
+        "inputs": [],
+        "expected": "1"
+      },
+      {
+        "label": "Boundary",
+        "setup": {
+          "scores": [
+            3,
+            3
+          ],
+          "minimum": 3
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "scores": [],
+          "minimum": 0
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-concurrency-22-models-v1",
+    "title": "Choose sequential, concurrent or parallel work practice",
+    "brief": "Given jobs and a positive worker_limit, print the maximum number of jobs that can be active at once, assuming each occupies one worker.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Match the execution model to the workload before adding complexity.",
+      "map presents results in input order; this tiny example is not a speed benchmark."
+    ],
+    "cases": [
+      {
+        "label": "Bounded",
+        "setup": {
+          "jobs": [
+            1,
+            2,
+            3
+          ],
+          "worker_limit": 2
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "jobs": [],
+          "worker_limit": 2
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Few jobs",
+        "setup": {
+          "jobs": [
+            1
+          ],
+          "worker_limit": 5
+        },
+        "inputs": [],
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "python-concurrency-22-async-v1",
+    "title": "Read async and await without blocking the loop practice",
+    "brief": "Given states, count values equal to pending and running. Print the count of unfinished tasks.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Understand cooperative scheduling and task lifetime.",
+      "asyncio.run owns the event loop for this standalone script."
+    ],
+    "cases": [
+      {
+        "label": "Mixed",
+        "setup": {
+          "states": [
+            "done",
+            "running",
+            "pending"
+          ]
+        },
+        "inputs": [],
+        "expected": "2"
+      },
+      {
+        "label": "Finished",
+        "setup": {
+          "states": [
+            "done",
+            "failed"
+          ]
+        },
+        "inputs": [],
+        "expected": "0"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "states": []
+        },
+        "inputs": [],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "python-concurrency-22-project-v1",
+    "title": "Account for every batch result practice",
+    "brief": "Given results as [job_id, status] pairs, print them sorted by job_id, one id and status per line. Print No jobs when empty.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Avoid losing failures when tasks finish in different orders.",
+      "Failures remain visible instead of being dropped."
+    ],
+    "cases": [
+      {
+        "label": "Out of order",
+        "setup": {
+          "results": [
+            [
+              2,
+              "failed"
+            ],
+            [
+              1,
+              "done"
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "1 done\n2 failed"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "results": []
+        },
+        "inputs": [],
+        "expected": "No jobs"
+      },
+      {
+        "label": "One",
+        "setup": {
+          "results": [
+            [
+              3,
+              "done"
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "3 done"
+      }
+    ]
+  },
+  {
+    "id": "python-delivery-23-package-v1",
+    "title": "Package a project for installation practice",
+    "brief": "Given metadata, print Missing metadata if name or version is absent or blank; otherwise print name@version.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Distinguish source code, build configuration and an installable distribution.",
+      "The real project stores valid metadata in its build configuration."
+    ],
+    "cases": [
+      {
+        "label": "Complete",
+        "setup": {
+          "metadata": {
+            "name": "study-report",
+            "version": "0.1.0"
+          }
+        },
+        "inputs": [],
+        "expected": "study-report@0.1.0"
+      },
+      {
+        "label": "Missing",
+        "setup": {
+          "metadata": {
+            "name": "study-report"
+          }
+        },
+        "inputs": [],
+        "expected": "Missing metadata"
+      },
+      {
+        "label": "Blank",
+        "setup": {
+          "metadata": {
+            "name": " ",
+            "version": "1"
+          }
+        },
+        "inputs": [],
+        "expected": "Missing metadata"
+      }
+    ]
+  },
+  {
+    "id": "python-delivery-23-ci-v1",
+    "title": "Run checks before a release practice",
+    "brief": "Given stages as a mapping of required check names to booleans, print Ready only when the mapping is nonempty and every check passed. Otherwise print Blocked.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Make verification repeatable outside the author’s usual environment.",
+      "The actual pipeline also records logs and the source revision."
+    ],
+    "cases": [
+      {
+        "label": "Passed",
+        "setup": {
+          "stages": {
+            "tests": true,
+            "build": true
+          }
+        },
+        "inputs": [],
+        "expected": "Ready"
+      },
+      {
+        "label": "Failure",
+        "setup": {
+          "stages": {
+            "tests": false
+          }
+        },
+        "inputs": [],
+        "expected": "Blocked"
+      },
+      {
+        "label": "No checks",
+        "setup": {
+          "stages": {}
+        },
+        "inputs": [],
+        "expected": "Blocked"
+      }
+    ]
+  },
+  {
+    "id": "python-delivery-23-project-v1",
+    "title": "Deliver a version somebody can reproduce practice",
+    "brief": "Given completed checks, print missing tests, fresh_install, readme and release_notes in sorted order joined by commas, or Checklist complete.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Treat documentation, installation and maintenance as part of the product.",
+      "A completed checklist still needs actual evidence for each item."
+    ],
+    "cases": [
+      {
+        "label": "One missing",
+        "setup": {
+          "completed": [
+            "tests",
+            "readme",
+            "release_notes"
+          ]
+        },
+        "inputs": [],
+        "expected": "fresh_install"
+      },
+      {
+        "label": "Complete",
+        "setup": {
+          "completed": [
+            "tests",
+            "fresh_install",
+            "readme",
+            "release_notes"
+          ]
+        },
+        "inputs": [],
+        "expected": "Checklist complete"
+      },
+      {
+        "label": "Empty",
+        "setup": {
+          "completed": []
+        },
+        "inputs": [],
+        "expected": "fresh_install,readme,release_notes,tests"
+      }
+    ]
+  },
+  {
+    "id": "python-capstone-24-scope-v1",
+    "title": "Choose a capstone and define acceptance criteria practice",
+    "brief": "Given criteria records with name and passed, print unmet names joined by commas, or All demonstrated.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Turn an independent project idea into a small testable contract.",
+      "Evidence, not a checkbox alone, should justify the status."
+    ],
+    "cases": [
+      {
+        "label": "Gap",
+        "setup": {
+          "criteria": [
+            {
+              "name": "empty",
+              "passed": true
+            },
+            {
+              "name": "bad row",
+              "passed": false
+            }
+          ]
+        },
+        "inputs": [],
+        "expected": "bad row"
+      },
+      {
+        "label": "Met",
+        "setup": {
+          "criteria": [
+            {
+              "name": "run",
+              "passed": true
+            }
+          ]
+        },
+        "inputs": [],
+        "expected": "All demonstrated"
+      },
+      {
+        "label": "None",
+        "setup": {
+          "criteria": []
+        },
+        "inputs": [],
+        "expected": "All demonstrated"
+      }
+    ]
+  },
+  {
+    "id": "python-capstone-24-build-v1",
+    "title": "Build, test and explain an independent solution practice",
+    "brief": "Given milestones as [name, done] pairs, print the first unfinished name, or Ready for review.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use small milestones and evidence to guide implementation.",
+      "The first unfinished milestone is the next focused action."
+    ],
+    "cases": [
+      {
+        "label": "Next",
+        "setup": {
+          "milestones": [
+            [
+              "core",
+              true
+            ],
+            [
+              "tests",
+              false
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "tests"
+      },
+      {
+        "label": "Done",
+        "setup": {
+          "milestones": [
+            [
+              "core",
+              true
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "Ready for review"
+      },
+      {
+        "label": "First",
+        "setup": {
+          "milestones": [
+            [
+              "core",
+              false
+            ],
+            [
+              "tests",
+              false
+            ]
+          ]
+        },
+        "inputs": [],
+        "expected": "core"
+      }
+    ]
+  },
+  {
+    "id": "python-capstone-24-review-v1",
+    "title": "Respond to review and a change request practice",
+    "brief": "Given scores, print sorted dimensions below 2 joined by commas, or Meets supplied rubric. This processes supplied scores; it does not assess a project.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Demonstrate that the solution can be maintained after its first successful run.",
+      "A strong explanation score does not cancel a reliability gap."
+    ],
+    "cases": [
+      {
+        "label": "Gap",
+        "setup": {
+          "scores": {
+            "correctness": 2,
+            "testing": 1
+          }
+        },
+        "inputs": [],
+        "expected": "testing"
+      },
+      {
+        "label": "Meets",
+        "setup": {
+          "scores": {
+            "correctness": 2,
+            "testing": 3
+          }
+        },
+        "inputs": [],
+        "expected": "Meets supplied rubric"
+      },
+      {
+        "label": "Two gaps",
+        "setup": {
+          "scores": {
+            "z": 0,
+            "a": 1
+          }
+        },
+        "inputs": [],
+        "expected": "a,z"
+      }
+    ]
+  },
+  {
+    "id": "python-assessment-25-assessment-v1",
+    "title": "Assess independent work with an unfamiliar task practice",
+    "brief": "Given actual and expected lists, print Match only when all values and lengths are equal; otherwise print Mismatch.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use a new practical problem to find gaps rather than repeating a memorized solution.",
+      "A complete comparison also needs to check matching lengths."
+    ],
+    "cases": [
+      {
+        "label": "Same",
+        "setup": {
+          "actual": [
+            1,
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ]
+        },
+        "inputs": [],
+        "expected": "Match"
+      },
+      {
+        "label": "Different length",
+        "setup": {
+          "actual": [
+            1
+          ],
+          "expected": [
+            1,
+            2
+          ]
+        },
+        "inputs": [],
+        "expected": "Mismatch"
+      },
+      {
+        "label": "Different value",
+        "setup": {
+          "actual": [
+            1,
+            3
+          ],
+          "expected": [
+            1,
+            2
+          ]
+        },
+        "inputs": [],
+        "expected": "Mismatch"
+      }
+    ]
+  },
+  {
+    "id": "python-assessment-25-portfolio-v1",
+    "title": "Build a portfolio with verifiable claims practice",
+    "brief": "Given evidence as a mapping of names to booleans, print sorted missing names joined by commas, or Evidence listed. This inventory does not verify the evidence.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Show runnable work, your contribution and the limits of the result.",
+      "Presence alone does not prove quality; a reviewer still needs to inspect it."
+    ],
+    "cases": [
+      {
+        "label": "Missing",
+        "setup": {
+          "evidence": {
+            "source": true,
+            "tests": false
+          }
+        },
+        "inputs": [],
+        "expected": "tests"
+      },
+      {
+        "label": "Listed",
+        "setup": {
+          "evidence": {
+            "source": true,
+            "tests": true
+          }
+        },
+        "inputs": [],
+        "expected": "Evidence listed"
+      },
+      {
+        "label": "Two",
+        "setup": {
+          "evidence": {
+            "setup": false,
+            "demo": false
+          }
+        },
+        "inputs": [],
+        "expected": "demo,setup"
+      }
+    ]
+  },
+  {
+    "id": "python-assessment-25-next-v1",
+    "title": "Choose a next specialization and a gap plan practice",
+    "brief": "Given skills as a name-to-status mapping, print sorted names whose status is not demonstrated, joined by commas, or Review your evidence.",
+    "starter": "# Use the supplied variables shown below.\n# Write your solution here.\n",
+    "hints": [
+      "Use evidence from your work to select a focused next step.",
+      "The next choice should match a specific goal."
+    ],
+    "cases": [
+      {
+        "label": "Gaps",
+        "setup": {
+          "skills": {
+            "python": "demonstrated",
+            "networking": "learning"
+          }
+        },
+        "inputs": [],
+        "expected": "networking"
+      },
+      {
+        "label": "All shown",
+        "setup": {
+          "skills": {
+            "python": "demonstrated"
+          }
+        },
+        "inputs": [],
+        "expected": "Review your evidence"
+      },
+      {
+        "label": "Two",
+        "setup": {
+          "skills": {
+            "sql": "not yet",
+            "linux": "learning"
+          }
+        },
+        "inputs": [],
+        "expected": "linux,sql"
+      }
+    ]
+  }
+]

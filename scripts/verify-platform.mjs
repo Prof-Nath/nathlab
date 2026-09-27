@@ -140,6 +140,39 @@ try{
  for(const metric of ["todayXP","weekXP","monthXP","totalXP","currentStreak","longestStreak"])assert.equal((await request(board+"?metric="+metric,"GET",undefined,owner)).status,200);
  assert.equal((await request(board+"?metric=invalid","GET",undefined,owner)).status,400);
  assert.equal((await mf.dispatchFetch(root+"/api/v1/leaderboard")).status,404);
+ // Feedback privacy, owner replies, notifications and retries.
+ const feedback="/api/v1/feedback",notifications="/api/v1/notifications";
+ assert.equal((await request(feedback,"GET",undefined,{})).status,401);
+ assert.equal((await request(feedback+"?owner=1")).status,403);
+ const ticketId=crypto.randomUUID(),body={action:"create",id:ticketId,kind:"problem",subject:"Checkpoint stuck",body:"The code passed but reasoning is still incomplete.",context:"/learn?lessonId=python-foundations-1-1&private=discard",email:"fake@example.test"};
+ assert.equal((await request(feedback,"POST",body,learner,"https://evil.test")).status,403);
+ assert.equal((await request(feedback,"POST",body)).status,201);
+ assert.equal((await request(feedback,"POST",body)).status,200,"Lost-response retry creates no duplicate ticket");
+ const ownTicket=(await request(feedback+"?id="+ticketId)).data;
+ assert.equal(ownTicket.ticket.email,"learner@example.test");assert.equal(ownTicket.ticket.context,"/learn?lessonId=python-foundations-1-1");assert.equal(ownTicket.messages.length,1);
+ assert.equal((await request(feedback+"?id="+ticketId,"GET",undefined,other)).status,404);
+ assert.equal((await request(feedback+"?owner=1&id="+ticketId,"GET",undefined,owner)).status,200);
+ assert.equal((await request(feedback,"POST",{action:"status",id:ticketId,status:"resolved"})).status,403);
+ assert.equal((await request(feedback,"POST",{action:"reply",id:ticketId,messageId:crypto.randomUUID(),body:"intrusion"},other)).status,404);
+ const reply={action:"reply",id:ticketId,messageId:crypto.randomUUID(),body:"Please use Complete written reasoning, then retry the checkpoint."};
+ assert.equal((await request(feedback,"POST",reply,owner)).status,200);
+ assert.equal((await request(feedback,"POST",reply,owner)).status,200);
+ assert.equal((await request(feedback+"?id="+ticketId)).data.messages.length,2);
+ const inbox=(await request(notifications)).data;assert.ok(inbox.items.some(n=>n.id===reply.messageId));
+ assert.ok(!(await request(notifications,"GET",undefined,other)).data.items.some(n=>n.id===reply.messageId));
+ await request(notifications,"POST",{action:"read",id:reply.messageId},other);
+ assert.equal((await request(notifications)).data.items.find(n=>n.id===reply.messageId).read_at,null);
+ assert.equal((await request(notifications,"POST",{action:"read",id:reply.messageId})).status,200);
+ assert.ok((await request(notifications)).data.items.find(n=>n.id===reply.messageId).read_at);
+ const announcement={action:"publish",id:crypto.randomUUID(),title:"Test release",body:"A fictional local release announcement."};
+ assert.equal((await request(notifications,"POST",announcement)).status,403);
+ assert.equal((await request(notifications,"POST",announcement,owner)).status,200);
+ assert.ok((await request(notifications,"GET",undefined,other)).data.items.some(n=>n.id===announcement.id));
+ assert.equal((await request(feedback,"POST",{action:"status",id:ticketId,status:"resolved"},owner)).status,200);
+ for(let n=0;n<4;n++)assert.equal((await request(feedback,"POST",{...body,id:crypto.randomUUID(),context:"https://evil.test/private"})).status,201);
+ assert.equal((await request(feedback,"POST",{...body,id:crypto.randomUUID()})).status,429);
+ assert.equal((await request(feedback)).data.tickets.length,5);
+ console.log("Feedback checks passed: identity-derived email, private reports, owner-only status/reply, idempotent retry, recipient-only notifications, read isolation, announcements and report limit.");
  // Module boundary and permanent-ID requests, with independent account data.
  const moduleUser={"oai-authenticated-user-id":"module-learner","oai-authenticated-user-email":"module@example.test"};
  const modulePost=body=>request(api,"POST",body,moduleUser);
@@ -233,9 +266,9 @@ try{
  const mediaResponse=await request("/api/v1/media");assert.equal(mediaResponse.status,200);assert.ok(mediaResponse.data.videos.every(v=>v.status==="published"&&!v.brief));
  const unauthorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:learner});assert.ok((await unauthorizedMedia.text()).includes("Owner access required"));
  const authorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:owner});assert.ok((await authorizedMedia.text()).includes("Visual lesson production"));
- for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/curriculum/python","/my-learning","/practice"]){
+ for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/curriculum/python","/my-learning","/practice","/appearance","/feedback","/admin/feedback","/updates"]){
   const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
  }
  assert.equal((await mf.dispatchFetch(root+"/explore/not-a-skill")).status,404);
- console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints and 14 page renders.");
+ console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints and 18 page renders.");
 }finally{await mf.dispose()}

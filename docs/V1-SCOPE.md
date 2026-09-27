@@ -250,3 +250,19 @@ Published `/curriculum/python`, linked from Python Explore and My Learning. Star
 Start Here plus all 25 core modules now have a first written release: 83 lessons, including 69 newly authored units across Modules 3–25. Each new unit includes explanation, a verified local example, a browser concept drill, a guided solution, a separate independent assignment and a knowledge question. All modules have a written recap on the final lesson. Later work requires local Python; browser checks explicitly do not certify completion of local projects. There are 30 planned videos, including 26 module recaps, and zero produced videos. Full V1, verified assessment, project review, video production and beginner/device testing are not complete.
 
 Tester report: passing a coding drill left Check answer disabled with an unmet reasoning message. The two requirements are intentional, but the interface did not make them distinct enough. Added counts, a three-part checkpoint checklist and direct navigation to missing reasoning or code. Reasoning UI now synchronizes saved masks; progress writes and refreshes are serialized to prevent stale responses replacing newer state. Refresh preserves the visible editor instead of remounting it. Added supplied-variable displays to drill cases, valid Python literals in downloads, and deep copies of mutable case inputs to prevent one run contaminating later runs. No prerequisite was bypassed and no learner progress was deleted.
+
+## Appearance and learner support release (27 September 2026)
+
+Implemented: four theme palettes and system mode, remembered per browser; private
+feedback/problem reports with lesson context; owner inbox, reply and status tools;
+private on-site reply notices; owner announcements and read receipts; dismissible
+update notices with an off preference. Email buttons open the owner's mail client.
+Automatic email delivery and OS push remain unconnected.
+
+Source delivery includes formatted editable application code and an updated
+START-HERE.md for Windows/VS Code, local preview, separate local DB, inspection
+and future private GitHub setup. No GitHub account or connector has been created.
+
+Next curriculum phase remains separate: design and implement 5–7 varied module
+assessment tasks, increasing difficulty and supporting personalized input. Plan
+compatibility for earned progress before introducing additional module gates.

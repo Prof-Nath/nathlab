@@ -78,6 +78,11 @@ account email. Do not turn production owner checks off to make testing easier.
 | Private owner rankings | app/admin/leaderboard.tsx |
 | Welcome flow and illustration | app/welcome/ and public/images/welcome-guide.png |
 | Video records and production instructions | lib/learning/media.json and docs/VIDEO-LESSONS.md |
+| Modules 3–25 authoring source | scripts/author-python-course.py |
+| Modules 3–25 generated lesson content | lib/learning/extended-modules.json |
+| Feedback inbox and conversations | app/feedback/ and app/admin/feedback/ |
+| Private feedback and notification API | app/api/v1/feedback/ and app/api/v1/notifications/ |
+| Theme choices | app/appearance/page.tsx and app/globals.css |
 | Detailed lesson content | app/learn/enrichment.json |
 | Coding drills and module catalog | public/drills/module1.json, module2.json and catalog.json |
 | Drill editor | app/learn/drill.tsx |
@@ -95,12 +100,14 @@ domain is a separate hosting step; the course content can remain intact.
 
 ## What is connected
 
-- Fourteen Python lessons: Start Here, foundations and loops, with coding drills and account-backed checkpoints/drafts.
+- 83 written Python lessons: Start Here and 25 core modules, with coding drills and account-backed checkpoints/drafts.
 - Explore Mode for ten skills, a saved primary path and Focus Mode.
 - Introductions to Python, cybersecurity, web development and UI/UX.
 - Account-backed learner names, LinkedIn profile links and analytics consent.
 - Newsletter subscription and unsubscribe records for the signed-in email.
 - An owner-only dashboard for consented page visits, link clicks and subscribers.
+- Private feedback conversations, owner replies, report status and on-site update notifications.
+- Light, Midnight, Slate and Ocean themes, plus device preference.
 
 ## What remains to be connected
 
@@ -149,3 +156,50 @@ The current hosted site is private; this update does not open it to the public.
 
 Third-party libraries keep their own licences. Pyodide's notices are included
 under public/vendor/pyodide/LICENSE.
+
+## Readable code versus packaged files
+
+Do not open a ZIP or .tar.gz in the editor as text. In Windows File Explorer,
+right-click the source ZIP and choose Extract All. Then in VS Code use
+File > Open Folder and select the extracted project folder containing package.json.
+
+Start by opening app/page.tsx, app/api/v1/learning/route.ts, or lib/site-config.ts.
+These are editable source files. Use VS Code's Format Document command to adjust
+indentation, and Toggle Word Wrap for long lines. JSON lesson files are also
+readable and editable; generated modules should be changed through their authoring script.
+
+Files under dist, hashed browser bundles, .wasm files, pictures and compressed
+archives are not the application source you normally edit. Some files under
+public/vendor are deliberately binary because they run Python in the browser.
+If a file still looks unreadable, share its filename and extension before editing it.
+
+## The three views of your platform
+
+1. Code: app, lib, db and scripts in VS Code.
+2. Running website: the local URL from pnpm dev in your browser.
+3. Owner tools: /admin and /admin/feedback within that running website.
+
+The terminal shows backend errors and server output. The browser's Network panel
+shows requests such as /api/v1/learning and /api/v1/feedback. Its Console shows
+browser errors. To inspect the separate local database after setup, use:
+
+    node scripts/inspect-local-db.mjs
+
+This prints table names and counts, not private message contents. Local records
+are stored below .wrangler/state. They are not your production learner records.
+Do not commit .wrangler, .env files, credentials or real learner data to GitHub.
+
+## GitHub later
+
+When your GitHub account is ready, create a private source repository and upload
+this extracted source using Git or GitHub Desktop. Check the staged file list
+against .gitignore before your first push. Public hosting and a public source
+repository are different choices; your source can remain private.
+
+This export is not automatically connected to GitHub or ChatGPT. We can connect
+the repository once your account and access are ready. Uploading code alone does
+not move the production database or change the current hosted site.
+
+References:
+- VS Code interface and Explorer: https://code.visualstudio.com/docs/editing/getting-started/userinterface
+- Creating a GitHub repository: https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github

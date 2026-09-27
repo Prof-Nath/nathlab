@@ -1,1 +1,1 @@
-export {lessons} from "./curriculum";
+export { lessons } from "./curriculum";

@@ -81,3 +81,19 @@ Suggested selected visual explanations: program flow and variables; loop state t
 ## Sources and licensing
 
 Primary reference links and the review date live in `python-roadmap.json`. Python's official tutorial assumes basic programming knowledge, so it is a coverage reference rather than a ready-made beginner syllabus. PyPA informs environment and packaging coverage; Python library documentation, pytest and Git documentation inform their respective topic areas. The pedagogical sequence, scenarios and project briefs are original plans. Do not copy another platform's lesson text, videos, exercise banks or visual identity.
+
+## 27 September quality and checkpoint follow-up
+
+The reported foundation checkpoint screenshot was consistent with an uncompleted written-reasoning requirement, but the tester's exact browser state was not captured. Do not claim that the screenshot alone proves a persistence defect.
+
+Confirmed issues corrected in this pass:
+
+- Practice cards labelled the coding drill as “Practice passed”, despite reasoning remaining separate. Cards now distinguish code, reasoning and checkpoint, and link directly to the missing activity.
+- Drill draft and pass were saved by separate requests. The current client saves both in one conditional database update. Identical retries are safe after a lost response; a different newer draft is protected by its revision.
+- The editor now offers a save-result retry after successful code tests, keeps its own draft revision, and prevents in-page lesson changes during a running check or save.
+- Account checkpoint gating reads the server snapshot. Returning to a visible page or a back-cache restored page refreshes progress without replacing the editor's current text. Network errors do not label a correct answer as wrong.
+- 22 early guided solutions and one worked example used compact constructs before their formal introduction. They now use previously taught loops and statement blocks. Module 15 remains the introduction to comprehensions; this is a sequencing correction, not a claim of a full expert editorial review.
+
+Validation includes the foundation sequence with two reasoning checks, a code-only attempt, a partially finished reasoning attempt, saved progress retrieval, checkpoint completion and the next lesson; draft conflicts and lost-response retries; the existing full-course progression suite; all drill reference solutions; and local examples. Browser/device interaction testing still needs a learner walkthrough because the prescribed browser QA capability is unavailable in this environment.
+
+Remaining content review priorities: break up dense multi-concept lessons when beginner feedback shows overload; provide downloadable fixtures for local projects; expand specific hint ladders and independent debugging tasks; implement project submissions/review and verified assessments. Videos remain planned. None of these are implied complete by 83 published written lessons.

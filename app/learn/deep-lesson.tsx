@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import {courseLessons,requiredMask} from "@/lib/learning/curriculum";
 import {Button} from "@/components/ui/button";
 
-export function DeepLesson({index,section,initialMask=0,onCheck,onPracticePassed,onProgress}:{index:number;section:"learn"|"practice";initialMask?:number;onCheck?:(question:number,answer:string)=>Promise<void>;onPracticePassed:()=>void;onProgress?:(mask:number)=>void}){
+export function DeepLesson({index,section,initialMask=0,onCheck,onPracticePassed,onProgress,onBusy}:{index:number;section:"learn"|"practice";initialMask?:number;onCheck?:(question:number,answer:string)=>Promise<void>;onPracticePassed:()=>void;onProgress?:(mask:number)=>void;onBusy?:(busy:boolean)=>void}){
  const lesson=courseLessons[index].content,beginner=!!courseLessons[index].drill.beginner;
  const [answers,setAnswers]=useState<string[]>(lesson.checks.map(()=>""));
  const [passed,setPassed]=useState<number[]>(lesson.checks.flatMap((_,i)=>initialMask&(1<<i)?[i]:[]));
@@ -12,7 +12,7 @@ export function DeepLesson({index,section,initialMask=0,onCheck,onPracticePassed
  useEffect(()=>{setPassed(previous=>{const next=[...new Set([...previous,...lesson.checks.flatMap((_,i)=>initialMask&(1<<i)?[i]:[])])];return next.length===previous.length?previous:next});if(initialMask===requiredMask(index))onPracticePassed()},[initialMask,index]);
  async function check(i:number){
   const normalize=(s:string)=>s.replace(/\r/g,"").split("\n").map(x=>x.trim()).join("\n").trim();
-  setBusy(true);
+  setBusy(true);onBusy?.(true);
   try{
    if(onCheck)await onCheck(i,answers[i]||"");
    else if(normalize(answers[i]||"")!==normalize(lesson.checks[i].answer))throw new Error(lesson.checks[i].hint);
@@ -20,7 +20,7 @@ export function DeepLesson({index,section,initialMask=0,onCheck,onPracticePassed
    onProgress?.(next.reduce((mask,question)=>mask|(1<<question),0));
    if(next.length===lesson.checks.length)onPracticePassed();
   }catch(e){setMessages(m=>({...m,[i]:e instanceof Error?e.message:"Could not save. Please retry."}))}
-  finally{setBusy(false)}
+  finally{setBusy(false);onBusy?.(false)}
  }
  return <div className="deep-content">
   {section==="learn"&&<><section className="lesson">{lesson.sections.map(s=><div key={s.title}><h2>{s.title}</h2>{s.paragraphs.map(p=><p key={p}>{p}</p>)}</div>)}</section>

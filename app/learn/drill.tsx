@@ -7,7 +7,7 @@ import {courseLessons} from "@/lib/learning/curriculum";
 import {pythonLiteral} from "@/lib/learning/python-literal";
 
 type Result={label:string;actual:string;expected:string;error:string|null;issues:string[];passed:boolean};
-export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onReport,onPassed}:{index:number;initialDraft?:string|null;initialPassed?:boolean;onDirty:(dirty:boolean)=>void;onSave?:(code:string)=>Promise<void>;onReport?:(results:Result[])=>Promise<void>;onPassed:()=>void}){
+export function Drill({index,initialDraft,initialRevision=0,initialPassed=false,onDirty,onBusy,onSave,onReport,onPassed}:{index:number;initialDraft?:string|null;initialRevision?:number;initialPassed?:boolean;onDirty:(dirty:boolean)=>void;onBusy?:(busy:boolean)=>void;onSave?:(code:string,revision:number)=>Promise<number>;onReport?:(results:Result[],code:string,revision:number)=>Promise<number>;onPassed:()=>void}){
  const drill=courseLessons[index].drill;
  const [code,setCode]=useState(initialDraft??drill.starter);
  const [inputs,setInputs]=useState(drill.cases[0].inputs.join("\n"));
@@ -18,17 +18,30 @@ export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onR
  const [passed,setPassed]=useState(initialPassed),[saving,setSaving]=useState(false),[dirty,setDirty]=useState(false),[saveMessage,setSaveMessage]=useState("");
  const worker=useRef<Worker|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const savedCode=useRef<string|null>(null);
+ const revision=useRef(initialRevision);
+ const [pendingPass,setPendingPass]=useState<{code:string;results:Result[]}|null>(null);
  function dispose(){if(timer.current)clearTimeout(timer.current);worker.current?.terminate();worker.current=null;}
  useEffect(()=>{if(initialPassed)onPassed();return()=>dispose()},[]);
+ useEffect(()=>{if(initialPassed)setPassed(true)},[initialPassed]);
+ useEffect(()=>{onBusy?.(phase!=="idle"||saving);return()=>onBusy?.(false)},[phase,saving]);
  useEffect(()=>{onDirty(dirty);const warn=(event:BeforeUnloadEvent)=>{if(dirty){event.preventDefault();event.returnValue=""}};window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn)},[dirty]);
  async function save(value:string){
   if(!onSave)return;
   setSaving(true);setSaveMessage("");
-  try{await onSave(value);setDirty(false);onDirty(false);setSaveMessage("Draft saved to your account.");return true}
+  try{revision.current=await onSave(value,revision.current);setDirty(false);onDirty(false);setSaveMessage("Draft saved to your account.");return true}
   catch(e){setSaveMessage(e instanceof Error?e.message:"Could not save. Download your code and retry.");return false}
   finally{setSaving(false)}
  }
- function edit(value:string){setCode(value);setResults([]);setMessage("");setSaveMessage("");setDirty(true)}
+ function edit(value:string){setCode(value);setResults([]);setPendingPass(null);setMessage("");setSaveMessage("");setDirty(true)}
+ async function savePass(attempt:{code:string;results:Result[]}){
+  setSaving(true);setMessage("All code tests passed. Saving your result…");
+  try{
+   if(onReport){revision.current=await onReport(attempt.results,attempt.code,revision.current);setDirty(false);onDirty(false);setSaveMessage("Tested code and drill result saved to your account.")}
+   setPendingPass(null);setPassed(true);onPassed();
+   setMessage(onReport?"Coding drill passed and saved. Check the practice checklist for your next step.":"Drill passed in this preview.");
+  }catch(e){setPendingPass(attempt);setMessage("Code tests passed, but the result could not be saved. "+(e instanceof Error?e.message:"Check your connection.")+" Use Retry saving result below.")}
+  finally{setSaving(false)}
+ }
  function stop(){dispose();setPhase("idle");setMessage("Stopped. Your code is still here; edit it and run again.");}
  function execute(action:"run"|"check"){
   if(phase!=="idle")return;
@@ -54,13 +67,7 @@ export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onR
       const total=data.results.length,good=data.results.filter((r:Result)=>r.passed).length;
       setMessage(good===total&&total>0?"Drill passed. Explain why your code works, then continue.":good+" of "+total+" tests passed. Review the results, change your code and try again.");
       if(good===total&&total>0){
-       setSaving(true);
-       try{
-        if(onSave&&!(await save(savedCode.current||code)))return;
-        if(onReport)await onReport(data.results);
-        setPassed(true);onPassed();setMessage(onReport?"Coding drill passed and saved. Complete the separate written reasoning checks, then open Checkpoint.":"Drill passed in this preview.");
-       }catch(e){setMessage(e instanceof Error?e.message:"Could not save your drill. Run Check drill again to retry.")}
-       finally{setSaving(false)}
+       await savePass({code:savedCode.current??code,results:data.results});
       }
      }else setMessage("Run complete. Use Check drill to test every case.");
     }
@@ -90,9 +97,10 @@ export function Drill({index,initialDraft,initialPassed=false,onDirty,onSave,onR
   <textarea id="drill-input" value={inputs} onChange={e=>setInputs(e.target.value)} disabled={busy} rows={2} className="w-full rounded-xl border border-white/15 bg-black/20 p-3 font-mono text-base" placeholder="For input() exercises only" />
   <p className="mt-2 text-sm leading-6 text-slate-400">Run code uses the first case’s supplied variables and your input above. Check drill uses all listed cases automatically. input() prompts are omitted so you can compare the printed results.</p>
   </>}
-  <div className="mt-5 flex flex-wrap gap-3"><Button disabled={busy||!code.trim()} onClick={()=>execute("run")} variant="outline"><Play size={16}/>Run code</Button><Button disabled={busy||!code.trim()} onClick={()=>execute("check")} className="bg-cyan-300 text-[#07101f] hover:bg-cyan-200"><CheckCheck size={17}/>Check drill</Button>{busy&&<Button onClick={stop} variant="outline"><Square size={16}/>Stop</Button>}{onSave&&<Button variant="outline" disabled={busy} onClick={()=>void save(code)}>{saving?"Saving…":"Save draft"}</Button>}<AlertDialog><AlertDialogTrigger asChild><Button variant="ghost" disabled={busy}>Reset</Button></AlertDialogTrigger><AlertDialogContent className="bg-[#0c1728]"><AlertDialogHeader><AlertDialogTitle>Reset the editor?</AlertDialogTitle><AlertDialogDescription>This replaces the code in this editor with the starter. Download your work first if you want to keep it. Your saved account draft stays unchanged until you save again.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep editing</AlertDialogCancel><AlertDialogAction onClick={()=>edit(drill.starter)}>Reset code</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog><Button variant="ghost" onClick={download}><Download size={16}/>Download code</Button></div>
+  <div className="mt-5 flex flex-wrap gap-3"><Button disabled={busy||!code.trim()} onClick={()=>execute("run")} variant="outline"><Play size={16}/>Run code</Button><Button disabled={busy||!code.trim()} onClick={()=>execute("check")} className="bg-cyan-300 text-[#07101f] hover:bg-cyan-200"><CheckCheck size={17}/>Check drill</Button>{phase!=="idle"&&<Button onClick={stop} variant="outline"><Square size={16}/>Stop</Button>}{onSave&&<Button variant="outline" disabled={busy} onClick={()=>void save(code)}>{saving?"Saving…":"Save draft"}</Button>}<AlertDialog><AlertDialogTrigger asChild><Button variant="ghost" disabled={busy}>Reset</Button></AlertDialogTrigger><AlertDialogContent className="bg-[#0c1728]"><AlertDialogHeader><AlertDialogTitle>Reset the editor?</AlertDialogTitle><AlertDialogDescription>This replaces the code in this editor with the starter. Download your work first if you want to keep it. Your saved account draft stays unchanged until you save again.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep editing</AlertDialogCancel><AlertDialogAction onClick={()=>edit(drill.starter)}>Reset code</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog><Button variant="ghost" onClick={download}><Download size={16}/>Download code</Button></div>
   <p className="mt-4 text-sm leading-6 text-slate-400">Python loads on your first run (about 14 MB). Your code runs on this device. {drill.beginner?"No installation is needed. Use Stop if you need to interrupt a run.":"This editor supports core Python and selected text/collection methods. Imports, files, classes and external services require the local exercises. The browser drill checks only its stated task."}</p>
   <div role="status" aria-live="polite" className="mt-4 whitespace-pre-wrap text-base text-cyan-100">{phase==="loading"?"Loading Python… you can stop at any time.":phase==="running"?"Running your code…":message}</div>
+  {pendingPass&&<Button className="mt-3" disabled={busy} onClick={()=>void savePass(pendingPass)}>Retry saving result</Button>}
   {results.length>0&&<div className="mt-4 space-y-3">{results.map((r,i)=><div key={i} className={"rounded-xl border p-4 "+(r.passed?"border-emerald-300/25":"border-orange-300/30")}><b>{mode==="check"?(r.passed?"Passed · ":"Needs work · "):""}{r.label}</b><p className="mt-3 text-sm text-slate-400">Your output</p><pre className="drill-output">{r.actual||"(no output)"}</pre>{r.error&&<pre className="drill-output text-orange-200">{r.error}</pre>}{r.issues.map(issue=><p key={issue} className="mt-2 text-sm text-orange-200">{issue}</p>)}{mode==="check"&&!r.passed&&<><p className="mt-3 text-sm text-slate-400">Expected output</p><pre className="drill-output">{r.expected}</pre></>}</div>)}</div>}
   <div className="mt-5 space-y-2">{drill.hints.map((hint,i)=><details key={hint} className="rounded-xl border border-white/10 p-4"><summary className="cursor-pointer font-medium"><Lightbulb className="mr-2 inline text-amber-200" size={17}/>Hint {i+1}</summary><p className="mt-3 leading-7 text-slate-300">{hint}</p></details>)}</div>
   <p role="status" className="mt-4 text-sm text-cyan-200">{saveMessage||(dirty?"Unsaved changes. Save or download your draft before leaving.":"")}</p>

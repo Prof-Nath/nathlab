@@ -227,7 +227,7 @@
               "Call string methods to create cleaned text while preserving the original.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "raw_name = '  Ada   Bello '\nclean = \" \".join(raw_name.split())\nprint(clean if clean else \"Missing name\")",
+            "solution": "raw_name = '  Ada   Bello '\nclean = ' '.join(raw_name.split())\nif clean:\n    print(clean)\nelse:\n    print('Missing name')",
             "output": "Ada Bello"
           },
           "assignment": "Build a name-display helper with a separate search value. Preserve the cleaned spelling for display and use casefold only for comparison. Test accents, hyphens and blank input. Explain why your code does not prove a name belongs to a real person.",
@@ -333,7 +333,7 @@
               "Separate cleaning, validation and presentation in a text-processing task.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "name = ' Ada  Bello '\nreference = 'GRP-07'\nclean = \" \".join(name.split())\nsuffix = reference[4:]\nvalid = reference.startswith(\"GRP-\") and len(suffix) == 2 and all(c in \"0123456789\" for c in suffix)\nprint(f\"{clean} | {reference}\" if clean and valid else \"Invalid label\")",
+            "solution": "name = ' Ada  Bello '\nreference = 'GRP-07'\nclean = \" \".join(name.split())\nsuffix = reference[4:]\nvalid = reference.startswith(\"GRP-\") and len(suffix) == 2\nfor character in suffix:\n    if character not in \"0123456789\":\n        valid = False\nif clean and valid:\n    print(f\"{clean} | {reference}\")\nelse:\n    print(\"Invalid label\")",
             "output": "Ada Bello | GRP-07"
           },
           "assignment": "Turn messy fictional contact entries into consistent labels, preserving the original input separately. Build contact_labels.py. Accept several fictional name/reference pairs in your own editor. Keep originals, produce valid labels and give a reason for each rejected pair. Document the accepted format, test blank and Unicode names, and explain each validation rule. Do not claim the program verifies identity.",
@@ -697,7 +697,7 @@
               "Build a fresh result rather than mutating the input during iteration.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "tasks = [' read ', 'code', 'read']\nresult = []\nfor task in tasks:\n    clean = task.strip()\n    if clean and clean not in result:\n        result.append(clean)\nprint(\",\".join(result) if result else \"No tasks\")",
+            "solution": "tasks = [' read ', 'code', 'read']\nresult = []\nfor task in tasks:\n    clean = task.strip()\n    if clean and clean not in result:\n        result.append(clean)\nif result:\n    print(','.join(result))\nelse:\n    print('No tasks')",
             "output": "read,code"
           },
           "assignment": "Manage an in-memory list of study tasks and produce an ordered daily plan. Create a study planner with add, edit and remove operations and a numbered report. Each task has a name and a duration. Document your duplicate policy, test an empty plan and explain which operations change state and which only display it.",
@@ -849,7 +849,7 @@
               "Use dictionaries to connect meaningful keys with values.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "stock = {'pen': 0}\nproduct = 'pen'\nprint(stock[product] if product in stock else \"Unknown product\")",
+            "solution": "stock = {'pen': 0}\nproduct = 'pen'\nif product in stock:\n    print(stock[product])\nelse:\n    print('Unknown product')",
             "output": "0"
           },
           "assignment": "Build a lookup for fictional products. Distinguish unknown products from known out-of-stock products. Add a nested record with price and quantity, then describe which fields are required.",
@@ -1944,7 +1944,7 @@
               "Know which program and working directory a command uses.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "filenames = ['hello.py', 'notes.txt', 'bad.py.txt']\nprint(sum(1 for name in filenames if name.endswith(\".py\")))",
+            "solution": "filenames = ['hello.py', 'notes.txt', 'bad.py.txt']\ncount = 0\nfor name in filenames:\n    if name.endswith(\".py\"):\n        count = count + 1\nprint(count)",
             "output": "1"
           },
           "assignment": "On your own computer, create a practice folder and hello.py, run it from the terminal, then deliberately try a wrong filename and read the error. Record the interpreter version and working directory. Do not treat passing the browser filename drill as completing this setup task.",
@@ -2054,7 +2054,7 @@
               "Inspect changes before recording a meaningful checkpoint.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "changes = [' fix input ', '', 'add test']\nclean = [c.strip() for c in changes if c.strip()]\nprint(\"\\n\".join(clean) if clean else \"No changes\")",
+            "solution": "changes = [' fix input ', '', 'add test']\nclean = []\nfor change in changes:\n    text = change.strip()\n    if text:\n        clean.append(text)\nif clean:\n    print(\"\\n\".join(clean))\nelse:\n    print(\"No changes\")",
             "output": "fix input\nadd test"
           },
           "assignment": "Create a local repository for an earlier project. Make a working commit, a small improvement and a second commit. Inspect their difference. Add a .gitignore and explain which files belong in source history.",
@@ -2164,7 +2164,7 @@
               "Document setup and sample behavior from a fresh folder.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "filenames = ['README.md', 'main.py']\nmissing = {\"README.md\", \"main.py\"} - set(filenames)\nprint(\",\".join(sorted(missing)) if missing else \"Ready\")",
+            "solution": "filenames = ['README.md', 'main.py']\nmissing = {'README.md', 'main.py'} - set(filenames)\nif missing:\n    print(','.join(sorted(missing)))\nelse:\n    print('Ready')",
             "output": "Ready"
           },
           "assignment": "Move the group allocator into a local Git repository with setup instructions and sample output. Deliver your group allocator as a small repository with a README and sample cases. Ask another person to run it, or reproduce the steps yourself in a fresh folder. Record every missing instruction and fix it.",
@@ -2427,7 +2427,7 @@
               "Separate malformed input from values that break a business rule.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "text = '120'\ntry:\n    value = int(text)\nexcept ValueError:\n    print(\"Invalid\")\nelse:\n    print(\"Valid\" if 0 <= value <= 120 else \"Invalid\")",
+            "solution": "text = '120'\ntry:\n    value = int(text)\nexcept ValueError:\n    print('Invalid')\nelse:\n    if 0 <= value <= 120:\n        print('Valid')\n    else:\n        print('Invalid')",
             "output": "Valid"
           },
           "assignment": "Debug a helper that incorrectly rejects zero. Record the failing input, expected output, actual output, cause and fix. Use a breakpoint to observe the comparison before editing it.",
@@ -2685,7 +2685,7 @@
               "Use pathlib and a context manager to handle a file deliberately.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "file_text = 'Read\\n\\nCode\\n'\nprint(sum(1 for line in file_text.splitlines() if line.strip()))",
+            "solution": "file_text = 'Read\\n\\nCode\\n'\ncount = 0\nfor line in file_text.splitlines():\n    if line.strip():\n        count = count + 1\nprint(count)",
             "output": "2"
           },
           "assignment": "Create a small UTF-8 practice file, read it and write a separate summary file. Print the resolved paths before writing. Test an empty input and explain why your output path must differ from the source.",
@@ -2791,7 +2791,7 @@
               "Distinguish text from bytes and recover only from expected file failures.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "available = ['a.txt']\nrequested = ['a.txt', 'b.txt']\nmissing = [name for name in requested if name not in available]\nprint(\",\".join(missing) if missing else \"None missing\")",
+            "solution": "available = ['a.txt']\nrequested = ['a.txt', 'b.txt']\nmissing = []\nfor name in requested:\n    if name not in available:\n        missing.append(name)\nif missing:\n    print(\",\".join(missing))\nelse:\n    print(\"None missing\")",
             "output": "b.txt"
           },
           "assignment": "Test a file reader with a missing path and invalid UTF-8 bytes in a disposable directory. Give distinct messages. Preserve the original files and explain why ignoring decoding errors can lose information.",
@@ -2897,7 +2897,7 @@
               "Choose a storage format and verify that entries survive a restart.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "stored_text = 'Read\\nCode\\n'\nnew_entry = 'Review'\nif not new_entry.strip():\n    print(\"Invalid entry\")\nelse:\n    count = sum(1 for line in stored_text.splitlines() if line.strip())\n    print(count + 1)",
+            "solution": "stored_text = 'Read\\nCode\\n'\nnew_entry = 'Review'\nif not new_entry.strip():\n    print(\"Invalid entry\")\nelse:\n    count = 0\n    for line in stored_text.splitlines():\n        if line.strip():\n            count = count + 1\n    print(count + 1)",
             "output": "3"
           },
           "assignment": "Save study entries in a dedicated practice folder and produce a readable summary. Build a local journal with add and summary commands. Validate entries, handle the first run, preserve older entries and demonstrate a restart. Document its line-format limitation and what happens on a file error.",
@@ -3049,7 +3049,7 @@
               "Use a format-aware reader instead of manually splitting on commas.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "headers = ['quantity', 'name']\nmissing = [key for key in [\"name\", \"quantity\"] if key not in headers]\nprint(\"Missing:\" + \",\".join(missing) if missing else \"Headers valid\")",
+            "solution": "headers = ['quantity', 'name']\nmissing = []\nfor key in [\"name\", \"quantity\"]:\n    if key not in headers:\n        missing.append(key)\nif missing:\n    print(\"Missing:\" + \",\".join(missing))\nelse:\n    print(\"Headers valid\")",
             "output": "Headers valid"
           },
           "assignment": "Create a CSV fixture containing a quoted comma, a missing field and an invalid quantity. Parse it with csv.DictReader and record which rows pass. Keep the original text for comparison.",
@@ -3155,7 +3155,7 @@
               "Separate a successful parse from a valid application record.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "record = {'name': 'Pen', 'quantity': 0}\nname = record.get(\"name\")\nquantity = record.get(\"quantity\")\nvalid = type(name) is str and bool(name.strip()) and type(quantity) is int and quantity >= 0\nprint(\"Valid\" if valid else \"Invalid\")",
+            "solution": "record = {'name': 'Pen', 'quantity': 0}\nname = record.get('name')\nquantity = record.get('quantity')\nvalid = type(name) is str and bool(name.strip()) and (type(quantity) is int) and (quantity >= 0)\nif valid:\n    print('Valid')\nelse:\n    print('Invalid')",
             "output": "Valid"
           },
           "assignment": "Write and read a small JSON dataset. Add cases with a missing name, null quantity and the wrong outer type. Distinguish parse errors from schema errors and preserve meaningful error messages.",
@@ -3261,7 +3261,7 @@
               "Account for every accepted and rejected source record.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "total_rows = 5\naccepted = 3\nrejected = 2\nvalid = min(total_rows, accepted, rejected) >= 0 and accepted + rejected == total_rows\nprint(\"Reconciled\" if valid else \"Count mismatch\")",
+            "solution": "total_rows = 5\naccepted = 3\nrejected = 2\nvalid = min(total_rows, accepted, rejected) >= 0 and accepted + rejected == total_rows\nif valid:\n    print('Reconciled')\nelse:\n    print('Count mismatch')",
             "output": "Reconciled"
           },
           "assignment": "Convert fictional expense records from CSV into validated JSON and a readable quality report. Build a CSV-to-JSON expense importer with a rejection report. Include sample files and expected counts, preserve the source, and reload the exported JSON to confirm required values survived. Document your normalization rules.",
@@ -3414,7 +3414,7 @@
               "Import reusable definitions without unintentionally running the application.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "module_name = '__main__'\nprint(\"Run entry\" if module_name == \"__main__\" else \"Import only\")",
+            "solution": "module_name = '__main__'\nif module_name == '__main__':\n    print('Run entry')\nelse:\n    print('Import only')",
             "output": "Run entry"
           },
           "assignment": "Split a small program into helpers.py and main.py. Import the helpers from a test script and confirm no input prompt or report runs merely because of the import.",
@@ -3524,7 +3524,7 @@
               "Keep third-party packages isolated from unrelated projects.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "required = ['pytest', 'requests']\ninstalled = ['pytest']\nmissing = set(required) - set(installed)\nprint(\",\".join(sorted(missing)) if missing else \"All present\")",
+            "solution": "required = ['pytest', 'requests']\ninstalled = ['pytest']\nmissing = set(required) - set(installed)\nif missing:\n    print(','.join(sorted(missing)))\nelse:\n    print('All present')",
             "output": "requests"
           },
           "assignment": "Create a fresh project environment, verify the interpreter path and install only a documented required package. Record setup and recreate it in another fresh environment. Keep the environment directory out of Git.",
@@ -3634,7 +3634,7 @@
               "Separate application boundaries from reusable processing functions.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "quantities = [0, 2, -1, True, '3']\nprint(sum(1 for value in quantities if type(value) is int and value >= 0))",
+            "solution": "quantities = [0, 2, -1, True, '3']\ncount = 0\nfor value in quantities:\n    if type(value) is int and value >= 0:\n        count = count + 1\nprint(count)",
             "output": "2"
           },
           "assignment": "Split the importer into parsing, validation and reporting modules with a clear entry point. Reorganize the importer into a small multi-file toolkit. Confirm imports do not start the app, create a fresh environment and run the project using only its README. Document one design tradeoff.",
@@ -3792,7 +3792,7 @@
               "Write assertions that expose a defect before relying on the fix.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "actual = 3\nexpected = 3\nprint(\"Pass\" if actual == expected else \"Fail\")",
+            "solution": "actual = 3\nexpected = 3\nif actual == expected:\n    print('Pass')\nelse:\n    print('Fail')",
             "output": "Pass"
           },
           "assignment": "Write pytest tests for a helper from your toolkit. Include a normal case, empty input and a boundary. Introduce a deliberate defect, observe a failure, then repair it. Record the command used to run the suite.",
@@ -3902,7 +3902,7 @@
               "Give each test controlled data instead of relying on personal files or live services.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "results = [True, False, True]\npassed = sum(1 for result in results if result)\nprint(passed)\nprint(len(results) - passed)",
+            "solution": "results = [True, False, True]\npassed = 0\nfor result in results:\n    if result:\n        passed = passed + 1\nprint(passed)\nprint(len(results) - passed)",
             "output": "2\n1"
           },
           "assignment": "Add parameterized validation tests and a temporary-file import test. Confirm the suite works from a fresh checkout. Add one expected-exception test that fails if a different exception is raised.",
@@ -3951,7 +3951,7 @@
           "intro": "A high line-coverage number can coexist with weak assertions. The suite should catch the mistakes that would matter to someone using the toolkit.",
           "heading": "The core idea",
           "detail": "Choose tests by risk and requirements, not only a coverage percentage.",
-          "code": "checks = {\"headers\": True, \"round_trip\": True, \"counts\": False}\nfailed = [name for name, passed in checks.items() if not passed]\nprint(\",\".join(sorted(failed)))",
+          "code": "checks = {\"headers\": True, \"round_trip\": True, \"counts\": False}\nfailed = []\nfor name, passed in checks.items():\n    if not passed:\n        failed.append(name)\nprint(\",\".join(sorted(failed)))",
           "points": [
             "The mapping names the behavior each check protects.",
             "Only failed checks enter the report.",
@@ -3993,7 +3993,7 @@
           "examples": [
             {
               "title": "Trace a complete example",
-              "code": "checks = {\"headers\": True, \"round_trip\": True, \"counts\": False}\nfailed = [name for name, passed in checks.items() if not passed]\nprint(\",\".join(sorted(failed)))",
+              "code": "checks = {\"headers\": True, \"round_trip\": True, \"counts\": False}\nfailed = []\nfor name, passed in checks.items():\n    if not passed:\n        failed.append(name)\nprint(\",\".join(sorted(failed)))",
               "output": "counts",
               "walk": [
                 "The mapping names the behavior each check protects.",
@@ -4012,7 +4012,7 @@
               "Choose tests by risk and requirements, not only a coverage percentage.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "checks = {'parse': True, 'counts': False}\nfailed = sorted(name for name, passed in checks.items() if not passed)\nprint(\",\".join(failed) if failed else \"All checks passed\")",
+            "solution": "checks = {'parse': True, 'counts': False}\nfailed = []\nfor name, passed in checks.items():\n    if not passed:\n        failed.append(name)\nif failed:\n    print(\",\".join(sorted(failed)))\nelse:\n    print(\"All checks passed\")",
             "output": "counts"
           },
           "assignment": "Add a repeatable test suite to the importer and document the behavior each test protects. Deliver a tested importer with one command for the suite. Include tests for quoted CSV data, wrong JSON shape, invalid quantities and count reconciliation. Demonstrate a seeded defect that the suite catches and explain a limitation it does not prove away.",
@@ -4024,7 +4024,7 @@
           "checks": [
             {
               "prompt": "Predict the complete output before running this example.",
-              "code": "checks = {\"headers\": True, \"round_trip\": True, \"counts\": False}\nfailed = [name for name, passed in checks.items() if not passed]\nprint(\",\".join(sorted(failed)))",
+              "code": "checks = {\"headers\": True, \"round_trip\": True, \"counts\": False}\nfailed = []\nfor name, passed in checks.items():\n    if not passed:\n        failed.append(name)\nprint(\",\".join(sorted(failed)))",
               "answer": "counts",
               "hint": "The mapping names the behavior each check protects.",
               "why": "The mapping names the behavior each check protects. Only failed checks enter the report. A meaningful name helps locate the broken promise."
@@ -4169,7 +4169,7 @@
               "Use a class to describe related state and behavior when it fits the problem.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "record = {'loaned': False}\nrequest = 'borrow'\nprint(\"Allowed\" if request == \"borrow\" and not record[\"loaned\"] else \"Denied\")",
+            "solution": "record = {'loaned': False}\nrequest = 'borrow'\nif request == 'borrow' and (not record['loaned']):\n    print('Allowed')\nelse:\n    print('Denied')",
             "output": "Allowed"
           },
           "assignment": "Create two equipment objects with separate loan histories. Borrow one item and prove the other is unchanged. Deliberately create a shared class-list bug, then explain and repair it.",
@@ -4275,7 +4275,7 @@
               "Combine small objects without forcing every relationship into inheritance.",
               "Use the example to trace the changing values, then write your own version."
             ],
-            "solution": "kits = [['meter', 'tape'], ['pump']]\nprint(sum(len(kit) for kit in kits))",
+            "solution": "kits = [['meter', 'tape'], ['pump']]\ntotal = 0\nfor kit in kits:\n    total = total + len(kit)\nprint(total)",
             "output": "3"
           },
           "assignment": "Model a kit containing equipment items using composition. Compare a plain dictionary and a dataclass for one record. Explain the advantages and costs, and include a test for independent mutable defaults.",

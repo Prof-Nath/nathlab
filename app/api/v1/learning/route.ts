@@ -54,7 +54,7 @@ export async function POST(request:Request){
   await db.prepare("INSERT OR IGNORE INTO lesson_progress (user_id,lesson_id,updated_at) VALUES (?,?,?)").bind(uid,id,now).run();
   if(v.action==="draft"){
    if(typeof v.code!=="string"||v.code.length>16000||!Number.isInteger(v.revision)||v.revision<0)return json({error:"Invalid draft."},400);
-   const result=await db.prepare("UPDATE lesson_progress SET draft=?,revision=revision+1,updated_at=? WHERE user_id=? AND lesson_id=? AND revision=?").bind(v.code,now,uid,id,v.revision).run();
+   const result=await db.prepare("UPDATE lesson_progress SET draft=?,revision=revision+CASE WHEN draft IS ? THEN 0 ELSE 1 END,updated_at=? WHERE user_id=? AND lesson_id=? AND (revision=? OR draft IS ?)").bind(v.code,v.code,now,uid,id,v.revision,v.code).run();
    if(!result.meta.changes)return json({error:"A newer draft was saved on another page or device. Download your code, then reload to compare before saving again."},409);
   }else if(v.action==="reasoning"){
    const q=v.question,normalize=(s:string)=>s.replace(/\r/g,"").split("\n").map(x=>x.trim()).join("\n").trim();
@@ -65,7 +65,16 @@ export async function POST(request:Request){
    // Browser practice evidence only. Never use this report to award verified credentials or public rankings.
    const cases=record.drill.cases,reports=v.results;
    if(!Array.isArray(reports)||reports.length!==cases.length||!reports.every((r:any,n:number)=>r&&r.passed===true&&!r.error&&Array.isArray(r.issues)&&r.issues.length===0&&r.actual?.trim()===cases[n].expected.trim()))return json({error:"Run Check drill and pass every listed case first."},422);
-   await db.prepare("UPDATE lesson_progress SET drill_passed=1,updated_at=? WHERE user_id=? AND lesson_id=?").bind(now,uid,id).run();
+   if(v.code!==undefined){
+    if(typeof v.code!=="string"||v.code.length>16000||!Number.isInteger(v.revision)||v.revision<0)return json({error:"Invalid drill draft."},400);
+    // Save the tested code and its pass together. An identical retry after a
+    // lost response is safe; a different newer draft must never be overwritten.
+    const saved=await db.prepare("UPDATE lesson_progress SET draft=?,revision=revision+CASE WHEN draft IS ? THEN 0 ELSE 1 END,drill_passed=1,updated_at=? WHERE user_id=? AND lesson_id=? AND (revision=? OR draft IS ?)").bind(v.code,v.code,now,uid,id,v.revision,v.code).run();
+    if(!saved.meta.changes)return json({error:"A newer draft exists on another page. Download this code before reloading to compare it with your saved draft. Your drill result has not been saved."},409);
+   }else{
+    // Keep older open clients compatible while they update to the new flow.
+    await db.prepare("UPDATE lesson_progress SET drill_passed=1,updated_at=? WHERE user_id=? AND lesson_id=?").bind(now,uid,id).run();
+   }
   }else{
    if(v.choice!==record.lesson.correct)return json({error:"Not yet. Review the explanation and try again."},422);
    const adjacent=adjacentLessonIndex(i,1),next=adjacent>=0&&courseLessons[adjacent].skillId===record.skillId?adjacent:i;

@@ -183,6 +183,35 @@ try{
    const done=await modulePost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct});assert.equal(done.status,200,lesson.id);assert.equal(done.data.earnedXP,50);
   }
  }
+ // Reproduce the reported foundation drill -> reasoning -> checkpoint journey.
+ const tester={"oai-authenticated-user-id":"checkpoint-regression","oai-authenticated-user-email":"checkpoint@example.test"};
+ const testerPost=body=>request(api,"POST",body,tester);
+ const foundation=curriculum.courseLessons[0],id=foundation.id;
+ const validReports=foundation.drill.cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}));
+ const rowFrom=response=>response.data.progress.find(p=>p.lesson_id===id);
+ await testerPost({action:"focus",skill:"python"});
+ await testerPost({action:"draft",lessonId:id,code:"# newer work in another tab",revision:0});
+ const attempt={action:"drill",lessonId:id,code:"# tested code",revision:0,results:validReports};
+ assert.equal((await testerPost(attempt)).status,409,"A stale tested draft must not overwrite another tab");
+ let persisted=rowFrom(await request(api,"GET",undefined,tester));
+ assert.equal(persisted.drill_passed,0);assert.equal(persisted.draft,"# newer work in another tab");
+ assert.equal((await testerPost({...attempt,revision:1,results:[]})).status,422);
+ assert.equal(rowFrom(await request(api,"GET",undefined,tester)).revision,1,"Invalid results cannot change the draft");
+ const saved=await testerPost({...attempt,revision:1});assert.equal(saved.status,200);
+ assert.equal(rowFrom(saved).drill_passed,1);assert.equal(rowFrom(saved).draft,attempt.code);assert.equal(rowFrom(saved).revision,2);
+ // A response lost after commit can be retried without rerunning Python or incrementing the revision.
+ const retried=await testerPost({...attempt,revision:1});assert.equal(retried.status,200);assert.equal(rowFrom(retried).revision,2);
+ assert.equal((await testerPost({action:"checkpoint",lessonId:id,choice:foundation.lesson.correct})).status,422);
+ await testerPost({action:"reasoning",lessonId:id,question:0,answer:foundation.content.checks[0].answer});
+ assert.equal((await testerPost({action:"checkpoint",lessonId:id,choice:foundation.lesson.correct})).status,422,"One reasoning answer is insufficient");
+ for(let q=1;q<foundation.content.checks.length;q++)await testerPost({action:"reasoning",lessonId:id,question:q,answer:foundation.content.checks[q].answer});
+ persisted=rowFrom(await request(api,"GET",undefined,tester));
+ assert.equal(persisted.reasoning_mask,curriculum.requiredMask(0));assert.equal(persisted.drill_passed,1);
+ const checked=await testerPost({action:"checkpoint",lessonId:id,choice:foundation.lesson.correct});
+ assert.equal(checked.status,200);assert.ok(rowFrom(checked).completed_at);assert.equal(checked.data.earnedXP,50);
+ assert.equal((await testerPost({action:"checkpoint",lessonId:id,choice:foundation.lesson.correct})).data.earnedXP,0);
+ assert.equal((await testerPost({action:"resume",lessonId:curriculum.courseLessons[1].id})).status,200,"Next lesson unlocks after saved checkpoint");
+ console.log("Reported checkpoint flow passed: atomic drill save, stale draft protection, lost-response retry, partial reasoning gate, reload, checkpoint and next lesson.");
  const starterUser={"oai-authenticated-user-id":"starter-learner","oai-authenticated-user-email":"starter@example.test"};
  const starterPost=body=>request(api,"POST",body,starterUser);
  const starting=await starterPost({action:"focus",skill:"python"});

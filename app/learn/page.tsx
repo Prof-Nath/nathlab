@@ -22,8 +22,8 @@ import {lessonStatus,lessonLink,resumeIndex} from "@/lib/learning/navigation";
 export default function Learn(){
  const {data,loading,error,reload,mutate}=useLearning();
  const [index,setIndex]=useState(lessonIndex(firstLessonId)),[choice,setChoice]=useState<number|null>(null),[result,setResult]=useState<"right"|"wrong"|null>(null),[drawer,setDrawer]=useState(false);
- const [practiceReady,setPracticeReady]=useState(false),[drillReady,setDrillReady]=useState(false),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false);
- const [reasoningMask,setReasoningMask]=useState(0);
+ const [drillReady,setDrillReady]=useState(false),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false);
+ const [reasoningMask,setReasoningMask]=useState(0),[drillBusy,setDrillBusy]=useState(false),[reasoningBusy,setReasoningBusy]=useState(false);
  const [step,setStep]=useState("learn"),[earnedXP,setEarnedXP]=useState(0);
  const initialized=useRef(false);
  function goStep(value:string){setStep(value);const url=new URL(window.location.href);url.searchParams.set("step",value);url.searchParams.delete("lesson");url.searchParams.set("lessonId",lessonId(index));url.hash="";history.replaceState(null,"",url);document.getElementById("lesson-steps")?.scrollIntoView({block:"start"});}
@@ -39,7 +39,7 @@ export default function Learn(){
   if(!data||initialized.current)return;initialized.current=true;
   const params=new URLSearchParams(window.location.search),requested=params.has("lessonId")?lessonIndex(params.get("lessonId")!):params.has("lesson")?Number(params.get("lesson")):Math.max(0,resumeIndex(data));
   const target=params.has("sample")?lessonIndex(firstLessonId):requested;
-  const requestedStep=window.location.hash==="#coding-drill"?"practice":params.get("step");
+  const requestedStep=["#coding-drill","#reasoning-checks"].includes(window.location.hash)?"practice":params.get("step");
   if(requestedStep&&["learn","practice","checkpoint"].includes(requestedStep))setStep(requestedStep);
   if(Number.isInteger(target)&&target>=0&&target<lessons.length&&lessonStatus(data,target).unlocked){
    setIndex(target);
@@ -51,24 +51,26 @@ export default function Learn(){
  const beginner=!!courseLessons[index].drill.beginner;
  const mask=requiredMask(index),checkCount=courseLessons[index].content.checks.length;
  const video=videoFor("lesson",lessonId(index));
- const effectiveMask=(row?.reasoning_mask||0)|reasoningMask;
+ const effectiveMask=focused?(row?.reasoning_mask||0):reasoningMask;
+ const reasoningPassed=effectiveMask===mask,codePassed=focused?!!row?.drill_passed:drillReady;
  const reasoningCount=courseLessons[index].content.checks.filter((_,q)=>effectiveMask&(1<<q)).length;
  function openPractice(target:string){goStep("practice");const url=new URL(window.location.href);url.hash=target;history.replaceState(null,"",url);requestAnimationFrame(()=>{const element=document.getElementById(target);element?.scrollIntoView({block:"start"});element?.focus({preventScroll:true})})}
  async function selectLesson(i:number){
+  if(busy||drillBusy||reasoningBusy){setMessage("Please wait for your current check or save to finish.");return}
   if(dirty){setMessage("Save or download your draft before changing lessons.");return}
   if(i===index){setDrawer(false);return}
   if(lessonStatus(data,i).unlocked){
    setMessage("");if(focused){try{await mutate({action:"resume",lessonId:lessonId(i)})}catch(e){setMessage(e instanceof Error?e.message:"Could not save your place.");return}}
-   setPracticeReady(false);setReasoningMask(0);setDrillReady(false);setIndex(i);setStep("learn");history.replaceState(null,"",lessonLink(i));setChoice(null);setResult(null);setEarnedXP(0);setDrawer(false);window.scrollTo({top:0});
+   setReasoningMask(0);setDrillReady(false);setIndex(i);setStep("learn");history.replaceState(null,"",lessonLink(i));setChoice(null);setResult(null);setEarnedXP(0);setDrawer(false);window.scrollTo({top:0});
   }
  }
  async function submit(){
-  if(choice===null||!(practiceReady||row?.reasoning_mask===mask)||!(drillReady||row?.drill_passed))return;
+  if(choice===null||!(reasoningPassed)||!(codePassed))return;
   setMessage("");setBusy(true);
   try{
    if(focused){const saved=await mutate({action:"checkpoint",lessonId:lessonId(index),choice});setEarnedXP(saved.earnedXP||0);setResult("right")}
    else setResult(choice===lesson.correct?"right":"wrong");
-  }catch(e){setResult("wrong");setMessage(e instanceof Error?e.message:"Could not save your result.")}
+  }catch(e){setResult(null);setMessage(e instanceof Error?e.message:"Could not save your result. Your answer is still selected; retry when connected.")}
   finally{setBusy(false)}
  }
  const nextIndex=adjacentLessonIndex(index,1),previousIndex=adjacentLessonIndex(index,-1);
@@ -99,20 +101,20 @@ export default function Learn(){
     <Button className="mt-6" onClick={()=>goStep("practice")}>Try the practice<ChevronRight/></Button>
     </TabsContent><TabsContent value="practice" forceMount className="data-[state=inactive]:hidden">
     <p className="rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-4 leading-7 text-slate-300">There are two separate practice requirements: written reasoning answers and a coding drill. Passing the code tests does not answer the reasoning questions. Complete both before the final knowledge question.</p>
-    <div className="my-4 flex flex-wrap gap-3"><Button variant="outline" onClick={()=>openPractice("reasoning-checks")}>Reasoning: {reasoningCount}/{checkCount}</Button><Button variant="outline" onClick={()=>openPractice("coding-drill")}>Coding drill: {drillReady||row?.drill_passed?"Passed":"To do"}</Button></div>
-    {beginner&&(<Drill key={"drill-"+index} index={index} initialDraft={focused?row?.draft:null} initialPassed={focused?!!row?.drill_passed:false} onDirty={setDirty} onSave={focused?async(code)=>{await mutate({action:"draft",lessonId:lessonId(index),code,revision:row?.revision||0})}:undefined} onReport={focused?async(results)=>{await mutate({action:"drill",lessonId:lessonId(index),results})}:undefined} onPassed={()=>setDrillReady(true)}/>)}
-    <DeepLesson key={index} index={index} section="practice" initialMask={focused?row?.reasoning_mask||0:0} onCheck={focused?async(question,answer)=>{await mutate({action:"reasoning",lessonId:lessonId(index),question,answer})}:undefined} onPracticePassed={()=>setPracticeReady(true)} onProgress={setReasoningMask}/>
-    {!beginner&&(<Drill key={"drill-"+index} index={index} initialDraft={focused?row?.draft:null} initialPassed={focused?!!row?.drill_passed:false} onDirty={setDirty} onSave={focused?async(code)=>{await mutate({action:"draft",lessonId:lessonId(index),code,revision:row?.revision||0})}:undefined} onReport={focused?async(results)=>{await mutate({action:"drill",lessonId:lessonId(index),results})}:undefined} onPassed={()=>setDrillReady(true)}/>)}
-    <Button className="mt-6" onClick={()=>goStep("checkpoint")}>Open checkpoint<ChevronRight/></Button>
+    <div className="my-4 flex flex-wrap gap-3"><Button variant="outline" onClick={()=>openPractice("reasoning-checks")}>Reasoning: {reasoningCount}/{checkCount}</Button><Button variant="outline" onClick={()=>openPractice("coding-drill")}>Coding drill: {codePassed?"Passed":"To do"}</Button></div>
+    {beginner&&(<Drill key={"drill-"+index} index={index} initialDraft={focused?row?.draft:null} initialRevision={row?.revision||0} onBusy={setDrillBusy} initialPassed={focused?!!row?.drill_passed:false} onDirty={setDirty} onSave={focused?async(code,revision)=>{const saved=await mutate({action:"draft",lessonId:lessonId(index),code,revision});return saved.progress.find(p=>p.lesson_id===lessonId(index))!.revision}:undefined} onReport={focused?async(results,code,revision)=>{const saved=await mutate({action:"drill",lessonId:lessonId(index),results,code,revision});return saved.progress.find(p=>p.lesson_id===lessonId(index))!.revision}:undefined} onPassed={()=>setDrillReady(true)}/>)}
+    <DeepLesson key={index} index={index} section="practice" onBusy={setReasoningBusy} initialMask={focused?row?.reasoning_mask||0:0} onCheck={focused?async(question,answer)=>{await mutate({action:"reasoning",lessonId:lessonId(index),question,answer})}:undefined} onPracticePassed={()=>{}} onProgress={setReasoningMask}/>
+    {!beginner&&(<Drill key={"drill-"+index} index={index} initialDraft={focused?row?.draft:null} initialRevision={row?.revision||0} onBusy={setDrillBusy} initialPassed={focused?!!row?.drill_passed:false} onDirty={setDirty} onSave={focused?async(code,revision)=>{const saved=await mutate({action:"draft",lessonId:lessonId(index),code,revision});return saved.progress.find(p=>p.lesson_id===lessonId(index))!.revision}:undefined} onReport={focused?async(results,code,revision)=>{const saved=await mutate({action:"drill",lessonId:lessonId(index),results,code,revision});return saved.progress.find(p=>p.lesson_id===lessonId(index))!.revision}:undefined} onPassed={()=>setDrillReady(true)}/>)}
+    <section className="panel mt-6" aria-live="polite"><h2 className="text-xl font-semibold">Your next step</h2><p className="my-3 text-slate-300">{!codePassed?"Pass the coding drill and save its result.":!reasoningPassed?`Your coding drill is saved. Complete ${checkCount-reasoningCount} remaining written reasoning check(s).`:"Both practice requirements are complete. You can now answer the checkpoint question."}</p>{!codePassed?<Button onClick={()=>openPractice("coding-drill")}>Go to coding drill</Button>:!reasoningPassed?<Button onClick={()=>openPractice("reasoning-checks")}>Finish written reasoning</Button>:<Button onClick={()=>goStep("checkpoint")}>Open checkpoint<ChevronRight/></Button>}</section>
     </TabsContent><TabsContent value="checkpoint" forceMount className="data-[state=inactive]:hidden">
-    <section className="panel mb-5" aria-label="Checkpoint requirements"><h2 className="text-xl font-semibold">Your checkpoint checklist</h2><ul className="my-4 space-y-3 text-slate-300"><li>{reasoningCount===checkCount?"✓":"○"} Written reasoning: {reasoningCount} of {checkCount} passed</li><li>{drillReady||row?.drill_passed?"✓":"○"} Coding drill: {drillReady||row?.drill_passed?"passed":"not yet passed"}</li><li>{choice!==null?"✓":"○"} Final answer: {choice!==null?"selected":"choose an option below"}</li></ul><div className="flex flex-wrap gap-3">{reasoningCount<checkCount&&<Button onClick={()=>openPractice("reasoning-checks")}>Complete missing reasoning</Button>}{!(drillReady||row?.drill_passed)&&<Button variant="outline" onClick={()=>openPractice("coding-drill")}>Open coding drill</Button>}<Button variant="ghost" disabled={busy} onClick={()=>void reload()}>Refresh saved progress</Button></div>{error&&<p role="alert" className="mt-3 text-orange-200">{error}</p>}<p className="mt-3 text-sm leading-6 text-slate-400">If you passed these checks on another page, refresh to retrieve the saved result. Your current draft stays in this editor.</p></section>
+    <section className="panel mb-5" aria-label="Checkpoint requirements"><h2 className="text-xl font-semibold">Your checkpoint checklist</h2><ul className="my-4 space-y-3 text-slate-300"><li>{reasoningCount===checkCount?"✓":"○"} Written reasoning: {reasoningCount} of {checkCount} passed</li><li>{codePassed?"✓":"○"} Coding drill: {codePassed?"passed":"not yet passed"}</li><li>{choice!==null?"✓":"○"} Final answer: {choice!==null?"selected":"choose an option below"}</li></ul><div className="flex flex-wrap gap-3">{reasoningCount<checkCount&&<Button onClick={()=>openPractice("reasoning-checks")}>Complete missing reasoning</Button>}{!(codePassed)&&<Button variant="outline" onClick={()=>openPractice("coding-drill")}>Open coding drill</Button>}<Button variant="ghost" disabled={busy} onClick={()=>void reload()}>Refresh saved progress</Button></div>{error&&<p role="alert" className="mt-3 text-orange-200">{error}</p>}<p className="mt-3 text-sm leading-6 text-slate-400">If you passed these checks on another page, refresh to retrieve the saved result. Your current draft stays in this editor.</p></section>
     <section className="rounded-[24px] border border-violet-300/20 bg-[linear-gradient(150deg,#15162d,#0c1728)] p-5 sm:p-7"><div className="flex items-center justify-between"><p className="eyebrow text-violet-300">KNOWLEDGE CHECK</p><span className="text-sm text-slate-500">Required</span></div><h2 className="mt-4 whitespace-pre-line text-xl font-semibold leading-8">{lesson.question}</h2><div className="mt-5 grid gap-3">{lesson.options.map((o,i)=><button key={o} aria-pressed={choice===i} onClick={()=>{setChoice(i);setResult(null)}} className={`rounded-xl border p-4 text-left transition ${choice===i?"border-violet-300 bg-violet-300/10":"border-white/10 bg-black/10 hover:border-white/20"}`}><span className="mr-3 text-slate-500">{String.fromCharCode(65+i)}.</span>{o}</button>)}</div>
      {result&&<div className={`mt-5 rounded-xl border p-4 ${result==="right"?"border-emerald-300/20 bg-emerald-300/8 text-emerald-100":"border-orange-300/20 bg-orange-300/8 text-orange-100"}`}><b>{result==="right"?"Correct. Knowledge checks passed.":"Not yet. Try again."}</b><p className="mt-1 text-sm leading-6 opacity-80">{result==="right"?lesson.explanation:"Review the explanation and compare every option carefully."}</p></div>}
      {result==="right"&&earnedXP>0&&<p role="status" className="reward-celebration mt-4 rounded-xl border border-cyan-300/30 bg-cyan-300/10 p-4 text-cyan-100">+{earnedXP} XP. A new checkpoint completed. Your learning day counts toward your streak.</p>}
-     {!(practiceReady||row?.reasoning_mask===mask)&&<p className="mt-4 text-sm text-slate-300">The coding drill and written reasoning are separate. {checkCount-reasoningCount} reasoning answer(s) still need to pass. Use Complete missing reasoning above.</p>}
-     {!(drillReady||row?.drill_passed)&&<p className="mt-3 text-sm text-slate-300">Pass the coding drill in Practice before completing this checkpoint.</p>}
+     {!(reasoningPassed)&&<p className="mt-4 text-sm text-slate-300">The coding drill and written reasoning are separate. {checkCount-reasoningCount} reasoning answer(s) still need to pass. Use Complete missing reasoning above.</p>}
+     {!(codePassed)&&<p className="mt-3 text-sm text-slate-300">Pass the coding drill in Practice before completing this checkpoint.</p>}
      <Button variant="outline" className="mt-4" onClick={()=>goStep("practice")}>Return to practice</Button>
-     <div className="mt-5 flex flex-wrap justify-end gap-3"><Button onClick={submit} disabled={busy||choice===null||!(practiceReady||row?.reasoning_mask===mask)||!(drillReady||row?.drill_passed)} className="bg-violet-400 text-[#090b18] hover:bg-violet-300">Check answer</Button>{completed.includes(index)&&nextIndex>=0&&<Button onClick={next} className="bg-cyan-300 text-[#07101f] hover:bg-cyan-200">{lessonPosition===module.lessons.length?"Start next module":"Next lesson"}<ChevronRight/></Button>}</div>
+     <div className="mt-5 flex flex-wrap justify-end gap-3"><Button onClick={submit} disabled={busy||drillBusy||choice===null||!(reasoningPassed)||!(codePassed)} className="bg-violet-400 text-[#090b18] hover:bg-violet-300">{busy?"Saving answer…":"Check answer"}</Button>{completed.includes(index)&&nextIndex>=0&&<Button onClick={next} className="bg-cyan-300 text-[#07101f] hover:bg-cyan-200">{lessonPosition===module.lessons.length?"Start next module":"Next lesson"}<ChevronRight/></Button>}</div>
      {completed.includes(index)&&lessonPosition===module.lessons.length&&<p className="mt-5 text-emerald-200">{beginner?"Start Here complete. Keep a copy of your learner card, then continue to Foundations.":"Module checkpoints complete. Finish your independent project, README and test log, and review them against the rubric."} <a className="underline" href={"/practice?view=project&module="+module.id}>Open project brief</a></p>}
      {!focused&&result==="right"&&<a className="mt-4 block text-cyan-300 underline" href="/explore/python">Choose Python to save progress and continue</a>}
     </section>

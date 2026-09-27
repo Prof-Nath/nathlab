@@ -41,3 +41,20 @@ assert.equal(curriculum.adjacentLessonIndex(10,1),-1,"End of the existing path m
 assert.equal(navigation.lessonStatus(null,startIndex).unlocked,true);
 assert.equal(navigation.lessonStatus(null,startIndex+1).unlocked,false);
 console.log(`Curriculum checks passed: ${modules.length} modules, ${courseLessons.length} stable lessons, prerequisites, content requirements, drill mapping and saved positions.`);
+
+// Planning data must not leak unfinished modules into lessons or saved progress.
+const roadmap=JSON.parse(await readFile("lib/learning/python-roadmap.json","utf8"));
+const plannedIds=new Set(),sourceIds=new Set(roadmap.sources.map(s=>s.id));
+assert.equal(roadmap.modules.length,26);
+for(const [number,module] of roadmap.modules.entries()){
+ assert.equal(module.number,number);assert.ok(!plannedIds.has(module.id));
+ assert.ok(roadmap.phases.some(p=>p.id===module.phase));
+ for(const prerequisite of module.prerequisites)assert.ok(plannedIds.has(prerequisite),"Roadmap prerequisites must precede the module");
+ for(const ref of module.sources)assert.ok(sourceIds.has(ref),"Missing curriculum source");
+ assert.ok(module.outcomes.length>=3&&module.drills.length>=3&&module.project.criteria.length>=3);
+ assert.ok(["browser","browser-upgrade","local"].includes(module.environment));
+ if(number>2)assert.ok(!modules.some(m=>m.id===module.id),"Planned module was incorrectly published");
+ plannedIds.add(module.id);
+}
+for(const module of modules)assert.ok(plannedIds.has(module.id),"Published module missing from curriculum map");
+console.log("Roadmap checks passed: Start Here + 25 core modules, ordered preparation, references and explicit planned/published boundary.");

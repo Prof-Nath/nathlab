@@ -1,0 +1,1230 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-09-27",
+  "phases": [
+    {
+      "id": "begin",
+      "title": "Begin with confidence",
+      "description": "Understand what your code does, one small step at a time."
+    },
+    {
+      "id": "solve",
+      "title": "Solve problems with data",
+      "description": "Organize information and turn a task into reusable steps."
+    },
+    {
+      "id": "reliable",
+      "title": "Make programs reliable",
+      "description": "Work on your computer, handle mistakes and keep useful data."
+    },
+    {
+      "id": "design",
+      "title": "Write maintainable Python",
+      "description": "Test, structure and improve programs you can explain."
+    },
+    {
+      "id": "connect",
+      "title": "Connect Python to real work",
+      "description": "Use databases, APIs and automation with careful boundaries."
+    },
+    {
+      "id": "prove",
+      "title": "Build and demonstrate your ability",
+      "description": "Deliver, review and explain independent work."
+    }
+  ],
+  "modules": [
+    {
+      "number": 0,
+      "id": "python-start",
+      "phase": "begin",
+      "title": "Start Here",
+      "outcome": "Go from never writing code to running and repairing a tiny program.",
+      "topics": [
+        "Your first line of Python",
+        "Read an error and make a small fix",
+        "Build your first learner card"
+      ],
+      "outcomes": [
+        "Explain code, editor and output in everyday words",
+        "Run a print statement and predict its output",
+        "Fix a missing bracket using the error message"
+      ],
+      "drills": [
+        "Print a greeting",
+        "Repair a broken print statement",
+        "Print a three-line learner card"
+      ],
+      "challenge": "Create a different card from the brief without copying the example.",
+      "project": {
+        "title": "My first learner card",
+        "brief": "Introduce a fictional learner with three clear lines of output.",
+        "criteria": [
+          "All three lines appear in the requested order",
+          "Explain what each line does",
+          "Repair a deliberate syntax error"
+        ]
+      },
+      "review": "No previous knowledge. Use Run, read Output, then use Check.",
+      "environment": "browser",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": []
+    },
+    {
+      "number": 1,
+      "id": "python-foundations-1",
+      "phase": "begin",
+      "title": "Foundations",
+      "outcome": "Use values, input and decisions to make a small program useful.",
+      "topics": [
+        "Variables and values",
+        "Numbers, strings and booleans",
+        "Input and type conversion",
+        "Operators and comparisons",
+        "Conditions and indentation",
+        "A fictional lab admission checker"
+      ],
+      "outcomes": [
+        "Choose appropriate types and meaningful variable names",
+        "Convert input and calculate results",
+        "Trace decisions at boundary values"
+      ],
+      "drills": [
+        "Update a stored value",
+        "Calculate from supplied input",
+        "Choose the correct branch at a cutoff"
+      ],
+      "challenge": "Change a cutoff and explain which test cases should change.",
+      "project": {
+        "title": "A fictional lab admission checker",
+        "brief": "Combine input, conversion and conditions in a fictional eligibility decision. This is a learning exercise, not an authentication system.",
+        "criteria": [
+          "Expected decisions match the stated rules",
+          "Boundary values are checked",
+          "Explain input, processing and output"
+        ]
+      },
+      "review": "Revisit print, spelling and indentation. Read an example before writing a variation.",
+      "environment": "browser",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-start"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "python-repetition-2",
+      "phase": "begin",
+      "title": "Loops and repetition",
+      "outcome": "Repeat work while keeping track of what changes.",
+      "topics": [
+        "For loops and range",
+        "While loops and stopping",
+        "Running totals and counters",
+        "Break and continue",
+        "An expense tracker"
+      ],
+      "outcomes": [
+        "Trace each iteration and its changing values",
+        "Choose a for loop or while loop for a task",
+        "Explain why a loop stops"
+      ],
+      "drills": [
+        "Print a bounded sequence",
+        "Accumulate a total",
+        "Skip an invalid entry and stop on a sentinel"
+      ],
+      "challenge": "Handle zero entries and an early stop without a wrong total.",
+      "project": {
+        "title": "A simple expense tracker",
+        "brief": "Accept several fictional expenses and report a total using the documented stopping rule.",
+        "criteria": [
+          "Normal, empty and early-stop cases work",
+          "Updates happen in the correct place",
+          "Explain how an infinite loop was avoided"
+        ]
+      },
+      "review": "Retrieve comparison and boolean rules from Module 1. Trace a loop on paper first.",
+      "environment": "browser",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-foundations-1"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "python-text-3",
+      "phase": "solve",
+      "title": "Strings and text processing",
+      "outcome": "Clean and reshape text without losing its meaning.",
+      "topics": [
+        "Text as a sequence",
+        "Indexing and slicing",
+        "String methods and immutability",
+        "Split, join and whitespace",
+        "Formatting with f-strings",
+        "Unicode, case and simple validation"
+      ],
+      "outcomes": [
+        "Select and transform parts of a string",
+        "Choose exact comparison or normalized comparison deliberately",
+        "Explain why changing text creates a new string"
+      ],
+      "drills": [
+        "Extract part of a reference number",
+        "Normalize extra spaces",
+        "Build a readable receipt line"
+      ],
+      "challenge": "Handle an empty name and non-ASCII characters without assuming every name is English.",
+      "project": {
+        "title": "A contact-label formatter",
+        "brief": "Turn messy fictional contact entries into consistent labels, preserving the original input separately.",
+        "criteria": [
+          "Empty and whitespace-only inputs have defined outcomes",
+          "Meaningful characters are preserved",
+          "Tests distinguish case-sensitive and normalized comparisons"
+        ]
+      },
+      "review": "Reuse loops and values. This module is the next content release.",
+      "environment": "browser-upgrade",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-repetition-2"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "python-sequences-4",
+      "phase": "solve",
+      "title": "Lists, tuples and changing data",
+      "outcome": "Work with several related values and understand shared references.",
+      "topics": [
+        "Create and index lists",
+        "Append, remove and update",
+        "Traverse safely with enumerate and zip",
+        "Slicing, copying and aliasing",
+        "Tuples and unpacking",
+        "Nested sequences and sorting basics"
+      ],
+      "outcomes": [
+        "Choose a list or tuple for a simple requirement",
+        "Explain the difference between equality and identity",
+        "Avoid changing a collection unsafely while looping"
+      ],
+      "drills": [
+        "Update a shopping list",
+        "Unpack a pair of coordinates",
+        "Repair a shared-list bug"
+      ],
+      "challenge": "Remove duplicate entries while preserving their first-seen order using only tools taught so far.",
+      "project": {
+        "title": "A study-session planner",
+        "brief": "Manage an in-memory list of study tasks and produce an ordered daily plan.",
+        "criteria": [
+          "Adding, editing and removing are tested",
+          "Copies behave as intended",
+          "Empty and repeated entries have documented handling"
+        ]
+      },
+      "review": "Reuse string cleaning and loops. Compare the state before and after each change.",
+      "environment": "browser-upgrade",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-text-3"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "python-mappings-5",
+      "phase": "solve",
+      "title": "Dictionaries, sets and structured records",
+      "outcome": "Choose data structures that fit the question you need to answer.",
+      "topics": [
+        "Keys, values and lookup",
+        "Get, update and missing keys",
+        "Nested records",
+        "Sets and membership",
+        "Union, intersection and difference",
+        "Counting and grouping"
+      ],
+      "outcomes": [
+        "Model a record using meaningful keys",
+        "Count and group values using dictionaries",
+        "Use sets for uniqueness and membership"
+      ],
+      "drills": [
+        "Count item frequencies",
+        "Look up an optional field",
+        "Compare two enrollment lists"
+      ],
+      "challenge": "Combine duplicate inventory records and report missing fields.",
+      "project": {
+        "title": "An in-memory inventory report",
+        "brief": "Track fictional stock quantities, group products and report low-stock items.",
+        "criteria": [
+          "Duplicate and missing keys are handled deliberately",
+          "The report matches the underlying records",
+          "Explain why each collection type was chosen"
+        ]
+      },
+      "review": "Recall lists, mutation and text normalization. Distinguish an absent value from a zero quantity.",
+      "environment": "browser-upgrade",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-sequences-4"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "python-functions-6",
+      "phase": "solve",
+      "title": "Functions and reusable logic",
+      "outcome": "Break a task into small functions with clear inputs and results.",
+      "topics": [
+        "Def and function calls",
+        "Parameters and arguments",
+        "Print versus return and None",
+        "Scope and local variables",
+        "Defaults and keyword arguments",
+        "Pure logic and side effects",
+        "Docstrings and function contracts"
+      ],
+      "outcomes": [
+        "Return values that another function can use",
+        "Explain local scope and unintended shared state",
+        "Design a small function around one responsibility"
+      ],
+      "drills": [
+        "Return a converted measurement",
+        "Repair a function that only prints",
+        "Fix a mutable-default bug"
+      ],
+      "challenge": "Refactor a previous project without changing its documented behavior.",
+      "project": {
+        "title": "A reusable expense calculator",
+        "brief": "Separate expense validation, totals and display into small functions.",
+        "criteria": [
+          "Results can be reused without capturing printed output",
+          "Functions have explicit inputs and returns",
+          "Normal and edge cases are explained"
+        ]
+      },
+      "review": "Reuse collections and loops. Predict what a function call returns before running it.",
+      "environment": "browser-upgrade",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-mappings-5"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "python-problem-solving-7",
+      "phase": "solve",
+      "title": "Problem solving and your first independent build",
+      "outcome": "Turn a short brief into a working solution you can defend.",
+      "topics": [
+        "Requirements and examples",
+        "Decomposition and pseudocode",
+        "Tracing and debugging logic",
+        "Search and sort choices",
+        "Basic time and space costs",
+        "Recursion with a base case",
+        "Cumulative build and review"
+      ],
+      "outcomes": [
+        "Translate a vague task into inputs, outputs and rules",
+        "Compare two simple approaches using worked examples",
+        "Explain an unfamiliar bug without rewriting everything"
+      ],
+      "drills": [
+        "Find an item without a built-in search shortcut",
+        "Trace a recursive countdown",
+        "Compare a repeated lookup with a prepared mapping"
+      ],
+      "challenge": "Solve a fresh allocation problem, then explain a counterexample that broke your first approach.",
+      "project": {
+        "title": "A study-group allocator",
+        "brief": "Assign fictional learners to groups with a stated size limit and report any remaining places.",
+        "criteria": [
+          "Every learner appears exactly once",
+          "Empty and uneven groups are tested",
+          "Explain your algorithm and a reasonable alternative"
+        ]
+      },
+      "review": "Cumulative retrieval from Modules 1–6. Use documentation after an initial independent attempt.",
+      "environment": "browser-upgrade",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-functions-6"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "python-workspace-8",
+      "phase": "reliable",
+      "title": "Your computer, terminal and Git",
+      "outcome": "Run a project outside the browser and keep a useful change history.",
+      "topics": [
+        "Files, folders and a working directory",
+        "Install and verify Python 3",
+        "Editor, terminal and interpreter",
+        "Run scripts and read paths",
+        "Git status, diff and commits",
+        "Branches, remotes and README basics"
+      ],
+      "outcomes": [
+        "Run the same script from a clean project folder",
+        "Find whether a problem is code, path or interpreter related",
+        "Create readable commits and recover a small change"
+      ],
+      "drills": [
+        "Run a script from the correct folder",
+        "Inspect a diff before committing",
+        "Restore an accidentally changed practice file"
+      ],
+      "challenge": "Give another learner reproducible instructions to run one earlier project.",
+      "project": {
+        "title": "My first documented Python repository",
+        "brief": "Move the group allocator into a local Git repository with setup instructions and sample output.",
+        "criteria": [
+          "Instructions work from a fresh folder",
+          "No passwords or private data are committed",
+          "History contains meaningful changes rather than one unexplained upload"
+        ]
+      },
+      "review": "Revisit functions and program entry points. Give separate Windows and Linux/macOS instructions.",
+      "environment": "local",
+      "sources": [
+        "tutorial",
+        "git"
+      ],
+      "prerequisites": [
+        "python-problem-solving-7"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "python-errors-9",
+      "phase": "reliable",
+      "title": "Errors, validation and debugging",
+      "outcome": "Handle expected failures and investigate unexpected ones.",
+      "topics": [
+        "Syntax, runtime and logic errors",
+        "Read a traceback",
+        "Try, except, else and finally",
+        "Raise useful exceptions",
+        "Validate at program boundaries",
+        "Breakpoints and variable inspection",
+        "Retry rules and failure messages"
+      ],
+      "outcomes": [
+        "Catch a specific expected failure without hiding other bugs",
+        "Use a debugger to inspect changing state",
+        "Distinguish user mistakes from programming defects"
+      ],
+      "drills": [
+        "Reject invalid numeric input with a useful message",
+        "Trace a nested function error",
+        "Repair a broad exception handler"
+      ],
+      "challenge": "Diagnose a supplied broken program and write a short cause-and-fix note.",
+      "project": {
+        "title": "A resilient expense-entry tool",
+        "brief": "Improve the calculator so invalid entries can be corrected without losing valid work.",
+        "criteria": [
+          "Unexpected errors are not silently swallowed",
+          "Repeated invalid input terminates or recovers as specified",
+          "The bug report reproduces the original failure"
+        ]
+      },
+      "review": "Retrieve input conversion and scope. Use only fictional data.",
+      "environment": "local",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-workspace-8"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "python-files-10",
+      "phase": "reliable",
+      "title": "Files, paths and safe persistence",
+      "outcome": "Save work and read it back with predictable behavior.",
+      "topics": [
+        "Paths and pathlib",
+        "Text versus bytes and encodings",
+        "Read, write and append",
+        "With and resource cleanup",
+        "Missing files and permissions",
+        "Temporary files and safe overwrite decisions"
+      ],
+      "outcomes": [
+        "Read and write UTF-8 text using a context manager",
+        "Explain relative paths and the working directory",
+        "Protect existing work from accidental overwrite"
+      ],
+      "drills": [
+        "Count lines in a sample file",
+        "Handle a missing file",
+        "Write a report without replacing the source"
+      ],
+      "challenge": "Process an empty file and a file containing non-ASCII text.",
+      "project": {
+        "title": "A persistent study journal",
+        "brief": "Save study entries in a dedicated practice folder and produce a readable summary.",
+        "criteria": [
+          "Entries survive restarting the program",
+          "Missing and empty files have defined behavior",
+          "Source files are preserved unless an explicit operation says otherwise"
+        ]
+      },
+      "review": "Recall exception handling and collection iteration.",
+      "environment": "local",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-errors-9"
+      ]
+    },
+    {
+      "number": 11,
+      "id": "python-formats-11",
+      "phase": "reliable",
+      "title": "CSV, JSON and data quality",
+      "outcome": "Exchange structured data and explain what you rejected.",
+      "topics": [
+        "CSV rows, headers and quoting",
+        "JSON objects, arrays and types",
+        "Parsing versus validation",
+        "Missing and malformed fields",
+        "Import and export round trips",
+        "Separate valid records from errors"
+      ],
+      "outcomes": [
+        "Read structured data without manually splitting CSV on commas",
+        "Validate the shape and types of incoming records",
+        "Produce an error report without silently discarding rows"
+      ],
+      "drills": [
+        "Parse a quoted CSV field",
+        "Validate a JSON record",
+        "Round-trip a small dataset"
+      ],
+      "challenge": "Import mixed-quality records and reconcile accepted plus rejected counts.",
+      "project": {
+        "title": "A messy-data import report",
+        "brief": "Convert fictional expense records from CSV into validated JSON and a readable quality report.",
+        "criteria": [
+          "Accepted and rejected row counts reconcile",
+          "Malformed input never becomes an invented value",
+          "Round-trip tests preserve required fields"
+        ]
+      },
+      "review": "Reuse dictionaries, paths and errors. Keep raw input available for review.",
+      "environment": "local",
+      "sources": [
+        "stdlib"
+      ],
+      "prerequisites": [
+        "python-files-10"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "python-packages-12",
+      "phase": "reliable",
+      "title": "Modules, libraries and environments",
+      "outcome": "Reuse code while keeping project dependencies understandable.",
+      "topics": [
+        "Imports and module namespaces",
+        "Split a program across files",
+        "Main guard and import side effects",
+        "Standard library versus third-party packages",
+        "Virtual environments and python -m pip",
+        "Dependency records and reproducible setup"
+      ],
+      "outcomes": [
+        "Import reusable logic without triggering a whole program",
+        "Create and use an isolated project environment",
+        "Explain what a dependency adds and how it is recorded"
+      ],
+      "drills": [
+        "Extract a helper module",
+        "Repair an import name collision",
+        "Recreate a small environment"
+      ],
+      "challenge": "Run a multi-file project from a clean checkout following only its README.",
+      "project": {
+        "title": "A reusable data-cleaning toolkit",
+        "brief": "Split the importer into parsing, validation and reporting modules with a clear entry point.",
+        "criteria": [
+          "Importing helpers performs no unexpected work",
+          "Dependencies and supported Python versions are recorded",
+          "Setup can be repeated in a fresh environment"
+        ]
+      },
+      "review": "Retrieve Git, files and function contracts.",
+      "environment": "local",
+      "sources": [
+        "tutorial",
+        "packaging"
+      ],
+      "prerequisites": [
+        "python-formats-11"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "python-tests-13",
+      "phase": "design",
+      "title": "Automated testing and regression checks",
+      "outcome": "Turn expected behavior into repeatable checks.",
+      "topics": [
+        "Test cases and assertions",
+        "Plain assert and pytest basics",
+        "Arrange, act and assert",
+        "Parameterized cases and fixtures",
+        "Expected exceptions and temporary data",
+        "Test boundaries and injected dependencies",
+        "Regression tests and coverage limits"
+      ],
+      "outcomes": [
+        "Write a failing test that exposes a real defect",
+        "Cover normal, boundary and invalid inputs",
+        "Keep tests independent of live services and personal files"
+      ],
+      "drills": [
+        "Test an empty collection",
+        "Check a specific exception",
+        "Add a regression test before fixing a bug"
+      ],
+      "challenge": "Find a deliberately planted defect that a happy-path test misses.",
+      "project": {
+        "title": "A tested data-cleaning toolkit",
+        "brief": "Add a repeatable test suite to the importer and document the behavior each test protects.",
+        "criteria": [
+          "Tests fail on the supplied defective implementation",
+          "A single documented command runs the suite",
+          "Passing coverage is not presented as proof of correctness"
+        ]
+      },
+      "review": "Reuse environments and function contracts. Teach fixtures before using them.",
+      "environment": "local",
+      "sources": [
+        "testing",
+        "pytest"
+      ],
+      "prerequisites": [
+        "python-packages-12"
+      ]
+    },
+    {
+      "number": 14,
+      "id": "python-objects-14",
+      "phase": "design",
+      "title": "Objects, classes and composition",
+      "outcome": "Model related state and behavior without unnecessary complexity.",
+      "topics": [
+        "Instances, attributes and methods",
+        "Init and self",
+        "Instance versus class state",
+        "Dataclasses and equality",
+        "Composition and a small inheritance example",
+        "Useful special methods",
+        "When a function is enough"
+      ],
+      "outcomes": [
+        "Explain how two instances keep separate state",
+        "Choose composition or a plain function when appropriate",
+        "Test behavior through a small public interface"
+      ],
+      "drills": [
+        "Create two independent objects",
+        "Repair a shared class-variable bug",
+        "Compose a report from simpler objects"
+      ],
+      "challenge": "Compare a class-based and function-based solution to the same small task.",
+      "project": {
+        "title": "An equipment checkout model",
+        "brief": "Represent fictional items and loans, preventing impossible state changes.",
+        "criteria": [
+          "One item cannot be loaned twice at the same time",
+          "Independent instances remain independent",
+          "State transitions are tested and explained"
+        ]
+      },
+      "review": "Recall scope, mutation and tests. Introduce no class machinery before its purpose is clear.",
+      "environment": "local",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-tests-13"
+      ]
+    },
+    {
+      "number": 15,
+      "id": "python-expressive-15",
+      "phase": "design",
+      "title": "Readable, expressive Python",
+      "outcome": "Use concise language features when they improve clarity.",
+      "topics": [
+        "Comprehensions and readable alternatives",
+        "Sorted with a key function",
+        "Lambda and first-class functions",
+        "Argument unpacking, args and kwargs",
+        "Closures and a simple decorator",
+        "Truthiness, any and all",
+        "Pattern matching and version notes"
+      ],
+      "outcomes": [
+        "Rewrite a comprehension as a loop and explain it",
+        "Pass a function as a sorting or transformation rule",
+        "Read a simple decorator without treating it as magic"
+      ],
+      "drills": [
+        "Filter and transform records",
+        "Sort by two meaningful fields",
+        "Trace a function wrapped by a decorator"
+      ],
+      "challenge": "Simplify an overcomplicated expression without changing behavior.",
+      "project": {
+        "title": "A flexible report formatter",
+        "brief": "Offer a small set of report transformations built from reusable functions.",
+        "criteria": [
+          "Transformations are independently tested",
+          "Readable names replace clever but obscure expressions",
+          "Defaults and argument handling are predictable"
+        ]
+      },
+      "review": "Retrieve functions and collections. Advanced syntax is introduced through equivalent familiar code.",
+      "environment": "local",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-objects-14"
+      ]
+    },
+    {
+      "number": 16,
+      "id": "python-streaming-16",
+      "phase": "design",
+      "title": "Iterators, generators and resource use",
+      "outcome": "Process data a little at a time and measure before optimizing.",
+      "topics": [
+        "Iterable versus iterator",
+        "Next and exhaustion",
+        "Yield and generator expressions",
+        "Lazy pipelines",
+        "Context managers and cleanup",
+        "Timing and memory tradeoffs",
+        "Profile before changing code"
+      ],
+      "outcomes": [
+        "Explain when a generator produces its next value",
+        "Process input without loading everything unnecessarily",
+        "Measure a bottleneck and describe the tradeoff"
+      ],
+      "drills": [
+        "Consume an iterator once",
+        "Create a filtered generator",
+        "Repair cleanup around an interrupted operation"
+      ],
+      "challenge": "Compare eager and lazy processing on a provided repeatable dataset.",
+      "project": {
+        "title": "A streaming event summarizer",
+        "brief": "Summarize a large synthetic event file through a small processing pipeline.",
+        "criteria": [
+          "Results match a simpler reference implementation",
+          "Resource cleanup is reliable on failure",
+          "Performance claims include the input size and measurement method"
+        ]
+      },
+      "review": "Retrieve loops, files, exceptions and functions.",
+      "environment": "local",
+      "sources": [
+        "tutorial",
+        "stdlib"
+      ],
+      "prerequisites": [
+        "python-expressive-15"
+      ]
+    },
+    {
+      "number": 17,
+      "id": "python-stdlib-17",
+      "phase": "design",
+      "title": "The standard library in everyday work",
+      "outcome": "Choose dependable tools instead of reinventing common operations.",
+      "topics": [
+        "Dates, times and time zones",
+        "Decimal and floating-point limits",
+        "Counter and defaultdict",
+        "Regular expressions and simpler alternatives",
+        "Logging levels and useful context",
+        "Random simulation versus security-sensitive randomness"
+      ],
+      "outcomes": [
+        "Choose suitable representations for money and time",
+        "Build a small text pattern and explain its limits",
+        "Record useful diagnostics without exposing private data"
+      ],
+      "drills": [
+        "Aggregate records with Counter",
+        "Match a documented reference format",
+        "Replace print debugging with useful logging"
+      ],
+      "challenge": "Fix a report whose rounding or date assumptions produce inconsistent results.",
+      "project": {
+        "title": "A timestamped transaction report",
+        "brief": "Summarize fictional transactions with explicit time-zone and rounding rules.",
+        "criteria": [
+          "Rounding rules are documented and tested",
+          "Dates are interpreted consistently",
+          "Logs omit secrets and unnecessary personal details"
+        ]
+      },
+      "review": "Retrieve parsing, tests and generators. Do not present regex checks as complete identity validation.",
+      "environment": "local",
+      "sources": [
+        "stdlib"
+      ],
+      "prerequisites": [
+        "python-streaming-16"
+      ]
+    },
+    {
+      "number": 18,
+      "id": "python-database-18",
+      "phase": "connect",
+      "title": "SQLite and persistent records",
+      "outcome": "Store related records and retrieve them safely.",
+      "topics": [
+        "Tables, rows and keys",
+        "Create, read, update and delete",
+        "Parameterized queries",
+        "Filtering, grouping and basic joins",
+        "Transactions and rollback",
+        "Constraints and connection cleanup"
+      ],
+      "outcomes": [
+        "Model a small relationship between records",
+        "Pass data through query parameters",
+        "Explain when a transaction should commit or roll back"
+      ],
+      "drills": [
+        "Insert and retrieve a record",
+        "Reject a duplicate key",
+        "Roll back a failed multi-step change"
+      ],
+      "challenge": "Handle an input containing quotes without changing the meaning of a query.",
+      "project": {
+        "title": "A persistent equipment tracker",
+        "brief": "Extend the checkout model with SQLite storage and a small audit history.",
+        "criteria": [
+          "Data survives a restart",
+          "Failed operations do not leave partial changes",
+          "Tests use an isolated temporary database"
+        ]
+      },
+      "review": "Reuse objects, exceptions and tests. Teach necessary SQL within this module.",
+      "environment": "local",
+      "sources": [
+        "sqlite"
+      ],
+      "prerequisites": [
+        "python-stdlib-17"
+      ]
+    },
+    {
+      "number": 19,
+      "id": "python-api-19",
+      "phase": "connect",
+      "title": "HTTP, APIs and unreliable networks",
+      "outcome": "Request information and handle service failures thoughtfully.",
+      "topics": [
+        "Client, server, URL and HTTP messages",
+        "Methods, status codes and headers",
+        "Request timeouts and errors",
+        "JSON response validation",
+        "Pagination, caching and bounded retries",
+        "Configuration and API secrets",
+        "Offline fixtures for repeatable practice"
+      ],
+      "outcomes": [
+        "Explain a request and response in ordinary language",
+        "Handle a timeout or malformed response explicitly",
+        "Keep API credentials out of code and logs"
+      ],
+      "drills": [
+        "Parse a recorded API response",
+        "Handle a missing response field",
+        "Stop after a bounded retry limit"
+      ],
+      "challenge": "Test the same client against success, timeout and malformed-data fixtures.",
+      "project": {
+        "title": "A resilient public-data client",
+        "brief": "Fetch a small approved dataset, validate it and save a local report; provided fixtures keep the exercises usable offline.",
+        "criteria": [
+          "Tests do not depend on a live service",
+          "Failures have useful messages and bounded retries",
+          "Secrets are configured separately and never committed"
+        ]
+      },
+      "review": "Retrieve JSON, validation, logging and injected test dependencies.",
+      "environment": "local",
+      "sources": [
+        "http"
+      ],
+      "prerequisites": [
+        "python-database-18"
+      ]
+    },
+    {
+      "number": 20,
+      "id": "python-automation-20",
+      "phase": "connect",
+      "title": "Command-line tools and careful automation",
+      "outcome": "Make a repeatable task convenient without putting files at risk.",
+      "topics": [
+        "Arguments and argparse",
+        "Help text and exit codes",
+        "Configuration precedence",
+        "Dry runs and explicit confirmation",
+        "Idempotency and restart behavior",
+        "Safe subprocess arguments and timeouts",
+        "Operational logs"
+      ],
+      "outcomes": [
+        "Design a command a new user can understand",
+        "Preview changes before applying them",
+        "Explain what happens when the same command runs twice"
+      ],
+      "drills": [
+        "Parse a required argument",
+        "Return a useful failure exit code",
+        "Generate a dry-run change plan"
+      ],
+      "challenge": "Handle an interrupted run without duplicating output or damaging inputs.",
+      "project": {
+        "title": "A safe report-batch organizer",
+        "brief": "Organize copies of synthetic reports inside a dedicated practice directory with a dry-run default.",
+        "criteria": [
+          "No file outside the practice directory is changed",
+          "Repeated runs behave as documented",
+          "Errors and intended changes are understandable before execution"
+        ]
+      },
+      "review": "Retrieve paths, validation and tests. Use disposable fixtures, not personal folders.",
+      "environment": "local",
+      "sources": [
+        "stdlib",
+        "subprocess"
+      ],
+      "prerequisites": [
+        "python-api-19"
+      ]
+    },
+    {
+      "number": 21,
+      "id": "python-maintenance-21",
+      "phase": "connect",
+      "title": "Types, refactoring and collaboration",
+      "outcome": "Make your program easier for another developer to change.",
+      "topics": [
+        "Type hints and optional values",
+        "Static checks versus runtime validation",
+        "Small interfaces and dependency boundaries",
+        "Refactoring with tests",
+        "Code review and focused diffs",
+        "Merge conflicts and issue reports",
+        "Documentation that stays useful"
+      ],
+      "outcomes": [
+        "Explain what type checking can and cannot verify",
+        "Refactor without changing tested behavior",
+        "Respond to a review with a clear, focused change"
+      ],
+      "drills": [
+        "Annotate a function with an optional result",
+        "Repair a type mismatch",
+        "Resolve a small practice merge conflict"
+      ],
+      "challenge": "Implement a change request in unfamiliar but documented project code.",
+      "project": {
+        "title": "A reviewed toolkit change",
+        "brief": "Add one useful feature to the earlier toolkit through a branch, tests and a written review response.",
+        "criteria": [
+          "Types agree with actual behavior",
+          "Existing tests still pass and the new behavior is tested",
+          "The change and tradeoffs are explained for a reviewer"
+        ]
+      },
+      "review": "Retrieve Git, function contracts, tests and composition.",
+      "environment": "local",
+      "sources": [
+        "typing",
+        "git"
+      ],
+      "prerequisites": [
+        "python-automation-20"
+      ]
+    },
+    {
+      "number": 22,
+      "id": "python-concurrency-22",
+      "phase": "connect",
+      "title": "Concurrency and async foundations",
+      "outcome": "Recognize when overlapping work helps and when it adds risk.",
+      "topics": [
+        "Sequential, concurrent and parallel work",
+        "I/O-bound versus CPU-bound tasks",
+        "Thread and process pools",
+        "Async, await and the event loop",
+        "Task limits, timeouts and cancellation",
+        "Shared state and race conditions",
+        "Measure against a sequential baseline"
+      ],
+      "outcomes": [
+        "Choose a simple execution model for a stated workload",
+        "Limit the number of tasks in flight",
+        "Explain and demonstrate a shared-state race"
+      ],
+      "drills": [
+        "Trace two overlapping simulated tasks",
+        "Add a concurrency limit",
+        "Handle a failed task and cancellation"
+      ],
+      "challenge": "Compare sequential and concurrent versions using deterministic local fixtures.",
+      "project": {
+        "title": "A bounded batch processor",
+        "brief": "Process independent synthetic jobs with explicit task limits and a summary of successes and failures.",
+        "criteria": [
+          "Work is bounded and terminates predictably",
+          "Results are reconciled even when a task fails",
+          "Speed claims come from repeatable measurements"
+        ]
+      },
+      "review": "Reuse functions, errors and testing. This is an introduction, not a distributed-systems course.",
+      "environment": "local",
+      "sources": [
+        "asyncio",
+        "stdlib"
+      ],
+      "prerequisites": [
+        "python-maintenance-21"
+      ]
+    },
+    {
+      "number": 23,
+      "id": "python-delivery-23",
+      "phase": "prove",
+      "title": "Packaging, checks and delivery",
+      "outcome": "Give someone a project they can install, run and maintain.",
+      "topics": [
+        "Project layout and pyproject.toml",
+        "Package metadata and dependencies",
+        "Build a wheel and install locally",
+        "Versioning and release notes",
+        "Continuous integration concepts",
+        "Reproducible setup and a release checklist",
+        "Supported versions and maintenance"
+      ],
+      "outcomes": [
+        "Build and install a small package in a fresh environment",
+        "Run automated checks before a release",
+        "Document setup, limitations and maintenance decisions"
+      ],
+      "drills": [
+        "Build a local wheel",
+        "Install it in a clean environment",
+        "Investigate a failing automated check"
+      ],
+      "challenge": "Ask a reviewer to run the project using only the delivered files and instructions.",
+      "project": {
+        "title": "A releasable command-line toolkit",
+        "brief": "Package the report tool for local installation with repeatable tests and release notes. Publishing to a public registry is optional.",
+        "criteria": [
+          "A fresh installation works",
+          "Tests run from the documented command",
+          "No credentials, private data or unnecessary files are shipped"
+        ]
+      },
+      "review": "Retrieve environments, Git, command-line design and tests.",
+      "environment": "local",
+      "sources": [
+        "packaging"
+      ],
+      "prerequisites": [
+        "python-concurrency-22"
+      ]
+    },
+    {
+      "number": 24,
+      "id": "python-capstone-24",
+      "phase": "prove",
+      "title": "Independent capstone and review",
+      "outcome": "Deliver a substantial solution from a brief rather than a walkthrough.",
+      "topics": [
+        "Choose a problem and write acceptance criteria",
+        "Design data flow and boundaries",
+        "Plan small milestones",
+        "Implement and test independently",
+        "Handle realistic failure cases",
+        "Respond to review and change requests",
+        "Demonstrate and document the result"
+      ],
+      "outcomes": [
+        "Build a multi-file project with persistent data and automated tests",
+        "Explain major decisions and alternatives",
+        "Revise a working solution after evidence-based feedback"
+      ],
+      "drills": [
+        "Create a minimal working slice",
+        "Design an adversarial but valid test case",
+        "Diagnose a seeded defect without a step-by-step answer"
+      ],
+      "challenge": "Implement a new requirement after your first working release.",
+      "project": {
+        "title": "Independent capstone: choose one",
+        "brief": "Build an expense and receipt manager, a fictional log-investigation tool, or a public-data reporting pipeline. All options require persistence, validation, tests and a documented interface.",
+        "criteria": [
+          "Acceptance criteria and failure cases are demonstrated",
+          "A reviewer can reproduce the result from a clean setup",
+          "A change request is implemented and defended in your own words"
+        ]
+      },
+      "review": "Draw on the whole course. Documentation is allowed; disclose borrowed code and AI assistance.",
+      "environment": "local",
+      "sources": [
+        "tutorial",
+        "testing",
+        "packaging"
+      ],
+      "prerequisites": [
+        "python-delivery-23"
+      ]
+    },
+    {
+      "number": 25,
+      "id": "python-assessment-25",
+      "phase": "prove",
+      "title": "Assessment, portfolio and your next path",
+      "outcome": "Show what you can do and choose the specialization that follows.",
+      "topics": [
+        "Unseen practical task",
+        "Debugging and code-reading assessment",
+        "Project walkthrough and explanation",
+        "Portfolio evidence and privacy",
+        "CV project descriptions and interview practice",
+        "Gap review and targeted retries",
+        "Choose automation, backend, data or security next"
+      ],
+      "outcomes": [
+        "Complete a fresh task using documentation without a copied solution",
+        "Explain your own code and respond to a small change",
+        "Identify remaining gaps for a chosen entry-level role"
+      ],
+      "drills": [
+        "Explain unfamiliar code",
+        "Fix an unseen defect",
+        "Describe one project using evidence rather than inflated claims"
+      ],
+      "challenge": "Complete a fresh practical brief and discuss why the solution works.",
+      "project": {
+        "title": "My Python evidence portfolio",
+        "brief": "Curate at least three substantial reviewed projects, including the capstone, with source, setup, tests, demonstrations and an honest account of your contribution.",
+        "criteria": [
+          "Core task, debugging and explanation each meet the rubric",
+          "Project claims can be verified from the work",
+          "A specific next learning plan addresses remaining gaps"
+        ]
+      },
+      "review": "Revisit weak areas, practise a different task, then retry. Completion alone does not guarantee employment.",
+      "environment": "local",
+      "sources": [
+        "tutorial"
+      ],
+      "prerequisites": [
+        "python-capstone-24"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tutorial",
+      "title": "Python tutorial and language foundations",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+      "id": "stdlib",
+      "title": "Python standard library reference",
+      "url": "https://docs.python.org/3/library/index.html"
+    },
+    {
+      "id": "packaging",
+      "title": "Python Packaging User Guide",
+      "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/"
+    },
+    {
+      "id": "testing",
+      "title": "Python testing concepts and unittest",
+      "url": "https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "pytest",
+      "title": "pytest: getting started",
+      "url": "https://docs.pytest.org/en/stable/getting-started.html"
+    },
+    {
+      "id": "git",
+      "title": "Official Git tutorial",
+      "url": "https://git-scm.com/docs/gittutorial"
+    },
+    {
+      "id": "sqlite",
+      "title": "Python sqlite3 reference",
+      "url": "https://docs.python.org/3/library/sqlite3.html"
+    },
+    {
+      "id": "http",
+      "title": "Python HTTP request reference",
+      "url": "https://docs.python.org/3/library/urllib.request.html"
+    },
+    {
+      "id": "typing",
+      "title": "Python type hints",
+      "url": "https://docs.python.org/3/library/typing.html"
+    },
+    {
+      "id": "asyncio",
+      "title": "Python asyncio reference",
+      "url": "https://docs.python.org/3/library/asyncio.html"
+    },
+    {
+      "id": "subprocess",
+      "title": "Python subprocess reference",
+      "url": "https://docs.python.org/3/library/subprocess.html"
+    }
+  ]
+}

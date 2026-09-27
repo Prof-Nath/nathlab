@@ -238,3 +238,8 @@ Each stage needs a concrete working result, appropriate checks and an honest
 release note. Do not display invented usage counts, mastery, projects completed,
 video availability, certification, AI responses or subscription success.
 Do not claim all future skills are published because their catalog cards exist.
+
+
+## Python curriculum map (27 September 2026)
+
+Published `/curriculum/python`, linked from Python Explore and My Learning. Start Here + 25 core modules grouped into six stages, each with outcomes, ordered topics, drills, challenge, project brief, evidence criteria and review guidance. Current availability is derived from real lesson data: still 14 lessons across Start Here and Modules 1–2. Later entries have no fake lesson links or progress. The map is a plan, not a new assessment engine, subscription entitlement or completion certificate. See `docs/PYTHON-CURRICULUM-V1.md` for authoring, execution dependencies and proposed assessment standards. Next content: Module 3, strings and text processing, after checking browser support.

@@ -11,6 +11,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { clientAPI } from "@/lib/client-api";
+import { milestone7 } from "@/lib/learning/milestone-7";
 import { modules } from "@/lib/learning/curriculum";
 import { projectStatuses, type ProjectSubmission } from "@/lib/projects";
 import { SubmissionView } from "@/app/projects/submission-view";
@@ -205,8 +206,10 @@ export default function ReviewProjects() {
                   >
                     <span className="block font-semibold">{s.name}</span>
                     <span className="mt-1 block text-sm">
-                      {modules.find((m) => m.id === s.module_id)
-                        ?.projectTitle || s.module_id}
+                      {s.module_id === milestone7.id
+                        ? milestone7.title
+                        : modules.find((m) => m.id === s.module_id)
+                            ?.projectTitle || s.module_id}
                     </span>
                     <span className="mt-2 block text-sm text-muted-foreground">
                       {projectStatuses[s.status]} ·{" "}
@@ -241,10 +244,10 @@ export default function ReviewProjects() {
               ) : (
                 <>
                   <h2 className="mb-5 text-2xl font-semibold">
-                    {
-                      modules.find((m) => m.id === selected.module_id)
-                        ?.projectTitle
-                    }
+                    {selected.module_id === milestone7.id
+                      ? milestone7.title
+                      : modules.find((m) => m.id === selected.module_id)
+                          ?.projectTitle}
                   </h2>
                   <SubmissionView submission={selected} />
                   {selected.status === "submitted" && (

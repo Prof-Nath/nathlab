@@ -293,6 +293,14 @@ export function Drill({
           {drill.cases.map((c) => (
             <div key={c.label}>
               <b className="text-sm text-cyan-200">{c.label}</b>
+              {c.functionCheck && (
+                <pre className="mt-2 overflow-auto rounded-lg bg-[var(--code-bg)] p-3 text-sm">
+                  {c.functionCheck.name +
+                    "(" +
+                    c.functionCheck.args.map(pythonLiteral).join(", ") +
+                    ")"}
+                </pre>
+              )}
               {Object.keys(c.setup).length > 0 && (
                 <pre className="mt-2 overflow-auto rounded-lg bg-[var(--code-bg)] p-3 text-sm">
                   {Object.entries(c.setup)

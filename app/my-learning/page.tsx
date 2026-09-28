@@ -188,6 +188,23 @@ export default function MyLearning() {
                         </a>
                       </div>
                     )}
+                    {module.id === "python-problem-solving-7" && (
+                      <div className="mt-5 rounded-xl border border-primary/30 p-4">
+                        <h3 className="font-semibold">
+                          Bring Modules 1–7 together
+                        </h3>
+                        <p className="my-2 text-sm text-muted-foreground">
+                          Solve an independent anagram challenge and build your
+                          own expense tracker.
+                        </p>
+                        <a
+                          className="text-primary underline"
+                          href="/milestones/python-7"
+                        >
+                          Open the cumulative milestone →
+                        </a>
+                      </div>
+                    )}
                     <a
                       href={"/practice?view=project&module=" + module.id}
                       className="mt-4 inline-block text-cyan-300 underline"

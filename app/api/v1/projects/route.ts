@@ -1,3 +1,5 @@
+import { milestone7 } from "@/lib/learning/milestone-7";
+import { milestoneState } from "@/lib/learning/milestone-server";
 import {
   database,
   identity,
@@ -20,7 +22,10 @@ function unpack(row: Record<string, unknown>) {
   };
 }
 async function workspace(uid: string, moduleId: string, page = 0) {
-  const module = modules.find((m) => m.id === moduleId);
+  const milestone = moduleId === milestone7.id;
+  const module = modules.find(
+    (m) => m.id === (milestone ? milestone7.moduleId : moduleId),
+  );
   if (!module) return null;
   const db = database(),
     state = await gateState(uid),
@@ -63,17 +68,22 @@ async function workspace(uid: string, moduleId: string, page = 0) {
     state?.primary_skill === module.skillId &&
     (await canStudyModule(uid, moduleId, state)) &&
     project.prerequisites.every(complete);
+  const milestoneAccess = milestone ? await milestoneState(uid) : null;
   return {
     moduleId,
-    title: module.projectTitle,
-    brief: project.content.assignment,
-    rubric: project.content.rubric,
+    title: milestone ? milestone7.title : module.projectTitle,
+    brief: milestone ? milestone7.brief : project.content.assignment,
+    rubric: milestone ? milestone7.rubric : project.content.rubric,
+    briefHref: milestone
+      ? "/milestones/python-7"
+      : "/practice?view=project&module=" + moduleId,
     beginner: !!project.drill.beginner,
-    canEdit,
-    canSubmit:
-      canEdit &&
-      module.lessons.every((l) => complete(l.id)) &&
-      (moduleId === "python-start" || !!assessment?.completed_at),
+    canEdit: milestoneAccess ? milestoneAccess.ready : canEdit,
+    canSubmit: milestoneAccess
+      ? milestoneAccess.ready && !!milestoneAccess.passedAt
+      : canEdit &&
+        module.lessons.every((l) => complete(l.id)) &&
+        (moduleId === "python-start" || !!assessment?.completed_at),
     draft: draft
       ? {
           content: JSON.parse(String(draft.content)),
@@ -317,7 +327,9 @@ export async function POST(request: Request) {
       return json(
         {
           error:
-            "Complete this module’s lesson checkpoints and module assessment before submitting.",
+            v.moduleId === milestone7.id
+              ? "Finish Modules 1–7 and their assessments, then pass the anagram challenge before submitting this milestone project."
+              : "Complete this module’s lesson checkpoints and module assessment before submitting.",
         },
         403,
       );

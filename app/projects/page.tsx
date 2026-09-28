@@ -130,7 +130,7 @@ export default function Projects() {
   return (
     <PageFrame>
       <a
-        href={"/practice?view=project&module=" + moduleId}
+        href={data?.briefHref || "/practice?view=project&module=" + moduleId}
         className="text-primary underline"
       >
         ← Project brief and practice
@@ -182,7 +182,7 @@ export default function Projects() {
                 <p className="my-4">
                   Choose Python and finish the earlier lesson checkpoints to
                   unlock this workspace.{" "}
-                  <a href="/my-learning" className="text-primary underline">
+                  <a href={data.briefHref} className="text-primary underline">
                     View learning progress
                   </a>
                 </p>
@@ -242,12 +242,12 @@ export default function Projects() {
                   {pending
                     ? "A submitted version is waiting for review. You can keep editing your draft while you wait."
                     : !data.canSubmit
-                      ? "Finish this module’s lesson checkpoints and assessment before submitting. You can save your draft as you work."
+                      ? "Finish the required lessons, assessments and any milestone challenge before submitting. You can save your draft once this workspace unlocks."
                       : "Ready to submit? Include your own explanation and meaningful test results. The reviewer will assess the submitted version against the rubric."}
                 </p>
                 {!data.canSubmit && (
                   <p className="mb-4">
-                    <a href="/my-learning" className="text-primary underline">
+                    <a href={data.briefHref} className="text-primary underline">
                       Check my learning requirements
                     </a>
                   </p>

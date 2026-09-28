@@ -181,3 +181,16 @@ export const projectSubmissions = sqliteTable(
     index("projects_status_date").on(t.status, t.createdAt),
   ],
 );
+
+export const milestoneProgress = sqliteTable(
+  "milestone_progress",
+  {
+    userId: text("user_id").notNull(),
+    milestoneId: text("milestone_id").notNull(),
+    draft: text("draft").notNull().default(""),
+    revision: integer("revision").notNull().default(0),
+    passedAt: text("passed_at"),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.milestoneId] })],
+);

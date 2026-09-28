@@ -295,3 +295,12 @@ Project review is now connected. Binary uploads, public portfolios, certificates
 staff reviewer roles, automated grading of full projects, video generation, additional
 full skill tracks and native mobile apps remain separate future work. See
 PROJECT-REVIEW.md for the actual supported workflow and boundaries.
+
+## First cumulative milestone (28 September 2026)
+
+Published a Modules 1–7 milestone: independent anagram function challenge with 11
+browser test cases, plus a cumulative expense tracker with requirements, acceptance
+scenarios and seven review criteria. Its separate project workspace and owner review
+preserve the original module projects. Preparation and challenge passes are checked
+before submission, while normal course progression is preserved. Milestones for
+Modules 14, 20 and 25 remain planned. See MILESTONE-7.md.

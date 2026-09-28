@@ -1,3 +1,4 @@
+import {verifyMilestone} from "./verify-milestone-api.mjs";
 import {verifyProjects} from "./verify-projects.mjs";
 import {createRequire} from "node:module";
 import {readFile,readdir} from "node:fs/promises";
@@ -313,12 +314,13 @@ try{
  await modulePost({action:"focus",skill:"design"});await modulePost({action:"focus",skill:"python"});
  assert.equal((await request(api,"GET",undefined,moduleUser)).data.state.resume_lesson_id,curriculum.courseLessons.at(-1).id);
  await verifyProjects({request,db,owner,learner,moduleUser});
+ await verifyMilestone({request,db,owner,learner,moduleUser});
  const mediaResponse=await request("/api/v1/media");assert.equal(mediaResponse.status,200);assert.ok(mediaResponse.data.videos.every(v=>v.status==="published"&&!v.brief));
  const unauthorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:learner});assert.ok((await unauthorizedMedia.text()).includes("Owner access required"));
  const authorizedMedia=await mf.dispatchFetch(root+"/admin/media",{headers:owner});assert.ok((await authorizedMedia.text()).includes("Visual lesson production"));
- for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/curriculum/python","/my-learning","/practice","/projects","/admin/projects","/assessment","/appearance","/feedback","/admin/feedback","/updates"]){
+ for(const path of ["/","/welcome","/start","/learn","/profile","/newsletter","/admin","/privacy","/explore","/explore/python","/explore/gis","/curriculum/python","/my-learning","/practice","/milestones/python-7","/projects","/admin/projects","/assessment","/appearance","/feedback","/admin/feedback","/updates"]){
   const r=await mf.dispatchFetch(root+path);assert.equal(r.status,200,path);const html=await r.text();assert.ok(html.includes("Nath"),path);
  }
  assert.equal((await mf.dispatchFetch(root+"/explore/not-a-skill")).status,404);
- console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints 25 module assessments and 21 page renders.");
+ console.log("Platform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints 25 module assessments and 22 page renders.");
 }finally{await mf.dispose()}

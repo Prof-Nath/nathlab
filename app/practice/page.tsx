@@ -213,6 +213,17 @@ export default function Practice() {
                 <p className="eyebrow">
                   PYTHON · {module.title.toUpperCase()} PROJECT
                 </p>
+                {module.id === "python-problem-solving-7" && (
+                  <p>
+                    <a
+                      href="/milestones/python-7"
+                      className="text-primary underline"
+                    >
+                      Next: the Modules 1–7 cumulative challenge and expense
+                      tracker →
+                    </a>
+                  </p>
+                )}
                 <h2>{module.projectTitle}</h2>
                 <p>{project.content.assignment}</p>
                 <h3>What to hand in to a reviewer</h3>

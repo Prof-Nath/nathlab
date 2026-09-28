@@ -30,6 +30,7 @@ export type Enrichment = {
   sources: string[][];
 };
 export type DrillCase = {
+  functionCheck?: { name: string; args: unknown[]; expected: boolean };
   label: string;
   setup: Record<string, unknown>;
   inputs: string[];
@@ -37,6 +38,11 @@ export type DrillCase = {
   variables?: Record<string, { type: string; value: unknown }>;
 };
 export type CodingDrill = {
+  rules?: {
+    requireLoop?: boolean;
+    forbiddenNames?: string[];
+    forbiddenMethods?: string[];
+  };
   id: string;
   title: string;
   brief: string;

@@ -22,9 +22,9 @@ self.onmessage = async ({ data }) => {
     if (!drill || !["run", "check"].includes(mode)) throw new Error("Unknown drill.");
     self.postMessage({ type: "running" });
     const cases = mode === "check" ? drill.cases : [{
-      label: "Your run", setup: drill.cases[0].setup, inputs
+      label: "Your run", setup: drill.cases[0].setup, inputs, functionCheck: drill.cases[0].functionCheck
     }];
-    python.globals.set("drill_payload_json", JSON.stringify({ code, mode, cases }));
+    python.globals.set("drill_payload_json", JSON.stringify({ code, mode, cases, rules: drill.rules }));
     const result = JSON.parse(python.runPython("json.dumps(run_drill(json.loads(drill_payload_json)))"));
     self.postMessage({ type: "result", ...result });
   } catch (error) {

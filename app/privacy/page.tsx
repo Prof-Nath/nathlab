@@ -54,6 +54,19 @@ export default function Privacy() {
           credentials. Learning records are retained until removed by the owner
           at your request.
         </p>
+        <h2>Assessments and project reviews</h2>
+        <p>
+          We save module assessment attempts, milestone challenge drafts and
+          passes, and the project work you choose to submit. Project submissions
+          preserve a copy of your code or repository link, explanation, test
+          results and reflection alongside the review criteria. Drafts,
+          submitted versions and owner feedback are visible to you and the
+          owner. Review decisions create private on-site notifications. These
+          learning records are separate from optional analytics and are retained
+          until removed by the owner at your request. A repository link may be
+          public on its hosting service even though its submission here is
+          private.
+        </p>
         <h2>XP, streaks and learning preferences</h2>
         <p>
           New checkpoint completions also create reward records containing the

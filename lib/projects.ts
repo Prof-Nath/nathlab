@@ -33,6 +33,7 @@ export type ProjectWorkspace = {
   moduleId: string;
   title: string;
   brief: string;
+  briefHref: string;
   rubric: string[];
   beginner: boolean;
   canEdit: boolean;

@@ -33,6 +33,14 @@ def run_drill(payload):
                 raise ValueError("This attribute is not enabled. Only supported text and collection method calls are available.")
             if isinstance(node, ast.Name) and node.id.startswith("_"):
                 raise ValueError("Names beginning with an underscore are reserved in this editor.")
+        rules = payload.get("rules") or {}
+        if rules.get("requireLoop") and not any(isinstance(n, (ast.For, ast.While)) for n in ast.walk(tree)):
+            raise ValueError("Use a for or while loop to count the characters.")
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name) and node.id in rules.get("forbiddenNames", []):
+                raise ValueError(f"{node.id} is not allowed for this challenge. Write the counting logic yourself.")
+            if isinstance(node, ast.Attribute) and node.attr in rules.get("forbiddenMethods", []):
+                raise ValueError(f"{node.attr}() is not allowed for this challenge. Use your counting loop.")
         compiled = compile(tree, "drill.py", "exec")
     except (SyntaxError, ValueError) as exc:
         line = getattr(exc, "lineno", None)
@@ -69,6 +77,17 @@ def run_drill(payload):
         issues = []
         try:
             exec(compiled, namespace)
+            function_check = case.get("functionCheck")
+            if function_check:
+                function = namespace.get(function_check["name"])
+                if not callable(function):
+                    raise ValueError("Define " + function_check["name"] + " as a function.")
+                value = function(*copy.deepcopy(function_check["args"]))
+                if type(value) is not bool:
+                    issues.append("Return a Boolean True or False; printing it is not enough.")
+                if output:
+                    issues.append("Return the answer without printing. The checks call your function for you.")
+                output = [str(value)]
         except BaseException as exc:
             frames = traceback.extract_tb(exc.__traceback__)
             line = next((f.lineno for f in reversed(frames) if f.filename == "drill.py"), None)

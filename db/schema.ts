@@ -149,3 +149,35 @@ export const moduleAssessments = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.moduleId] })],
 );
+
+export const projectDrafts = sqliteTable(
+  "project_drafts",
+  {
+    userId: text("user_id").notNull(),
+    moduleId: text("module_id").notNull(),
+    content: text("content").notNull(),
+    revision: integer("revision").notNull().default(0),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.moduleId] })],
+);
+export const projectSubmissions = sqliteTable(
+  "project_submissions",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    moduleId: text("module_id").notNull(),
+    content: text("content").notNull(),
+    rubric: text("rubric").notNull(),
+    status: text("status").notNull().default("submitted"),
+    feedback: text("feedback").notNull().default(""),
+    reviewChecks: text("review_checks").notNull().default("[]"),
+    reviewId: text("review_id"),
+    reviewedAt: text("reviewed_at"),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [
+    index("projects_user_module_date").on(t.userId, t.moduleId, t.createdAt),
+    index("projects_status_date").on(t.status, t.createdAt),
+  ],
+);

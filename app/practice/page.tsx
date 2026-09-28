@@ -237,10 +237,16 @@ export default function Practice() {
                   ))}
                 </ul>
                 <p>
-                  Keep your independent project files on your computer. Project
-                  uploads and reviewer feedback are not connected yet. The
-                  lesson editor saves only its drill draft.
+                  Save a separate project draft, add your source code or a
+                  repository link, and submit your explanation and test results
+                  for owner review. Keep a backup of your files on your
+                  computer.
                 </p>
+                <Button asChild className="mr-3 mb-3">
+                  <a href={"/projects?module=" + module.id}>
+                    Open project workspace
+                  </a>
+                </Button>
                 {lessonStatus(data, lessonIndex(project.id)).unlocked ? (
                   <Button asChild>
                     <a href={lessonLink(lessonIndex(project.id), "practice")}>

@@ -1,0 +1,13 @@
+# Project submissions and owner review
+
+Learners reach `/projects?module=...` from the module project tab in Practice. The workspace saves pasted source code (16,000 characters), a HTTPS repository link, README, test results and a reflection/assistance disclosure. Larger projects remain in the learner's repository; binary file uploads are not implemented. The source is displayed as plain text and is never executed on the server. External links are not fetched by the server and open separately.
+
+Draft editing requires the primary path, module access and the project lesson's prerequisites. Submission additionally requires every lesson checkpoint in the module and its five-task assessment; Start Here has no module assessment and its README/test log are optional. Work remains accessible for reading after a path switch. Project drafts are separate from lesson drill drafts.
+
+`project_drafts` is private per user/module with optimistic revision checking and identical-retry safety. A submission captures an immutable copy of the draft and rubric in `project_submissions`. Only one version per learner/module may await review at once. Editing a draft does not edit submitted work. After a review, the learner can submit an improved version while keeping the earlier version and its feedback.
+
+`/admin/projects` is the owner review inbox. Every API request enforces ownership; hiding UI controls is not the authorization boundary. The owner marks rubric criteria, writes feedback, and either requests changes or approves that version. Approval requires all criteria checked. A reviewed version cannot silently be regraded. Reviews and their private on-site notices are written transactionally; retrying the same review does not produce duplicate notifications. Email delivery is not added by this feature.
+
+All learning stages, draft content, history and reviews use the existing central D1 backend via `/api/v1/projects`, ready for another client to use after its authentication is configured. This is an owner review record, not an independently accredited certification. Git repositories can change after submission, so reviewers should ask for a commit-specific URL when exact external code versions matter; pasted code and written evidence are frozen by the platform.
+
+Migration 0006 creates two tables and indexes without seed records or changes to existing progress. `scripts/verify-projects.mjs`, called by the existing platform verification script, checks access isolation, prerequisites, draft conflicts, retries, URL validation, frozen versions, pending-review limits, owner-only approval rules, resubmission and private notices. Manual mobile/desktop usability review remains a tester task.

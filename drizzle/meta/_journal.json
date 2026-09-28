@@ -43,6 +43,13 @@
       "when": 1790525107911,
       "tag": "0005_last_the_call",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1790583430564,
+      "tag": "0006_dapper_marauders",
+      "breakpoints": true
     }
   ]
 }

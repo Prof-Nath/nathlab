@@ -281,3 +281,17 @@ My Learning and completed module lessons link to the assessment workspace.
 These are learning checks, not verified credentials. Advanced local projects,
 project review, video production and full device testing remain pending.
 See MODULE-ASSESSMENTS.md for the data model and validation details.
+
+## Project submission and review release (28 September 2026)
+
+Added private project workspaces for available Python modules: saved source/repository,
+README, test results and reflection; immutable submitted versions; owner rubric review;
+changes requested/approved decisions; resubmission history; private review notices.
+Linked from Practice projects and the owner dashboard. Draft conflict and duplicate
+submission protection preserve learner work. Project submissions require the module's
+saved checkpoints and assessment; existing lesson gates and rewards are unchanged.
+
+Project review is now connected. Binary uploads, public portfolios, certificates,
+staff reviewer roles, automated grading of full projects, video generation, additional
+full skill tracks and native mobile apps remain separate future work. See
+PROJECT-REVIEW.md for the actual supported workflow and boundaries.

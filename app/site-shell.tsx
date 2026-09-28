@@ -218,6 +218,7 @@ export function SiteHeader() {
                     </p>
                     {link("Owner dashboard", "/admin")}
                     {link("Feedback inbox", "/admin/feedback")}
+                    {link("Project reviews", "/admin/projects")}
                   </div>
                 )}
               </nav>

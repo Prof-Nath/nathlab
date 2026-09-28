@@ -111,6 +111,9 @@ export default function Admin() {
               Read learner reports privately, reply and share platform updates.
             </p>
             <div className="mt-4 flex flex-wrap gap-5">
+              <a href="/admin/projects" className="text-primary underline">
+                Project reviews
+              </a>
               <a href="/admin/feedback" className="text-primary underline">
                 Feedback inbox
               </a>

@@ -51,13 +51,14 @@ export const skills: Skill[] = [
     difficulty:
       "Beginner introduction. Practical security builds on computer and network fundamentals.",
     journey:
-      "Computers → networking → Linux → security principles → defensive investigation → documented projects. Full path in preparation.",
+      "Ten workshops covering risk, permissions, networking, identity, logs, phishing, secure boundaries, response, recovery and a defensive capstone.",
     project: "Investigate a fictional login log and write an incident report.",
     question:
       "Is a backup mainly about preventing every incident, or recovering from one?",
     answer:
       "Recovery. Backups help restore availability after data is lost or damaged.",
     introduction: "cybersecurity",
+    available: true,
   },
   {
     id: "web",
@@ -72,13 +73,14 @@ export const skills: Skill[] = [
     difficulty:
       "Beginner friendly. Start with a simple page before adding an application.",
     journey:
-      "HTML → CSS → accessibility → JavaScript → APIs → data → testing and deployment. Full path in preparation.",
+      "Ten workshops covering semantic HTML, CSS, responsive design, forms, JavaScript, DOM state, data states, backend boundaries, testing and a capstone.",
     project: "An accessible booking application with a working form.",
     question:
       "Which changes a heading's appearance: its HTML structure or its CSS?",
     answer:
       "CSS controls appearance. HTML gives the heading its meaning and structure.",
     introduction: "web",
+    available: true,
   },
   {
     id: "data-analysis",
@@ -135,12 +137,13 @@ export const skills: Skill[] = [
     difficulty:
       "Accessible introduction. Building dependable systems requires programming and evaluation.",
     journey:
-      "AI concepts → data and models → experiments → evaluation → useful applications. Full path in preparation.",
+      "Ten workshops covering problem framing, data, baselines, prediction, metrics, grounded generation, retrieval, risk, evaluation and a capstone.",
     project:
       "A document question assistant that cites evidence and handles missing answers.",
     question: "Does a confident AI answer prove that it is correct?",
     answer:
       "No. Check evidence and test outputs; fluent text can contain errors.",
+    available: true,
   },
   {
     id: "cloud",
@@ -196,13 +199,14 @@ export const skills: Skill[] = [
     difficulty:
       "No coding required to begin. Practice observation and clear communication.",
     journey:
-      "User needs → research → flows → wireframes → interfaces → testing. Full path in preparation.",
+      "Ten workshops covering user tasks, research, synthesis, navigation, flows, wireframes, accessibility, components, testing and a case-study capstone.",
     project: "A booking prototype improved through usability feedback.",
     question:
       "Is an attractive button enough if people cannot tell what it does?",
     answer:
       "No. Clear labels, usable interaction and accessibility matter as well as appearance.",
     introduction: "design",
+    available: true,
   },
   {
     id: "gis",

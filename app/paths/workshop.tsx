@@ -1,0 +1,307 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
+import { PageFrame } from "@/app/site-shell";
+import { NathTutor } from "@/app/nath-tutor";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Progress } from "@/components/ui/progress";
+import { Textarea } from "@/components/ui/textarea";
+import { pathFor, pathHref } from "@/lib/paths/catalog";
+import { previewDocument } from "@/lib/paths/preview";
+import type { PublicPathModule } from "@/lib/paths/types";
+
+type State = {
+  signedIn: boolean;
+  primarySkill: string | null;
+  progress: {
+    lesson_id: string;
+    draft: string | null;
+    revision: number;
+    completed_at: string | null;
+  }[];
+  unlocked: string[];
+  approved: string[];
+  earnedXP?: number;
+};
+
+export function Workshop({ module }: { module: PublicPathModule }) {
+  const [state, setState] = useState<State | null>(null),
+    [draft, setDraft] = useState(module.starter),
+    [revision, setRevision] = useState(0),
+    [answers, setAnswers] = useState<number[]>([]),
+    [confirmed, setConfirmed] = useState(false),
+    [error, setError] = useState(""),
+    [notice, setNotice] = useState(""),
+    [busy, setBusy] = useState(false),
+    [showHint, setShowHint] = useState(0),
+    [ran, setRan] = useState(false);
+  const modules = pathFor(module.skillId),
+    index = modules.findIndex((item) => item.id === module.id),
+    next = modules[index + 1],
+    record = state?.progress.find((row) => row.lesson_id === module.id),
+    complete = !!record?.completed_at,
+    unlocked = state?.unlocked.includes(module.id) ?? index === 0,
+    canSave = state?.signedIn && state.primarySkill === module.skillId && unlocked,
+    web = module.skillId === "web",
+    preview = useMemo(() => previewDocument(draft), [draft]);
+
+  async function load() {
+    setError("");
+    try {
+      const response = await fetch("/api/v1/paths?skill=" + module.skillId, {
+        cache: "no-store",
+      });
+      const value = (await response.json()) as State & { error?: string };
+      if (!response.ok) throw new Error(value.error || "Could not load progress.");
+      setState(value);
+      const saved = value.progress.find((row) => row.lesson_id === module.id);
+      if (saved) {
+        setDraft(saved.draft || module.starter);
+        setRevision(saved.revision);
+      }
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not load progress.");
+    }
+  }
+  useEffect(() => {
+    void load();
+  }, [module.id]);
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (record?.draft !== draft && canSave) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    };
+    addEventListener("beforeunload", warn);
+    return () => removeEventListener("beforeunload", warn);
+  }, [draft, record?.draft, canSave]);
+
+  async function update(action: "draft" | "checkpoint") {
+    if (!canSave) return;
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/v1/paths", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action,
+          moduleId: module.id,
+          draft,
+          revision,
+          answers,
+          practiceConfirmed: confirmed,
+        }),
+      });
+      const value = (await response.json()) as State & {
+        error?: string;
+        feedback?: { passed: boolean; message: string }[];
+      };
+      if (!response.ok) throw new Error(value.error || "Could not save.");
+      setState(value);
+      const saved = value.progress.find((row) => row.lesson_id === module.id);
+      if (saved) setRevision(saved.revision);
+      setNotice(
+        action === "checkpoint"
+          ? `Checkpoint passed${value.earnedXP ? ` · +${value.earnedXP} XP` : ""}.`
+          : "Practice saved to your account.",
+      );
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not save.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <PageFrame>
+      <a className="text-primary underline" href={pathHref(module.skillId)}>
+        Back to roadmap
+      </a>
+      <header className="panel themed-hero mt-6">
+        <p className="eyebrow">
+          {module.stage} · Module {index + 1} of {modules.length}
+        </p>
+        <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{module.title}</h1>
+        <p className="mt-4 max-w-3xl text-lg leading-8">{module.outcome}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <NathTutor
+            context={{
+              skill: module.skillId,
+              lessonId: module.id,
+              title: module.title,
+              concept: module.sections[0].text,
+              hints: module.hints,
+              challenge: module.independent,
+              rubric: module.project.rubric,
+              draft,
+            }}
+          />
+          <Button asChild variant="outline">
+            <a href={"/projects?module=" + module.id}>Open project workspace</a>
+          </Button>
+        </div>
+        {!unlocked && (
+          <p className="mt-4 text-amber-200">
+            Preview is open. Complete the earlier checkpoint before saving this module.
+          </p>
+        )}
+      </header>
+
+      <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <main className="space-y-6">
+          {module.sections.map((section) => (
+            <section className="panel prose-copy" key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.text}</p>
+            </section>
+          ))}
+          <section className="panel">
+            <p className="eyebrow">DEMONSTRATION</p>
+            <h2 className="mt-3 text-2xl font-semibold">Watch the reasoning, not only the result</h2>
+            <p className="mt-4 whitespace-pre-line leading-7">{module.demonstration}</p>
+            <ol className="mt-5 list-decimal space-y-3 pl-6">
+              {module.walkthrough.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+          <section className="panel">
+            <p className="eyebrow">GUIDED PRACTICE</p>
+            <h2 className="mt-3 text-2xl font-semibold">Try it with support</h2>
+            <ol className="mt-4 list-decimal space-y-3 pl-6">
+              {module.guided.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+          <section className="panel">
+            <p className="eyebrow">INDEPENDENT PRACTICE</p>
+            <h2 className="mt-3 text-2xl font-semibold">Build evidence of understanding</h2>
+            <p className="mt-4 leading-7">{module.independent}</p>
+            <div className={`mt-5 grid gap-4 ${web ? "lg:grid-cols-2" : ""}`}>
+              <div>
+                <label className="mb-2 block font-medium" htmlFor="workshop-draft">
+                  {web ? "HTML, CSS and JavaScript workspace" : "Your working notes and solution"}
+                </label>
+                <Textarea
+                  id="workshop-draft"
+                  className="min-h-80 font-mono text-sm"
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                  maxLength={16000}
+                />
+              </div>
+              {web && (
+                <div>
+                  <p className="mb-2 font-medium">Live browser preview</p>
+                  <iframe
+                    title="Isolated workshop preview"
+                    className="min-h-80 w-full rounded-xl border bg-white"
+                    sandbox="allow-scripts"
+                    srcDoc={ran ? preview : previewDocument("<p>Choose Run to update the preview.</p>")}
+                  />
+                </div>
+              )}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {web && <Button onClick={() => setRan(true)}>Run</Button>}
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setDraft(module.starter);
+                  setRan(false);
+                }}
+              >
+                Reset
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => setShowHint((value) => Math.min(value + 1, module.hints.length))}
+              >
+                Hint
+              </Button>
+              <Button disabled={!canSave || busy} onClick={() => void update("draft")}>
+                {busy ? "Saving…" : "Save practice"}
+              </Button>
+            </div>
+            {module.hints.slice(0, showHint).map((hint) => (
+              <p className="mt-3 rounded-xl border border-primary/20 p-3" key={hint}>
+                {hint}
+              </p>
+            ))}
+          </section>
+          <section className="panel">
+            <p className="eyebrow">DEBUGGING & PROBLEM SOLVING</p>
+            <h2 className="mt-3 text-2xl font-semibold">Find what is missing</h2>
+            <p className="mt-4 leading-7">{module.debugging.prompt}</p>
+            <details className="mt-4 rounded-xl border p-4">
+              <summary className="cursor-pointer text-primary">Compare your reasoning</summary>
+              <p className="mt-3 leading-7">{module.debugging.explanation}</p>
+            </details>
+          </section>
+          <section className="panel">
+            <p className="eyebrow">CHECKPOINT</p>
+            <h2 className="mt-3 text-2xl font-semibold">Prove the concept, then move on</h2>
+            <div className="mt-5 space-y-6">
+              {module.checks.map((question, q) => (
+                <fieldset key={question.prompt}>
+                  <legend className="font-semibold">{q + 1}. {question.prompt}</legend>
+                  <div className="mt-3 space-y-2">
+                    {question.options.map((option, choice) => (
+                      <label className="flex cursor-pointer gap-3 rounded-xl border p-3" key={option}>
+                        <input
+                          type="radio"
+                          name={`question-${q}`}
+                          checked={answers[q] === choice}
+                          onChange={() => setAnswers((current) => {
+                            const next = [...current];
+                            next[q] = choice;
+                            return next;
+                          })}
+                        />
+                        <span>{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+            <label className="mt-6 flex items-start gap-3">
+              <Checkbox checked={confirmed} onCheckedChange={(value) => setConfirmed(value === true)} />
+              <span>I completed and tested my own independent practice before this checkpoint.</span>
+            </label>
+            <Button className="mt-5" disabled={!canSave || busy || complete} onClick={() => void update("checkpoint")}>
+              {complete ? "Checkpoint passed" : busy ? "Checking…" : "Check answers"}
+            </Button>
+            {notice && <p className="mt-4 text-emerald-300" role="status">{notice}</p>}
+            {error && <p className="mt-4 text-orange-200" role="alert">{error}</p>}
+          </section>
+        </main>
+        <aside className="space-y-5 xl:sticky xl:top-24">
+          <section className="panel">
+            <p className="eyebrow">IN THIS MODULE</p>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li>Concept and real situation</li><li>Worked demonstration</li><li>Guided practice</li><li>Independent workspace</li><li>Debugging activity</li><li>Three-question checkpoint</li><li>Reviewable project</li>
+            </ul>
+          </section>
+          <section className="panel">
+            <p className="eyebrow">PROJECT</p>
+            <h2 className="mt-3 text-lg font-semibold">{module.project.title}</h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">{module.project.brief}</p>
+            <a className="mt-4 inline-block text-primary underline" href={"/projects?module=" + module.id}>Build and submit evidence</a>
+          </section>
+          <section className="panel">
+            <p className="eyebrow">REFERENCE POINTS</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {module.sources.map((source) => <li key={source.url}><a className="text-primary underline" href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}
+            </ul>
+          </section>
+          {complete && next && <Button asChild className="w-full"><a href={pathHref(module.skillId, next.id)}>Continue to Module {index + 2}</a></Button>}
+        </aside>
+      </div>
+    </PageFrame>
+  );
+}

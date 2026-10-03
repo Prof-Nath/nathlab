@@ -8,6 +8,7 @@ import { useLearning } from "@/lib/learning/use-learning";
 import { skillById } from "@/lib/learning/catalog";
 import { assessmentLink } from "@/lib/learning/module-gates";
 import { modulesFor } from "@/lib/learning/curriculum";
+import { hasPath, pathFor, pathHref } from "@/lib/paths/catalog";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -24,9 +25,11 @@ export default function Home() {
     skill = skillById(data?.state?.primary_skill);
   const modules = modulesFor(skill?.id || ""),
     entries = modules.flatMap((m) => m.lessons),
-    total = entries.length;
-  const completed = entries.filter((l) =>
-    data?.progress.some((p) => p.lesson_id === l.id && p.completed_at),
+    pathEntries = hasPath(skill?.id) ? pathFor(skill!.id) : [],
+    learningEntries = entries.length ? entries : pathEntries,
+    total = learningEntries.length;
+  const completed = learningEntries.filter((entry) =>
+    data?.progress.some((p) => p.lesson_id === entry.id && p.completed_at),
   ).length;
   const pendingAssessment = modules.find(
     (m) =>
@@ -36,7 +39,17 @@ export default function Home() {
       ) &&
       !data?.assessments?.some((a) => a.module_id === m.id && a.completed_at),
   );
-  const finished = total > 0 && completed === total;
+  const finished = total > 0 && completed === total,
+    learningHref = hasPath(skill?.id) ? pathHref(skill!.id) : "/learn",
+    projectHref =
+      hasPath(skill?.id) && pathEntries.length
+        ? "/projects?module=" +
+          (pathEntries.find((entry) =>
+            data?.progress.some(
+              (row) => row.lesson_id === entry.id && row.completed_at,
+            ),
+          )?.id || pathEntries[0].id)
+        : "/practice?view=project";
   const [answer, setAnswer] = useState(""),
     [feedback, setFeedback] = useState("");
   return (
@@ -108,8 +121,8 @@ export default function Home() {
                       ? pendingAssessment
                         ? assessmentLink(pendingAssessment.id)
                         : finished
-                          ? "/practice?view=project"
-                          : "/learn"
+                          ? projectHref
+                          : learningHref
                       : "/explore/" + skill.id
                   }
                 >
@@ -137,7 +150,7 @@ export default function Home() {
                   Your available modules
                 </h2>
                 <p className="mt-3 text-slate-300">
-                  {completed} of {total} checkpoints complete · {modules.length}{" "}
+                  {completed} of {total} checkpoints complete · {entries.length ? modules.length : pathEntries.length}{" "}
                   modules
                 </p>
                 <Progress
@@ -149,18 +162,18 @@ export default function Home() {
                   View modules and lessons →
                 </p>
               </a>
-              <a href="/practice" className="panel hover:border-cyan-300/30">
+              <a href={learningHref} className="panel hover:border-cyan-300/30">
                 <p className="eyebrow">PRACTICE</p>
                 <h2 className="mt-3 text-xl font-semibold">
-                  Your coding drills
+                  Your practice workspace
                 </h2>
                 <p className="mt-3 leading-7 text-slate-300">
-                  Choose a module and return to your saved coding drills.
+                  Choose a module and return to your saved independent work.
                 </p>
                 <p className="mt-4 text-sm text-cyan-200">Open practice →</p>
               </a>
               <a
-                href="/practice?view=project"
+                href={projectHref}
                 className="panel hover:border-cyan-300/30"
               >
                 <p className="eyebrow">BUILD</p>
@@ -261,7 +274,7 @@ export default function Home() {
             expandable hints in your lessons.
           </p>
           <Button asChild>
-            <a href={skill?.available ? "/learn" : "/explore"}>
+            <a href={skill?.available ? learningHref : "/explore"}>
               Open learning resources
             </a>
           </Button>

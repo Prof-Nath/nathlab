@@ -20,6 +20,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { Code2, ArrowRight } from "lucide-react";
+import { hasPath, pathHref } from "@/lib/paths/catalog";
 export default function Practice() {
   const { data, loading, error, reload } = useLearning(),
     [view, setView] = useState("drills"),
@@ -68,17 +69,26 @@ export default function Practice() {
         <section className="panel mt-6">
           <h2 className="text-xl font-semibold">
             {skill
-              ? skill.name + " practice is in preparation."
+              ? hasPath(skill.id)
+                ? skill.name + " practice is ready."
+                : skill.name + " practice is in preparation."
               : "Choose a path to build your practice collection."}
           </h2>
           <p className="my-4 leading-7 text-slate-300">
-            You can try the first Python drill as a free preview. Saved Python
-            work stays in your account when you choose another primary skill.
+            {skill && hasPath(skill.id)
+              ? "Open its roadmap to use the guided workspace, independent practice, checkpoints and reviewable projects."
+              : "You can try the first Python drill as a free preview. Saved Python work stays in your account when you choose another primary skill."}
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild>
-              <a href="/learn?sample=1&step=practice">Try the Python drill</a>
-            </Button>
+            {skill && hasPath(skill.id) ? (
+              <Button asChild>
+                <a href={pathHref(skill.id)}>Open my practice modules</a>
+              </Button>
+            ) : (
+              <Button asChild>
+                <a href="/learn?sample=1&step=practice">Try the Python drill</a>
+              </Button>
+            )}
             <Button asChild variant="outline">
               <a href="/explore">Explore skills</a>
             </Button>

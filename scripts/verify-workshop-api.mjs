@@ -1,0 +1,101 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFile, readdir } from "node:fs/promises";
+import { resolve } from "node:path";
+const require = createRequire(import.meta.url);
+const wranglerRequire = createRequire(require.resolve("wrangler/package.json"));
+const { Miniflare } = wranglerRequire("miniflare");
+const moduleFiles = (await readdir("dist/server", { recursive: true })).filter(
+  (path) => /\.m?js$/.test(path) && path !== "index.js",
+);
+const mf = new Miniflare({
+  modulesRoot: resolve("dist/server"),
+  modules: ["index.js", ...moduleFiles].map((path) => ({
+    type: "ESModule",
+    path: resolve("dist/server", path),
+  })),
+  compatibilityDate: "2026-05-15",
+  compatibilityFlags: ["nodejs_compat"],
+  d1Databases: ["DB"],
+  cf: false,
+});
+const root = "https://nathlab.test";
+const learner = {
+  "oai-authenticated-user-id": "path-learner",
+  "oai-authenticated-user-email": "path@example.test",
+};
+async function request(path, method = "GET", body, identity = learner, origin = root) {
+  const response = await mf.dispatchFetch(root + path, {
+    method,
+    headers: {
+      ...identity,
+      ...(["POST", "PATCH"].includes(method)
+        ? { "Content-Type": "application/json", Origin: origin }
+        : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const raw = await response.text();
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    data = raw;
+  }
+  return { status: response.status, data };
+}
+try {
+  const db = await mf.getD1Database("DB");
+  for (const file of (await readdir("drizzle")).filter((f) => f.endsWith(".sql")).sort()) {
+    if (file.startsWith("0003_"))
+      await db.prepare("INSERT INTO learning_state (user_id,resume_lesson,updated_at) VALUES ('migration-learner',5,'2026-01-01')").run();
+    if (file.startsWith("0005_")) {
+      await db.prepare("INSERT INTO learning_state(user_id,primary_skill,resume_lesson,updated_at) VALUES('gate-legacy','python',6,'2026-01-01')").run();
+      await db.prepare("INSERT INTO lesson_progress(user_id,lesson_id,completed_at,updated_at) VALUES('gate-legacy','python-foundations-1-6','2026-01-01','2026-01-01')").run();
+    }
+    const migration = await readFile("drizzle/" + file, "utf8");
+    for (const sql of migration.split("--> statement-breakpoint").map((x) => x.trim()).filter(Boolean))
+      await db.prepare(sql).run();
+  }
+  assert.equal((await request("/api/v1/paths?skill=web", "GET", undefined, {})).data.signedIn, false);
+  assert.equal((await request("/api/v1/paths?skill=unknown")).status, 404);
+  assert.equal((await request("/api/v1/learning", "POST", { action: "focus", skill: "cybersecurity" })).status, 200);
+  let state = (await request("/api/v1/paths?skill=cybersecurity")).data;
+  assert.deepEqual(state.unlocked, ["cybersecurity-workshop-1"]);
+  const draft = "My risk register identifies an asset, weakness, threat event, impact and control. I tested the ranking and recorded residual risk.";
+  assert.equal((await request("/api/v1/paths", "POST", { action: "draft", moduleId: "cybersecurity-workshop-1", draft, revision: 0 }, learner, "https://evil.test")).status, 403);
+  let saved = await request("/api/v1/paths", "POST", { action: "draft", moduleId: "cybersecurity-workshop-1", draft, revision: 0 });
+  assert.equal(saved.status, 200);
+  const revision = saved.data.progress[0].revision;
+  assert.equal((await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision, answers: [2, 2, 2], practiceConfirmed: true })).status, 422);
+  const passed = await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision, answers: [0, 1, 0], practiceConfirmed: true });
+  assert.equal(passed.status, 200);
+  assert.equal(passed.data.earnedXP, 50);
+  assert.ok(passed.data.unlocked.includes("cybersecurity-workshop-2"));
+  assert.equal((await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision: passed.data.progress[0].revision, answers: [0, 1, 0], practiceConfirmed: true })).data.earnedXP, 0);
+  const isolated = (await request("/api/v1/paths?skill=cybersecurity", "GET", undefined, {
+    "oai-authenticated-user-id": "other-path-learner",
+    "oai-authenticated-user-email": "other@example.test",
+  })).data;
+  assert.equal(isolated.progress.length, 0);
+  const project = await request("/api/v1/projects?module=cybersecurity-workshop-1");
+  assert.equal(project.status, 200);
+  assert.equal(project.data.canEdit, true);
+  assert.equal(project.data.canSubmit, true);
+  for (const [path, visible] of [
+    ["/curriculum/python", "Python"],
+    ["/explore/cybersecurity", "Cybersecurity"],
+    ["/explore/ai", "Artificial Intelligence"],
+    ["/explore/web", "Web Development"],
+    ["/explore/design", "UI/UX Design"],
+  ]) {
+    const page = await request(path);
+    assert.equal(page.status, 200, path);
+    assert.match(page.data, new RegExp(visible.replace("/", "\\/")), path);
+  }
+  for (const path of ["/paths/cybersecurity", "/paths/ai", "/paths/web", "/paths/design", "/paths/web/web-workshop-1"])
+    assert.equal((await request(path)).status, 200, path);
+  console.log("Workshop API passed: auth, isolation, draft CAS, checkpoint, XP, unlock, project gate and five track routes.");
+} finally {
+  await mf.dispose();
+}

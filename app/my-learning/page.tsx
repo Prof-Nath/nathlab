@@ -12,6 +12,7 @@ import { lessonStatus, lessonLink } from "@/lib/learning/navigation";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Check, LockKeyhole, ArrowRight } from "lucide-react";
+import { hasPath, pathFor, pathHref } from "@/lib/paths/catalog";
 export default function MyLearning() {
   const { data, loading, error, reload } = useLearning(),
     skill = skillById(data?.state?.primary_skill);
@@ -64,6 +65,50 @@ export default function MyLearning() {
               <ArrowRight />
             </a>
           </Button>
+        </section>
+      ) : !entries.length && skill && hasPath(skill.id) ? (
+        <section className="mt-6 space-y-4">
+          <div className="panel themed-hero">
+            <p className="eyebrow">TEN-MODULE FOUNDATION SERIES</p>
+            <h2 className="mt-3 text-2xl font-semibold">
+              Learn, practise, checkpoint and build.
+            </h2>
+            <p className="my-4 max-w-3xl leading-7 text-slate-300">
+              Every module contains an explanation, demonstration, guided and
+              independent practice, debugging work, a saved checkpoint and a
+              project that can be submitted for review.
+            </p>
+            <Button asChild>
+              <a href={pathHref(skill.id)}>Open the complete roadmap</a>
+            </Button>
+          </div>
+          {pathFor(skill.id).map((module, index) => {
+            const done = data?.progress.some(
+              (row) => row.lesson_id === module.id && row.completed_at,
+            );
+            const unlocked = pathFor(skill.id)
+              .slice(0, index)
+              .every((earlier) =>
+                data?.progress.some(
+                  (row) => row.lesson_id === earlier.id && row.completed_at,
+                ),
+              );
+            return (
+              <article className="panel" key={module.id}>
+                <p className="eyebrow">
+                  {module.stage} · Module {index + 1}
+                </p>
+                <h2 className="mt-2 text-xl font-semibold">{module.title}</h2>
+                <p className="mt-2 text-slate-300">{module.outcome}</p>
+                <a
+                  className="mt-4 inline-block text-cyan-300 underline"
+                  href={pathHref(skill.id, module.id)}
+                >
+                  {done ? "Review module" : unlocked ? "Open module" : "Preview module"}
+                </a>
+              </article>
+            );
+          })}
         </section>
       ) : !entries.length ? (
         <section className="panel mt-6">

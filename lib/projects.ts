@@ -31,6 +31,8 @@ export type ProjectSubmission = {
 };
 export type ProjectWorkspace = {
   moduleId: string;
+  skillId?: string;
+  artifactLabel?: string;
   title: string;
   brief: string;
   briefHref: string;

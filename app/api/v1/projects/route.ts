@@ -12,6 +12,8 @@ import { modules } from "@/lib/learning/curriculum";
 import { gateState, canStudyModule } from "@/lib/learning/gate-server";
 import { emptyProject, validProjectContent } from "@/lib/projects";
 import { uuid, textValue } from "@/lib/feedback";
+import { workshopById } from "@/lib/paths/content";
+import { pathFor, pathHref } from "@/lib/paths/catalog";
 export const dynamic = "force-dynamic";
 function unpack(row: Record<string, unknown>) {
   return {
@@ -21,7 +23,77 @@ function unpack(row: Record<string, unknown>) {
     review_checks: JSON.parse(String(row.review_checks)),
   };
 }
+async function pathWorkspace(uid: string, moduleId: string, page = 0) {
+  const workshop = workshopById(moduleId);
+  if (!workshop) return null;
+  const db = database(),
+    modules = pathFor(workshop.skillId),
+    index = modules.findIndex((module) => module.id === moduleId);
+  const [state, progress, draft, history, pending] = await Promise.all([
+    db
+      .prepare("SELECT primary_skill FROM learning_state WHERE user_id=?")
+      .bind(uid)
+      .first(),
+    db
+      .prepare(
+        "SELECT lesson_id,completed_at FROM lesson_progress WHERE user_id=?",
+      )
+      .bind(uid)
+      .all(),
+    db
+      .prepare(
+        "SELECT content,revision FROM project_drafts WHERE user_id=? AND module_id=?",
+      )
+      .bind(uid, moduleId)
+      .first(),
+    db
+      .prepare(
+        "SELECT * FROM project_submissions WHERE user_id=? AND module_id=? ORDER BY created_at DESC,id DESC LIMIT 11 OFFSET ?",
+      )
+      .bind(uid, moduleId, page * 10)
+      .all(),
+    db
+      .prepare(
+        "SELECT id FROM project_submissions WHERE user_id=? AND module_id=? AND status='submitted' LIMIT 1",
+      )
+      .bind(uid, moduleId)
+      .first(),
+  ]);
+  const complete = new Set(
+      progress.results
+        .filter((row) => row.completed_at)
+        .map((row) => row.lesson_id),
+    ),
+    unlocked = modules.slice(0, index).every((module) => complete.has(module.id)),
+    canEdit = state?.primary_skill === workshop.skillId && unlocked;
+  return {
+    moduleId,
+    skillId: workshop.skillId,
+    artifactLabel:
+      workshop.skillId === "web"
+        ? "Project source (HTML, CSS and JavaScript)"
+        : "Project artifact, report or supporting notes",
+    title: workshop.project.title,
+    brief: workshop.project.brief,
+    rubric: workshop.project.rubric,
+    briefHref: pathHref(workshop.skillId, workshop.id),
+    beginner: false,
+    canEdit,
+    canSubmit: canEdit && complete.has(moduleId),
+    draft: draft
+      ? {
+          content: JSON.parse(String(draft.content)),
+          revision: Number(draft.revision),
+        }
+      : { content: emptyProject, revision: 0 },
+    submissions: history.results.slice(0, 10).map(unpack),
+    hasMore: history.results.length > 10,
+    pending: !!pending,
+  };
+}
 async function workspace(uid: string, moduleId: string, page = 0) {
+  const path = await pathWorkspace(uid, moduleId, page);
+  if (path) return path;
   const milestone = moduleId === milestone7.id;
   const module = modules.find(
     (m) => m.id === (milestone ? milestone7.moduleId : moduleId),
@@ -72,6 +144,8 @@ async function workspace(uid: string, moduleId: string, page = 0) {
   return {
     moduleId,
     title: milestone ? milestone7.title : module.projectTitle,
+    skillId: "python",
+    artifactLabel: "Python source code",
     brief: milestone ? milestone7.brief : project.content.assignment,
     rubric: milestone ? milestone7.rubric : project.content.rubric,
     briefHref: milestone

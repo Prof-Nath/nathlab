@@ -1,0 +1,3842 @@
+[
+  {
+    "id": "cybersecurity-workshop-1",
+    "skillId": "cybersecurity",
+    "title": "Assets, risks and permission",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Separate assets, threats, vulnerabilities and controls, then define an authorized scope.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A security analyst begins with what people depend on. An asset is something valuable; a threat is a possible cause of harm; a vulnerability is a weakness; and a control reduces likelihood or impact. Confidentiality limits disclosure, integrity protects against improper change, and availability keeps a service usable. Controls leave residual risk, so document what remains and who accepts it."
+      },
+      {
+        "title": "A real situation",
+        "text": "A school keeps marks in a shared spreadsheet. A public edit link is a vulnerability. Unauthorized alteration is a threat event. Named editors protect integrity; a tested backup supports recovery. Course access never authorizes testing unrelated systems."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Separate assets, threats, vulnerabilities and controls, then define an authorized scope. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A school keeps marks in a shared spreadsheet. A public edit link is a vulnerability. Unauthorized alteration is a threat event. Named editors protect integrity; a tested backup supports recovery. Course access never authorizes testing unrelated systems.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Write a five-row risk register for a fictional learning centre. Rank the first two actions, explain the ranking, and include a scope statement restricting work to supplied examples.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Learning-centre risk register",
+      "brief": "Write a five-row risk register for a fictional learning centre. Rank the first two actions, explain the ranking, and include a scope statement restricting work to supplied examples.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-2",
+    "skillId": "cybersecurity",
+    "title": "Computers, files and permissions",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Explain how processes, accounts and file permissions limit damage.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "An operating system manages processes, memory, files and devices. A process is a running program with an identity and permissions. Least privilege gives that identity only the access needed. Unix-style read, write and execute permissions are grouped for owner, group and others. Diagnose the account and required operation before changing access."
+      },
+      {
+        "title": "A real situation",
+        "text": "A reporting service needs to read a synthetic sales file but should not edit it. A dedicated read-only account limits the impact of mistakes compared with an unrestricted administrator account."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Explain how processes, accounts and file permissions limit damage. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A reporting service needs to read a synthetic sales file but should not edit it. A dedicated read-only account limits the impact of mistakes compared with an unrestricted administrator account.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create an access matrix for teacher, learner, reporting service and administrator across four fictional resources. Explain two deliberately denied operations.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Access matrix and permission review",
+      "brief": "Create an access matrix for teacher, learner, reporting service and administrator across four fictional resources. Explain two deliberately denied operations.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-3",
+    "skillId": "cybersecurity",
+    "title": "Networks, DNS and HTTP",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Trace a browser request across naming, connection and application stages.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "An IP address identifies a network endpoint; a port helps identify a service. DNS resolves names to records. HTTP defines requests and responses; HTTPS adds TLS protection for the connection. A DNS failure, connection failure and HTTP error describe different stages. A padlock does not prove that a site's content is honest."
+      },
+      {
+        "title": "A real situation",
+        "text": "Name lookup produces an address, a connection creates a TLS session, then GET /lessons requests a resource. A 403 is a refusal and a 404 means the requested resource was not found."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Trace a browser request across naming, connection and application stages. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Name lookup produces an address, a connection creates a TLS session, then GET /lessons requests a resource. A 403 is a refusal and a 404 means the requested resource was not found.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Draw a request journey for a fictional course page. Add three failures, the evidence you would seek and the layer you would investigate. Do not probe a real network.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Annotated request journey",
+      "brief": "Draw a request journey for a fictional course page. Add three failures, the evidence you would seek and the layer you would investigate. Do not probe a real network.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-4",
+    "skillId": "cybersecurity",
+    "title": "Identity and account protection",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Distinguish authentication, authorization and secure account recovery.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Authentication establishes identity; authorization decides what that identity may do. Multi-factor authentication combines different factor categories. Recovery is part of the design because a weak reset can defeat a strong sign-in. Hiding a button does not enforce a boundary; the server must check permissions for every protected operation."
+      },
+      {
+        "title": "A real situation",
+        "text": "Learner A is signed in but requests learner B's private project. The server compares the caller with the resource owner and denies access, even if the interface accidentally displayed the link."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Distinguish authentication, authorization and secure account recovery. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Learner A is signed in but requests learner B's private project. The server compares the caller with the resource owner and denies access, even if the interface accidentally displayed the link.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Write an account lifecycle checklist covering registration, sign-in, permission change, lost factor, session revocation and closure. Include a cross-account negative test.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Account lifecycle and negative tests",
+      "brief": "Write an account lifecycle checklist covering registration, sign-in, permission change, lost factor, session revocation and closure. Include a cross-account negative test.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-5",
+    "skillId": "cybersecurity",
+    "title": "Read logs without jumping to conclusions",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Build an evidence-based timeline from synthetic events.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A log records an observation, not the whole story. Record timestamp, timezone, source, identity, action and outcome. Normalize time before combining sources. Repeated failures can mean attack, forgotten credentials or broken integration. Preserve originals and separate facts from hypotheses. Missing logs create uncertainty; they do not prove nothing happened."
+      },
+      {
+        "title": "A real situation",
+        "text": "A fictional account fails twice, succeeds, then exports data. The sequence justifies investigation but does not identify who acted. Compare context and seek corroborating evidence."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Build an evidence-based timeline from synthetic events. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A fictional account fails twice, succeeds, then exports data. The sequence justifies investigation but does not identify who acted. Compare context and seek corroborating evidence.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create a timeline and triage note for four supplied events. Give two plausible explanations, three follow-up questions, a cautious severity and a proportionate next action.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Cumulative incident triage",
+      "brief": "Create a timeline and triage note for four supplied events. Give two plausible explanations, three follow-up questions, a cautious severity and a proportionate next action.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-6",
+    "skillId": "cybersecurity",
+    "title": "Phishing and trustworthy verification",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Assess suspicious requests without interacting with unsafe content.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Urgency, unexpected attachments and requests for secrets are clues, not perfect detectors. Display names are easy to imitate. Verify through a known independent channel instead of replying to the suspicious message or using its contact details. Never submit passwords or real suspicious files in a learning exercise."
+      },
+      {
+        "title": "A real situation",
+        "text": "A message says a scholarship expires in ten minutes and asks for a password. The learner opens the academy's known address and checks announcements instead of following the message link."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Assess suspicious requests without interacting with unsafe content. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A message says a scholarship expires in ten minutes and asks for a password. The learner opens the academy's known address and checks announcements instead of following the message link.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Write three training messages: suspicious, uncertain and normal. Explain verification steps and create a respectful reporting template without collecting secrets.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Phishing awareness exercise",
+      "brief": "Write three training messages: suspicious, uncertain and normal. Explain verification steps and create a respectful reporting template without collecting secrets.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-7",
+    "skillId": "cybersecurity",
+    "title": "Secure application boundaries",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Separate validation, safe data handling and authorization.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Applications receive untrusted input from forms, URLs and clients. Validation checks shape and limits; authorization decides whether a person may act. Parameterized queries separate query structure from supplied values. Output encoding depends on context. Critical checks belong on the server because client restrictions can be bypassed."
+      },
+      {
+        "title": "A real situation",
+        "text": "An academy project-edit endpoint checks sign-in, ownership and title length separately. It stores the title as a bound value and renders it as text rather than executable markup."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Separate validation, safe data handling and authorization. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "An academy project-edit endpoint checks sign-in, ownership and title length separately. It stores the title as a bound value and renders it as text rather than executable markup.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Design five tests for a fictional edit endpoint: valid input, missing identity, wrong owner, excessive length and special characters. State expected outcomes without testing a real service.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Defensive endpoint test plan",
+      "brief": "Design five tests for a fictional edit endpoint: valid input, missing identity, wrong owner, excessive length and special characters. State expected outcomes without testing a real service.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-8",
+    "skillId": "cybersecurity",
+    "title": "Incident response decisions",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Write a proportionate response plan with evidence and decision ownership.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Incident response includes preparation, investigation, containment, recovery and learning. Containment limits ongoing harm; recovery restores service safely. Destructive cleanup can remove evidence. Record confirmed observations, assumptions, open questions and who approved significant actions."
+      },
+      {
+        "title": "A real situation",
+        "text": "For an unusual export, preserve relevant logs, notify the responsible owner and restrict the account through an approved process. Wiping a server immediately could destroy evidence and disrupt learners."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Write a proportionate response plan with evidence and decision ownership. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "For an unusual export, preserve relevant logs, notify the responsible owner and restrict the account through an approved process. Wiping a server immediately could destroy evidence and disrupt learners.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Produce a one-page response playbook with trigger, evidence, decision owner, containment, recovery validation, communication and a review date.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Incident response playbook",
+      "brief": "Produce a one-page response playbook with trigger, evidence, decision owner, containment, recovery validation, communication and a review date.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-9",
+    "skillId": "cybersecurity",
+    "title": "Backups, hardening and recovery",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Design a restore exercise and prioritize protective maintenance.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A backup is useful only if it can be restored. Data-loss and recovery-time targets guide backup frequency and planning. Hardening removes unnecessary exposure, limits privileges and maintains supported software. Every important change needs validation and rollback; an untested secure change can reduce availability."
+      },
+      {
+        "title": "A real situation",
+        "text": "A nightly backup taken at 23:00 before a failure at 15:00 next day may leave a sixteen-hour gap. Restore synthetic data separately, count records, open samples and measure elapsed time."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Design a restore exercise and prioritize protective maintenance. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A nightly backup taken at 23:00 before a failure at 15:00 next day may leave a sixteen-hour gap. Restore synthetic data separately, count records, open samples and measure elapsed time.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create a maintenance and recovery plan with an inventory, three prioritized hardening changes, rollback steps and a synthetic restore test with explicit targets.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Recovery exercise report",
+      "brief": "Create a maintenance and recovery plan with an inventory, three prioritized hardening changes, rollback steps and a synthetic restore test with explicit targets.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity-workshop-10",
+    "skillId": "cybersecurity",
+    "title": "Capstone: defend a learning centre",
+    "stage": "Build and prove",
+    "minutes": 90,
+    "outcome": "Combine risk, access, logs, response and recovery into defensible evidence.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+      },
+      {
+        "title": "A real situation",
+        "text": "Use a fictional centre with shared accounts, public edit links, nightly backups and synthetic login events. Present alternative interpretations instead of claiming a breach from incomplete evidence."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Combine risk, access, logs, response and recovery into defensible evidence. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Use a fictional centre with shared accounts, public edit links, nightly backups and synthetic login events. Present alternative interpretations instead of claiming a breach from incomplete evidence.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Assemble five risks, an access matrix, timestamped timeline, response and recovery plans, five validation tests and a one-page executive summary.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Learning-centre defence portfolio",
+      "brief": "Assemble five risks, an access matrix, timestamped timeline, response and recovery plans, five validation tests and a one-page executive summary.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-1",
+    "skillId": "ai",
+    "title": "AI, rules and useful problems",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Choose when a rule, model or human review fits a task.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "AI is a broad field; machine learning is one approach that learns patterns from examples. A model is not the whole product. Data, evaluation, error handling and human decisions matter. Start with a user problem and measurable outcome. A simple deterministic rule can be safer and cheaper than a model."
+      },
+      {
+        "title": "A real situation",
+        "text": "Due dates already determine whether a book is late, so a rule solves that task. Categorizing free-text requests may benefit from learned patterns, with uncertain cases sent for review."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Choose when a rule, model or human review fits a task. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Due dates already determine whether a book is late, so a rule solves that task. Categorizing free-text requests may benefit from learned patterns, with uncertain cases sent for review.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Compare overdue reminders, ticket routing and ambiguous complaints. Choose a rule, model-assisted or human-led workflow for each and define success and a costly error.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "AI opportunity brief",
+      "brief": "Compare overdue reminders, ticket routing and ambiguous complaints. Choose a rule, model-assisted or human-led workflow for each and define success and a costly error.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-2",
+    "skillId": "ai",
+    "title": "Data, labels and responsible collection",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Identify features, targets and data-quality problems.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A feature is information available when making a prediction. A target is the outcome used for supervised learning. Datasets can contain missing values, duplicates, inconsistent labels and unrepresentative examples. Collect only what the task needs and document uncertain labelling. Future information unavailable at prediction time creates leakage."
+      },
+      {
+        "title": "A real situation",
+        "text": "A ticket subject may be a feature and responsible team the target. A later resolution note must not be used for routing because it does not exist when the ticket arrives."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Identify features, targets and data-quality problems. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A ticket subject may be a feature and responsible team the target. A later resolution note must not be used for routing because it does not exist when the ticket arrives.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Write a dataset card with purpose, feature definitions, target, five quality checks, collection limits and six synthetic rows including edge cases.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Dataset card and quality review",
+      "brief": "Write a dataset card with purpose, feature definitions, target, five quality checks, collection limits and six synthetic rows including edge cases.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-3",
+    "skillId": "ai",
+    "title": "Baselines and honest data splits",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Separate training, tuning and final evaluation.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Training data fits a model, validation data guides choices, and a held-out test supports final evaluation. Repeated tuning against a test set consumes its independence. Related records should not leak across splits. A simple baseline gives performance context and can expose misleading overall accuracy."
+      },
+      {
+        "title": "A real situation",
+        "text": "If nine in ten tickets are Accounts, always predicting Accounts gets 90% accuracy but misses every other team. Inspect category-level errors and compare against the same held-out cases."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Separate training, tuning and final evaluation. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "If nine in ten tickets are Accounts, always predicting Accounts gets 90% accuracy but misses every other team. Inspect category-level errors and compare against the same held-out cases.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Design a split for synthetic tickets with repeat users. State what stays together, your baseline, metric and when the final test can be used.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Evaluation split plan",
+      "brief": "Design a split for synthetic tickets with repeat users. State what stays together, your baseline, metric and when the final test can be used.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-4",
+    "skillId": "ai",
+    "title": "Prediction, errors and generalization",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Calculate errors and explain overfitting.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Regression predicts numbers; classification predicts categories or scores. Mean absolute error averages error size without signs. Signed errors can cancel. A model that memorizes training examples may perform poorly on unfamiliar data, so lower training error alone does not prove better generalization."
+      },
+      {
+        "title": "A real situation",
+        "text": "Observed waits are 8, 12 and 16 minutes; predicting 10 each time gives absolute errors 2, 2 and 6, for mean absolute error 3.33 minutes."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Calculate errors and explain overfitting. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Observed waits are 8, 12 and 16 minutes; predicting 10 each time gives absolute errors 2, 2 and 6, for mean absolute error 3.33 minutes.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create ten synthetic wait-time rows. Compare a baseline and candidate using absolute errors, then identify a subgroup where the candidate may still fail.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Baseline comparison report",
+      "brief": "Create ten synthetic wait-time rows. Compare a baseline and candidate using absolute errors, then identify a subgroup where the candidate may still fail.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-5",
+    "skillId": "ai",
+    "title": "Classification metrics and tradeoffs",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Calculate precision and recall from a confusion table.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Precision is TP divided by TP plus FP; recall is TP divided by TP plus FN. Accuracy can hide costly minority errors. A threshold changes which scores become positive decisions. Choose it using error consequences and review capacity, and define how zero denominators are reported."
+      },
+      {
+        "title": "A real situation",
+        "text": "With TP=6, FP=2, FN=4, TN=8, precision is 75%, recall 60% and accuracy 70%. Missing urgent tickets may be costlier than extra reviews."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Calculate precision and recall from a confusion table. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "With TP=6, FP=2, FN=4, TN=8, precision is 75%, recall 60% and accuracy 70%. Missing urgent tickets may be costlier than extra reviews.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Write an evaluation note with confusion counts, three metrics, a justified threshold direction and a human escalation rule.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Cumulative classifier evaluation",
+      "brief": "Write an evaluation note with confusion counts, three metrics, a justified threshold direction and a human escalation rule.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-6",
+    "skillId": "ai",
+    "title": "Generative AI and grounded instructions",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Write a bounded task with evidence and an abstention rule.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Generative models produce content from learned patterns and context, but fluent output may be unsupported. Instructions should state the task, audience, permitted evidence, output shape and what to do when evidence is missing. Treat quoted material as untrusted content. Prompts improve behaviour but do not guarantee truth."
+      },
+      {
+        "title": "A real situation",
+        "text": "A policy excerpt says trial lessons are free. Asked about annual refunds, the assistant should say the excerpt does not answer and direct the learner to support."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Write a bounded task with evidence and an abstention rule. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A policy excerpt says trial lessons are free. Asked about annual refunds, the assistant should say the excerpt does not answer and direct the learner to support.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create a prompt specification and six tests: two answered, two missing-information and two with misleading instructions inside quoted documents.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Grounded assistant prompt and test set",
+      "brief": "Create a prompt specification and six tests: two answered, two missing-information and two with misleading instructions inside quoted documents.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-7",
+    "skillId": "ai",
+    "title": "Retrieval and evidence selection",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Choose relevant passages and verify claim support.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Retrieval finds potentially relevant material using words or meaning. It does not guarantee truth or relevance. A retrieval-augmented workflow finds passages, supplies them to a model and checks whether claims are supported. Access permissions apply before retrieval results are disclosed. A citation is useful only if it supports the actual claim."
+      },
+      {
+        "title": "A real situation",
+        "text": "For 'How do I recover my account?', a recovery guide is relevant while a timetable is not. A staff-only guide must remain hidden from a learner regardless of its score."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Choose relevant passages and verify claim support. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "For 'How do I recover my account?', a recovery guide is relevant while a timetable is not. A staff-only guide must remain hidden from a learner regardless of its score.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Build an eight-card synthetic policy collection and five queries. Record selected passages, expected answers, unsupported claims to avoid and a missing-document case.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Retrieval evidence notebook",
+      "brief": "Build an eight-card synthetic policy collection and five queries. Record selected passages, expected answers, unsupported claims to avoid and a missing-document case.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-8",
+    "skillId": "ai",
+    "title": "Reliability, privacy and human review",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Design operating boundaries for an AI feature.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A dependable workflow defines allowed tasks, data limits and actions requiring confirmation. Failures include incorrect claims, unfair outcomes, disclosure and malicious instructions. Model output is untrusted: validate its structure and enforce permissions in trusted application logic. Minimize sensitive data and provide human escalation and a shutdown path."
+      },
+      {
+        "title": "A real situation",
+        "text": "A draft-reply assistant proposes text but cannot promise refunds or send messages. A person checks evidence and recipient before sending."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Design operating boundaries for an AI feature. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A draft-reply assistant proposes text but cannot promise refunds or send messages. A person checks evidence and recipient before sending.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create a six-risk register covering unsupported answers, private material, malicious documents and service failure, with tests, controls and owners.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "AI feature risk register",
+      "brief": "Create a six-risk register covering unsupported answers, private material, malicious documents and service failure, with tests, controls and owners.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-9",
+    "skillId": "ai",
+    "title": "Evaluate changes and monitor drift",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Use a repeatable test set and release decision.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "An evaluation set contains representative inputs, expected behaviour and scoring rules. Include ordinary, edge, refusal and escalation cases. Compare changes on a stable set. Production input patterns can change, making earlier results less representative; monitoring should detect this without collecting unnecessary personal information."
+      },
+      {
+        "title": "A real situation",
+        "text": "Version A gives eight supported answers and two correct abstentions. Version B gives eight supported answers and invents two policies. Higher answer rate is not higher reliability."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Use a repeatable test set and release decision. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Version A gives eight supported answers and two correct abstentions. Version B gives eight supported answers and invents two policies. Higher answer rate is not higher reliability.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Build a ten-case release checklist with missing-evidence, access and adversarial-document cases, plus a rollback trigger.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "AI release evaluation pack",
+      "brief": "Build a ten-case release checklist with missing-evidence, access and adversarial-document cases, plus a rollback trigger.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "ai-workshop-10",
+    "skillId": "ai",
+    "title": "Capstone: evidence-first assistant",
+    "stage": "Build and prove",
+    "minutes": 90,
+    "outcome": "Specify and evaluate an assistant without buying an API.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
+      },
+      {
+        "title": "A real situation",
+        "text": "Define input as question plus permitted document IDs, and output as answer, evidence IDs, uncertainty and escalation reason. In offline mode show reference examples without pretending they were generated."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Specify and evaluate an assistant without buying an API. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Define input as question plus permitted document IDs, and output as answer, evidence IDs, uncertainty and escalation reason. In offline mode show reference examples without pretending they were generated.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Assemble a problem brief, baseline, eight documents, retrieval experiment, prompt contract, ten-case evaluation, risk register and human-review flow.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Evidence-first assistant portfolio",
+      "brief": "Assemble a problem brief, baseline, eight documents, retrieval experiment, prompt contract, ten-case evaluation, risk register and human-review flow.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-1",
+    "skillId": "web",
+    "title": "Your first semantic page",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Build meaningful HTML before styling it.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "HTML describes meaning and structure. Headings form a hierarchy, paragraphs carry prose, lists group items, and landmarks such as main and nav help people and software understand a page. A browser may repair invalid markup, so looking acceptable does not prove that structure is correct."
+      },
+      {
+        "title": "A real situation",
+        "text": "A workshop page needs a title, explanation, schedule and descriptive booking link. Meaningful elements remain useful even when styling changes."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Build meaningful HTML before styling it. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A workshop page needs a title, explanation, schedule and descriptive booking link. Meaningful elements remain useful even when styling changes.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Build an event page with one main heading, two sections, a descriptive link and a three-item list. Explain why each element fits its content.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>Your first semantic page</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Semantic event page",
+      "brief": "Build an event page with one main heading, two sections, a descriptive link and a three-item list. Explain why each element fits its content.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-2",
+    "skillId": "web",
+    "title": "CSS and the box model",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Style content predictably with selectors and spacing.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "CSS rules combine selectors and declarations. The box model contains content, padding, border and margin. Padding is inside the border; margin separates boxes. With border-box sizing, a declared width includes padding and border. Use simple reusable classes before adding overrides you cannot explain."
+      },
+      {
+        "title": "A real situation",
+        "text": "A card with content width 300px, 20px padding on both sides and 1px borders occupies 342px before margins unless border-box changes sizing."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Style content predictably with selectors and spacing. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A card with content width 300px, 20px padding on both sides and 1px borders occupies 342px before margins unless border-box changes sizing.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Style Module 1 as two cards with reusable classes, readable text and consistent spacing. Explain padding, border and margin.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>CSS and the box model</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Styled workshop cards",
+      "brief": "Style Module 1 as two cards with reusable classes, readable text and consistent spacing. Explain padding, border and margin.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-3",
+    "skillId": "web",
+    "title": "Responsive layout",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Adapt layout to available space without losing content.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Responsive design does not assume one device. Grid handles rows and columns; Flexbox is useful along an axis. Flexible widths, wrapping and maximum widths help content survive narrow screens, long words and enlarged text. Start narrow, then add columns when space allows."
+      },
+      {
+        "title": "A real situation",
+        "text": "Three session cards can form columns on a wide screen and stack on a phone while preserving reading order and essential booking details."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Adapt layout to available space without losing content. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Three session cards can form columns on a wide screen and stack on a phone while preserving reading order and essential booking details.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Build a responsive three-card schedule and wrapping navigation. Test at 320px and 1000px with long titles and enlarged text.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>Responsive layout</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Responsive session schedule",
+      "brief": "Build a responsive three-card schedule and wrapping navigation. Test at 320px and 1000px with long titles and enlarged text.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-4",
+    "skillId": "web",
+    "title": "Accessible forms and feedback",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Create labelled controls with useful errors and keyboard access.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A visible label communicates a field's purpose and connects with for and id. Placeholder text disappears and is not a replacement. Native controls provide semantics and keyboard behaviour. Browser checks help, but a server must validate real submissions. Error feedback should name the problem and correction."
+      },
+      {
+        "title": "A real situation",
+        "text": "A booking form uses labels, email input and a native button. Keyboard focus is visible, and an access-needs field is optional because unnecessary personal data should not be collected."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Create labelled controls with useful errors and keyboard access. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A booking form uses labels, email input and a native button. Keyboard focus is visible, and an access-needs field is optional because unnecessary personal data should not be collected.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Build a local booking form with labels, types, required indicators and confirmation area. Test empty, invalid email and keyboard-only use.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>Accessible forms and feedback</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Accessible booking form",
+      "brief": "Build a local booking form with labels, types, required indicators and confirmation area. Test empty, invalid email and keyboard-only use.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-5",
+    "skillId": "web",
+    "title": "JavaScript values and decisions",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Use values, comparisons and functions to calculate results.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "JavaScript variables hold values, conditions choose branches and functions package tasks. Form values are strings, so convert and validate before arithmetic. Adding two strings concatenates. Keep calculation separate from page updates so it can be tested directly."
+      },
+      {
+        "title": "A real situation",
+        "text": "A workshop calculator multiplies seat count by a whole-number fee and rejects counts below one or nonnumeric input."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Use values, comparisons and functions to calculate results. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A workshop calculator multiplies seat count by a whole-number fee and rejects counts below one or nonnumeric input.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Build a named fee function and test one seat, three seats, zero and nonnumeric input. Explain returning versus displaying a value.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>JavaScript values and decisions</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Cumulative event fee calculator",
+      "brief": "Build a named fee function and test one seat, three seats, zero and nonnumeric input. Explain returning versus displaying a value.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-6",
+    "skillId": "web",
+    "title": "DOM events and state",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Update a page from actions without duplicate handlers.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "The DOM represents a page as objects. Event listeners respond to actions. Keep state explicit rather than repeatedly parsing decorative text. Use textContent for plain user text. Register handlers once; rendering updates the view from state instead of attaching more handlers."
+      },
+      {
+        "title": "A real situation",
+        "text": "An Add button changes a numeric seat count, then a render function updates text. Adding a listener inside each render would multiply responses."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Update a page from actions without duplicate handlers. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "An Add button changes a numeric seat count, then a render function updates text. Adding a listener inside each render would multiply responses.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Add, remove and reset controls to the booking prototype. Prevent negative counts and test repeated clicks and reset.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>DOM events and state</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Interactive booking controls",
+      "brief": "Add, remove and reset controls to the booking prototype. Prevent negative counts and test repeated clicks and reset.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-7",
+    "skillId": "web",
+    "title": "Data and asynchronous states",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Design loading, success, empty and failure states.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "JSON is a data format, not executable code. Network work may finish later or fail. Interfaces should distinguish loading, success, no results and failure. Validate received shape and check HTTP status in real requests. This course uses a local Promise simulation, not an external API."
+      },
+      {
+        "title": "A real situation",
+        "text": "A workshop list that is blank could mean empty results or failure. Separate messages and provide recovery instead of making the user guess."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Design loading, success, empty and failure states. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A workshop list that is blank could mean empty results or failure. Separate messages and provide recovery instead of making the user guess.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Build a local four-state loading simulation with JSON-shaped sessions, safe text rendering and a retry control. Explain what a real API adds.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>Data and asynchronous states</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Session loading simulation",
+      "brief": "Build a local four-state loading simulation with JSON-shaped sessions, safe text rendering and a retry control. Explain what a real API adds.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-8",
+    "skillId": "web",
+    "title": "Server boundaries and persistent data",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Explain what a browser prototype cannot securely enforce.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A backend accepts requests, enforces permissions and stores durable data. Browser state can be edited and is not authoritative for permissions, payment or shared capacity. Server validation and database constraints preserve rules. Concurrent requests need atomic operations rather than separate read-then-write assumptions."
+      },
+      {
+        "title": "A real situation",
+        "text": "Two learners request the final seat at once. The server must atomically accept one reservation and return a capacity conflict for the other."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Explain what a browser prototype cannot securely enforce. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Two learners request the final seat at once. The server must atomically accept one reservation and return a capacity conflict for the other.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create a booking API contract for success, validation failure, missing identity, full capacity and wrong owner. Simulate responses in the interface.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>Server boundaries and persistent data</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Booking API contract and simulation",
+      "brief": "Create a booking API contract for success, validation failure, missing identity, full capacity and wrong owner. Simulate responses in the interface.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-9",
+    "skillId": "web",
+    "title": "Debugging, tests and release habits",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Reproduce defects and verify fixes with a test plan.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Debugging starts with expected behaviour, actual behaviour, inputs and steps. Change one likely cause and rerun the failing case. Test boundaries, invalid input and repeated actions. A release also needs navigation, keyboard, narrow-layout and slow-state checks."
+      },
+      {
+        "title": "A real situation",
+        "text": "A remove button allows minus one from zero. Reproduce it, bound the decrement, then rerun that boundary and a normal add-add-remove sequence."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Reproduce defects and verify fixes with a test plan. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A remove button allows minus one from zero. Reproduce it, bound the decrement, then rerun that boundary and a normal add-add-remove sequence.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create an eight-case test log for counts, forms, empty data, failure, repeated clicks, keyboard and narrow layout. Fix one reproduced defect.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>Debugging, tests and release habits</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Bug report and regression pack",
+      "brief": "Create an eight-case test log for counts, forms, empty data, failure, repeated clicks, keyboard and narrow layout. Fix one reproduced defect.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "web-workshop-10",
+    "skillId": "web",
+    "title": "Capstone: event booking frontend",
+    "stage": "Build and prove",
+    "minutes": 90,
+    "outcome": "Combine structure, style, interaction and evidence.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A complete frontend project must support task completion, validation, feedback and recovery, not only an attractive first screen. Document what is simulated and what a real backend must enforce. Portfolio evidence should include source, test results and decisions."
+      },
+      {
+        "title": "A real situation",
+        "text": "The event experience combines sessions, a labelled booking form, fee calculation, simulated availability and confirmation. A reviewer can run it from the README without guessing what is real."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Combine structure, style, interaction and evidence. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "The event experience combines sessions, a labelled booking form, fee calculation, simulated availability and confirmation. A reviewer can run it from the README without guessing what is real.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Build an accessible responsive booking frontend with three sessions, bounded seats, fee calculation, four loading states, simulated server contract and eight-case test log.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "<main>\n  <h1>Capstone: event booking frontend</h1>\n  <p>Build and test your solution here.</p>\n</main>",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Event-booking frontend portfolio",
+      "brief": "Build an accessible responsive booking frontend with three sessions, bounded seats, fee calculation, four loading states, simulated server contract and eight-case test log.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-1",
+    "skillId": "design",
+    "title": "Design starts with a user task",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Separate user experience, interface appearance and business goals.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "UX concerns how a person accomplishes a goal across a service. UI shapes the controls and information they use. Visual polish cannot rescue a blocked task. Define who is trying to do what, in which context and what success means. Keep assumptions separate from observations so research can challenge them."
+      },
+      {
+        "title": "A real situation",
+        "text": "A working learner on a slow phone wants to find and book a weekend class, not admire a long animation. The academy needs accurate enrolment without unnecessary data."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Separate user experience, interface appearance and business goals. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A working learner on a slow phone wants to find and book a weekend class, not admire a long animation. The academy needs accurate enrolment without unnecessary data.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Write a brief defining two user groups, their tasks, three constraints, a measurable outcome and three assumptions to investigate.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "User-centred design brief",
+      "brief": "Write a brief defining two user groups, their tasks, three constraints, a measurable outcome and three assumptions to investigate.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-2",
+    "skillId": "design",
+    "title": "Research questions and interviews",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Gather observations without leading participants.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Ask about actual recent events before opinions about imagined products. Leading questions suggest a desired answer. Obtain consent, explain recording and avoid unnecessary personal information. Small samples can reveal issues but do not establish population-wide frequency. Label fictional rehearsal responses as synthetic."
+      },
+      {
+        "title": "A real situation",
+        "text": "Replace 'Would you love an easy app?' with 'Tell me about the last time you booked a class,' then ask what happened when price was unclear."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Gather observations without leading participants. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Replace 'Would you love an easy app?' with 'Tell me about the last time you booked a class,' then ask what happened when price was unclear.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create a six-question interview guide and rehearse with fictional responses or a consenting participant. Separate observations from interpretations.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Interview guide and evidence notes",
+      "brief": "Create a six-question interview guide and rehearse with fictional responses or a consenting participant. Separate observations from interpretations.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-3",
+    "skillId": "design",
+    "title": "Synthesize needs and define the problem",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Turn observations into a testable problem statement.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Synthesis groups observations and looks for patterns, contradictions and unanswered questions. A theme needs evidence. A problem statement describes a user, need and reason without embedding a favourite solution. Prioritize by task impact and confidence."
+      },
+      {
+        "title": "A real situation",
+        "text": "Repeatedly reopening a price page suggests cost may be unclear. The underlying need is understanding total commitment, not automatically needing a chatbot."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Turn observations into a testable problem statement. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Repeatedly reopening a price page suggests cost may be unclear. The underlying need is understanding total commitment, not automatically needing a chatbot.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create six notes, three themes and one prioritized problem. Include a contradictory note and explain how it changes confidence.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Evidence board and problem statement",
+      "brief": "Create six notes, three themes and one prioritized problem. Include a contradictory note and explain how it changes confidence.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-4",
+    "skillId": "design",
+    "title": "Information architecture and navigation",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Organize content with labels people can predict.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Information architecture concerns grouping, labels and findability. A sitemap describes page relationships, not screen styling. Card sorting explores grouping; tree testing examines whether people find destinations. Avoid duplicate vague labels that lead to different places."
+      },
+      {
+        "title": "A real situation",
+        "text": "Browse classes, My bookings, Help and Profile predict their destinations better than putting dates, fees and bookings under 'Resources.'"
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Organize content with labels people can predict. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Browse classes, My bookings, Help and Profile predict their destinations better than putting dates, fees and bookings under 'Resources.'",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create a five-to-eight destination sitemap. Run three paper findability tasks and revise one label based on wrong turns.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Sitemap and findability notes",
+      "brief": "Create a five-to-eight destination sitemap. Run three paper findability tasks and revise one label based on wrong turns.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-5",
+    "skillId": "design",
+    "title": "User flows and recovery paths",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Map decisions, failures and successful completion.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A user flow includes entry, required information, decisions and observable outcomes. The happy path is only one route. People make mistakes, encounter full sessions or leave and return. Design recovery rather than dead ends and preserve useful input where appropriate."
+      },
+      {
+        "title": "A real situation",
+        "text": "Browse, details, form and confirmation form the normal route. Invalid input returns to fields with help; a full session offers alternatives."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Map decisions, failures and successful completion. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Browse, details, form and confirmation form the normal route. Invalid input returns to fields with help; a full session offers alternatives.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create a booking flow with one normal and three recovery paths. Annotate needed information and triggering system state.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Cumulative booking journey",
+      "brief": "Create a booking flow with one normal and three recovery paths. Annotate needed information and triggering system state.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-6",
+    "skillId": "design",
+    "title": "Wireframes and visual hierarchy",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Arrange information around the next user decision.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Wireframes explore structure and priority before detailed polish. Hierarchy uses position, grouping, spacing and type. The primary action should be prominent without hiding alternatives. Static sketches need annotations for changing behaviour and responsive order."
+      },
+      {
+        "title": "A real situation",
+        "text": "A details screen surfaces date, duration, price, prerequisites and availability before Book a place, rather than pushing them below decoration."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Arrange information around the next user decision. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "A details screen surfaces date, duration, price, prerequisites and availability before Book a place, rather than pushing them below decoration.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create annotated wireframes for details, booking and confirmation, including narrow-screen order, validation and full-session behaviour.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Annotated booking wireframes",
+      "brief": "Create annotated wireframes for details, booking and confirmation, including narrow-screen order, validation and full-session behaviour.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-7",
+    "skillId": "design",
+    "title": "Accessible interfaces and content",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Design for different ways of reading, seeing and interacting.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Accessibility includes labels, semantic structure, keyboard operation, visible focus and alternatives for visual content. Color alone must not carry essential status. Clear language and actionable errors reduce effort. Contrast is one check, not complete accessibility."
+      },
+      {
+        "title": "A real situation",
+        "text": "Replace a red border alone with 'Enter an email in the form name@example.com,' associated with the field and preserving valid entries."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Design for different ways of reading, seeing and interacting. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Replace a red border alone with 'Enter an email in the form name@example.com,' associated with the field and preserving valid entries.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Audit the wireframes for labels, order, keyboard flow, focus, non-color cues and errors. Record six findings, severity and fixes.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Accessibility review and revised screens",
+      "brief": "Audit the wireframes for labels, order, keyboard flow, focus, non-color cues and errors. Record six findings, severity and fixes.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-8",
+    "skillId": "design",
+    "title": "Components and consistent states",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Create a reusable design system with explicit behaviour.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Tokens name shared values such as spacing and colors. Components define reusable patterns and behaviour. A button needs default, focus, loading and disabled states. Consistency means predictable behaviour, not forcing every situation into the same pattern."
+      },
+      {
+        "title": "A real situation",
+        "text": "Booking and change-request forms share field labels, spacing and error patterns. Disabled actions explain unmet requirements rather than becoming mysterious."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Create a reusable design system with explicit behaviour. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Booking and change-request forms share field labels, spacing and error patterns. Disabled actions explain unmet requirements rather than becoming mysterious.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Create button, field, alert and session-card specifications with at least three states each, tokens and usage guidance.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Mini design system",
+      "brief": "Create button, field, alert and session-card specifications with at least three states each, tokens and usage guidance.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-9",
+    "skillId": "design",
+    "title": "Usability testing and iteration",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Observe task completion and turn findings into changes.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Ask a participant to attempt a realistic task without coaching the route. Define observable success first. Record what happened, assistance and statements. A few sessions reveal issues but do not support sweeping statistics. Prioritize by impact and evidence, revise and retest."
+      },
+      {
+        "title": "A real situation",
+        "text": "If someone submits twice, observe why. Asking 'Can you see the green confirmation?' leads them; a neutral question is 'What do you believe happened?'"
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Observe task completion and turn findings into changes. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "If someone submits twice, observe why. Asking 'Can you see the green confirmation?' leads them; a neutral question is 'What do you believe happened?'",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Run three consenting task attempts or a labelled rehearsal. Prioritize three findings, revise the prototype and define a retest.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Usability findings and iteration log",
+      "brief": "Run three consenting task attempts or a labelled rehearsal. Prioritize three findings, revise the prototype and define a retest.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  },
+  {
+    "id": "design-workshop-10",
+    "skillId": "design",
+    "title": "Capstone: evidence-led case study",
+    "stage": "Build and prove",
+    "minutes": 90,
+    "outcome": "Show how research, design and testing connect.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A case study explains the problem, evidence, decisions, alternatives and results. Distinguish measured outcomes from hypotheses. Include accessibility and implementation states. Be honest about synthetic research and limitations; invented testimonials weaken a portfolio."
+      },
+      {
+        "title": "A real situation",
+        "text": "Show what was uncertain, what evidence changed, one rejected alternative and how findings changed the booking flow. Unmeasured conversion improvement remains a hypothesis."
+      },
+      {
+        "title": "What good work demonstrates",
+        "text": "Show how research, design and testing connect. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+      }
+    ],
+    "demonstration": "Show what was uncertain, what evidence changed, one rejected alternative and how findings changed the booking flow. Unmeasured conversion improvement remains a hypothesis.",
+    "walkthrough": [
+      "Identify the task and the evidence available.",
+      "Apply the module concept one decision at a time.",
+      "Check an edge case and record what remains uncertain."
+    ],
+    "guided": [
+      "Restate the problem in your own words.",
+      "Follow the demonstration and predict the result before comparing.",
+      "Change one condition and explain how your decision changes."
+    ],
+    "independent": "Assemble the brief, guide, evidence board, sitemap, flow, three screens, components, usability log, accessibility review and developer handoff.",
+    "debugging": {
+      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
+      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+    },
+    "hints": [
+      "Begin with the user or asset affected, then name the decision you need to make.",
+      "Use the worked situation as a structure, but replace its details with your own solution.",
+      "A limitation is not failure; it tells a reviewer what should be tested next."
+    ],
+    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
+    "checks": [
+      {
+        "prompt": "Which approach best matches this module?",
+        "options": [
+          "Use the named concept with evidence",
+          "Guess from appearance",
+          "Skip testing"
+        ],
+        "correct": 0,
+        "explanation": "The module asks you to connect the concept to evidence and a test."
+      },
+      {
+        "prompt": "What strengthens the work most?",
+        "options": [
+          "A confident claim alone",
+          "A recorded test and limitation",
+          "More decoration"
+        ],
+        "correct": 1,
+        "explanation": "A test and an honest limitation make the work inspectable."
+      },
+      {
+        "prompt": "Before calling the project complete, you should…",
+        "options": [
+          "Check the required cases",
+          "Hide failures",
+          "Remove the explanation"
+        ],
+        "correct": 0,
+        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+      }
+    ],
+    "project": {
+      "title": "Booking design portfolio",
+      "brief": "Assemble the brief, guide, evidence board, sitemap, flow, three screens, components, usability log, accessibility review and developer handoff.",
+      "rubric": [
+        "Addresses every stated requirement",
+        "Applies the module concepts accurately",
+        "Includes a test or evidence log",
+        "Explains decisions and limitations"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ]
+  }
+]

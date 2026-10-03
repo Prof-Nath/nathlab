@@ -1,10 +1,11 @@
 import { PageFrame } from "@/app/site-shell";
+import { brand } from "@/lib/site-config";
 export default function Privacy() {
   return (
     <PageFrame>
       <article className="panel prose-copy max-w-3xl">
         <p className="eyebrow">YOUR DATA</p>
-        <h1>What NathLab records</h1>
+        <h1>What {brand.name} records</h1>
         <p>
           Your account identifies you through the site's sign-in service. When
           you save a profile, we store your learner name, account email,
@@ -100,7 +101,7 @@ export default function Privacy() {
         <p>
           Only the owner can open the analytics and subscriber dashboard. The
           site is currently private. You can edit your profile or withdraw
-          consent at any time. Contact the person who invited you to NathLab to
+          consent at any time. Contact the person who invited you to {brand.name} to
           request removal of your stored profile or subscription record.
         </p>
         <a href="/profile" className="text-cyan-300 underline">

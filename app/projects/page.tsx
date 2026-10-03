@@ -11,7 +11,7 @@ import {
 } from "@/lib/projects";
 import { SubmissionView } from "./submission-view";
 const fields = [
-  ["code", "Python source code", 16000, 12],
+  ["code", "Project source or supporting artifact", 16000, 12],
   [
     "repository",
     "Repository or project link (HTTPS; use a commit link when possible)",
@@ -197,7 +197,7 @@ export default function Projects() {
                       htmlFor={"project-" + key}
                       className="block font-medium"
                     >
-                      {label}
+                      {key === "code" ? data.artifactLabel || label : label}
                       {data.beginner && (key === "readme" || key === "tests")
                         ? " (optional for Start Here)"
                         : ""}

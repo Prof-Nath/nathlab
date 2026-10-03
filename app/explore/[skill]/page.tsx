@@ -4,6 +4,7 @@ import { skillById } from "@/lib/learning/catalog";
 import { FocusChoice } from "../focus-choice";
 import { LessonVideo } from "@/app/lesson-video";
 import { videoFor } from "@/lib/learning/media";
+import { hasPath, pathHref } from "@/lib/paths/catalog";
 export default async function SkillPage({
   params,
 }: {
@@ -45,6 +46,14 @@ export default async function SkillPage({
               View the full Python curriculum map →
             </a>
           )}
+          {hasPath(s.id) && (
+            <a
+              href={pathHref(s.id)}
+              className="inline-block text-cyan-300 underline"
+            >
+              View the ten-module learning roadmap →
+            </a>
+          )}
           <h2>A project to work toward</h2>
           <p>{s.project}</p>
           <section className="rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-5">
@@ -82,9 +91,9 @@ export default async function SkillPage({
             {s.available && (
               <a
                 className="mt-5 block text-cyan-300 underline"
-                href="/learn?sample=1"
+                href={hasPath(s.id) ? pathHref(s.id) : "/learn?sample=1"}
               >
-                Try the first Python lesson
+                Try the first learning module
               </a>
             )}
           </section>

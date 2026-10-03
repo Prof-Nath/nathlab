@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { getChatGPTUser } from "@/app/chatgpt-auth";
+import { brand } from "@/lib/site-config";
 export const OWNER_EMAIL = "ajibolaseyi.62@gmail.com";
 export function database() {
   if (!env.DB) throw new Error("Database unavailable");
@@ -29,7 +30,7 @@ export function sameOrigin(request: Request) {
 }
 export function unavailable(error: unknown) {
   console.error(
-    "NathLab data request failed",
+    brand.name + " data request failed",
     error instanceof Error ? error.message : "Unknown error",
   );
   return json(

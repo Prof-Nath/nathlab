@@ -143,9 +143,13 @@ export function Workshop({ module }: { module: PublicPathModule }) {
             <a href={"/projects?module=" + module.id}>Open project workspace</a>
           </Button>
         </div>
-        {!unlocked && (
+        {state && !canSave && (
           <p className="mt-4 text-amber-200">
-            Preview is open. Complete the earlier checkpoint before saving this module.
+            {!state.signedIn
+              ? "Preview is open. Sign in to save practice and checkpoint progress."
+              : state.primarySkill !== module.skillId
+                ? "Preview is open. Choose this as your primary path to save progress."
+                : "Preview is open. Complete the earlier checkpoint before saving this module."}
           </p>
         )}
       </header>

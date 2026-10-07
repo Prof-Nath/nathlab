@@ -217,6 +217,7 @@ export function SiteHeader() {
                       Owner tools
                     </p>
                     {link("Owner dashboard", "/admin")}
+                    {link("Owner Preview", "/admin/preview")}
                     {link("Feedback inbox", "/admin/feedback")}
                     {link("Project reviews", "/admin/projects")}
                   </div>

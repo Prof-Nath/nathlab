@@ -24,6 +24,7 @@ const learner = {
   "oai-authenticated-user-id": "path-learner",
   "oai-authenticated-user-email": "path@example.test",
 };
+const owner = {"oai-authenticated-user-id":"preview-owner","oai-authenticated-user-email":"ajibolaseyi.62@gmail.com"};
 async function request(path, method = "GET", body, identity = learner, origin = root) {
   const response = await mf.dispatchFetch(root + path, {
     method,
@@ -57,6 +58,23 @@ try {
     for (const sql of migration.split("--> statement-breakpoint").map((x) => x.trim()).filter(Boolean))
       await db.prepare(sql).run();
   }
+  const preview = "/api/v1/owner/preview";
+  assert.equal((await request(preview,"GET",undefined,{})).status,403);
+  assert.equal((await request(preview)).status,403);
+  assert.equal((await request(preview,"POST",{},owner)).status,405);
+  const beforePreview = await db.prepare("SELECT count(*) AS n FROM lesson_progress").first();
+  const inventory = await request(preview,"GET",undefined,owner);
+  assert.equal(inventory.status,200);
+  assert.deepEqual(inventory.data.tracks.map(t=>t.moduleCount),[26,16,10,10,10]);
+  const cyberPreview = await request(preview+"?skill=cybersecurity&module=cybersecurity-workshop-16","GET",undefined,owner);
+  assert.equal(cyberPreview.status,200);
+  assert.equal(cyberPreview.data.module.checks.length,5);
+  assert.ok(cyberPreview.data.module.lab.data.includes("duplicate"));
+  const pyPreview = await request(preview+"?skill=python&module=python-foundations-1&lesson=python-foundations-1-1","GET",undefined,owner);
+  assert.equal(pyPreview.status,200);
+  assert.ok(pyPreview.data.lesson.drill.cases.length>0);
+  assert.equal((await request(preview+"?skill=cybersecurity&module=nope","GET",undefined,owner)).status,404);
+  assert.deepEqual(await db.prepare("SELECT count(*) AS n FROM lesson_progress").first(),beforePreview);
   assert.equal((await request("/api/v1/paths?skill=web", "GET", undefined, {})).data.signedIn, false);
   assert.equal((await request("/api/v1/paths?skill=unknown")).status, 404);
   assert.equal((await request("/api/v1/learning", "POST", { action: "focus", skill: "cybersecurity" })).status, 200);
@@ -67,12 +85,12 @@ try {
   let saved = await request("/api/v1/paths", "POST", { action: "draft", moduleId: "cybersecurity-workshop-1", draft, revision: 0 });
   assert.equal(saved.status, 200);
   const revision = saved.data.progress[0].revision;
-  assert.equal((await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision, answers: [2, 2, 2], practiceConfirmed: true })).status, 422);
-  const passed = await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision, answers: [0, 1, 0], practiceConfirmed: true });
+  assert.equal((await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision, answers: [2, 2, 2, 2, 2], practiceConfirmed: true })).status, 422);
+  const passed = await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision, answers: [1, 1, 1, 1, 1], practiceConfirmed: true });
   assert.equal(passed.status, 200);
   assert.equal(passed.data.earnedXP, 50);
   assert.ok(passed.data.unlocked.includes("cybersecurity-workshop-2"));
-  assert.equal((await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision: passed.data.progress[0].revision, answers: [0, 1, 0], practiceConfirmed: true })).data.earnedXP, 0);
+  assert.equal((await request("/api/v1/paths", "POST", { action: "checkpoint", moduleId: "cybersecurity-workshop-1", draft, revision: passed.data.progress[0].revision, answers: [1, 1, 1, 1, 1], practiceConfirmed: true })).data.earnedXP, 0);
   const isolated = (await request("/api/v1/paths?skill=cybersecurity", "GET", undefined, {
     "oai-authenticated-user-id": "other-path-learner",
     "oai-authenticated-user-email": "other@example.test",
@@ -117,7 +135,7 @@ try {
   }
   for (const path of ["/paths/cybersecurity", "/paths/ai", "/paths/web", "/paths/design", "/paths/web/web-workshop-1"])
     assert.equal((await request(path)).status, 200, path);
-  console.log("Workshop API passed: auth, isolation, draft CAS, checkpoint, XP, unlock, project gate and five track routes.");
+  console.log("Workshop API passed: owner preview authorization/read-only, auth, isolation, draft CAS, checkpoint, XP, unlock, project gate and five track routes.");
 } finally {
   await mf.dispose();
 }

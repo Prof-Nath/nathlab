@@ -44,10 +44,9 @@ export function PathRoadmap({ skill }: { skill: string }) {
             </p>
             <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{name}</h1>
             <p className="mt-4 max-w-3xl leading-7">
-              Ten practical workshops: understand the idea, follow a
+              {rows.length} practical workshops: understand the idea, follow a
               demonstration, practise independently, pass a checkpoint and
-              submit project evidence. Modules 5 and 10 bring earlier work
-              together.
+              submit project evidence. Later modules bring earlier work together.
             </p>
             <p className="mt-3 text-muted-foreground">
               This foundation series builds practical ability. Professional
@@ -55,7 +54,7 @@ export function PathRoadmap({ skill }: { skill: string }) {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild>
-                <a href={next ? pathHref(skill, next.id) : "/projects?module=" + rows[9].id}>
+                <a href={next ? pathHref(skill, next.id) : "/projects?module=" + rows[rows.length - 1].id}>
                   {next ? "Start or continue learning" : "Submit your capstone"}
                 </a>
               </Button>
@@ -74,7 +73,7 @@ export function PathRoadmap({ skill }: { skill: string }) {
             <Progress
               className="mt-2"
               aria-label="Workshop checkpoint progress"
-              value={count * 10}
+              value={rows.length ? (count / rows.length) * 100 : 0}
             />
           </section>
           <div className="mt-6 space-y-4">

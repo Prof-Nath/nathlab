@@ -96,6 +96,7 @@ export default function Practice() {
         </section>
       ) : (
         <>
+          <section className="panel mt-6"><p className="eyebrow">MIXED CONCEPTS</p><h2 className="mt-2 text-xl font-semibold">Python Arena</h2><p className="mt-3">Bring several modules together in independent coding problems. Save your drafts and track practice passes separately from lessons.</p><Button asChild className="mt-4"><a href="/arena/python">Open Python Arena</a></Button></section>
           <div className="my-6 max-w-md">
             <label
               id="practice-module-label"

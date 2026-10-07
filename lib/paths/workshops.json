@@ -1,965 +1,5 @@
 [
   {
-    "id": "cybersecurity-workshop-1",
-    "skillId": "cybersecurity",
-    "title": "Assets, risks and permission",
-    "stage": "Foundations",
-    "minutes": 45,
-    "outcome": "Separate assets, threats, vulnerabilities and controls, then define an authorized scope.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "A security analyst begins with what people depend on. An asset is something valuable; a threat is a possible cause of harm; a vulnerability is a weakness; and a control reduces likelihood or impact. Confidentiality limits disclosure, integrity protects against improper change, and availability keeps a service usable. Controls leave residual risk, so document what remains and who accepts it."
-      },
-      {
-        "title": "A real situation",
-        "text": "A school keeps marks in a shared spreadsheet. A public edit link is a vulnerability. Unauthorized alteration is a threat event. Named editors protect integrity; a tested backup supports recovery. Course access never authorizes testing unrelated systems."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Separate assets, threats, vulnerabilities and controls, then define an authorized scope. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "A school keeps marks in a shared spreadsheet. A public edit link is a vulnerability. Unauthorized alteration is a threat event. Named editors protect integrity; a tested backup supports recovery. Course access never authorizes testing unrelated systems.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Write a five-row risk register for a fictional learning centre. Rank the first two actions, explain the ranking, and include a scope statement restricting work to supplied examples.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Learning-centre risk register",
-      "brief": "Write a five-row risk register for a fictional learning centre. Rank the first two actions, explain the ranking, and include a scope statement restricting work to supplied examples.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-2",
-    "skillId": "cybersecurity",
-    "title": "Computers, files and permissions",
-    "stage": "Foundations",
-    "minutes": 45,
-    "outcome": "Explain how processes, accounts and file permissions limit damage.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "An operating system manages processes, memory, files and devices. A process is a running program with an identity and permissions. Least privilege gives that identity only the access needed. Unix-style read, write and execute permissions are grouped for owner, group and others. Diagnose the account and required operation before changing access."
-      },
-      {
-        "title": "A real situation",
-        "text": "A reporting service needs to read a synthetic sales file but should not edit it. A dedicated read-only account limits the impact of mistakes compared with an unrestricted administrator account."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Explain how processes, accounts and file permissions limit damage. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "A reporting service needs to read a synthetic sales file but should not edit it. A dedicated read-only account limits the impact of mistakes compared with an unrestricted administrator account.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Create an access matrix for teacher, learner, reporting service and administrator across four fictional resources. Explain two deliberately denied operations.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Access matrix and permission review",
-      "brief": "Create an access matrix for teacher, learner, reporting service and administrator across four fictional resources. Explain two deliberately denied operations.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-3",
-    "skillId": "cybersecurity",
-    "title": "Networks, DNS and HTTP",
-    "stage": "Foundations",
-    "minutes": 45,
-    "outcome": "Trace a browser request across naming, connection and application stages.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "An IP address identifies a network endpoint; a port helps identify a service. DNS resolves names to records. HTTP defines requests and responses; HTTPS adds TLS protection for the connection. A DNS failure, connection failure and HTTP error describe different stages. A padlock does not prove that a site's content is honest."
-      },
-      {
-        "title": "A real situation",
-        "text": "Name lookup produces an address, a connection creates a TLS session, then GET /lessons requests a resource. A 403 is a refusal and a 404 means the requested resource was not found."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Trace a browser request across naming, connection and application stages. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "Name lookup produces an address, a connection creates a TLS session, then GET /lessons requests a resource. A 403 is a refusal and a 404 means the requested resource was not found.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Draw a request journey for a fictional course page. Add three failures, the evidence you would seek and the layer you would investigate. Do not probe a real network.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Annotated request journey",
-      "brief": "Draw a request journey for a fictional course page. Add three failures, the evidence you would seek and the layer you would investigate. Do not probe a real network.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-4",
-    "skillId": "cybersecurity",
-    "title": "Identity and account protection",
-    "stage": "Applied practice",
-    "minutes": 45,
-    "outcome": "Distinguish authentication, authorization and secure account recovery.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "Authentication establishes identity; authorization decides what that identity may do. Multi-factor authentication combines different factor categories. Recovery is part of the design because a weak reset can defeat a strong sign-in. Hiding a button does not enforce a boundary; the server must check permissions for every protected operation."
-      },
-      {
-        "title": "A real situation",
-        "text": "Learner A is signed in but requests learner B's private project. The server compares the caller with the resource owner and denies access, even if the interface accidentally displayed the link."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Distinguish authentication, authorization and secure account recovery. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "Learner A is signed in but requests learner B's private project. The server compares the caller with the resource owner and denies access, even if the interface accidentally displayed the link.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Write an account lifecycle checklist covering registration, sign-in, permission change, lost factor, session revocation and closure. Include a cross-account negative test.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Account lifecycle and negative tests",
-      "brief": "Write an account lifecycle checklist covering registration, sign-in, permission change, lost factor, session revocation and closure. Include a cross-account negative test.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-5",
-    "skillId": "cybersecurity",
-    "title": "Read logs without jumping to conclusions",
-    "stage": "Applied practice",
-    "minutes": 45,
-    "outcome": "Build an evidence-based timeline from synthetic events.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "A log records an observation, not the whole story. Record timestamp, timezone, source, identity, action and outcome. Normalize time before combining sources. Repeated failures can mean attack, forgotten credentials or broken integration. Preserve originals and separate facts from hypotheses. Missing logs create uncertainty; they do not prove nothing happened."
-      },
-      {
-        "title": "A real situation",
-        "text": "A fictional account fails twice, succeeds, then exports data. The sequence justifies investigation but does not identify who acted. Compare context and seek corroborating evidence."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Build an evidence-based timeline from synthetic events. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "A fictional account fails twice, succeeds, then exports data. The sequence justifies investigation but does not identify who acted. Compare context and seek corroborating evidence.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Create a timeline and triage note for four supplied events. Give two plausible explanations, three follow-up questions, a cautious severity and a proportionate next action.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Cumulative incident triage",
-      "brief": "Create a timeline and triage note for four supplied events. Give two plausible explanations, three follow-up questions, a cautious severity and a proportionate next action.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-6",
-    "skillId": "cybersecurity",
-    "title": "Phishing and trustworthy verification",
-    "stage": "Applied practice",
-    "minutes": 45,
-    "outcome": "Assess suspicious requests without interacting with unsafe content.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "Urgency, unexpected attachments and requests for secrets are clues, not perfect detectors. Display names are easy to imitate. Verify through a known independent channel instead of replying to the suspicious message or using its contact details. Never submit passwords or real suspicious files in a learning exercise."
-      },
-      {
-        "title": "A real situation",
-        "text": "A message says a scholarship expires in ten minutes and asks for a password. The learner opens the academy's known address and checks announcements instead of following the message link."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Assess suspicious requests without interacting with unsafe content. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "A message says a scholarship expires in ten minutes and asks for a password. The learner opens the academy's known address and checks announcements instead of following the message link.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Write three training messages: suspicious, uncertain and normal. Explain verification steps and create a respectful reporting template without collecting secrets.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Phishing awareness exercise",
-      "brief": "Write three training messages: suspicious, uncertain and normal. Explain verification steps and create a respectful reporting template without collecting secrets.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-7",
-    "skillId": "cybersecurity",
-    "title": "Secure application boundaries",
-    "stage": "Applied practice",
-    "minutes": 45,
-    "outcome": "Separate validation, safe data handling and authorization.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "Applications receive untrusted input from forms, URLs and clients. Validation checks shape and limits; authorization decides whether a person may act. Parameterized queries separate query structure from supplied values. Output encoding depends on context. Critical checks belong on the server because client restrictions can be bypassed."
-      },
-      {
-        "title": "A real situation",
-        "text": "An academy project-edit endpoint checks sign-in, ownership and title length separately. It stores the title as a bound value and renders it as text rather than executable markup."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Separate validation, safe data handling and authorization. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "An academy project-edit endpoint checks sign-in, ownership and title length separately. It stores the title as a bound value and renders it as text rather than executable markup.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Design five tests for a fictional edit endpoint: valid input, missing identity, wrong owner, excessive length and special characters. State expected outcomes without testing a real service.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Defensive endpoint test plan",
-      "brief": "Design five tests for a fictional edit endpoint: valid input, missing identity, wrong owner, excessive length and special characters. State expected outcomes without testing a real service.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-8",
-    "skillId": "cybersecurity",
-    "title": "Incident response decisions",
-    "stage": "Build and prove",
-    "minutes": 45,
-    "outcome": "Write a proportionate response plan with evidence and decision ownership.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "Incident response includes preparation, investigation, containment, recovery and learning. Containment limits ongoing harm; recovery restores service safely. Destructive cleanup can remove evidence. Record confirmed observations, assumptions, open questions and who approved significant actions."
-      },
-      {
-        "title": "A real situation",
-        "text": "For an unusual export, preserve relevant logs, notify the responsible owner and restrict the account through an approved process. Wiping a server immediately could destroy evidence and disrupt learners."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Write a proportionate response plan with evidence and decision ownership. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "For an unusual export, preserve relevant logs, notify the responsible owner and restrict the account through an approved process. Wiping a server immediately could destroy evidence and disrupt learners.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Produce a one-page response playbook with trigger, evidence, decision owner, containment, recovery validation, communication and a review date.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Incident response playbook",
-      "brief": "Produce a one-page response playbook with trigger, evidence, decision owner, containment, recovery validation, communication and a review date.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-9",
-    "skillId": "cybersecurity",
-    "title": "Backups, hardening and recovery",
-    "stage": "Build and prove",
-    "minutes": 45,
-    "outcome": "Design a restore exercise and prioritize protective maintenance.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "A backup is useful only if it can be restored. Data-loss and recovery-time targets guide backup frequency and planning. Hardening removes unnecessary exposure, limits privileges and maintains supported software. Every important change needs validation and rollback; an untested secure change can reduce availability."
-      },
-      {
-        "title": "A real situation",
-        "text": "A nightly backup taken at 23:00 before a failure at 15:00 next day may leave a sixteen-hour gap. Restore synthetic data separately, count records, open samples and measure elapsed time."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Design a restore exercise and prioritize protective maintenance. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "A nightly backup taken at 23:00 before a failure at 15:00 next day may leave a sixteen-hour gap. Restore synthetic data separately, count records, open samples and measure elapsed time.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Create a maintenance and recovery plan with an inventory, three prioritized hardening changes, rollback steps and a synthetic restore test with explicit targets.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Recovery exercise report",
-      "brief": "Create a maintenance and recovery plan with an inventory, three prioritized hardening changes, rollback steps and a synthetic restore test with explicit targets.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
-    "id": "cybersecurity-workshop-10",
-    "skillId": "cybersecurity",
-    "title": "Capstone: defend a learning centre",
-    "stage": "Build and prove",
-    "minutes": 90,
-    "outcome": "Combine risk, access, logs, response and recovery into defensible evidence.",
-    "sections": [
-      {
-        "title": "Understand the idea",
-        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
-      },
-      {
-        "title": "A real situation",
-        "text": "Use a fictional centre with shared accounts, public edit links, nightly backups and synthetic login events. Present alternative interpretations instead of claiming a breach from incomplete evidence."
-      },
-      {
-        "title": "What good work demonstrates",
-        "text": "Combine risk, access, logs, response and recovery into defensible evidence. Your work should show reasoning, a practical attempt, a test and an honest limitation."
-      }
-    ],
-    "demonstration": "Use a fictional centre with shared accounts, public edit links, nightly backups and synthetic login events. Present alternative interpretations instead of claiming a breach from incomplete evidence.",
-    "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
-    ],
-    "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
-    ],
-    "independent": "Assemble five risks, an access matrix, timestamped timeline, response and recovery plans, five validation tests and a one-page executive summary.",
-    "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
-    },
-    "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
-    ],
-    "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
-    "checks": [
-      {
-        "prompt": "Which approach best matches this module?",
-        "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
-        ],
-        "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
-      }
-    ],
-    "project": {
-      "title": "Learning-centre defence portfolio",
-      "brief": "Assemble five risks, an access matrix, timestamped timeline, response and recovery plans, five validation tests and a one-page executive summary.",
-      "rubric": [
-        "Addresses every stated requirement",
-        "Applies the module concepts accurately",
-        "Includes a test or evidence log",
-        "Explains decisions and limitations"
-      ]
-    },
-    "sources": [
-      {
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
-      }
-    ]
-  },
-  {
     "id": "ai-workshop-1",
     "skillId": "ai",
     "title": "AI, rules and useful problems",
@@ -4136,6 +3176,2230 @@
         "Keep your artifact or source.",
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-1",
+    "skillId": "cybersecurity",
+    "title": "Assets, risks and permission",
+    "stage": "Foundations",
+    "minutes": 55,
+    "outcome": "Separate assets, threats, vulnerabilities and controls, then define an authorized scope.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A security analyst begins with what people depend on. An asset is something valuable; a threat is a possible cause of harm; a vulnerability is a weakness; and a control reduces likelihood or impact. Confidentiality limits disclosure, integrity protects against improper change, and availability keeps a service usable. Controls leave residual risk, so document what remains and who accepts it."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Inventory the grade sheet and accounts as assets. A public edit link is a weakness; unauthorized alteration is a possible event, not an observed incident. Name integrity as the primary concern, then rank fixes by impact, likelihood and effort. Write down the remaining risk and the person authorized to accept it. Scope is a boundary: a training prompt never gives permission to inspect a real college."
+      },
+      {
+        "title": "Worked decision",
+        "text": "Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Write five risk register entries; for the first two give an owner, priority, proposed control, validation and remaining uncertainty. Explicitly exclude live systems. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Write five risk register entries; for the first two give an owner, priority, proposed control, validation and remaining uncertainty. Explicitly exclude live systems.",
+    "debugging": {
+      "prompt": "A report about “Assets, risks and permission” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "Which item is an asset?",
+        "options": [
+          "An unauthorized edit",
+          "The grade sheet",
+          "Likelihood"
+        ],
+        "correct": 1,
+        "explanation": "The grade sheet. Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened."
+      },
+      {
+        "prompt": "What is the weakness?",
+        "options": [
+          "Integrity itself",
+          "The public edit link",
+          "The risk owner"
+        ],
+        "correct": 1,
+        "explanation": "The public edit link. Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened."
+      },
+      {
+        "prompt": "Which property is most directly threatened by changed marks?",
+        "options": [
+          "Availability only",
+          "Integrity",
+          "Confidentiality only"
+        ],
+        "correct": 1,
+        "explanation": "Integrity. Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened."
+      },
+      {
+        "prompt": "What can you conclude from the public link alone?",
+        "options": [
+          "A breach certainly happened",
+          "Alteration is possible, not proven",
+          "Every backup is corrupt"
+        ],
+        "correct": 1,
+        "explanation": "Alteration is possible, not proven. Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened."
+      },
+      {
+        "prompt": "What is within the exercise scope?",
+        "options": [
+          "A real school portal",
+          "The supplied fictional records",
+          "Any public IP address"
+        ],
+        "correct": 1,
+        "explanation": "The supplied fictional records. Record: asset=grade sheet; weakness=public edit; impact=changed marks; control=restrict editors; validation=attempt edit using a fictional learner role; residual risk=an authorized editor can still err. This is a proposed control, not proof a breach happened."
+      }
+    ],
+    "project": {
+      "title": "Learning-centre risk register",
+      "brief": "Write five risk register entries; for the first two give an owner, priority, proposed control, validation and remaining uncertainty. Explicitly exclude live systems.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Assets, risks and permission: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional college: grade sheet editable by anyone with its link; tutor accounts share one password; nightly backup exists but no restore record. The review is limited to this packet and its invented records.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Write five risk register entries; for the first two give an owner, priority, proposed control, validation and remaining uncertainty. Explicitly exclude live systems.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-2",
+    "skillId": "cybersecurity",
+    "title": "Computers, files and permissions",
+    "stage": "Foundations",
+    "minutes": 55,
+    "outcome": "Explain how processes, accounts and file permissions limit damage.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "An operating system manages processes, memory, files and devices. A process is a running program with an identity and permissions. Least privilege gives that identity only the access needed. Unix-style read, write and execute permissions are grouped for owner, group and others. Diagnose the account and required operation before changing access."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Treat each role and operation as a separate access decision. File read, write and execute permissions are distinct. Least privilege removes capabilities unrelated to a task; giving every service administrator access increases blast radius. Before changing permissions, identify the process identity, owning group and required operation. Avoid indiscriminate chmod changes, which can create a new exposure."
+      },
+      {
+        "title": "Worked decision",
+        "text": "For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Build a role by resource access matrix, correct the two overbroad permissions and give three positive and three negative checks. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Build a role by resource access matrix, correct the two overbroad permissions and give three positive and three negative checks.",
+    "debugging": {
+      "prompt": "A report about “Computers, files and permissions” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "Should the reporting service edit lessons.csv?",
+        "options": [
+          "Yes, all processes need write",
+          "No, it only needs to read it",
+          "Only if learners can too"
+        ],
+        "correct": 1,
+        "explanation": "No, it only needs to read it. For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix."
+      },
+      {
+        "prompt": "What does execute permission on deploy.sh permit?",
+        "options": [
+          "Reading every file",
+          "Running the file as a program",
+          "Changing the account password"
+        ],
+        "correct": 1,
+        "explanation": "Running the file as a program. For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix."
+      },
+      {
+        "prompt": "Which learner request should be denied?",
+        "options": [
+          "Read public lessons",
+          "Read audit.log",
+          "View their own lesson"
+        ],
+        "correct": 1,
+        "explanation": "Read audit.log. For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix."
+      },
+      {
+        "prompt": "What should you inspect before a permission fix?",
+        "options": [
+          "Only the filename color",
+          "Process identity and required action",
+          "Only the screen width"
+        ],
+        "correct": 1,
+        "explanation": "Process identity and required action. For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix."
+      },
+      {
+        "prompt": "Why avoid global writable permissions?",
+        "options": [
+          "They encrypt files",
+          "They grant unrelated actors write access",
+          "They make backups automatic"
+        ],
+        "correct": 1,
+        "explanation": "They grant unrelated actors write access. For reporting service + lessons.csv + write, expected DENY; for reporting service + lessons.csv + read, expected ALLOW. For learner + audit.log + read, expected DENY. Document the intended policy before suggesting a fix."
+      }
+    ],
+    "project": {
+      "title": "Access matrix and permission review",
+      "brief": "Build a role by resource access matrix, correct the two overbroad permissions and give three positive and three negative checks.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Computers, files and permissions: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Synthetic resources: lessons.csv, audit.log, deploy.sh. Roles: learner reads lessons; reporting service reads lessons and writes its own report; administrator deploys. Current state: reporting service can edit lessons.csv; learners can read audit.log.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Build a role by resource access matrix, correct the two overbroad permissions and give three positive and three negative checks.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-3",
+    "skillId": "cybersecurity",
+    "title": "Networks, DNS and HTTP",
+    "stage": "Foundations",
+    "minutes": 55,
+    "outcome": "Trace a browser request across naming, connection and application stages.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "An IP address identifies a network endpoint; a port helps identify a service. DNS resolves names to records. HTTP defines requests and responses; HTTPS adds TLS protection for the connection. A DNS failure, connection failure and HTTP error describe different stages. A padlock does not prove that a site's content is honest."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "A browser journey has stages. DNS resolves a name; TCP connects to an endpoint; TLS protects the connection; HTTP carries the request and response. An NXDOMAIN response points to naming, a timeout to connectivity or service reachability, 403 to refusal, and 404 to a missing resource. Evidence should be collected at the failing layer before guessing. TLS does not establish the trustworthiness of the page content."
+      },
+      {
+        "title": "Worked decision",
+        "text": "For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Draw four stage-specific request traces; for each failure list one observation, two plausible causes and the next authorized diagnostic check. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Draw four stage-specific request traces; for each failure list one observation, two plausible causes and the next authorized diagnostic check.",
+    "debugging": {
+      "prompt": "A report about “Networks, DNS and HTTP” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "Which stage fails with NXDOMAIN?",
+        "options": [
+          "Authorization after login",
+          "Name resolution",
+          "Page styling"
+        ],
+        "correct": 1,
+        "explanation": "Name resolution. For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response."
+      },
+      {
+        "prompt": "What does an HTTP 403 show?",
+        "options": [
+          "DNS never resolved",
+          "The server refused the request",
+          "TLS can never work"
+        ],
+        "correct": 1,
+        "explanation": "The server refused the request. For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response."
+      },
+      {
+        "prompt": "What does TLS primarily protect here?",
+        "options": [
+          "Truthfulness of page content",
+          "Data in transit on the connection",
+          "Availability of backups"
+        ],
+        "correct": 1,
+        "explanation": "Data in transit on the connection. For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response."
+      },
+      {
+        "prompt": "Which evidence helps a TCP timeout?",
+        "options": [
+          "CSS font weight",
+          "Connection timing and service status",
+          "An unrelated password reset"
+        ],
+        "correct": 1,
+        "explanation": "Connection timing and service status. For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response."
+      },
+      {
+        "prompt": "What is a 404 response?",
+        "options": [
+          "A proven account compromise",
+          "The requested resource was not found",
+          "A DNS failure"
+        ],
+        "correct": 1,
+        "explanation": "The requested resource was not found. For GET /lessons returning 403, lookup, connection and the application response occurred. Investigate authorization and policy with approved records; changing DNS is unlikely to fix this response."
+      }
+    ],
+    "project": {
+      "title": "Annotated request journey",
+      "brief": "Draw four stage-specific request traces; for each failure list one observation, two plausible causes and the next authorized diagnostic check.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Networks, DNS and HTTP: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional browser journey: DNS lookup academy.example.test -> 192.0.2.10; TCP connection to port 443; TLS handshake; GET /lessons; HTTP 403. Alternate incidents: DNS NXDOMAIN, TCP timeout, HTTP 404.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Draw four stage-specific request traces; for each failure list one observation, two plausible causes and the next authorized diagnostic check.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-4",
+    "skillId": "cybersecurity",
+    "title": "Identity and account protection",
+    "stage": "Applied practice",
+    "minutes": 55,
+    "outcome": "Distinguish authentication, authorization and secure account recovery.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Authentication establishes identity; authorization decides what that identity may do. Multi-factor authentication combines different factor categories. Recovery is part of the design because a weak reset can defeat a strong sign-in. Hiding a button does not enforce a boundary; the server must check permissions for every protected operation."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Authentication establishes who the requester is; authorization decides whether that person can access a specific object. A hidden link changes presentation, not the server boundary. Compare the authenticated identity with the project owner for every request. Recovery also needs expiry, attempt limits and revocation. Test both allowed and forbidden cases, and avoid putting secrets or codes in a public log."
+      },
+      {
+        "title": "Worked decision",
+        "text": "A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Specify server-side ownership checks, a reset policy, and four tests covering owner, other learner, anonymous caller and expired recovery code. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Specify server-side ownership checks, a reset policy, and four tests covering owner, other learner, anonymous caller and expired recovery code.",
+    "debugging": {
+      "prompt": "A report about “Identity and account protection” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "What is missing from GET /projects/42?",
+        "options": [
+          "A brighter button",
+          "Object-level authorization",
+          "A new page title"
+        ],
+        "correct": 1,
+        "explanation": "Object-level authorization. A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in."
+      },
+      {
+        "prompt": "Does hiding the link secure project 42?",
+        "options": [
+          "Yes, the URL is secret",
+          "No, the server must enforce ownership",
+          "Only on mobile"
+        ],
+        "correct": 1,
+        "explanation": "No, the server must enforce ownership. A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in."
+      },
+      {
+        "prompt": "Which is authentication?",
+        "options": [
+          "Deciding whose project they own",
+          "Confirming the caller’s identity",
+          "Rendering a project card"
+        ],
+        "correct": 1,
+        "explanation": "Confirming the caller’s identity. A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in."
+      },
+      {
+        "prompt": "What weakens the reset flow?",
+        "options": [
+          "Expiring codes",
+          "Unlimited code guesses",
+          "Revoking old sessions"
+        ],
+        "correct": 1,
+        "explanation": "Unlimited code guesses. A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in."
+      },
+      {
+        "prompt": "Which negative test matters?",
+        "options": [
+          "B views B’s project",
+          "A requests B’s project and is denied",
+          "A changes font size"
+        ],
+        "correct": 1,
+        "explanation": "A requests B’s project and is denied. A requests project 42 owned by B: return a denial regardless of URL knowledge. B requests 42: allow if the session and ownership are valid. A password reset must not grant broader permission than normal sign-in."
+      }
+    ],
+    "project": {
+      "title": "Account lifecycle and negative tests",
+      "brief": "Specify server-side ownership checks, a reset policy, and four tests covering owner, other learner, anonymous caller and expired recovery code.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Identity and account protection: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional API: GET /projects/42 returns learner B’s private project to signed-in learner A. UI hides the link. Reset endpoint accepts a six-digit code with no attempt limit.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Specify server-side ownership checks, a reset policy, and four tests covering owner, other learner, anonymous caller and expired recovery code.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-5",
+    "skillId": "cybersecurity",
+    "title": "Read logs without jumping to conclusions",
+    "stage": "Applied practice",
+    "minutes": 55,
+    "outcome": "Build an evidence-based timeline from synthetic events.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A log records an observation, not the whole story. Record timestamp, timezone, source, identity, action and outcome. Normalize time before combining sources. Repeated failures can mean attack, forgotten credentials or broken integration. Preserve originals and separate facts from hypotheses. Missing logs create uncertainty; they do not prove nothing happened."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Sort events by normalized timestamp and preserve source and raw values. Logs are observations, not motives. A failed-then-successful login may reflect a mistyped password or misuse. The service export may be scheduled and unrelated. Record facts, hypotheses and missing evidence separately, then choose a proportionate action. Retain originals rather than editing the log to fit a theory."
+      },
+      {
+        "title": "Worked decision",
+        "text": "Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Create a timestamped timeline, two alternate explanations, three evidence requests and a triage note that clearly separates observations from conclusions. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Create a timestamped timeline, two alternate explanations, three evidence requests and a triage note that clearly separates observations from conclusions.",
+    "debugging": {
+      "prompt": "A report about “Read logs without jumping to conclusions” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "What is directly observed?",
+        "options": [
+          "A malicious person stole data",
+          "A succeeded and later exported",
+          "All reports were leaked"
+        ],
+        "correct": 1,
+        "explanation": "A succeeded and later exported. Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach."
+      },
+      {
+        "prompt": "What is missing to judge the export?",
+        "options": [
+          "A new logo",
+          "Report scope and usual pattern",
+          "The CSS theme"
+        ],
+        "correct": 1,
+        "explanation": "Report scope and usual pattern. Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach."
+      },
+      {
+        "prompt": "How should sources with different time zones be merged?",
+        "options": [
+          "Sort their displayed strings",
+          "Normalize their timestamps",
+          "Drop one source"
+        ],
+        "correct": 1,
+        "explanation": "Normalize their timestamps. Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach."
+      },
+      {
+        "prompt": "What should happen to raw evidence?",
+        "options": [
+          "Rewrite it after forming a theory",
+          "Keep an unmodified copy",
+          "Publish it publicly"
+        ],
+        "correct": 1,
+        "explanation": "Keep an unmodified copy. Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach."
+      },
+      {
+        "prompt": "Which next step is proportionate?",
+        "options": [
+          "Delete every account",
+          "Verify session and export context with authorized owners",
+          "Claim a confirmed compromise"
+        ],
+        "correct": 1,
+        "explanation": "Verify session and export context with authorized owners. Confirmed: account A succeeded after two failures and exported a report. Unknown: human actor, report contents, normal behavior. A sensible next step is to compare approved session and export records with the owner, not announce a breach."
+      }
+    ],
+    "project": {
+      "title": "Cumulative incident triage",
+      "brief": "Create a timestamped timeline, two alternate explanations, three evidence requests and a triage note that clearly separates observations from conclusions.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Read logs without jumping to conclusions: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Synthetic UTC events: 09:01 A login failed; 09:02 A login failed; 09:03 A login succeeded; 09:05 A exported report; 09:07 reporting-service exported the nightly report. No device identity or report size is supplied.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Create a timestamped timeline, two alternate explanations, three evidence requests and a triage note that clearly separates observations from conclusions.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-6",
+    "skillId": "cybersecurity",
+    "title": "Phishing and trustworthy verification",
+    "stage": "Applied practice",
+    "minutes": 55,
+    "outcome": "Assess suspicious requests without interacting with unsafe content.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Urgency, unexpected attachments and requests for secrets are clues, not perfect detectors. Display names are easy to imitate. Verify through a known independent channel instead of replying to the suspicious message or using its contact details. Never submit passwords or real suspicious files in a learning exercise."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Urgency, unexpected links and requests for credentials are warning signs, but appearance alone is not proof. A display name is not a verified sender. Confirm through a known independent channel; do not use contact details supplied by the suspicious message. Report with enough context for authorized staff, without forwarding secrets or opening attachments in the exercise."
+      },
+      {
+        "title": "Worked decision",
+        "text": "The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Draft a learner-friendly decision tree and a reporting template for suspicious, uncertain and routine messages; include a safe verification route. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Draft a learner-friendly decision tree and a reporting template for suspicious, uncertain and routine messages; include a safe verification route.",
+    "debugging": {
+      "prompt": "A report about “Phishing and trustworthy verification” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "What is the safest verification route?",
+        "options": [
+          "The link in the suspicious mail",
+          "A previously known academy channel",
+          "Replying with a password"
+        ],
+        "correct": 1,
+        "explanation": "A previously known academy channel. The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain."
+      },
+      {
+        "prompt": "Which is a strong warning sign?",
+        "options": [
+          "Any greeting",
+          "A request for a password",
+          "Any plain-text message"
+        ],
+        "correct": 1,
+        "explanation": "A request for a password. The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain."
+      },
+      {
+        "prompt": "What does a display name prove?",
+        "options": [
+          "Sender ownership",
+          "Nothing about verified origin by itself",
+          "The link is safe"
+        ],
+        "correct": 1,
+        "explanation": "Nothing about verified origin by itself. The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain."
+      },
+      {
+        "prompt": "What should a report omit?",
+        "options": [
+          "Time received",
+          "Passwords and recovery codes",
+          "The suspicious wording"
+        ],
+        "correct": 1,
+        "explanation": "Passwords and recovery codes. The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain."
+      },
+      {
+        "prompt": "How should an uncertain message be handled?",
+        "options": [
+          "Always announce it as a confirmed attack",
+          "Verify independently before acting",
+          "Open every attachment"
+        ],
+        "correct": 1,
+        "explanation": "Verify independently before acting. The scholarship message requests a password. Pause and consult the academy’s known address or support channel. The office-hours note may be ordinary, but check the normal channel if uncertain."
+      }
+    ],
+    "project": {
+      "title": "Phishing awareness exercise",
+      "brief": "Draft a learner-friendly decision tree and a reporting template for suspicious, uncertain and routine messages; include a safe verification route.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Phishing and trustworthy verification: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional mail: “Scholarship expires in 10 minutes; send your password to support@academy-help.example.test.” A second message from a known channel announces office hours without asking for credentials.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Draft a learner-friendly decision tree and a reporting template for suspicious, uncertain and routine messages; include a safe verification route.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-7",
+    "skillId": "cybersecurity",
+    "title": "Secure application boundaries",
+    "stage": "Applied practice",
+    "minutes": 55,
+    "outcome": "Separate validation, safe data handling and authorization.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Applications receive untrusted input from forms, URLs and clients. Validation checks shape and limits; authorization decides whether a person may act. Parameterized queries separate query structure from supplied values. Output encoding depends on context. Critical checks belong on the server because client restrictions can be bypassed."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Treat browser input as untrusted. Validate length and shape, authorize the operation against the server-side owner, use bound database parameters and render user text in its appropriate output context. These are different controls. A disabled client button can be bypassed and cannot substitute for server authorization. Tests should assert behavior without aiming payloads at a real target."
+      },
+      {
+        "title": "Worked decision",
+        "text": "For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Write a five-case defensive endpoint test plan with expected status and database effect for valid, anonymous, wrong-owner, oversized and special-character requests. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Write a five-case defensive endpoint test plan with expected status and database effect for valid, anonymous, wrong-owner, oversized and special-character requests.",
+    "debugging": {
+      "prompt": "A report about “Secure application boundaries” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "Which control rejects A editing B’s project?",
+        "options": [
+          "Only a disabled UI button",
+          "Server authorization",
+          "A SQL index"
+        ],
+        "correct": 1,
+        "explanation": "Server authorization. For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error."
+      },
+      {
+        "prompt": "Which control handles an oversized title?",
+        "options": [
+          "A color change",
+          "Input length validation",
+          "Password hashing"
+        ],
+        "correct": 1,
+        "explanation": "Input length validation. For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error."
+      },
+      {
+        "prompt": "How should supplied values enter SQL?",
+        "options": [
+          "Concatenated into query text",
+          "As bound parameters",
+          "Through CSS"
+        ],
+        "correct": 1,
+        "explanation": "As bound parameters. For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error."
+      },
+      {
+        "prompt": "How should a title containing markup be displayed?",
+        "options": [
+          "Executed as code",
+          "As safely encoded text in its context",
+          "Deleted with no explanation"
+        ],
+        "correct": 1,
+        "explanation": "As safely encoded text in its context. For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error."
+      },
+      {
+        "prompt": "What belongs in a negative test?",
+        "options": [
+          "The button is blue",
+          "No mutation after wrong-owner request",
+          "A successful edit by B only"
+        ],
+        "correct": 1,
+        "explanation": "No mutation after wrong-owner request. For A editing B’s project, deny before mutation. For B with a valid-length title containing angle brackets, store the text and display it safely as text. For a 9000-character title, return a clear validation error."
+      }
+    ],
+    "project": {
+      "title": "Defensive endpoint test plan",
+      "brief": "Write a five-case defensive endpoint test plan with expected status and database effect for valid, anonymous, wrong-owner, oversized and special-character requests.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Secure application boundaries: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional POST /projects/42/edit: A is signed in, but project 42 belongs to B. Title length is 9000 characters. Text contains <script> as literal input. The endpoint currently trusts a disabled UI button.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Write a five-case defensive endpoint test plan with expected status and database effect for valid, anonymous, wrong-owner, oversized and special-character requests.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-8",
+    "skillId": "cybersecurity",
+    "title": "Incident response decisions",
+    "stage": "Applied practice",
+    "minutes": 55,
+    "outcome": "Write a proportionate response plan with evidence and decision ownership.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Incident response includes preparation, investigation, containment, recovery and learning. Containment limits ongoing harm; recovery restores service safely. Destructive cleanup can remove evidence. Record confirmed observations, assumptions, open questions and who approved significant actions."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Incident handling is a sequence of decisions: prepare, investigate, contain, recover and learn. Preserve relevant evidence with timestamps and custody notes before destructive cleanup. Containment should fit the observed risk and have an authorized decision owner. Recovery requires a validation test, and communication should distinguish confirmed facts from hypotheses."
+      },
+      {
+        "title": "Worked decision",
+        "text": "Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Write a response record with timeline, evidence custody, decision owner, reversible containment, recovery checks, communications and unresolved questions. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Write a response record with timeline, evidence custody, decision owner, reversible containment, recovery checks, communications and unresolved questions.",
+    "debugging": {
+      "prompt": "A report about “Incident response decisions” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "What is confirmed at 11:00?",
+        "options": [
+          "A named attacker acted",
+          "An unusually large export was recorded",
+          "Every record was stolen"
+        ],
+        "correct": 1,
+        "explanation": "An unusually large export was recorded. Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming."
+      },
+      {
+        "prompt": "Why preserve logs before wiping?",
+        "options": [
+          "Logs are always wrong",
+          "Cleanup can destroy evidence",
+          "It improves animation"
+        ],
+        "correct": 1,
+        "explanation": "Cleanup can destroy evidence. Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming."
+      },
+      {
+        "prompt": "Who should approve impactful containment?",
+        "options": [
+          "Any random viewer",
+          "An authorized decision owner",
+          "A leaderboard rank"
+        ],
+        "correct": 1,
+        "explanation": "An authorized decision owner. Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming."
+      },
+      {
+        "prompt": "What should precede resuming service?",
+        "options": [
+          "Only changing the icon",
+          "A documented recovery validation",
+          "Deleting the timeline"
+        ],
+        "correct": 1,
+        "explanation": "A documented recovery validation. Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming."
+      },
+      {
+        "prompt": "What should external communication distinguish?",
+        "options": [
+          "Only dramatic conclusions",
+          "Facts from unresolved hypotheses",
+          "Only a single screenshot"
+        ],
+        "correct": 1,
+        "explanation": "Facts from unresolved hypotheses. Preserve export and sign-in records, ask the owner to validate account activity, and record who approved pausing the job. Do not claim data theft from size alone. Test the restored export policy before resuming."
+      }
+    ],
+    "project": {
+      "title": "Incident response playbook",
+      "brief": "Write a response record with timeline, evidence custody, decision owner, reversible containment, recovery checks, communications and unresolved questions.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Incident response decisions: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Synthetic case: 11:00 unusually large export by account A; 11:04 support reports unfamiliar sign-in; 11:08 export job is paused by an authorized operator. Report contents and actor remain unknown.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Write a response record with timeline, evidence custody, decision owner, reversible containment, recovery checks, communications and unresolved questions.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-9",
+    "skillId": "cybersecurity",
+    "title": "Backups, hardening and recovery",
+    "stage": "Applied practice",
+    "minutes": 55,
+    "outcome": "Design a restore exercise and prioritize protective maintenance.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A backup is useful only if it can be restored. Data-loss and recovery-time targets guide backup frequency and planning. Hardening removes unnecessary exposure, limits privileges and maintains supported software. Every important change needs validation and rollback; an untested secure change can reduce availability."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Recovery point objective (RPO) is the tolerated data loss measured back from an incident. Recovery time objective (RTO) is the tolerated duration before restoration. A backup’s existence is not a verified restore. Here the backup is 16 hours old, but the missing two files mean the restore cannot be accepted without investigation. Record checks against known good samples and document rollback for hardening changes."
+      },
+      {
+        "title": "Worked decision",
+        "text": "The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Calculate RPO and RTO outcomes, investigate missing files, design three restore verification checks and plan one hardening change with rollback. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Calculate RPO and RTO outcomes, investigate missing files, design three restore verification checks and plan one hardening change with rollback.",
+    "debugging": {
+      "prompt": "A report about “Backups, hardening and recovery” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "How old is the backup at incident time?",
+        "options": [
+          "2 hours",
+          "16 hours",
+          "40 hours"
+        ],
+        "correct": 1,
+        "explanation": "16 hours. The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure."
+      },
+      {
+        "prompt": "What is the restore duration from incident to end?",
+        "options": [
+          "90 minutes",
+          "2 hours",
+          "16 hours"
+        ],
+        "correct": 1,
+        "explanation": "2 hours. The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure."
+      },
+      {
+        "prompt": "Does a fast restore alone prove success?",
+        "options": [
+          "Yes, RTO is everything",
+          "No, two files are missing",
+          "Yes, backups exist"
+        ],
+        "correct": 1,
+        "explanation": "No, two files are missing. The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure."
+      },
+      {
+        "prompt": "What does RPO describe?",
+        "options": [
+          "Maximum CPU time",
+          "Tolerated data loss window",
+          "Number of user roles"
+        ],
+        "correct": 1,
+        "explanation": "Tolerated data loss window. The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure."
+      },
+      {
+        "prompt": "What strengthens a restore test?",
+        "options": [
+          "A filename alone",
+          "Record counts and sample integrity checks",
+          "Deleting old logs"
+        ],
+        "correct": 1,
+        "explanation": "Record counts and sample integrity checks. The 16-hour age fits a 24-hour RPO. A restore ending two hours after incident time meets the stated RTO only at its boundary; the 98/100 file count still fails integrity verification. A clock target does not erase a data-quality failure."
+      }
+    ],
+    "project": {
+      "title": "Recovery exercise report",
+      "brief": "Calculate RPO and RTO outcomes, investigate missing files, design three restore verification checks and plan one hardening change with rollback.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Backups, hardening and recovery: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional archive: last backup Monday 23:00; incident Tuesday 15:00; restore starts 15:30 and ends 17:00. Desired RPO=24h and RTO=2h. Restored file count is 98 vs 100 at backup creation.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Calculate RPO and RTO outcomes, investigate missing files, design three restore verification checks and plan one hardening change with rollback.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-10",
+    "skillId": "cybersecurity",
+    "title": "Capstone: defend a learning centre",
+    "stage": "Applied practice",
+    "minutes": 90,
+    "outcome": "Combine risk, access, logs, response and recovery into defensible evidence.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "A defensive review ties several layers together without overclaiming. Define authorized scope; rank a small risk register; specify least-privilege access; build a cautious event timeline; select containment triggers; and prove recovery against expected records. Recommendations need an owner, verification method and residual risk. A portfolio should show evidence and uncertainty, not promise absolute safety."
+      },
+      {
+        "title": "Worked decision",
+        "text": "Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Combine five risks, an access matrix, incident timeline, response decision, backup test and executive summary into one scoped portfolio with explicit uncertainty. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Combine five risks, an access matrix, incident timeline, response decision, backup test and executive summary into one scoped portfolio with explicit uncertainty.",
+    "debugging": {
+      "prompt": "A report about “Capstone: defend a learning centre” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "Which fix addresses public grade editing?",
+        "options": [
+          "Change the logo",
+          "Restrict and verify named editors",
+          "Delete all backups"
+        ],
+        "correct": 1,
+        "explanation": "Restrict and verify named editors. Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts."
+      },
+      {
+        "prompt": "What should the learner’s tutor-record request receive?",
+        "options": [
+          "Access if the link is known",
+          "A server-side denial",
+          "Access after hiding the button"
+        ],
+        "correct": 1,
+        "explanation": "A server-side denial. Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts."
+      },
+      {
+        "prompt": "How should the export be described?",
+        "options": [
+          "A proven breach",
+          "An event needing context",
+          "An irrelevant color issue"
+        ],
+        "correct": 1,
+        "explanation": "An event needing context. Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts."
+      },
+      {
+        "prompt": "What validates the backup?",
+        "options": [
+          "Only a nightly job success message",
+          "A restore with integrity checks",
+          "A new filename"
+        ],
+        "correct": 1,
+        "explanation": "A restore with integrity checks. Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts."
+      },
+      {
+        "prompt": "What makes a recommendation inspectable?",
+        "options": [
+          "A slogan",
+          "Owner, action, validation and residual risk",
+          "A rank without evidence"
+        ],
+        "correct": 1,
+        "explanation": "Owner, action, validation and residual risk. Prioritize restricted grade editing and unique tutor accounts. Deny learner access to tutor records at the server. Treat the export as an investigation lead rather than a confirmed theft. Schedule a test restore and record file counts."
+      }
+    ],
+    "project": {
+      "title": "Learning-centre defence portfolio",
+      "brief": "Combine five risks, an access matrix, incident timeline, response decision, backup test and executive summary into one scoped portfolio with explicit uncertainty.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Capstone: defend a learning centre: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional centre: shared tutor account; public grade edit link; synthetic failures at 09:01–09:03 followed by export; nightly backups with no completed restore test; a learner requests access to tutor records.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Combine five risks, an access matrix, incident timeline, response decision, backup test and executive summary into one scoped portfolio with explicit uncertainty.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-11",
+    "skillId": "cybersecurity",
+    "title": "Protect data with cryptography",
+    "stage": "Defensive specialization",
+    "minutes": 55,
+    "outcome": "Distinguish encoding, hashing, encryption and signatures, then design key and password handling.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Encoding represents data in another form and is reversible without a secret. A cryptographic hash helps check integrity; password storage needs a dedicated slow password-hashing scheme and unique salts, not plain SHA-256. Encryption protects confidentiality when keys remain protected. A signature can authenticate a signer and detect alteration when verification keys are trusted. Key storage and recovery are part of the design, not afterthoughts."
+      },
+      {
+        "title": "Worked decision",
+        "text": "Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Create a control mapping for the four flawed statements; add a password migration outline, key custody, rotation and recovery test. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Create a control mapping for the four flawed statements; add a password migration outline, key custody, rotation and recovery test.",
+    "debugging": {
+      "prompt": "A report about “Protect data with cryptography” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "Is Base64 encryption?",
+        "options": [
+          "Yes, it uses a secret key",
+          "No, it is reversible encoding",
+          "Yes, it verifies a signer"
+        ],
+        "correct": 1,
+        "explanation": "No, it is reversible encoding. Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism."
+      },
+      {
+        "prompt": "What belongs in password storage?",
+        "options": [
+          "Plain text",
+          "A purpose-built salted password hash",
+          "Reversible Base64"
+        ],
+        "correct": 1,
+        "explanation": "A purpose-built salted password hash. Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism."
+      },
+      {
+        "prompt": "Why separate the report key?",
+        "options": [
+          "To change the file extension",
+          "Exposure of ciphertext should not reveal its key",
+          "To speed up CSS"
+        ],
+        "correct": 1,
+        "explanation": "Exposure of ciphertext should not reveal its key. Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism."
+      },
+      {
+        "prompt": "What can a verified signature help establish?",
+        "options": [
+          "Guaranteed availability",
+          "Origin and integrity under trusted keys",
+          "Password recovery"
+        ],
+        "correct": 1,
+        "explanation": "Origin and integrity under trusted keys. Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism."
+      },
+      {
+        "prompt": "What belongs in key lifecycle planning?",
+        "options": [
+          "Only a decorative icon",
+          "Access, rotation and recovery",
+          "A public copy of every secret"
+        ],
+        "correct": 1,
+        "explanation": "Access, rotation and recovery. Base64 is not a confidentiality control. Move password verification to a suitable password-hashing service, separate the report key from ciphertext, document key access and rotation, and verify export integrity with an appropriate trusted mechanism."
+      }
+    ],
+    "project": {
+      "title": "Protect data with cryptography",
+      "brief": "Create a control mapping for the four flawed statements; add a password migration outline, key custody, rotation and recovery test.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Protect data with cryptography: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Synthetic record: password stored as plain text; report encrypted but its key stored beside it; export carries no integrity proof; team calls Base64 “encryption.”",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Create a control mapping for the four flawed statements; add a password migration outline, key custody, rotation and recovery test.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-12",
+    "skillId": "cybersecurity",
+    "title": "Triage an endpoint alert",
+    "stage": "Defensive specialization",
+    "minutes": 55,
+    "outcome": "Separate alert evidence from malware claims and select a safe investigation path.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "An alert identifies an observation worth investigating, not a confirmed diagnosis. Record process tree, file provenance, signed status, connection destination and authorized user context from approved telemetry. Preserve evidence before deleting files. If risk warrants containment, use the organization’s approved process and record its impact. Do not execute an unknown sample or submit private files to public services as part of an introductory lab."
+      },
+      {
+        "title": "Worked decision",
+        "text": "The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Produce a four-event timeline, two possible explanations, evidence requests, decision threshold and safe containment/recovery note. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Produce a four-event timeline, two possible explanations, evidence requests, decision threshold and safe containment/recovery note.",
+    "debugging": {
+      "prompt": "A report about “Triage an endpoint alert” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "What does the scanner flag prove?",
+        "options": [
+          "Confirmed malicious intent",
+          "A need for investigation",
+          "The user’s identity"
+        ],
+        "correct": 1,
+        "explanation": "A need for investigation. The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown."
+      },
+      {
+        "prompt": "Which evidence helps connect behavior?",
+        "options": [
+          "Only wallpaper color",
+          "Process tree and network record",
+          "A leaderboard score"
+        ],
+        "correct": 1,
+        "explanation": "Process tree and network record. The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown."
+      },
+      {
+        "prompt": "Should the file be executed for this exercise?",
+        "options": [
+          "Yes, on a personal laptop",
+          "No, analyze supplied records only",
+          "Yes, on a school server"
+        ],
+        "correct": 1,
+        "explanation": "No, analyze supplied records only. The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown."
+      },
+      {
+        "prompt": "When should containment be recorded?",
+        "options": [
+          "Only after evidence is deleted",
+          "When an authorized decision is made",
+          "Whenever a name looks odd"
+        ],
+        "correct": 1,
+        "explanation": "When an authorized decision is made. The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown."
+      },
+      {
+        "prompt": "What should the report retain?",
+        "options": [
+          "An invented attribution",
+          "Observations and uncertainty",
+          "The user’s password"
+        ],
+        "correct": 1,
+        "explanation": "Observations and uncertainty. The file, process, connection and scanner flag form a lead. Ask whether the software was expected, preserve relevant logs, and decide with an authorized responder whether to isolate the fictional endpoint. State what remains unknown."
+      }
+    ],
+    "project": {
+      "title": "Triage an endpoint alert",
+      "brief": "Produce a four-event timeline, two possible explanations, evidence requests, decision threshold and safe containment/recovery note.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Triage an endpoint alert: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Synthetic endpoint: 10:02 file invoice_viewer.exe downloaded; 10:05 process started; 10:06 it opened an outbound connection; 10:08 local scanner flagged it; no sample, hash reputation or user interview is available.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Produce a four-event timeline, two possible explanations, evidence requests, decision threshold and safe containment/recovery note.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-13",
+    "skillId": "cybersecurity",
+    "title": "Prioritize vulnerabilities",
+    "stage": "Defensive specialization",
+    "minutes": 55,
+    "outcome": "Rank exposure and impact alongside vulnerability data, mitigation and verification.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "A severity score is one input, not the full priority. Consider real exposure, exploit evidence, business impact and available remediation. Check vendor guidance and an authoritative exploited-vulnerability catalog rather than assuming every listing applies to every product version. A temporary mitigation needs an owner and expiry. Test functionality after patching and retain a rollback path."
+      },
+      {
+        "title": "Worked decision",
+        "text": "V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Create a two-item priority decision record with applicability check, patch or mitigation, owner, rollback and post-change verification. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Create a two-item priority decision record with applicability check, patch or mitigation, owner, rollback and post-change verification.",
+    "debugging": {
+      "prompt": "A report about “Prioritize vulnerabilities” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "Which issue needs prompt triage in this packet?",
+        "options": [
+          "P2 solely because its score is higher",
+          "Exposed V1 with exploitation evidence",
+          "Neither because patches are optional"
+        ],
+        "correct": 1,
+        "explanation": "Exposed V1 with exploitation evidence. V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it."
+      },
+      {
+        "prompt": "What must be confirmed before patching?",
+        "options": [
+          "Logo hue",
+          "Product/version applicability",
+          "Learner streak"
+        ],
+        "correct": 1,
+        "explanation": "Product/version applicability. V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it."
+      },
+      {
+        "prompt": "Is a mitigation permanent by default?",
+        "options": [
+          "Yes, forget the patch",
+          "No, set owner and review date",
+          "Only if it is on paper"
+        ],
+        "correct": 1,
+        "explanation": "No, set owner and review date. V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it."
+      },
+      {
+        "prompt": "What follows a patch?",
+        "options": [
+          "Automatic proof of perfection",
+          "Functional and security validation",
+          "Deleting the inventory"
+        ],
+        "correct": 1,
+        "explanation": "Functional and security validation. V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it."
+      },
+      {
+        "prompt": "What should a patch plan include?",
+        "options": [
+          "Only a score",
+          "Rollback and responsible owner",
+          "Public credentials"
+        ],
+        "correct": 1,
+        "explanation": "Rollback and responsible owner. V1 deserves prompt authorized triage because it is exposed and has active exploitation evidence. Confirm its version and applicability, schedule the vendor fix with rollback and test booking. Track P2 rather than silently ignoring it."
+      }
+    ],
+    "project": {
+      "title": "Prioritize vulnerabilities",
+      "brief": "Create a two-item priority decision record with applicability check, patch or mitigation, owner, rollback and post-change verification.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Prioritize vulnerabilities: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional inventory: public booking server V1 has a listed actively exploited flaw; internal printer P2 has a higher severity score but is isolated; V1 vendor patch is available; P2 patch is pending.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Create a two-item priority decision record with applicability check, patch or mitigation, owner, rollback and post-change verification.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-14",
+    "skillId": "cybersecurity",
+    "title": "Cloud responsibility and recovery",
+    "stage": "Defensive specialization",
+    "minutes": 55,
+    "outcome": "Assign cloud controls to the right owner and verify access and restore design.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "A cloud provider protects some underlying infrastructure, while customers still configure identities, data permissions and often backup policy. The precise split depends on the service. Remove public data exposure through approved change control, revoke and rotate exposed keys, and examine access records. Backups should address account-wide incidents; a separate protected copy and tested restore reduce dependence on one failure domain."
+      },
+      {
+        "title": "Worked decision",
+        "text": "The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Build a service responsibility table, access remediation record, key rotation validation and separate-copy restore exercise. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Build a service responsibility table, access remediation record, key rotation validation and separate-copy restore exercise.",
+    "debugging": {
+      "prompt": "A report about “Cloud responsibility and recovery” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "Who configured the public bucket in this scenario?",
+        "options": [
+          "Only the hardware provider",
+          "The customer team",
+          "No one"
+        ],
+        "correct": 1,
+        "explanation": "The customer team. The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record."
+      },
+      {
+        "prompt": "What should happen to the committed key?",
+        "options": [
+          "Only rename it",
+          "Revoke and rotate it",
+          "Copy it into the lesson"
+        ],
+        "correct": 1,
+        "explanation": "Revoke and rotate it. The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record."
+      },
+      {
+        "prompt": "What does a same-account backup risk?",
+        "options": [
+          "Better keyboard focus",
+          "A shared failure or compromise domain",
+          "Automatic validation"
+        ],
+        "correct": 1,
+        "explanation": "A shared failure or compromise domain. The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record."
+      },
+      {
+        "prompt": "What establishes backup usefulness?",
+        "options": [
+          "A dashboard check mark only",
+          "A tested restore",
+          "A public URL"
+        ],
+        "correct": 1,
+        "explanation": "A tested restore. The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record."
+      },
+      {
+        "prompt": "Does responsibility split stay identical for all cloud services?",
+        "options": [
+          "Yes, always",
+          "No, verify the service model",
+          "Only by color theme"
+        ],
+        "correct": 1,
+        "explanation": "No, verify the service model. The provider’s hardware duty does not make a public bucket safe. Treat the repository key as exposed, rotate it with the owner and verify the old credential no longer works. Test restoring a representative synthetic record."
+      }
+    ],
+    "project": {
+      "title": "Cloud responsibility and recovery",
+      "brief": "Build a service responsibility table, access remediation record, key rotation validation and separate-copy restore exercise.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Cloud responsibility and recovery: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional cloud storage: provider operates the underlying hardware; team made a grade bucket public; access key is embedded in a repository; backup exists in the same account; no restore performed.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Build a service responsibility table, access remediation record, key rotation validation and separate-copy restore exercise.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-15",
+    "skillId": "cybersecurity",
+    "title": "Analyze security logs with Python",
+    "stage": "Defensive specialization",
+    "minutes": 55,
+    "outcome": "Parse synthetic events defensively and count unique failures without overstating conclusions.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Use a CSV parser rather than splitting on commas when fields may be quoted. Validate required columns, timestamps and allowed outcomes; record malformed rows separately. Deduplicate by a stable event ID before aggregation. With the supplied records, ada has two unique failures and ben one; e2 is duplicated and the short row is malformed. Counts alone do not prove malicious activity. Keep input and decision rules auditable."
+      },
+      {
+        "title": "Worked decision",
+        "text": "For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Write pseudocode or Python using csv.DictReader, validation and deduplication; show expected counts and tests for duplicate, malformed and success rows. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Write pseudocode or Python using csv.DictReader, validation and deduplication; show expected counts and tests for duplicate, malformed and success rows.",
+    "debugging": {
+      "prompt": "A report about “Analyze security logs with Python” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "How many unique failures does ada have?",
+        "options": [
+          "3",
+          "2",
+          "1"
+        ],
+        "correct": 1,
+        "explanation": "2. For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure."
+      },
+      {
+        "prompt": "Why skip the second e2?",
+        "options": [
+          "Its account is ada",
+          "It has the same event ID",
+          "It is a failure"
+        ],
+        "correct": 1,
+        "explanation": "It has the same event ID. For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure."
+      },
+      {
+        "prompt": "How should bad,row be handled?",
+        "options": [
+          "Invent missing fields",
+          "Record as malformed and continue safely",
+          "Count as a success"
+        ],
+        "correct": 1,
+        "explanation": "Record as malformed and continue safely. For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure."
+      },
+      {
+        "prompt": "Which parser handles quoted CSV fields?",
+        "options": [
+          "A naive comma split",
+          "A CSV library",
+          "A CSS selector"
+        ],
+        "correct": 1,
+        "explanation": "A CSV library. For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure."
+      },
+      {
+        "prompt": "What do these counts prove?",
+        "options": [
+          "A confirmed attack",
+          "Only the observed failure counts",
+          "The user’s location"
+        ],
+        "correct": 1,
+        "explanation": "Only the observed failure counts. For each parsed row, reject missing required fields, then skip event IDs already seen. Increment the failure count only when outcome is fail. Save rejected-row reasons; avoid treating a success as a failure."
+      }
+    ],
+    "project": {
+      "title": "Analyze security logs with Python",
+      "brief": "Write pseudocode or Python using csv.DictReader, validation and deduplication; show expected counts and tests for duplicate, malformed and success rows.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Analyze security logs with Python: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Synthetic CSV columns: event_id,time_utc,account,outcome\ne1,2026-01-01T10:00:00Z,ada,fail\ne2,2026-01-01T10:01:00Z,ada,fail\ne2,2026-01-01T10:01:00Z,ada,fail\ne3,2026-01-01T10:02:00Z,ada,success\ne4,2026-01-01T10:03:00Z,ben,fail\nbad,row",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Write pseudocode or Python using csv.DictReader, validation and deduplication; show expected counts and tests for duplicate, malformed and success rows.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
+      ]
+    }
+  },
+  {
+    "id": "cybersecurity-workshop-16",
+    "skillId": "cybersecurity",
+    "title": "Capstone: detect, decide and recover",
+    "stage": "Defensive specialization",
+    "minutes": 90,
+    "outcome": "Combine scoped analysis, control design, response and recovery into portfolio evidence.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Start with scope and normalized evidence. Deduplicate failure events, translate source B into UTC, and identify the boundaries between observations and hypotheses. Rank the patch and bucket changes using exposure and impact. Response includes a decision owner and reversible containment; recovery must compare records and expected behavior. A final report should connect each recommendation with evidence, test and residual uncertainty."
+      },
+      {
+        "title": "Worked decision",
+        "text": "Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes."
+      },
+      {
+        "title": "From decision to evidence",
+        "text": "Use the supplied fictional packet only. Submit a scoped portfolio: normalized timeline, deduplicated counts, two alternate hypotheses, ranked risk register, server/cloud actions, response owner, restore checks and executive summary. Record what you observed, what you inferred, how you checked it and what remains uncertain."
+      }
+    ],
+    "demonstration": "Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes.",
+    "walkthrough": [
+      "Read the lab packet and define the authorized scope.",
+      "Apply the decision rule: Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes.",
+      "Check a counterexample and state what the evidence cannot prove."
+    ],
+    "guided": [
+      "Label each fact and the concept it illustrates.",
+      "Recreate the worked decision with the supplied evidence.",
+      "Change one fact, predict the effect, and explain why."
+    ],
+    "independent": "Submit a scoped portfolio: normalized timeline, deduplicated counts, two alternate hypotheses, ranked risk register, server/cloud actions, response owner, restore checks and executive summary.",
+    "debugging": {
+      "prompt": "A report about “Capstone: detect, decide and recover” states a conclusion without testing it. How do you repair it?",
+      "explanation": "Return to the supplied evidence, identify unsupported claims and test the decision against a counterexample. Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes."
+    },
+    "hints": [
+      "Start with the supplied evidence; do not assume missing facts.",
+      "Separate observations from a proposed action and name its owner.",
+      "Write a validation check and one remaining limitation."
+    ],
+    "starter": "Scope: fictional lab packet only\nObservations:\n\nReasoning and alternate explanation:\n\nProposed action and owner:\n\nValidation and limitation:\n",
+    "checks": [
+      {
+        "prompt": "How many unique failed events precede the success?",
+        "options": [
+          "3",
+          "2",
+          "0"
+        ],
+        "correct": 1,
+        "explanation": "2. Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes."
+      },
+      {
+        "prompt": "How should source B times be compared?",
+        "options": [
+          "Compare clock text without zones",
+          "Convert UTC+01:00 to UTC",
+          "Discard them"
+        ],
+        "correct": 1,
+        "explanation": "Convert UTC+01:00 to UTC. Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes."
+      },
+      {
+        "prompt": "Does export after sign-in prove theft?",
+        "options": [
+          "Yes, always",
+          "No, it warrants contextual investigation",
+          "Only if the page is dark"
+        ],
+        "correct": 1,
+        "explanation": "No, it warrants contextual investigation. Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes."
+      },
+      {
+        "prompt": "Is the 98/100 restore acceptable solely because it was fast?",
+        "options": [
+          "Yes, timing alone decides",
+          "No, integrity failed",
+          "Yes, if the filename is correct"
+        ],
+        "correct": 1,
+        "explanation": "No, integrity failed. Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes."
+      },
+      {
+        "prompt": "What completes a recommendation?",
+        "options": [
+          "An adjective",
+          "Evidence, owner, validation and residual risk",
+          "A screenshot only"
+        ],
+        "correct": 1,
+        "explanation": "Evidence, owner, validation and residual risk. Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes."
+      }
+    ],
+    "project": {
+      "title": "Capstone: detect, decide and recover",
+      "brief": "Submit a scoped portfolio: normalized timeline, deduplicated counts, two alternate hypotheses, ranked risk register, server/cloud actions, response owner, restore checks and executive summary.",
+      "rubric": [
+        "Uses the supplied evidence and stays within scope",
+        "Explains the technical decision accurately",
+        "Includes reproducible validation or checks",
+        "Separates facts, hypotheses and residual risk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "OWASP Web Security Testing Guide",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+      }
+    ],
+    "lab": {
+      "title": "Capstone: detect, decide and recover: defensive case file",
+      "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
+      "data": "Fictional lab packet: account ada has three failed events (one duplicate ID), then a success and export; V1 public booking server has an applicable exploited flaw; cloud grade bucket is public; backup restore returns 98/100 records; log source B uses UTC+01:00. All entities are invented.",
+      "tasks": [
+        "Identify confirmed facts and unknowns.",
+        "Submit a scoped portfolio: normalized timeline, deduplicated counts, two alternate hypotheses, ranked risk register, server/cloud actions, response owner, restore checks and executive summary.",
+        "Document a counterexample, validation step and residual uncertainty."
+      ],
+      "evidence": [
+        "Annotated case file",
+        "Decision and test record",
+        "Scope and limitation statement"
       ]
     }
   }

@@ -203,7 +203,7 @@ const packets = [
   },
   {
     title: 'Capstone: detect, decide and recover', outcome: 'Combine scoped analysis, control design, response and recovery into portfolio evidence.',
-    data: 'Fictional lab packet: account ada has three failed events (one duplicate ID), then a success and export; V1 public booking server has an applicable exploited flaw; cloud grade bucket is public; backup restore returns 98/100 records; log source B uses UTC+01:00. All entities are invented.',
+    data: 'Fictional lab, all entities invented. Source A (UTC): e1 09:00 ada fail; e2 09:01 ada fail; e2 09:01 ada fail (duplicate ID); e3 09:02 ada success; e4 09:05 ada export. Source B (UTC+01:00): b1 10:06 bucket public-change; b2 10:10 restore started; b3 11:40 restore ended. V1 public booking server has an applicable exploited flaw. The cloud grade bucket is public. Backup expected 100 records but restore returned 98. No report contents or actor identity are supplied.',
     concept: 'Start with scope and normalized evidence. Deduplicate failure events, translate source B into UTC, and identify the boundaries between observations and hypotheses. Rank the patch and bucket changes using exposure and impact. Response includes a decision owner and reversible containment; recovery must compare records and expected behavior. A final report should connect each recommendation with evidence, test and residual uncertainty.',
     demo: 'Two unique failures precede a success and export, which merits investigation but is not proof of theft. Public exposure warrants authorized remediation. The 98/100 restore fails integrity even if its timing meets RTO. Record both outcomes.',
     questions: [

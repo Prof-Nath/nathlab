@@ -5390,7 +5390,7 @@
     "lab": {
       "title": "Capstone: detect, decide and recover: defensive case file",
       "scope": "Entirely fictional, supplied records. No real scanning, exploitation, suspicious file execution or external target.",
-      "data": "Fictional lab packet: account ada has three failed events (one duplicate ID), then a success and export; V1 public booking server has an applicable exploited flaw; cloud grade bucket is public; backup restore returns 98/100 records; log source B uses UTC+01:00. All entities are invented.",
+      "data": "Fictional lab, all entities invented. Source A (UTC): e1 09:00 ada fail; e2 09:01 ada fail; e2 09:01 ada fail (duplicate ID); e3 09:02 ada success; e4 09:05 ada export. Source B (UTC+01:00): b1 10:06 bucket public-change; b2 10:10 restore started; b3 11:40 restore ended. V1 public booking server has an applicable exploited flaw. The cloud grade bucket is public. Backup expected 100 records but restore returned 98. No report contents or actor identity are supplied.",
       "tasks": [
         "Identify confirmed facts and unknowns.",
         "Submit a scoped portfolio: normalized timeline, deduplicated counts, two alternate hypotheses, ranked risk register, server/cloud actions, response owner, restore checks and executive summary.",

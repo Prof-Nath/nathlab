@@ -316,7 +316,8 @@ try{
  await verifyProjects({request,db,owner,learner,moduleUser});
  await verifyMilestone({request,db,owner,learner,moduleUser});
  const arenaAPI='/api/v1/arena',arenaId='arena-python-3';
- assert.equal((await request(arenaAPI,'GET',undefined,{})).status,401);
+ const publicArena=await request(arenaAPI,'GET',undefined,{});
+ assert.equal(publicArena.status,200);assert.equal(publicArena.data.signedIn,false);assert.ok(publicArena.data.challenges.every(c=>!c.ready));
  assert.equal((await request(arenaAPI,'POST',{action:'draft',id:arenaId,code:'pass',revision:0},learner)).status,403);
  assert.equal((await request(arenaAPI,'POST',{action:'draft',id:arenaId,code:'pass',revision:0},moduleUser,'https://evil.test')).status,403);
  const arenaReady=await request(arenaAPI,'GET',undefined,moduleUser);

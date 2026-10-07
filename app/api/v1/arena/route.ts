@@ -14,14 +14,14 @@ async function state(uid:string) {
   ]);
   const finished=new Set(lessons.results.map((r:any)=>r.lesson_id));
   const assessed=new Set(assessments.results.map((r:any)=>r.module_id));
-  return {primaryPython:focus?.primary_skill==="python",challenges:arena.map(item=>{
+  return {signedIn:true,primaryPython:focus?.primary_skill==="python",challenges:arena.map(item=>{
     const missing=coreModules.slice(0,item.after).filter(m=>!m.lessons.every(l=>finished.has(l.id))||!assessed.has(m.id));
     const saved=attempts.results.find((r:any)=>r.milestone_id===item.id) as any;
     return {id:item.id,after:item.after,ready:focus?.primary_skill==="python"&&!missing.length,missing:missing.map(m=>m.title),draft:String(saved?.draft??""),revision:Number(saved?.revision??0),passedAt:saved?.passed_at??null};
   })};
 }
 export async function GET(){
-  try {const user=await identity();return user?json(await state(user.userId)):json({error:"Sign in to save Arena practice."},401)}
+  try {const user=await identity();return user?json(await state(user.userId)):json({signedIn:false,primaryPython:false,challenges:arena.map(item=>({id:item.id,after:item.after,ready:false,missing:[],draft:"",revision:0,passedAt:null}))})}
   catch(e){return unavailable(e)}
 }
 export async function POST(request:Request){

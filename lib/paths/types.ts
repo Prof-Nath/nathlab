@@ -12,6 +12,7 @@ export type PathModule = {
   minutes: number;
   outcome: string;
   sections: { title: string; text: string }[];
+  lab?: { title: string; scope: string; data: string; tasks: string[]; evidence: string[] };
   demonstration: string;
   walkthrough: string[];
   guided: string[];

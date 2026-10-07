@@ -1,4 +1,4 @@
-import workshops from "./workshops.json";
+import workshops from "./metadata.json";
 export const pathSkills = ["cybersecurity", "ai", "web", "design"];
 export const hasPath = (skill?: string | null): skill is string =>
   !!skill && pathSkills.includes(skill);

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "cybersecurity-workshop-1",
+    "skillId": "cybersecurity",
+    "title": "Assets, risks and permission",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Separate assets, threats, vulnerabilities and controls, then define an authorized scope."
+  },
+  {
+    "id": "cybersecurity-workshop-2",
+    "skillId": "cybersecurity",
+    "title": "Computers, files and permissions",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Explain how processes, accounts and file permissions limit damage."
+  },
+  {
+    "id": "cybersecurity-workshop-3",
+    "skillId": "cybersecurity",
+    "title": "Networks, DNS and HTTP",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Trace a browser request across naming, connection and application stages."
+  },
+  {
+    "id": "cybersecurity-workshop-4",
+    "skillId": "cybersecurity",
+    "title": "Identity and account protection",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Distinguish authentication, authorization and secure account recovery."
+  },
+  {
+    "id": "cybersecurity-workshop-5",
+    "skillId": "cybersecurity",
+    "title": "Read logs without jumping to conclusions",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Build an evidence-based timeline from synthetic events."
+  },
+  {
+    "id": "cybersecurity-workshop-6",
+    "skillId": "cybersecurity",
+    "title": "Phishing and trustworthy verification",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Assess suspicious requests without interacting with unsafe content."
+  },
+  {
+    "id": "cybersecurity-workshop-7",
+    "skillId": "cybersecurity",
+    "title": "Secure application boundaries",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Separate validation, safe data handling and authorization."
+  },
+  {
+    "id": "cybersecurity-workshop-8",
+    "skillId": "cybersecurity",
+    "title": "Incident response decisions",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Write a proportionate response plan with evidence and decision ownership."
+  },
+  {
+    "id": "cybersecurity-workshop-9",
+    "skillId": "cybersecurity",
+    "title": "Backups, hardening and recovery",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Design a restore exercise and prioritize protective maintenance."
+  },
+  {
+    "id": "cybersecurity-workshop-10",
+    "skillId": "cybersecurity",
+    "title": "Capstone: defend a learning centre",
+    "stage": "Build and prove",
+    "minutes": 90,
+    "outcome": "Combine risk, access, logs, response and recovery into defensible evidence."
+  },
+  {
+    "id": "ai-workshop-1",
+    "skillId": "ai",
+    "title": "AI, rules and useful problems",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Choose when a rule, model or human review fits a task."
+  },
+  {
+    "id": "ai-workshop-2",
+    "skillId": "ai",
+    "title": "Data, labels and responsible collection",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Identify features, targets and data-quality problems."
+  },
+  {
+    "id": "ai-workshop-3",
+    "skillId": "ai",
+    "title": "Baselines and honest data splits",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Separate training, tuning and final evaluation."
+  },
+  {
+    "id": "ai-workshop-4",
+    "skillId": "ai",
+    "title": "Prediction, errors and generalization",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Calculate errors and explain overfitting."
+  },
+  {
+    "id": "ai-workshop-5",
+    "skillId": "ai",
+    "title": "Classification metrics and tradeoffs",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Calculate precision and recall from a confusion table."
+  },
+  {
+    "id": "ai-workshop-6",
+    "skillId": "ai",
+    "title": "Generative AI and grounded instructions",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Write a bounded task with evidence and an abstention rule."
+  },
+  {
+    "id": "ai-workshop-7",
+    "skillId": "ai",
+    "title": "Retrieval and evidence selection",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Choose relevant passages and verify claim support."
+  },
+  {
+    "id": "ai-workshop-8",
+    "skillId": "ai",
+    "title": "Reliability, privacy and human review",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Design operating boundaries for an AI feature."
+  },
+  {
+    "id": "ai-workshop-9",
+    "skillId": "ai",
+    "title": "Evaluate changes and monitor drift",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Use a repeatable test set and release decision."
+  },
+  {
+    "id": "ai-workshop-10",
+    "skillId": "ai",
+    "title": "Capstone: evidence-first assistant",
+    "stage": "Build and prove",
+    "minutes": 90,
+    "outcome": "Specify and evaluate an assistant without buying an API."
+  },
+  {
+    "id": "web-workshop-1",
+    "skillId": "web",
+    "title": "Your first semantic page",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Build meaningful HTML before styling it."
+  },
+  {
+    "id": "web-workshop-2",
+    "skillId": "web",
+    "title": "CSS and the box model",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Style content predictably with selectors and spacing."
+  },
+  {
+    "id": "web-workshop-3",
+    "skillId": "web",
+    "title": "Responsive layout",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Adapt layout to available space without losing content."
+  },
+  {
+    "id": "web-workshop-4",
+    "skillId": "web",
+    "title": "Accessible forms and feedback",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Create labelled controls with useful errors and keyboard access."
+  },
+  {
+    "id": "web-workshop-5",
+    "skillId": "web",
+    "title": "JavaScript values and decisions",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Use values, comparisons and functions to calculate results."
+  },
+  {
+    "id": "web-workshop-6",
+    "skillId": "web",
+    "title": "DOM events and state",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Update a page from actions without duplicate handlers."
+  },
+  {
+    "id": "web-workshop-7",
+    "skillId": "web",
+    "title": "Data and asynchronous states",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Design loading, success, empty and failure states."
+  },
+  {
+    "id": "web-workshop-8",
+    "skillId": "web",
+    "title": "Server boundaries and persistent data",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Explain what a browser prototype cannot securely enforce."
+  },
+  {
+    "id": "web-workshop-9",
+    "skillId": "web",
+    "title": "Debugging, tests and release habits",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Reproduce defects and verify fixes with a test plan."
+  },
+  {
+    "id": "web-workshop-10",
+    "skillId": "web",
+    "title": "Capstone: event booking frontend",
+    "stage": "Build and prove",
+    "minutes": 90,
+    "outcome": "Combine structure, style, interaction and evidence."
+  },
+  {
+    "id": "design-workshop-1",
+    "skillId": "design",
+    "title": "Design starts with a user task",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Separate user experience, interface appearance and business goals."
+  },
+  {
+    "id": "design-workshop-2",
+    "skillId": "design",
+    "title": "Research questions and interviews",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Gather observations without leading participants."
+  },
+  {
+    "id": "design-workshop-3",
+    "skillId": "design",
+    "title": "Synthesize needs and define the problem",
+    "stage": "Foundations",
+    "minutes": 45,
+    "outcome": "Turn observations into a testable problem statement."
+  },
+  {
+    "id": "design-workshop-4",
+    "skillId": "design",
+    "title": "Information architecture and navigation",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Organize content with labels people can predict."
+  },
+  {
+    "id": "design-workshop-5",
+    "skillId": "design",
+    "title": "User flows and recovery paths",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Map decisions, failures and successful completion."
+  },
+  {
+    "id": "design-workshop-6",
+    "skillId": "design",
+    "title": "Wireframes and visual hierarchy",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Arrange information around the next user decision."
+  },
+  {
+    "id": "design-workshop-7",
+    "skillId": "design",
+    "title": "Accessible interfaces and content",
+    "stage": "Applied practice",
+    "minutes": 45,
+    "outcome": "Design for different ways of reading, seeing and interacting."
+  },
+  {
+    "id": "design-workshop-8",
+    "skillId": "design",
+    "title": "Components and consistent states",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Create a reusable design system with explicit behaviour."
+  },
+  {
+    "id": "design-workshop-9",
+    "skillId": "design",
+    "title": "Usability testing and iteration",
+    "stage": "Build and prove",
+    "minutes": 45,
+    "outcome": "Observe task completion and turn findings into changes."
+  },
+  {
+    "id": "design-workshop-10",
+    "skillId": "design",
+    "title": "Capstone: evidence-led case study",
+    "stage": "Build and prove",
+    "minutes": 90,
+    "outcome": "Show how research, design and testing connect."
+  }
+]

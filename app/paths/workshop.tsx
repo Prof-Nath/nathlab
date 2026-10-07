@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
 import { NathTutor } from "@/app/nath-tutor";
 import { Button } from "@/components/ui/button";
@@ -30,11 +30,12 @@ export function Workshop({ module }: { module: PublicPathModule }) {
     [revision, setRevision] = useState(0),
     [answers, setAnswers] = useState<number[]>([]),
     [confirmed, setConfirmed] = useState(false),
+    [feedback, setFeedback] = useState<{ passed: boolean; message: string }[]>([]),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
     [showHint, setShowHint] = useState(0),
-    [ran, setRan] = useState(false);
+    [rendered, setRendered] = useState<string | null>(null);
   const modules = pathFor(module.skillId),
     index = modules.findIndex((item) => item.id === module.id),
     next = modules[index + 1],
@@ -42,8 +43,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
     complete = !!record?.completed_at,
     unlocked = state?.unlocked.includes(module.id) ?? index === 0,
     canSave = state?.signedIn && state.primarySkill === module.skillId && unlocked,
-    web = module.skillId === "web",
-    preview = useMemo(() => previewDocument(draft), [draft]);
+    web = module.skillId === "web";
 
   async function load() {
     setError("");
@@ -82,6 +82,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
     setBusy(true);
     setError("");
     setNotice("");
+    setFeedback([]);
     try {
       const response = await fetch("/api/v1/paths", {
         method: "POST",
@@ -99,6 +100,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
         error?: string;
         feedback?: { passed: boolean; message: string }[];
       };
+      setFeedback(value.feedback || []);
       if (!response.ok) throw new Error(value.error || "Could not save.");
       setState(value);
       const saved = value.progress.find((row) => row.lesson_id === module.id);
@@ -159,7 +161,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
           {module.sections.map((section) => (
             <section className="panel prose-copy" key={section.title}>
               <h2>{section.title}</h2>
-              <p>{section.text}</p>
+              <p className="whitespace-pre-line">{section.text}</p>
             </section>
           ))}
           <section className="panel">
@@ -181,6 +183,15 @@ export function Workshop({ module }: { module: PublicPathModule }) {
               ))}
             </ol>
           </section>
+          {module.lab && <section className="panel">
+            <p className="eyebrow">WORKSHOP BRIEF</p>
+            <h2 className="mt-3 text-2xl font-semibold">{module.lab.title}</h2>
+            <p className="mt-4 leading-7">{module.lab.scope}</p>
+            <pre className="mt-4 overflow-auto whitespace-pre-wrap rounded-xl bg-[var(--code-bg)] p-4 text-sm leading-7">{module.lab.data}</pre>
+            <ol className="mt-4 list-decimal space-y-3 pl-6">{module.lab.tasks.map(task=><li key={task}>{task}</li>)}</ol>
+            <h3 className="mt-5 font-semibold">Evidence to keep</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-6">{module.lab.evidence.map(item=><li key={item}>{item}</li>)}</ul>
+          </section>}
           <section className="panel">
             <p className="eyebrow">INDEPENDENT PRACTICE</p>
             <h2 className="mt-3 text-2xl font-semibold">Build evidence of understanding</h2>
@@ -205,18 +216,18 @@ export function Workshop({ module }: { module: PublicPathModule }) {
                     title="Isolated workshop preview"
                     className="min-h-80 w-full rounded-xl border bg-white"
                     sandbox="allow-scripts"
-                    srcDoc={ran ? preview : previewDocument("<p>Choose Run to update the preview.</p>")}
+                    srcDoc={previewDocument(rendered ?? "<p>Choose Run to update the preview.</p>")}
                   />
                 </div>
               )}
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
-              {web && <Button onClick={() => setRan(true)}>Run</Button>}
+              {web && <Button onClick={() => setRendered(draft)}>Run</Button>}
               <Button
                 variant="outline"
                 onClick={() => {
                   setDraft(module.starter);
-                  setRan(false);
+                  setRendered(null);
                 }}
               >
                 Reset
@@ -227,6 +238,14 @@ export function Workshop({ module }: { module: PublicPathModule }) {
               >
                 Hint
               </Button>
+              <Button variant="outline" onClick={() => {
+                const url = URL.createObjectURL(new Blob([draft], { type: web ? "text/html" : "text/plain" }));
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = module.id + (web ? ".html" : ".txt");
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+              }}>Download work</Button>
               <Button disabled={!canSave || busy} onClick={() => void update("draft")}>
                 {busy ? "Saving…" : "Save practice"}
               </Button>
@@ -249,6 +268,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
           <section className="panel">
             <p className="eyebrow">CHECKPOINT</p>
             <h2 className="mt-3 text-2xl font-semibold">Prove the concept, then move on</h2>
+            <p className="mt-3 text-sm text-muted-foreground">This checks concepts. Your submitted project evidence is reviewed separately.</p>
             <div className="mt-5 space-y-6">
               {module.checks.map((question, q) => (
                 <fieldset key={question.prompt}>
@@ -263,6 +283,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
                           onChange={() => setAnswers((current) => {
                             const next = [...current];
                             next[q] = choice;
+                            setFeedback([]);
                             return next;
                           })}
                         />
@@ -270,6 +291,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
                       </label>
                     ))}
                   </div>
+                  {feedback[q] && <p className="mt-2 text-sm" role="status">{feedback[q].passed ? "Passed: " : "Review: "}{feedback[q].message}</p>}
                 </fieldset>
               ))}
             </div>
@@ -288,7 +310,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
           <section className="panel">
             <p className="eyebrow">IN THIS MODULE</p>
             <ul className="mt-4 space-y-3 text-sm">
-              <li>Concept and real situation</li><li>Worked demonstration</li><li>Guided practice</li><li>Independent workspace</li><li>Debugging activity</li><li>Three-question checkpoint</li><li>Reviewable project</li>
+              <li>Concept and real situation</li><li>Worked demonstration</li><li>Guided practice</li><li>Independent workspace</li><li>Debugging activity</li><li>{module.checks.length}-question checkpoint</li><li>Reviewable project</li>
             </ul>
           </section>
           <section className="panel">

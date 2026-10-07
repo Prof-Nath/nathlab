@@ -1,3 +1,4 @@
+import { deepenWorkshops } from "./content/workshop-depth.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -105,5 +106,7 @@ for (const [skill, rows] of Object.entries(tracks)) {
     sources: sources[skill],
   }));
 }
-await writeFile(resolve(root, "workshops.json"), JSON.stringify(all, null, 2) + "\n");
+await writeFile(resolve(root, "workshops.json"), JSON.stringify(deepenWorkshops(all), null, 2) + "\n");
 console.log(`Wrote ${all.length} workshops`);
+
+await writeFile(resolve(root, "metadata.json"), JSON.stringify(deepenWorkshops(all).map(({id,skillId,title,stage,minutes,outcome})=>({id,skillId,title,stage,minutes,outcome})), null, 2)+"\n");

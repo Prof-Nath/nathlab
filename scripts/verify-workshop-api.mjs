@@ -82,6 +82,28 @@ try {
   assert.equal(project.status, 200);
   assert.equal(project.data.canEdit, true);
   assert.equal(project.data.canSubmit, true);
+  // New subject-specific material uses the same authenticated checkpoint and
+  // persistence boundary as the earlier Cybersecurity workshop.
+  const bank = JSON.parse(await readFile("lib/paths/workshops.json", "utf8"));
+  for (const skill of ["web", "design"]) {
+    const module = bank.find(row => row.skillId === skill);
+    assert.equal((await request("/api/v1/learning", "POST", { action: "focus", skill })).status, 200);
+    const before = (await request("/api/v1/paths?skill=" + skill)).data;
+    assert.ok(before.unlocked.includes(module.id));
+    const notes = "I completed the supplied scenario, compared expected and actual behavior, and documented a meaningful limitation in my result.";
+    const wrong = module.checks.map(check => (check.correct + 1) % check.options.length);
+    const rejected = await request("/api/v1/paths", "POST", {action:"checkpoint",moduleId:module.id,draft:notes,revision:0,answers:wrong,practiceConfirmed:true});
+    assert.equal(rejected.status, 422);
+    assert.equal(rejected.data.feedback.length, module.checks.length);
+    const saved = await request("/api/v1/paths", "POST", {action:"draft",moduleId:module.id,draft:notes,revision:0});
+    assert.equal(saved.status, 200);
+    assert.equal((await request("/api/v1/paths?skill="+skill)).data.progress[0].draft, notes);
+    const result = await request("/api/v1/paths", "POST", {action:"checkpoint",moduleId:module.id,draft:notes,revision:saved.data.progress[0].revision,answers:module.checks.map(check=>check.correct),practiceConfirmed:true});
+    assert.equal(result.status, 200);
+    assert.equal(result.data.earnedXP, 50);
+    assert.ok(result.data.unlocked.includes(skill+"-workshop-2"));
+    assert.ok((await request("/api/v1/paths?skill="+skill)).data.progress[0].completed_at);
+  }
   for (const [path, visible] of [
     ["/curriculum/python", "Python"],
     ["/explore/cybersecurity", "Cybersecurity"],

@@ -1932,66 +1932,66 @@
         "text": "HTML describes meaning and structure. Headings form a hierarchy, paragraphs carry prose, lists group items, and landmarks such as main and nav help people and software understand a page. A browser may repair invalid markup, so looking acceptable does not prove that structure is correct."
       },
       {
-        "title": "A real situation",
-        "text": "A workshop page needs a title, explanation, schedule and descriptive booking link. Meaningful elements remain useful even when styling changes."
+        "title": "Work through the reasoning",
+        "text": "Start with main as the page’s principal content. Use h1 for the event title, h2 for each section and ul with li for the equipment list. Use an anchor for navigation and a button for an action. Styling a paragraph to look like a heading does not give it heading semantics. A heading outline should still explain the page when the styling is removed."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Build meaningful HTML before styling it. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Event: Build a Study Timer\nDate: 12 November, 14:00–16:00\nSections: What you will build; What to bring\nBring: laptop, charger, notebook\nBooking destination in this exercise: #booking"
       }
     ],
-    "demonstration": "A workshop page needs a title, explanation, schedule and descriptive booking link. Meaningful elements remain useful even when styling changes.",
+    "demonstration": "<main>\n  <h1>Build a Study Timer</h1>\n  <section><h2>What you will build</h2><p>A timer for focused study.</p></section>\n  <section><h2>What to bring</h2><ul><li>Laptop</li><li>Charger</li><li>Notebook</li></ul></section>\n  <a href=\"#booking\">Choose a workshop place</a>\n  <section id=\"booking\"><h2>Booking</h2><p>Booking opens soon.</p></section>\n</main>",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Sketch the heading outline before typing HTML.",
+      "Rebuild the example with your own event and explanatory text.",
+      "Remove styling and inspect whether headings, links and list meaning remain clear."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Sketch the heading outline before typing HTML.",
+      "Rebuild the example with your own event and explanatory text.",
+      "Remove styling and inspect whether headings, links and list meaning remain clear."
     ],
     "independent": "Build an event page with one main heading, two sections, a descriptive link and a three-item list. Explain why each element fits its content.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A large bold paragraph is used instead of a heading. What is lost?",
+      "explanation": "Its visual appearance does not supply heading semantics or make it part of the heading outline. Use the appropriate heading element."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Sketch the heading outline before typing HTML.",
+      "Rebuild the example with your own event and explanatory text.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>Your first semantic page</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "Which element fits navigation to the booking section?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "An anchor with href=\"#booking\"",
+          "A div with a click handler",
+          "A paragraph with bold text"
         ],
         "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "explanation": "An anchor with href=\"#booking\". Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "Which structure represents the equipment list?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Three unrelated h1 elements",
+          "ul containing li elements",
+          "A button containing all equipment"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "ul containing li elements. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "What should the page’s heading outline communicate?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Only its color palette",
+          "Only its font size",
+          "Its topic and section hierarchy"
         ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "correct": 2,
+        "explanation": "Its topic and section hierarchy. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2013,7 +2013,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Event page anatomy",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Event: Build a Study Timer\nDate: 12 November, 14:00–16:00\nSections: What you will build; What to bring\nBring: laptop, charger, notebook\nBooking destination in this exercise: #booking",
+      "tasks": [
+        "Sketch the heading outline before typing HTML.",
+        "Rebuild the example with your own event and explanatory text.",
+        "Remove styling and inspect whether headings, links and list meaning remain clear."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-2",
@@ -2028,66 +2043,66 @@
         "text": "CSS rules combine selectors and declarations. The box model contains content, padding, border and margin. Padding is inside the border; margin separates boxes. With border-box sizing, a declared width includes padding and border. Use simple reusable classes before adding overrides you cannot explain."
       },
       {
-        "title": "A real situation",
-        "text": "A card with content width 300px, 20px padding on both sides and 1px borders occupies 342px before margins unless border-box changes sizing."
+        "title": "Work through the reasoning",
+        "text": "With content-box, the declared width covers the content alone. The border box is 240 + 40 + 4 = 284px, and the space including horizontal margins is 308px. With border-box the border box stays 240px, leaving 196px for content; adding margins makes the occupied width 264px. Margin is outside either sizing model. A shared class is easier to maintain than several slightly different copies of the same rules."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Style content predictably with selectors and spacing. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Declared width: 240px\nHorizontal padding: 20px on each side\nBorder: 2px on each side\nHorizontal margin: 12px on each side"
       }
     ],
-    "demonstration": "A card with content width 300px, 20px padding on both sides and 1px borders occupies 342px before margins unless border-box changes sizing.",
+    "demonstration": "<style>\n.card { box-sizing: border-box; width: 240px; padding: 20px; border: 2px solid #2563eb; margin: 12px; }\n</style>\n<article class=\"card\"><h2>Timer workshop</h2><p>Build a useful study tool.</p></article>",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Calculate both border-box widths before running the example.",
+      "Create two cards using the same class, then change spacing in one rule.",
+      "Add a long title and inspect wrapping rather than hiding overflow."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Calculate both border-box widths before running the example.",
+      "Create two cards using the same class, then change spacing in one rule.",
+      "Add a long title and inspect wrapping rather than hiding overflow."
     ],
     "independent": "Style Module 1 as two cards with reusable classes, readable text and consistent spacing. Explain padding, border and margin.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A 240px card overflows after padding is added. Why might width alone be misleading?",
+      "explanation": "Under content-box the padding and border are added to the declared width. Inspect computed box sizing and the available parent width."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Calculate both border-box widths before running the example.",
+      "Create two cards using the same class, then change spacing in one rule.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>CSS and the box model</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What is the content-box border-box width in this packet?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "240px",
+          "284px",
+          "308px"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "284px. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "Where is margin located?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Between content and padding",
+          "Inside the declared content width",
+          "Outside the border"
+        ],
+        "correct": 2,
+        "explanation": "Outside the border. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "With border-box, what is the content width here?",
+        "options": [
+          "196px",
+          "240px",
+          "264px"
         ],
         "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "196px. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2109,7 +2124,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Predict the card width",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Declared width: 240px\nHorizontal padding: 20px on each side\nBorder: 2px on each side\nHorizontal margin: 12px on each side",
+      "tasks": [
+        "Calculate both border-box widths before running the example.",
+        "Create two cards using the same class, then change spacing in one rule.",
+        "Add a long title and inspect wrapping rather than hiding overflow."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-3",
@@ -2124,66 +2154,66 @@
         "text": "Responsive design does not assume one device. Grid handles rows and columns; Flexbox is useful along an axis. Flexible widths, wrapping and maximum widths help content survive narrow screens, long words and enlarged text. Start narrow, then add columns when space allows."
       },
       {
-        "title": "A real situation",
-        "text": "Three session cards can form columns on a wide screen and stack on a phone while preserving reading order and essential booking details."
+        "title": "Work through the reasoning",
+        "text": "A responsive layout begins with the available space, not a list of device names. Start with one column and add columns when the content fits. minmax(0, 1fr) lets grid tracks shrink without treating a long item as a fixed minimum. A wrapping navigation avoids assuming every link fits on one line. Test long content and enlarged text, because a layout that works with short English labels can still fail for real users."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Adapt layout to available space without losing content. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Cards: Timer Basics; Accessible Forms; Debugging a Very Long Booking Confirmation Message\nTest widths: 320px and 1000px\nText zoom: 200%\nNavigation: Overview, Schedule, Booking, Help"
       }
     ],
-    "demonstration": "Three session cards can form columns on a wide screen and stack on a phone while preserving reading order and essential booking details.",
+    "demonstration": "<style>\n.schedule{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}\nnav{display:flex;gap:1rem;flex-wrap:wrap}\narticle{border:1px solid;padding:1rem;overflow-wrap:anywhere}\n@media(min-width:48rem){.schedule{grid-template-columns:repeat(3,minmax(0,1fr))}}\n</style>\n<nav><a href=\"#schedule\">Schedule</a><a href=\"#help\">Help</a></nav>\n<div id=\"schedule\" class=\"schedule\"><article>Timer Basics</article><article>Accessible Forms</article><article>Debugging a Very Long Booking Confirmation Message</article></div>\n<p id=\"help\">Ask the organizer for help.</p>",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Predict the number of columns below and above 48rem.",
+      "Build the supplied three-card schedule and wrapping navigation.",
+      "Record narrow-width, wide-width and enlarged-text results, including any overflow."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Predict the number of columns below and above 48rem.",
+      "Build the supplied three-card schedule and wrapping navigation.",
+      "Record narrow-width, wide-width and enlarged-text results, including any overflow."
     ],
     "independent": "Build a responsive three-card schedule and wrapping navigation. Test at 320px and 1000px with long titles and enlarged text.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "Three fixed 400px cards overflow a 320px screen. Does hiding the scrollbar solve it?",
+      "explanation": "No. It can conceal inaccessible content. Use flexible tracks, appropriate wrapping and a narrow-screen layout."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Predict the number of columns below and above 48rem.",
+      "Build the supplied three-card schedule and wrapping navigation.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>Responsive layout</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "Why start with one column?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "All desktop screens are narrow",
+          "It removes the need to test",
+          "It supports narrow available space"
         ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "correct": 2,
+        "explanation": "It supports narrow available space. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "What should happen when navigation no longer fits?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Links should wrap or use an accessible alternative",
+          "Links should become unreachable",
+          "The page should force a fixed desktop width"
+        ],
+        "correct": 0,
+        "explanation": "Links should wrap or use an accessible alternative. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "Which test exposes a weak content assumption?",
+        "options": [
+          "Only a screenshot with short labels",
+          "Long titles with enlarged text",
+          "Only changing the background color"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "Long titles with enlarged text. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2205,7 +2235,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "A layout that survives narrow screens",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Cards: Timer Basics; Accessible Forms; Debugging a Very Long Booking Confirmation Message\nTest widths: 320px and 1000px\nText zoom: 200%\nNavigation: Overview, Schedule, Booking, Help",
+      "tasks": [
+        "Predict the number of columns below and above 48rem.",
+        "Build the supplied three-card schedule and wrapping navigation.",
+        "Record narrow-width, wide-width and enlarged-text results, including any overflow."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-4",
@@ -2220,66 +2265,66 @@
         "text": "A visible label communicates a field's purpose and connects with for and id. Placeholder text disappears and is not a replacement. Native controls provide semantics and keyboard behaviour. Browser checks help, but a server must validate real submissions. Error feedback should name the problem and correction."
       },
       {
-        "title": "A real situation",
-        "text": "A booking form uses labels, email input and a native button. Keyboard focus is visible, and an access-needs field is optional because unnecessary personal data should not be collected."
+        "title": "Work through the reasoning",
+        "text": "Connect each label’s for attribute to a unique control id. Native required and email types provide basic browser validation. Tell users how to fix an error and keep useful input after failure. A status region can announce a successful local action without moving focus unexpectedly. Browser validation improves experience but never substitutes for server validation when a real backend accepts requests."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Create labelled controls with useful errors and keyboard access. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Fields: full name (required), email (required)\nValid rehearsal: Dev Example / dev@example.test\nInvalid rehearsals: blank fields; email without @\nThis workspace makes no network submissions."
       }
     ],
-    "demonstration": "A booking form uses labels, email input and a native button. Keyboard focus is visible, and an access-needs field is optional because unnecessary personal data should not be collected.",
+    "demonstration": "<form id=\"booking\"><label for=\"name\">Full name (required)</label><input id=\"name\" required autocomplete=\"name\"><label for=\"email\">Email (required)</label><input id=\"email\" type=\"email\" required autocomplete=\"email\"><button>Preview booking</button></form><p id=\"result\" role=\"status\"></p>\n<script>document.querySelector(\"form\").addEventListener(\"submit\", event => { event.preventDefault(); document.querySelector(\"#result\").textContent = \"Local preview complete. No booking was sent.\"; });</script>",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Connect labels, add native validation and inspect the focus order.",
+      "Test the two invalid rehearsals and then the valid rehearsal.",
+      "Use only the keyboard and record whether every control remains usable."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Connect labels, add native validation and inspect the focus order.",
+      "Test the two invalid rehearsals and then the valid rehearsal.",
+      "Use only the keyboard and record whether every control remains usable."
     ],
     "independent": "Build a local booking form with labels, types, required indicators and confirmation area. Test empty, invalid email and keyboard-only use.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "An input has only a placeholder and the confirmation says a real booking was sent. Identify both problems.",
+      "explanation": "A placeholder is not a persistent label. This isolated preview sends no booking, so its confirmation must describe only the local simulation."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Connect labels, add native validation and inspect the focus order.",
+      "Test the two invalid rehearsals and then the valid rehearsal.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>Accessible forms and feedback</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "Which pair connects a label to its control?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "label for and input id",
+          "label color and input width",
+          "Two identical placeholders"
         ],
         "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "explanation": "label for and input id. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "Where must real submission validation also occur?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Only in CSS",
+          "On the server",
+          "Only in placeholder text"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "On the server. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "Which confirmation is honest in this workspace?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Your real payment succeeded",
+          "Your seat is reserved on the live server",
+          "Local preview complete; no booking was sent"
         ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "correct": 2,
+        "explanation": "Local preview complete; no booking was sent. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2301,7 +2346,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "A booking form with useful errors",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Fields: full name (required), email (required)\nValid rehearsal: Dev Example / dev@example.test\nInvalid rehearsals: blank fields; email without @\nThis workspace makes no network submissions.",
+      "tasks": [
+        "Connect labels, add native validation and inspect the focus order.",
+        "Test the two invalid rehearsals and then the valid rehearsal.",
+        "Use only the keyboard and record whether every control remains usable."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-5",
@@ -2316,66 +2376,66 @@
         "text": "JavaScript variables hold values, conditions choose branches and functions package tasks. Form values are strings, so convert and validate before arithmetic. Adding two strings concatenates. Keep calculation separate from page updates so it can be tested directly."
       },
       {
-        "title": "A real situation",
-        "text": "A workshop calculator multiplies seat count by a whole-number fee and rejects counts below one or nonnumeric input."
+        "title": "Work through the reasoning",
+        "text": "Form values arrive as strings. Convert once, then validate that the result is a finite integer within the allowed range. Separating calculation from display allows you to test the function directly. Return sends a value to the caller; writing text into the page shows a value to a person. Do not accept zero merely because it converts successfully."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Use values, comparisons and functions to calculate results. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Price per seat: 1500 units\nAccepted quantity: integer from 1 through 4\nCases: \"1\", \"3\", \"0\", \"2.5\", \"abc\"\nReturn null for invalid quantity."
       }
     ],
-    "demonstration": "A workshop calculator multiplies seat count by a whole-number fee and rejects counts below one or nonnumeric input.",
+    "demonstration": "<pre id=\"output\"></pre><script>\nfunction fee(raw){const seats=Number(raw);if(!Number.isInteger(seats)||seats<1||seats>4)return null;return seats*1500;}\ndocument.querySelector(\"#output\").textContent=[\"1\",\"3\",\"0\",\"2.5\",\"abc\"].map(x=>x+\": \"+fee(x)).join(\"\n\");\n</script>",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Predict the five return values without running the example.",
+      "Implement your own fee function and add the boundary cases 4 and 5.",
+      "Connect the calculation to your form and display a useful invalid-input message."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Predict the five return values without running the example.",
+      "Implement your own fee function and add the boundary cases 4 and 5.",
+      "Connect the calculation to your form and display a useful invalid-input message."
     ],
     "independent": "Build a named fee function and test one seat, three seats, zero and nonnumeric input. Explain returning versus displaying a value.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "The code calculates \"2\" + \"3\" and gets \"23\". What happened?",
+      "explanation": "Both operands are strings, so + concatenates. Convert and validate numeric input before calculation."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Predict the five return values without running the example.",
+      "Implement your own fee function and add the boundary cases 4 and 5.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>JavaScript values and decisions</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What should fee(\"3\") return?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "31500",
+          "4500",
+          "null"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "4500. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "Why must \"2.5\" be rejected?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "It cannot convert to a number",
+          "Every decimal is a security attack",
+          "Seat quantity must be an integer"
+        ],
+        "correct": 2,
+        "explanation": "Seat quantity must be an integer. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "What is the benefit of returning the fee?",
+        "options": [
+          "The calculation can be reused and tested separately from display",
+          "It automatically creates a booking",
+          "It removes input validation"
         ],
         "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "The calculation can be reused and tested separately from display. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2397,7 +2457,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Calculate a fee with explicit boundaries",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Price per seat: 1500 units\nAccepted quantity: integer from 1 through 4\nCases: \"1\", \"3\", \"0\", \"2.5\", \"abc\"\nReturn null for invalid quantity.",
+      "tasks": [
+        "Predict the five return values without running the example.",
+        "Implement your own fee function and add the boundary cases 4 and 5.",
+        "Connect the calculation to your form and display a useful invalid-input message."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-6",
@@ -2412,66 +2487,66 @@
         "text": "The DOM represents a page as objects. Event listeners respond to actions. Keep state explicit rather than repeatedly parsing decorative text. Use textContent for plain user text. Register handlers once; rendering updates the view from state instead of attaching more handlers."
       },
       {
-        "title": "A real situation",
-        "text": "An Add button changes a numeric seat count, then a render function updates text. Adding a listener inside each render would multiply responses."
+        "title": "Work through the reasoning",
+        "text": "Keep the count in a variable and render the view from it. Repeatedly reading a decorated label to recover state is fragile because the text may change. Register event listeners once. If every render registers another listener, one click can execute several updates. Use textContent for plain user text so it is treated as text rather than markup."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Update a page from actions without duplicate handlers. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Initial seats: 0\nAllowed range: 0–4\nActions: Add, Remove, Reset\nSequence: Remove, Add, Add, Reset, Remove"
       }
     ],
-    "demonstration": "An Add button changes a numeric seat count, then a render function updates text. Adding a listener inside each render would multiply responses.",
+    "demonstration": "<p id=\"count\"></p><button id=\"add\">Add</button><button id=\"remove\">Remove</button><button id=\"reset\">Reset</button><script>\nlet seats=0;function render(){document.querySelector(\"#count\").textContent=\"Seats: \"+seats;}\ndocument.querySelector(\"#add\").addEventListener(\"click\",()=>{seats=Math.min(4,seats+1);render();});\ndocument.querySelector(\"#remove\").addEventListener(\"click\",()=>{seats=Math.max(0,seats-1);render();});\ndocument.querySelector(\"#reset\").addEventListener(\"click\",()=>{seats=0;render();});render();\n</script>",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Trace the supplied action sequence and write each count.",
+      "Rebuild the three controls and test both boundaries.",
+      "Add a separate status message without using it as the count’s data source."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Trace the supplied action sequence and write each count.",
+      "Rebuild the three controls and test both boundaries.",
+      "Add a separate status message without using it as the count’s data source."
     ],
     "independent": "Add, remove and reset controls to the booking prototype. Prevent negative counts and test repeated clicks and reset.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "After several renders one click adds three seats. What common design error could cause this?",
+      "explanation": "Multiple listeners may have been registered during rendering. Register handlers once and let render update the view only."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Trace the supplied action sequence and write each count.",
+      "Rebuild the three controls and test both boundaries.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>DOM events and state</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What is the final count after the supplied sequence?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "1",
+          "-1",
+          "0"
         ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "correct": 2,
+        "explanation": "0. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "Where should the count live in this example?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "An explicit state variable",
+          "Only inside decorative text",
+          "In the button’s color"
+        ],
+        "correct": 0,
+        "explanation": "An explicit state variable. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "Which API displays plain user text safely as text?",
+        "options": [
+          "innerHTML with untrusted input",
+          "textContent",
+          "eval"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "textContent. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2493,7 +2568,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Keep one source of state",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Initial seats: 0\nAllowed range: 0–4\nActions: Add, Remove, Reset\nSequence: Remove, Add, Add, Reset, Remove",
+      "tasks": [
+        "Trace the supplied action sequence and write each count.",
+        "Rebuild the three controls and test both boundaries.",
+        "Add a separate status message without using it as the count’s data source."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-7",
@@ -2508,66 +2598,66 @@
         "text": "JSON is a data format, not executable code. Network work may finish later or fail. Interfaces should distinguish loading, success, no results and failure. Validate received shape and check HTTP status in real requests. This course uses a local Promise simulation, not an external API."
       },
       {
-        "title": "A real situation",
-        "text": "A workshop list that is blank could mean empty results or failure. Separate messages and provide recovery instead of making the user guess."
+        "title": "Work through the reasoning",
+        "text": "A Promise represents a result that may become available later. Set loading before starting, validate the resolved value and choose empty or success based on the validated data. Catch a rejection and show a recoverable error. An empty array is a successful response with no results, not a network failure. In a real fetch flow also check HTTP status; receiving a response does not mean the requested operation succeeded."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Design loading, success, empty and failure states. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Responses to simulate: two sessions; empty array; rejected request; malformed object\nExpected states: loading, success, empty, error\nRetry should start a fresh attempt. No external API is needed."
       }
     ],
-    "demonstration": "A workshop list that is blank could mean empty results or failure. Separate messages and provide recovery instead of making the user guess.",
+    "demonstration": "<button id=\"load\">Load sample</button><p id=\"status\" role=\"status\"></p><script>\nconst status=document.querySelector(\"#status\");document.querySelector(\"#load\").addEventListener(\"click\",async()=>{status.textContent=\"Loading…\";try{const rows=await new Promise(resolve=>setTimeout(()=>resolve([{title:\"Timer Basics\"}]),500));if(!Array.isArray(rows)||!rows.every(r=>typeof r.title===\"string\"))throw new Error(\"Invalid session data\");status.textContent=rows.length?rows.map(r=>r.title).join(\", \"):\"No sessions yet.\";}catch{status.textContent=\"Could not load sessions. Try again.\";}});\n</script>",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Run the successful example and observe the loading state.",
+      "Add controls that produce empty, rejected and malformed responses.",
+      "Ensure Retry moves from error to loading and then to a useful result."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Run the successful example and observe the loading state.",
+      "Add controls that produce empty, rejected and malformed responses.",
+      "Ensure Retry moves from error to loading and then to a useful result."
     ],
     "independent": "Build a local four-state loading simulation with JSON-shaped sessions, safe text rendering and a retry control. Explain what a real API adds.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A failed request is displayed as “No sessions.” Why is that misleading?",
+      "explanation": "It confuses unavailable data with a successful empty result. Show a distinct error and retry path."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Run the successful example and observe the loading state.",
+      "Add controls that produce empty, rejected and malformed responses.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>Data and asynchronous states</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What does an empty array represent here?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "A successful response with no sessions",
+          "Always a server failure",
+          "A loading state forever"
         ],
         "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "explanation": "A successful response with no sessions. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "What should happen before rendering returned fields?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Evaluate the JSON as code",
+          "Validate the response shape",
+          "Assume every response is correct"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "Validate the response shape. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "What should Retry do?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Keep the previous error forever",
+          "Claim success without another attempt",
+          "Start a fresh attempt and show loading"
         ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "correct": 2,
+        "explanation": "Start a fresh attempt and show loading. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2589,7 +2679,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Loading is not the same as empty",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Responses to simulate: two sessions; empty array; rejected request; malformed object\nExpected states: loading, success, empty, error\nRetry should start a fresh attempt. No external API is needed.",
+      "tasks": [
+        "Run the successful example and observe the loading state.",
+        "Add controls that produce empty, rejected and malformed responses.",
+        "Ensure Retry moves from error to loading and then to a useful result."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-8",
@@ -2604,66 +2709,66 @@
         "text": "A backend accepts requests, enforces permissions and stores durable data. Browser state can be edited and is not authoritative for permissions, payment or shared capacity. Server validation and database constraints preserve rules. Concurrent requests need atomic operations rather than separate read-then-write assumptions."
       },
       {
-        "title": "A real situation",
-        "text": "Two learners request the final seat at once. The server must atomically accept one reservation and return a capacity conflict for the other."
+        "title": "Work through the reasoning",
+        "text": "The server enforces trusted business rules and ownership. If two requests independently read one remaining seat and then both decrement it, the system can oversell. Use a database transaction or atomic conditional update so allocation checks and mutation cannot both succeed for the same final seat. Browser state can be changed by the caller and is not authoritative for shared capacity."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Explain what a browser prototype cannot securely enforce. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Resource: session with one remaining place\nTwo learners submit at the same time\nContract cases: created; invalid quantity; no identity; full; wrong owner\nThe workshop UI simulates these responses only."
       }
     ],
-    "demonstration": "Two learners request the final seat at once. The server must atomically accept one reservation and return a capacity conflict for the other.",
+    "demonstration": "Example contract: POST /bookings with {sessionId, quantity}. A successful allocation returns a booking identifier. Invalid quantities receive a validation response; missing identity requires sign-in; unavailable capacity returns a conflict. Updating a booking checks authenticated ownership on the server. These are design examples, not live endpoints in this workspace.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Write request and response examples for all five contract cases.",
+      "Explain how an atomic allocation differs from separate unchecked reads and writes.",
+      "Simulate each response in the form, preserving useful input on failure."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Write request and response examples for all five contract cases.",
+      "Explain how an atomic allocation differs from separate unchecked reads and writes.",
+      "Simulate each response in the form, preserving useful input on failure."
     ],
     "independent": "Create a booking API contract for success, validation failure, missing identity, full capacity and wrong owner. Simulate responses in the interface.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "The interface hides Edit from other learners, but the server accepts every booking ID. What is missing?",
+      "explanation": "A server-side ownership/authorization check. A hidden button does not prevent a caller from issuing a request directly."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Write request and response examples for all five contract cases.",
+      "Explain how an atomic allocation differs from separate unchecked reads and writes.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>Server boundaries and persistent data</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What prevents overselling the final seat?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "A disabled browser button alone",
+          "Atomic server-side capacity enforcement",
+          "A local counter alone"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "Atomic server-side capacity enforcement. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "Which identity should authorize a booking edit?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "An arbitrary owner field supplied by the caller",
+          "The visible display name alone",
+          "The authenticated caller checked against trusted ownership"
+        ],
+        "correct": 2,
+        "explanation": "The authenticated caller checked against trusted ownership. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "What does the workshop’s simulated response create?",
+        "options": [
+          "No real server booking",
+          "A paid reservation",
+          "A production database record"
         ],
         "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "No real server booking. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2685,7 +2790,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "A contract for the final seat",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Resource: session with one remaining place\nTwo learners submit at the same time\nContract cases: created; invalid quantity; no identity; full; wrong owner\nThe workshop UI simulates these responses only.",
+      "tasks": [
+        "Write request and response examples for all five contract cases.",
+        "Explain how an atomic allocation differs from separate unchecked reads and writes.",
+        "Simulate each response in the form, preserving useful input on failure."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-9",
@@ -2700,66 +2820,66 @@
         "text": "Debugging starts with expected behaviour, actual behaviour, inputs and steps. Change one likely cause and rerun the failing case. Test boundaries, invalid input and repeated actions. A release also needs navigation, keyboard, narrow-layout and slow-state checks."
       },
       {
-        "title": "A real situation",
-        "text": "A remove button allows minus one from zero. Reproduce it, bound the decrement, then rerun that boundary and a normal add-add-remove sequence."
+        "title": "Work through the reasoning",
+        "text": "A useful bug report states starting state, steps, expected behavior and actual behavior. Reproduce the failure before changing code so you know the test can detect it. Fix the smallest underlying cause, rerun that case, then check nearby boundaries. Record actual results; a test plan describes what you intend to test, while a test log describes what happened."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Reproduce defects and verify fixes with a test plan. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Bug: Remove changes count from 0 to -1\nExpected range: 0–4\nSecondary tests: add at 4; reset after 3; repeated clicks; empty form; invalid email; failed load; keyboard-only use"
       }
     ],
-    "demonstration": "A remove button allows minus one from zero. Reproduce it, bound the decrement, then rerun that boundary and a normal add-add-remove sequence.",
+    "demonstration": "Reproduction: reset to 0, press Remove once, observe -1. Fix the update to Math.max(0, seats - 1). Retest at 0 and 1: the results should be 0 and 0. Then confirm Add still stops at 4 and Reset returns to 0.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Reproduce the negative-count bug and write the four-part report.",
+      "Fix it and record the actual result of each supplied case.",
+      "List anything you could not test rather than marking it passed."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Reproduce the negative-count bug and write the four-part report.",
+      "Fix it and record the actual result of each supplied case.",
+      "List anything you could not test rather than marking it passed."
     ],
     "independent": "Create an eight-case test log for counts, forms, empty data, failure, repeated clicks, keyboard and narrow layout. Fix one reproduced defect.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A report marks all eight tests passed without recording any execution. What must change?",
+      "explanation": "Distinguish planned checks from executed checks. Run them and record actual results, or mark them untested."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Reproduce the negative-count bug and write the four-part report.",
+      "Fix it and record the actual result of each supplied case.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>Debugging, tests and release habits</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What should precede a proposed fix?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "Deleting the test",
+          "Changing several unrelated features",
+          "A reproducible failing case"
         ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "correct": 2,
+        "explanation": "A reproducible failing case. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "What should Remove do at zero?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Keep zero",
+          "Return minus one",
+          "Jump to four"
+        ],
+        "correct": 0,
+        "explanation": "Keep zero. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "What distinguishes a test log from a plan?",
+        "options": [
+          "A longer title",
+          "Recorded actual results",
+          "A green icon alone"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "Recorded actual results. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2781,7 +2901,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Reproduce, fix, retest",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Bug: Remove changes count from 0 to -1\nExpected range: 0–4\nSecondary tests: add at 4; reset after 3; repeated clicks; empty form; invalid email; failed load; keyboard-only use",
+      "tasks": [
+        "Reproduce the negative-count bug and write the four-part report.",
+        "Fix it and record the actual result of each supplied case.",
+        "List anything you could not test rather than marking it passed."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "web-workshop-10",
@@ -2796,66 +2931,66 @@
         "text": "A complete frontend project must support task completion, validation, feedback and recovery, not only an attractive first screen. Document what is simulated and what a real backend must enforce. Portfolio evidence should include source, test results and decisions."
       },
       {
-        "title": "A real situation",
-        "text": "The event experience combines sessions, a labelled booking form, fee calculation, simulated availability and confirmation. A reviewer can run it from the README without guessing what is real."
+        "title": "Work through the reasoning",
+        "text": "Bring the earlier modules into one coherent user journey. A learner chooses a session, enters valid information, sees a fee, submits the local simulation and receives a truthful result. Preserve input after recoverable errors and make the next action clear. Review the complete journey with keyboard input and a narrow viewport, not just each component in isolation."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Combine structure, style, interaction and evidence. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Portfolio requirements: three sessions, responsive cards, labelled form, quantity 1–4, fee function, four loading states, response simulation, test log\nDeclare: no real reservation, payment or email is sent."
       }
     ],
-    "demonstration": "The event experience combines sessions, a labelled booking form, fee calculation, simulated availability and confirmation. A reviewer can run it from the README without guessing what is real.",
+    "demonstration": "A successful simulated journey can say: “Preview booking complete: Timer Basics, 2 seats, 3000 units. No real reservation was created.” The case study includes source, test results, screenshots or sketches, decisions and the server rules still needed for a real service.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Assemble the previous exercises into one working frontend.",
+      "Run an end-to-end success path and at least three recovery paths.",
+      "Prepare your project submission with source, test log and an honest implementation boundary."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Assemble the previous exercises into one working frontend.",
+      "Run an end-to-end success path and at least three recovery paths.",
+      "Prepare your project submission with source, test log and an honest implementation boundary."
     ],
     "independent": "Build an accessible responsive booking frontend with three sessions, bounded seats, fee calculation, four loading states, simulated server contract and eight-case test log.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "The capstone says “payment complete” although it has no payment provider. What should the learner see?",
+      "explanation": "A clearly labelled local simulation and no claim that money moved or a real reservation exists."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Assemble the previous exercises into one working frontend.",
+      "Run an end-to-end success path and at least three recovery paths.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "<main>\n  <h1>Capstone: event booking frontend</h1>\n  <p>Build and test your solution here.</p>\n</main>",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What is required beyond attractive screens?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "A complete tested task and recovery flow",
+          "Only a logo",
+          "Only a screenshot"
         ],
         "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "explanation": "A complete tested task and recovery flow. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "Which evidence belongs in the portfolio?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Invented customer testimonials",
+          "Source, actual test results and implementation limits",
+          "A claim that every backend rule exists"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "Source, actual test results and implementation limits. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "Which behavior still needs a real backend?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Displaying a local heading",
+          "Changing a local CSS class",
+          "Trusted shared-capacity enforcement"
         ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "correct": 2,
+        "explanation": "Trusted shared-capacity enforcement. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2877,7 +3012,22 @@
         "title": "W3C Web Accessibility Initiative",
         "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Deliver the booking frontend",
+      "scope": "Local browser exercise. No real bookings, payments or external requests.",
+      "data": "Portfolio requirements: three sessions, responsive cards, labelled form, quantity 1–4, fee function, four loading states, response simulation, test log\nDeclare: no real reservation, payment or email is sent.",
+      "tasks": [
+        "Assemble the previous exercises into one working frontend.",
+        "Run an end-to-end success path and at least three recovery paths.",
+        "Prepare your project submission with source, test log and an honest implementation boundary."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-1",
@@ -2892,66 +3042,66 @@
         "text": "UX concerns how a person accomplishes a goal across a service. UI shapes the controls and information they use. Visual polish cannot rescue a blocked task. Define who is trying to do what, in which context and what success means. Keep assumptions separate from observations so research can challenge them."
       },
       {
-        "title": "A real situation",
-        "text": "A working learner on a slow phone wants to find and book a weekend class, not admire a long animation. The academy needs accurate enrolment without unnecessary data."
+        "title": "Work through the reasoning",
+        "text": "Write a task statement before designing screens: a particular person needs to accomplish a particular outcome in a particular context. “Make a beautiful dashboard” describes an output, not a user problem. A measurable outcome could be finding a suitable workshop and understanding its time without assistance. Treat the supplied scenario as a hypothesis until actual research supports it."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Separate user experience, interface appearance and business goals. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Scenario: a student uses a phone on a slow connection to choose an evening workshop. A returning learner wants to resume a saved booking. These are fictional research starting points."
       }
     ],
-    "demonstration": "A working learner on a slow phone wants to find and book a weekend class, not admire a long animation. The academy needs accurate enrolment without unnecessary data.",
+    "demonstration": "Example brief: “Students comparing evening workshops need to see time, prerequisites and availability before committing.” An assumption is that schedule matters more than instructor photos; an observation would require evidence of actual behavior.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Define the two user groups and their distinct tasks.",
+      "List three constraints and one observable success criterion.",
+      "Write three assumptions you would test before polishing screens."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Define the two user groups and their distinct tasks.",
+      "List three constraints and one observable success criterion.",
+      "Write three assumptions you would test before polishing screens."
     ],
     "independent": "Write a brief defining two user groups, their tasks, three constraints, a measurable outcome and three assumptions to investigate.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A brief says every student prefers dark mode without research. How should it be labelled?",
+      "explanation": "As an assumption, not a research finding. Investigate relevant preferences and accessibility needs."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Define the two user groups and their distinct tasks.",
+      "List three constraints and one observable success criterion.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "Which statement describes a user task?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "Find an evening workshop that fits a timetable",
+          "Add more gradients",
+          "Use a fashionable font"
         ],
         "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "explanation": "Find an evening workshop that fits a timetable. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "What is the supplied scenario?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "A measured population finding",
+          "A fictional starting point to investigate",
+          "A real testimonial"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "A fictional starting point to investigate. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "Which success criterion is observable?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Make the site feel amazing",
+          "Use premium colors",
+          "Find a suitable session without assistance"
         ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "correct": 2,
+        "explanation": "Find a suitable session without assistance. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -2973,7 +3123,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Frame the learner’s task",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Scenario: a student uses a phone on a slow connection to choose an evening workshop. A returning learner wants to resume a saved booking. These are fictional research starting points.",
+      "tasks": [
+        "Define the two user groups and their distinct tasks.",
+        "List three constraints and one observable success criterion.",
+        "Write three assumptions you would test before polishing screens."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-2",
@@ -2988,66 +3153,66 @@
         "text": "Ask about actual recent events before opinions about imagined products. Leading questions suggest a desired answer. Obtain consent, explain recording and avoid unnecessary personal information. Small samples can reveal issues but do not establish population-wide frequency. Label fictional rehearsal responses as synthetic."
       },
       {
-        "title": "A real situation",
-        "text": "Replace 'Would you love an easy app?' with 'Tell me about the last time you booked a class,' then ask what happened when price was unclear."
+        "title": "Work through the reasoning",
+        "text": "Ask for a recent concrete experience: “Tell me about the last time you booked a workshop.” Follow up with what happened next, what information was missing and how the person decided. “Would you love our simple booking page?” invites agreement and gives little behavioral evidence. For real interviews obtain informed consent, explain recording and collect only necessary details."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Gather observations without leading participants. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Rehearsal participant: a fictional student who tried to book a workshop last week and abandoned after missing the time information. No real participant data is supplied."
       }
     ],
-    "demonstration": "Replace 'Would you love an easy app?' with 'Tell me about the last time you booked a class,' then ask what happened when price was unclear.",
+    "demonstration": "Neutral follow-up: “Where did you look for the time?” Leading follow-up: “Was our clear timetable helpful?” Keep the participant’s words separate from your interpretation and label rehearsal responses synthetic.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Write six neutral questions about an actual past booking attempt.",
+      "Rehearse with labelled fictional responses or a consenting participant.",
+      "Separate quotes/observations, interpretations and follow-up questions."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Write six neutral questions about an actual past booking attempt.",
+      "Rehearse with labelled fictional responses or a consenting participant.",
+      "Separate quotes/observations, interpretations and follow-up questions."
     ],
     "independent": "Create a six-question interview guide and rehearse with fictional responses or a consenting participant. Separate observations from interpretations.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A researcher counts three fictional rehearsals as three customer interviews. What is wrong?",
+      "explanation": "Synthetic rehearsal is useful for preparation but cannot be presented as actual participant research."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Write six neutral questions about an actual past booking attempt.",
+      "Rehearse with labelled fictional responses or a consenting participant.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "Which question is least leading?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "You liked our simple page, right?",
+          "What happened the last time you booked?",
+          "Would our brilliant redesign help?"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "What happened the last time you booked?. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "What is required before recording a real interview?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Only a hidden recorder",
+          "A fictional participant label",
+          "Informed consent and a clear recording explanation"
+        ],
+        "correct": 2,
+        "explanation": "Informed consent and a clear recording explanation. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "How should invented rehearsal answers be labelled?",
+        "options": [
+          "Synthetic",
+          "Verified customer evidence",
+          "Population statistics"
         ],
         "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "Synthetic. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3069,7 +3234,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Ask about a recent experience",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Rehearsal participant: a fictional student who tried to book a workshop last week and abandoned after missing the time information. No real participant data is supplied.",
+      "tasks": [
+        "Write six neutral questions about an actual past booking attempt.",
+        "Rehearse with labelled fictional responses or a consenting participant.",
+        "Separate quotes/observations, interpretations and follow-up questions."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-3",
@@ -3084,66 +3264,66 @@
         "text": "Synthesis groups observations and looks for patterns, contradictions and unanswered questions. A theme needs evidence. A problem statement describes a user, need and reason without embedding a favourite solution. Prioritize by task impact and confidence."
       },
       {
-        "title": "A real situation",
-        "text": "Repeatedly reopening a price page suggests cost may be unclear. The underlying need is understanding total commitment, not automatically needing a chatbot."
+        "title": "Work through the reasoning",
+        "text": "Group observations around needs rather than forcing them into a preferred feature. N1 and N2 support schedule visibility; N3 and N4 support preparation information; N5 concerns cost. N6 contradicts a claim that time is everyone’s top priority. Keep the contradictory note visible and express confidence proportionately. Six synthetic notes cannot establish prevalence in a population."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Turn observations into a testable problem statement. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Synthetic notes: N1 missed session time; N2 checked time before topic; N3 searched for prerequisites; N4 could not find beginner level; N5 compared prices; N6 chose by topic and did not care about time."
       }
     ],
-    "demonstration": "Repeatedly reopening a price page suggests cost may be unclear. The underlying need is understanding total commitment, not automatically needing a chatbot.",
+    "demonstration": "Possible problem statement: “A prospective learner needs to judge schedule and preparation fit before booking because key details can be hard to locate.” It does not prescribe a carousel, chatbot or a particular visual layout.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Group all six notes into themes and attach their IDs.",
+      "Write one solution-neutral problem statement.",
+      "Explain how N6 changes the confidence or scope of your conclusion."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Group all six notes into themes and attach their IDs.",
+      "Write one solution-neutral problem statement.",
+      "Explain how N6 changes the confidence or scope of your conclusion."
     ],
     "independent": "Create six notes, three themes and one prioritized problem. Include a contradictory note and explain how it changes confidence.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "The board discards N6 because it does not fit the preferred design. Why is that harmful?",
+      "explanation": "It biases the synthesis and hides variation. Retain contradictory evidence and adjust the claim."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Group all six notes into themes and attach their IDs.",
+      "Write one solution-neutral problem statement.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "Which notes support preparation information?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "N1 and N2",
+          "N5 and N6",
+          "N3 and N4"
         ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "correct": 2,
+        "explanation": "N3 and N4. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "What should happen to N6?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Keep it and qualify the theme",
+          "Delete it",
+          "Rewrite it to agree"
+        ],
+        "correct": 0,
+        "explanation": "Keep it and qualify the theme. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "What should a problem statement avoid?",
+        "options": [
+          "Naming a user need",
+          "Embedding a preferred solution before evidence supports it",
+          "Explaining why the need matters"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "Embedding a preferred solution before evidence supports it. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3165,7 +3345,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Build themes without losing contradictions",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Synthetic notes: N1 missed session time; N2 checked time before topic; N3 searched for prerequisites; N4 could not find beginner level; N5 compared prices; N6 chose by topic and did not care about time.",
+      "tasks": [
+        "Group all six notes into themes and attach their IDs.",
+        "Write one solution-neutral problem statement.",
+        "Explain how N6 changes the confidence or scope of your conclusion."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-4",
@@ -3180,66 +3375,66 @@
         "text": "Information architecture concerns grouping, labels and findability. A sitemap describes page relationships, not screen styling. Card sorting explores grouping; tree testing examines whether people find destinations. Avoid duplicate vague labels that lead to different places."
       },
       {
-        "title": "A real situation",
-        "text": "Browse classes, My bookings, Help and Profile predict their destinations better than putting dates, fees and bookings under 'Resources.'"
+        "title": "Work through the reasoning",
+        "text": "A sitemap describes destinations and their relationships. A user flow describes the steps through a task; a wireframe describes a screen’s structure. Clear navigation labels help a person predict the destination before clicking. Test a simple text tree before spending time on polished menus. Record wrong turns and what the label suggested to the participant."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Organize content with labels people can predict. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Destinations: Browse workshops, Saved bookings, Learning history, Profile, Help, Billing\nTasks: resume a booking; find a completed course; change email\nAmbiguous proposed label: My stuff."
       }
     ],
-    "demonstration": "Browse classes, My bookings, Help and Profile predict their destinations better than putting dates, fees and bookings under 'Resources.'",
+    "demonstration": "“Resume a booking” should lead toward Saved bookings, while “Find a completed course” should lead toward Learning history. If both destinations are called My stuff, the wording provides little useful distinction.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Create a five-to-eight destination sitemap with distinct labels.",
+      "Run the three paper findability tasks as a labelled rehearsal or consenting test.",
+      "Revise one confusing label and explain the evidence behind the change."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Create a five-to-eight destination sitemap with distinct labels.",
+      "Run the three paper findability tasks as a labelled rehearsal or consenting test.",
+      "Revise one confusing label and explain the evidence behind the change."
     ],
     "independent": "Create a five-to-eight destination sitemap. Run three paper findability tasks and revise one label based on wrong turns.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "Two unrelated destinations use the same vague label. What would you test first?",
+      "explanation": "Whether people predict and find the intended destinations. Clarify labels based on observed wrong turns."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Create a five-to-eight destination sitemap with distinct labels.",
+      "Run the three paper findability tasks as a labelled rehearsal or consenting test.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What does a sitemap describe?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "Destination relationships",
+          "Only visual colors",
+          "Only one button’s hover style"
         ],
         "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "explanation": "Destination relationships. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "Where should completed-course history lead?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Billing",
+          "Learning history",
+          "Saved bookings by default"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "Learning history. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "What is a useful outcome of a tree test?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "A claim that the colors are modern",
+          "A final logo",
+          "Recorded destination choices and wrong turns"
         ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "correct": 2,
+        "explanation": "Recorded destination choices and wrong turns. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3261,7 +3456,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Test whether labels lead to the right place",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Destinations: Browse workshops, Saved bookings, Learning history, Profile, Help, Billing\nTasks: resume a booking; find a completed course; change email\nAmbiguous proposed label: My stuff.",
+      "tasks": [
+        "Create a five-to-eight destination sitemap with distinct labels.",
+        "Run the three paper findability tasks as a labelled rehearsal or consenting test.",
+        "Revise one confusing label and explain the evidence behind the change."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-5",
@@ -3276,66 +3486,66 @@
         "text": "A user flow includes entry, required information, decisions and observable outcomes. The happy path is only one route. People make mistakes, encounter full sessions or leave and return. Design recovery rather than dead ends and preserve useful input where appropriate."
       },
       {
-        "title": "A real situation",
-        "text": "Browse, details, form and confirmation form the normal route. Invalid input returns to fields with help; a full session offers alternatives."
+        "title": "Work through the reasoning",
+        "text": "A flow specifies the trigger for each branch and an observable outcome. For a full session, offer a different session or an honest waitlist option only if supported. For invalid email, identify the field and correction. For connection loss, retain useful input and offer retry. Do not show confirmed until the system has actually confirmed the operation."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Map decisions, failures and successful completion. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Booking states: available, full, invalid email, connection lost\nNormal path: choose session -> enter details -> review -> confirm\nRequirement: preserve useful typed details after a recoverable failure."
       }
     ],
-    "demonstration": "Browse, details, form and confirmation form the normal route. Invalid input returns to fields with help; a full session offers alternatives.",
+    "demonstration": "Recovery example: submit -> connection error -> explain that confirmation is unknown -> retain details -> allow safe retry or checking booking status. A real implementation must avoid duplicate bookings when retrying.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Draw the normal path and three separate recovery branches.",
+      "Label the system condition that triggers each branch.",
+      "Explain which input is retained and what the learner can do next."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Draw the normal path and three separate recovery branches.",
+      "Label the system condition that triggers each branch.",
+      "Explain which input is retained and what the learner can do next."
     ],
     "independent": "Create a booking flow with one normal and three recovery paths. Annotate needed information and triggering system state.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "An error screen clears every field and offers no next action. What is missing?",
+      "explanation": "Recovery design: preserve useful input, explain what happened and provide a feasible next action."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Draw the normal path and three separate recovery branches.",
+      "Label the system condition that triggers each branch.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "Which condition should trigger the full-session branch?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "The user dislikes the color",
+          "Confirmed unavailable capacity",
+          "Any typing in the form"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "Confirmed unavailable capacity. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "When should the UI claim a booking is confirmed?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Immediately after any click",
+          "Whenever the spinner stops",
+          "After the system confirms it"
+        ],
+        "correct": 2,
+        "explanation": "After the system confirms it. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "What helps a recoverable connection failure?",
+        "options": [
+          "Preserved input and a clear retry/status path",
+          "Clearing everything without explanation",
+          "Pretending success"
         ],
         "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "Preserved input and a clear retry/status path. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3357,7 +3567,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Design the recovery routes",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Booking states: available, full, invalid email, connection lost\nNormal path: choose session -> enter details -> review -> confirm\nRequirement: preserve useful typed details after a recoverable failure.",
+      "tasks": [
+        "Draw the normal path and three separate recovery branches.",
+        "Label the system condition that triggers each branch.",
+        "Explain which input is retained and what the learner can do next."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-6",
@@ -3372,66 +3597,66 @@
         "text": "Wireframes explore structure and priority before detailed polish. Hierarchy uses position, grouping, spacing and type. The primary action should be prominent without hiding alternatives. Static sketches need annotations for changing behaviour and responsive order."
       },
       {
-        "title": "A real situation",
-        "text": "A details screen surfaces date, duration, price, prerequisites and availability before Book a place, rather than pushing them below decoration."
+        "title": "Work through the reasoning",
+        "text": "Wireframes let you compare information order and task flow before committing to detailed visual styling. Put decision-critical information near the decision it supports. Annotate states that a static drawing cannot show, such as a full session or a validation error. A desktop layout squeezed smaller is not automatically a usable mobile layout."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Arrange information around the next user decision. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Screens: Session details; Booking details; Confirmation\nMust show: time, prerequisites, price, availability, primary action\nNarrow-screen order must remain understandable."
       }
     ],
-    "demonstration": "A details screen surfaces date, duration, price, prerequisites and availability before Book a place, rather than pushing them below decoration.",
+    "demonstration": "Session details can present title, time, prerequisites and price before the booking action. The confirmation screen repeats the booked session and next step. The narrow layout preserves this reading order instead of placing important information off-screen.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Sketch the three screens and connect their actions.",
+      "Annotate an error state and a full-session state.",
+      "Write the reading order for a narrow viewport and explain the hierarchy."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Sketch the three screens and connect their actions.",
+      "Annotate an error state and a full-session state.",
+      "Write the reading order for a narrow viewport and explain the hierarchy."
     ],
     "independent": "Create annotated wireframes for details, booking and confirmation, including narrow-screen order, validation and full-session behaviour.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A beautiful confirmation screen does not say which session was booked. What task information is missing?",
+      "explanation": "The booked session and useful confirmation details. Visual polish cannot replace the information needed to verify the result."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Sketch the three screens and connect their actions.",
+      "Annotate an error state and a full-session state.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What is the primary purpose of an early wireframe?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "Finalize every brand color",
+          "Prove real bookings work",
+          "Explore structure and information priority"
         ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "correct": 2,
+        "explanation": "Explore structure and information priority. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "What needs an annotation in a static sketch?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Changing behavior such as validation errors",
+          "Only the page title",
+          "Only the logo"
+        ],
+        "correct": 0,
+        "explanation": "Changing behavior such as validation errors. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "Which mobile decision matters?",
+        "options": [
+          "Making all text tiny",
+          "Preserving a meaningful reading and action order",
+          "Hiding essential booking details"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "Preserving a meaningful reading and action order. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3453,7 +3678,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Sketch three connected screens",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Screens: Session details; Booking details; Confirmation\nMust show: time, prerequisites, price, availability, primary action\nNarrow-screen order must remain understandable.",
+      "tasks": [
+        "Sketch the three screens and connect their actions.",
+        "Annotate an error state and a full-session state.",
+        "Write the reading order for a narrow viewport and explain the hierarchy."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-7",
@@ -3468,66 +3708,66 @@
         "text": "Accessibility includes labels, semantic structure, keyboard operation, visible focus and alternatives for visual content. Color alone must not carry essential status. Clear language and actionable errors reduce effort. Contrast is one check, not complete accessibility."
       },
       {
-        "title": "A real situation",
-        "text": "Replace a red border alone with 'Enter an email in the form name@example.com,' associated with the field and preserving valid entries."
+        "title": "Work through the reasoning",
+        "text": "An accessible interface supports perceiving information, operating controls and understanding outcomes. Add persistent labels, descriptive actions and visible keyboard focus. Pair error color with text. Provide an appropriate alternative for meaningful image content. Dynamic feedback may need announcement to assistive technology without unnecessarily moving focus. Contrast is one part of accessibility, not a complete pass."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Design for different ways of reading, seeing and interacting. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Findings to inspect: unlabeled email field; red-only error; invisible keyboard focus; button labelled Click here; important text inside an image; confirmation not announced."
       }
     ],
-    "demonstration": "Replace a red border alone with 'Enter an email in the form name@example.com,' associated with the field and preserving valid entries.",
+    "demonstration": "Replace a red border alone with “Enter an email address such as name@example.test” linked to the field. Keep the entered value. Verify keyboard access and focus visibility; do not assume a visual mockup proves screen-reader behavior.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Record six findings with the affected task and proposed correction.",
+      "Specify keyboard order and non-color status cues.",
+      "Separate checks possible in a wireframe from those requiring an implemented prototype."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Record six findings with the affected task and proposed correction.",
+      "Specify keyboard order and non-color status cues.",
+      "Separate checks possible in a wireframe from those requiring an implemented prototype."
     ],
     "independent": "Audit the wireframes for labels, order, keyboard flow, focus, non-color cues and errors. Record six findings, severity and fixes.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "The audit declares full accessibility after checking colors only. What is missing?",
+      "explanation": "Keyboard operation, semantics, labels, focus, alternatives and dynamic behavior need appropriate evaluation too."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Record six findings with the affected task and proposed correction.",
+      "Specify keyboard order and non-color status cues.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What should accompany a red error border?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "A specific text explanation",
+          "Nothing",
+          "Only a darker shade"
         ],
         "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "explanation": "A specific text explanation. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "Which label better explains an action?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Click here",
+          "Review booking",
+          "Go"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "Review booking. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "What cannot be fully established from a static image alone?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "The visible text wording",
+          "The visible information order",
+          "Implemented keyboard and assistive-technology behavior"
         ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "correct": 2,
+        "explanation": "Implemented keyboard and assistive-technology behavior. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3549,7 +3789,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Audit more than contrast",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Findings to inspect: unlabeled email field; red-only error; invisible keyboard focus; button labelled Click here; important text inside an image; confirmation not announced.",
+      "tasks": [
+        "Record six findings with the affected task and proposed correction.",
+        "Specify keyboard order and non-color status cues.",
+        "Separate checks possible in a wireframe from those requiring an implemented prototype."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-8",
@@ -3564,66 +3819,66 @@
         "text": "Tokens name shared values such as spacing and colors. Components define reusable patterns and behaviour. A button needs default, focus, loading and disabled states. Consistency means predictable behaviour, not forcing every situation into the same pattern."
       },
       {
-        "title": "A real situation",
-        "text": "Booking and change-request forms share field labels, spacing and error patterns. Disabled actions explain unmet requirements rather than becoming mysterious."
+        "title": "Work through the reasoning",
+        "text": "A component specification describes behavior and content as well as appearance. A loading button should communicate progress and prevent unintended duplicate submission, while a disabled action needs an understandable reason nearby when relevant. Tokens give shared names to values so consistent changes can be made centrally. Different tasks may still require different patterns."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Create a reusable design system with explicit behaviour. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Components: Button, Email field, Alert, Session card\nButton states: default, focus, loading, disabled\nTokens: spacing-small, spacing-medium, text-primary, surface, focus-ring."
       }
     ],
-    "demonstration": "Booking and change-request forms share field labels, spacing and error patterns. Disabled actions explain unmet requirements rather than becoming mysterious.",
+    "demonstration": "Email field specification: label, helper text, input, error text and focus treatment. Error state retains the value and explains the correction. Button specification distinguishes keyboard focus from disabled state; they are not interchangeable.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Define the four components with at least three states each.",
+      "Name shared spacing and color tokens without tying them to one screen.",
+      "Document when to use each component and how it behaves with long text."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Define the four components with at least three states each.",
+      "Name shared spacing and color tokens without tying them to one screen.",
+      "Document when to use each component and how it behaves with long text."
     ],
     "independent": "Create button, field, alert and session-card specifications with at least three states each, tokens and usage guidance.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A component library includes only default screenshots. What will a developer have to guess?",
+      "explanation": "Loading, error, focus, disabled behavior, content limits and responsive handling. Add explicit state specifications."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Define the four components with at least three states each.",
+      "Name shared spacing and color tokens without tying them to one screen.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What is a design token?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
-        ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
-      },
-      {
-        "prompt": "What strengthens the work most?",
-        "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "A real payment credential",
+          "A named shared design value",
+          "A completed usability study"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "A named shared design value. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "What should a loading submit action communicate?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Nothing changed",
+          "A guaranteed successful booking",
+          "Progress and whether another submission is allowed"
+        ],
+        "correct": 2,
+        "explanation": "Progress and whether another submission is allowed. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "Which states must remain distinct?",
+        "options": [
+          "Keyboard focus and disabled",
+          "Two identical names for default",
+          "All states should look and behave identically"
         ],
         "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "Keyboard focus and disabled. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3645,7 +3900,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Specify reusable states",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Components: Button, Email field, Alert, Session card\nButton states: default, focus, loading, disabled\nTokens: spacing-small, spacing-medium, text-primary, surface, focus-ring.",
+      "tasks": [
+        "Define the four components with at least three states each.",
+        "Name shared spacing and color tokens without tying them to one screen.",
+        "Document when to use each component and how it behaves with long text."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-9",
@@ -3660,66 +3930,66 @@
         "text": "Ask a participant to attempt a realistic task without coaching the route. Define observable success first. Record what happened, assistance and statements. A few sessions reveal issues but do not support sweeping statistics. Prioritize by impact and evidence, revise and retest."
       },
       {
-        "title": "A real situation",
-        "text": "If someone submits twice, observe why. Asking 'Can you see the green confirmation?' leads them; a neutral question is 'What do you believe happened?'"
+        "title": "Work through the reasoning",
+        "text": "Define observable success before the test. Give a realistic task, then observe without telling the person which controls to use. Record assistance because a coached success differs from independent completion. A small qualitative study can reveal problems but does not justify a broad success percentage for all users. Use the supplied attempts only as labelled rehearsal evidence."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Observe task completion and turn findings into changes. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Task: find a beginner evening workshop and reach booking review.\nRehearsal A: succeeds without help. B: opens Billing while seeking price. C: misses prerequisites and asks for help. These are synthetic attempts."
       }
     ],
-    "demonstration": "If someone submits twice, observe why. Asking 'Can you see the green confirmation?' leads them; a neutral question is 'What do you believe happened?'",
+    "demonstration": "B suggests price may not be visible where a learner expects it; C suggests prerequisites need clearer placement or wording. These are hypotheses to test, not proof that every user has the same difficulty. Revise one issue and repeat a comparable task.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Write success and assistance criteria for the task.",
+      "Record the three rehearsals and prioritize issues by task impact.",
+      "Propose a revision and a retest that can reveal whether it helped."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Write success and assistance criteria for the task.",
+      "Record the three rehearsals and prioritize issues by task impact.",
+      "Propose a revision and a retest that can reveal whether it helped."
     ],
     "independent": "Run three consenting task attempts or a labelled rehearsal. Prioritize three findings, revise the prototype and define a retest.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "A facilitator points at the correct button and records independent success. Why is that inaccurate?",
+      "explanation": "The assistance affected the outcome. Record the help and distinguish assisted from unassisted task completion."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Write success and assistance criteria for the task.",
+      "Record the three rehearsals and prioritize issues by task impact.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "What should be defined before testing?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "Only the final marketing claim",
+          "The conclusion that the design is perfect",
+          "Observable task success"
         ],
-        "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "correct": 2,
+        "explanation": "Observable task success. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "How should C’s attempt be recorded?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Assisted, with the observed difficulty",
+          "Unassisted success",
+          "Discarded because it is inconvenient"
+        ],
+        "correct": 0,
+        "explanation": "Assisted, with the observed difficulty. Review the module reasoning and test this in your artifact."
+      },
+      {
+        "prompt": "What follows a targeted revision?",
+        "options": [
+          "An invented testimonial",
+          "A comparable retest",
+          "A claim of universal success"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
-      },
-      {
-        "prompt": "Before calling the project complete, you should…",
-        "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
-        ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "explanation": "A comparable retest. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3741,7 +4011,22 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "Observe tasks without coaching",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Task: find a beginner evening workshop and reach booking review.\nRehearsal A: succeeds without help. B: opens Billing while seeking price. C: misses prerequisites and asks for help. These are synthetic attempts.",
+      "tasks": [
+        "Write success and assistance criteria for the task.",
+        "Record the three rehearsals and prioritize issues by task impact.",
+        "Propose a revision and a retest that can reveal whether it helped."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   },
   {
     "id": "design-workshop-10",
@@ -3756,66 +4041,66 @@
         "text": "A case study explains the problem, evidence, decisions, alternatives and results. Distinguish measured outcomes from hypotheses. Include accessibility and implementation states. Be honest about synthetic research and limitations; invented testimonials weaken a portfolio."
       },
       {
-        "title": "A real situation",
-        "text": "Show what was uncertain, what evidence changed, one rejected alternative and how findings changed the booking flow. Unmeasured conversion improvement remains a hypothesis."
+        "title": "Work through the reasoning",
+        "text": "A persuasive case study explains how evidence changed decisions. Show the initial problem, alternatives considered, chosen design and actual test outcomes. A static prototype may demonstrate information design without proving backend reliability. Describe your own contribution and what remains untested. Measured improvements require a defined measure and actual comparable observations."
       },
       {
-        "title": "What good work demonstrates",
-        "text": "Show how research, design and testing connect. Your work should show reasoning, a practical attempt, a test and an honest limitation."
+        "title": "Your practice scenario",
+        "text": "Deliverables: brief, research guide, labelled evidence board, sitemap, flow, three screens, component states, usability log, accessibility review, handoff notes.\nClearly distinguish synthetic rehearsal from real research."
       }
     ],
-    "demonstration": "Show what was uncertain, what evidence changed, one rejected alternative and how findings changed the booking flow. Unmeasured conversion improvement remains a hypothesis.",
+    "demonstration": "Honest result: “In the synthetic rehearsal, the revised layout put prerequisites beside the booking action. A real participant test is the next step.” Do not replace that with an unsupported claim that customer conversion increased by 40%.",
     "walkthrough": [
-      "Identify the task and the evidence available.",
-      "Apply the module concept one decision at a time.",
-      "Check an edge case and record what remains uncertain."
+      "Assemble the prior artifacts into one connected case study.",
+      "Explain two decisions using traceable evidence and one rejected alternative.",
+      "Create handoff notes for responsive order, component states, errors and unresolved questions."
     ],
     "guided": [
-      "Restate the problem in your own words.",
-      "Follow the demonstration and predict the result before comparing.",
-      "Change one condition and explain how your decision changes."
+      "Assemble the prior artifacts into one connected case study.",
+      "Explain two decisions using traceable evidence and one rejected alternative.",
+      "Create handoff notes for responsive order, component states, errors and unresolved questions."
     ],
     "independent": "Assemble the brief, guide, evidence board, sitemap, flow, three screens, components, usability log, accessibility review and developer handoff.",
     "debugging": {
-      "prompt": "A learner presents a confident conclusion without a test or limitation. What is missing?",
-      "explanation": "Add an observable check, record the result and state what the evidence cannot establish."
+      "prompt": "The case study reports a 40% conversion increase without any real measurements. What should replace it?",
+      "explanation": "State the actual evidence and its limits. Present the improvement as a hypothesis until measured using a defined comparison."
     },
     "hints": [
-      "Begin with the user or asset affected, then name the decision you need to make.",
-      "Use the worked situation as a structure, but replace its details with your own solution.",
-      "A limitation is not failure; it tells a reviewer what should be tested next."
+      "Assemble the prior artifacts into one connected case study.",
+      "Explain two decisions using traceable evidence and one rejected alternative.",
+      "Change one input or condition and explain why the outcome changes."
     ],
     "starter": "Observation:\n\nMy reasoning and solution:\n\nTest or counterexample:\n\nWhat I would improve:\n",
     "checks": [
       {
-        "prompt": "Which approach best matches this module?",
+        "prompt": "Which result is appropriate for synthetic research?",
         "options": [
-          "Use the named concept with evidence",
-          "Guess from appearance",
-          "Skip testing"
+          "A labelled rehearsal finding with limitations",
+          "A verified customer conversion statistic",
+          "A real testimonial attributed to an invented person"
         ],
         "correct": 0,
-        "explanation": "The module asks you to connect the concept to evidence and a test."
+        "explanation": "A labelled rehearsal finding with limitations. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "What strengthens the work most?",
+        "prompt": "What helps a developer implement the design?",
         "options": [
-          "A confident claim alone",
-          "A recorded test and limitation",
-          "More decoration"
+          "Only a polished cover image",
+          "States, behaviors, responsive order and unresolved questions",
+          "Only a color palette"
         ],
         "correct": 1,
-        "explanation": "A test and an honest limitation make the work inspectable."
+        "explanation": "States, behaviors, responsive order and unresolved questions. Review the module reasoning and test this in your artifact."
       },
       {
-        "prompt": "Before calling the project complete, you should…",
+        "prompt": "What makes a design decision defensible?",
         "options": [
-          "Check the required cases",
-          "Hide failures",
-          "Remove the explanation"
+          "Claimed perfection",
+          "More screens regardless of need",
+          "Traceable evidence and reasoning"
         ],
-        "correct": 0,
-        "explanation": "The checkpoint depends on demonstrated practice, not page visits."
+        "correct": 2,
+        "explanation": "Traceable evidence and reasoning. Review the module reasoning and test this in your artifact."
       }
     ],
     "project": {
@@ -3837,6 +4122,21 @@
         "title": "GOV.UK User Research",
         "url": "https://www.gov.uk/service-manual/user-research"
       }
-    ]
+    ],
+    "lab": {
+      "title": "A case study that can be inspected",
+      "scope": "Use sketches, structured notes or your preferred design tool. Label synthetic research honestly.",
+      "data": "Deliverables: brief, research guide, labelled evidence board, sitemap, flow, three screens, component states, usability log, accessibility review, handoff notes.\nClearly distinguish synthetic rehearsal from real research.",
+      "tasks": [
+        "Assemble the prior artifacts into one connected case study.",
+        "Explain two decisions using traceable evidence and one rejected alternative.",
+        "Create handoff notes for responsive order, component states, errors and unresolved questions."
+      ],
+      "evidence": [
+        "Keep your artifact or source.",
+        "Record expected and actual test results.",
+        "Explain a decision and one remaining limitation."
+      ]
+    }
   }
 ]

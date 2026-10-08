@@ -6,6 +6,7 @@ import type { CodingDrill } from "@/lib/learning/curriculum";
 import { Drill } from "@/app/learn/drill";
 import { previewDocument } from "@/lib/paths/preview";
 import { arena } from "@/lib/learning/arena";
+import { AILab } from "@/app/paths/ai-lab";
 
 type Entry = { id:string; title:string; stage:string; lessonCount:number; assessmentCount:number; challengeCount:number; projectCount:number; checkpointCount:number };
 type Track = { id:string; name:string; moduleCount:number; modules:Entry[] };
@@ -77,7 +78,8 @@ export default function OwnerPreview() {
           {detail.module.sections.map((s:any)=><section className="panel" key={s.title}><h3 className="text-xl font-semibold">{s.title}</h3><p className="mt-3 whitespace-pre-line leading-7">{s.text}</p></section>)}
           <section className="panel"><h3 className="text-xl font-semibold">Demonstration</h3><pre className="mt-3 overflow-auto whitespace-pre-wrap rounded-lg bg-[var(--code-bg)] p-4 text-sm">{detail.module.demonstration}</pre><ol className="mt-4 list-decimal pl-6">{detail.module.walkthrough.map((x:string)=><li key={x}>{x}</li>)}</ol></section>
           <section className="panel"><h3 className="text-xl font-semibold">Guided and independent practice</h3><ol className="mt-3 list-decimal pl-6">{detail.module.guided.map((x:string)=><li key={x}>{x}</li>)}</ol><p className="mt-3">{detail.module.independent}</p><p className="mt-3">Investigate: {detail.module.debugging.prompt}</p><details><summary>Inspect reasoning</summary>{detail.module.debugging.explanation}</details></section>
-          {detail.module.lab&&<section className="panel"><h3 className="text-xl font-semibold">{detail.module.lab.title}</h3><p className="mt-3">{detail.module.lab.scope}</p><pre className="mt-3 whitespace-pre-wrap">{detail.module.lab.data}</pre><ol className="mt-3 list-decimal pl-6">{detail.module.lab.tasks.map((x:string)=><li key={x}>{x}</li>)}</ol></section>}
+          {detail.module.lab&&<section className="panel"><h3 className="text-xl font-semibold">{detail.module.lab.title}</h3><p className="mt-3">{detail.module.lab.scope}</p><pre className="mt-3 whitespace-pre-wrap">{detail.module.lab.data}</pre><ol className="mt-3 list-decimal pl-6">{detail.module.lab.tasks.map((x:string)=><li key={x}>{x}</li>)}</ol>{detail.module.lab.simulation&&<AILab key={detail.module.id} simulation={detail.module.lab.simulation}/>}</section>}
+          {detail.module.pythonDrill&&<Drill key={detail.module.id} index={0} customDrill={detail.module.pythonDrill} previewLabel="Optional Python practice · no progress writes" onDirty={()=>{}} onPassed={()=>{}} />}
           {skill==="web"&&<OwnerHtmlPreview key={detail.module.id} starter={detail.module.starter} />}
           <section className="panel"><h3 className="text-xl font-semibold">Checkpoint and project criteria</h3>{detail.module.checks.map((c:any,i:number)=><div key={i} className="mt-4 rounded-lg border p-3"><p>{i+1}. {c.prompt}</p><ol className="mt-2 list-[upper-alpha] pl-6">{c.options.map((x:string)=><li key={x}>{x}</li>)}</ol><details><summary>Inspect answer and explanation</summary><p>{c.options[c.correct]} · {c.explanation}</p></details></div>)}<h4 className="mt-6 font-semibold">{detail.module.project.title}</h4><p>{detail.module.project.brief}</p><ul className="mt-3 list-disc pl-6">{detail.module.project.rubric.map((x:string)=><li key={x}>{x}</li>)}</ul></section>
         </>}

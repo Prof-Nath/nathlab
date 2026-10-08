@@ -4,6 +4,10 @@ export type PathCheck = {
   correct: number;
   explanation: string;
 };
+export type AISimulation =
+  | { type: "audit"; rows: { id: string; label: string | number | null }[] }
+  | { type: "regression"; rows: { truth: number; baseline: number; candidate: number }[] }
+  | { type: "classification"; rows: { score: number; truth: 0 | 1 }[]; defaultThreshold: number };
 export type PathModule = {
   id: string;
   skillId: string;
@@ -12,7 +16,9 @@ export type PathModule = {
   minutes: number;
   outcome: string;
   sections: { title: string; text: string }[];
-  lab?: { title: string; scope: string; data: string; tasks: string[]; evidence: string[] };
+  lab?: { title: string; scope: string; data: string; tasks: string[]; evidence: string[]; simulation?: AISimulation };
+  pythonPrerequisite?: string;
+  pythonDrill?: import("@/lib/learning/curriculum").CodingDrill;
   demonstration: string;
   walkthrough: string[];
   guided: string[];

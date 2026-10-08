@@ -65,11 +65,16 @@ try {
   const beforePreview = await db.prepare("SELECT count(*) AS n FROM lesson_progress").first();
   const inventory = await request(preview,"GET",undefined,owner);
   assert.equal(inventory.status,200);
-  assert.deepEqual(inventory.data.tracks.map(t=>t.moduleCount),[26,16,10,10,10]);
+  assert.deepEqual(inventory.data.tracks.map(t=>t.moduleCount),[26,16,17,10,10]);
   const cyberPreview = await request(preview+"?skill=cybersecurity&module=cybersecurity-workshop-16","GET",undefined,owner);
   assert.equal(cyberPreview.status,200);
   assert.equal(cyberPreview.data.module.checks.length,5);
   assert.ok(cyberPreview.data.module.lab.data.includes("duplicate"));
+  const aiPreview = await request(preview+"?skill=ai&module=ai-workshop-17","GET",undefined,owner);
+  assert.equal(aiPreview.status,200);
+  assert.equal(aiPreview.data.module.checks.length,5);
+  assert.equal(aiPreview.data.module.lab.simulation.type,'regression');
+  assert.equal((await request(preview+"?skill=ai&module=ai-workshop-17")).status,403);
   const pyPreview = await request(preview+"?skill=python&module=python-foundations-1&lesson=python-foundations-1-1","GET",undefined,owner);
   assert.equal(pyPreview.status,200);
   assert.ok(pyPreview.data.lesson.drill.cases.length>0);
@@ -103,7 +108,7 @@ try {
   // New subject-specific material uses the same authenticated checkpoint and
   // persistence boundary as the earlier Cybersecurity workshop.
   const bank = JSON.parse(await readFile("lib/paths/workshops.json", "utf8"));
-  for (const skill of ["web", "design"]) {
+  for (const skill of ["ai", "web", "design"]) {
     const module = bank.find(row => row.skillId === skill);
     assert.equal((await request("/api/v1/learning", "POST", { action: "focus", skill })).status, 200);
     const before = (await request("/api/v1/paths?skill=" + skill)).data;
@@ -121,6 +126,17 @@ try {
     assert.equal(result.data.earnedXP, 50);
     assert.ok(result.data.unlocked.includes(skill+"-workshop-2"));
     assert.ok((await request("/api/v1/paths?skill="+skill)).data.progress[0].completed_at);
+    const project = await request("/api/v1/projects?module="+module.id);
+    assert.equal(project.status,200);assert.equal(project.data.canSubmit,true);
+    if(skill==='ai'){
+      assert.equal(module.checks.length,5);
+      assert.ok(module.lab.data.includes('Fictional'));
+      assert.equal((await request("/api/v1/projects?module=ai-workshop-17")).data.canEdit,false);
+      const again=await request("/api/v1/paths?skill=ai");
+      assert.ok(again.data.progress[0].completed_at);
+      const other=await request("/api/v1/paths?skill=ai","GET",undefined,{"oai-authenticated-user-id":"ai-isolated","oai-authenticated-user-email":"ai@example.test"});
+      assert.equal(other.data.progress.length,0);
+    }
   }
   for (const [path, visible] of [
     ["/curriculum/python", "Python"],
@@ -133,7 +149,7 @@ try {
     assert.equal(page.status, 200, path);
     assert.match(page.data, new RegExp(visible.replace("/", "\\/")), path);
   }
-  for (const path of ["/paths/cybersecurity", "/paths/ai", "/paths/web", "/paths/design", "/paths/web/web-workshop-1"])
+  for (const path of ["/paths/cybersecurity", "/paths/ai", "/paths/web", "/paths/design", "/paths/web/web-workshop-1", "/paths/ai/ai-workshop-2", "/paths/ai/ai-workshop-17"])
     assert.equal((await request(path)).status, 200, path);
   console.log("Workshop API passed: owner preview authorization/read-only, auth, isolation, draft CAS, checkpoint, XP, unlock, project gate and five track routes.");
 } finally {

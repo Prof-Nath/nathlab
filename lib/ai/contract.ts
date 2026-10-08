@@ -11,6 +11,8 @@ export type TutorContext = {
   lessonId?: string;
   title: string;
   concept?: string;
+  objective?: string;
+  caseFile?: string;
   hints?: string[];
   challenge?: string;
   rubric?: string[];

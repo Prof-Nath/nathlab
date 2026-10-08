@@ -30,6 +30,7 @@ export function Drill({
   initialDraft,
   initialRevision = 0,
   initialPassed = false,
+  previewLabel,
   onDirty,
   onBusy,
   onSave,
@@ -41,6 +42,7 @@ export function Drill({
   initialDraft?: string | null;
   initialRevision?: number;
   initialPassed?: boolean;
+  previewLabel?: string;
   onDirty: (dirty: boolean) => void;
   onBusy?: (busy: boolean) => void;
   onSave?: (code: string, revision: number) => Promise<number>;
@@ -276,9 +278,9 @@ export function Drill({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="eyebrow">HANDS-ON DRILL</p>
         <span className={passed ? "text-emerald-300" : "text-slate-300"}>
-          {passed
+          {previewLabel || (passed
             ? "Previously passed · practise again"
-            : "Required for new checkpoints"}
+            : "Required for new checkpoints")}
         </span>
       </div>
       <h2 id="drill-title" className="mt-3 text-2xl font-bold">

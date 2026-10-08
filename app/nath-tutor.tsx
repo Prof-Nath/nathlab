@@ -30,6 +30,8 @@ export function NathTutor({ context }: { context: TutorContext }) {
       ? [
           context.concept ||
             "Read the concept, predict the demonstration, then compare your prediction.",
+          ...(context.objective ? ["Goal: " + context.objective] : []),
+          ...(context.caseFile ? ["Practice case: " + context.caseFile] : []),
         ]
       : mode === "Coach"
         ? context.hints?.length

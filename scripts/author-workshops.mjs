@@ -1,5 +1,6 @@
 import { deepenWorkshops } from "./content/workshop-depth.mjs";
 import { deepenCybersecurity } from "./content/cyber-depth.mjs";
+import { deepenAI } from "./content/ai-depth.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -107,8 +108,8 @@ for (const [skill, rows] of Object.entries(tracks)) {
     sources: sources[skill],
   }));
 }
-const authored = deepenCybersecurity(deepenWorkshops(all));
+const authored = deepenAI(deepenCybersecurity(deepenWorkshops(all)));
 await writeFile(resolve(root, "workshops.json"), JSON.stringify(authored, null, 2) + "\n");
 console.log(`Wrote ${authored.length} workshops`);
 
-await writeFile(resolve(root, "metadata.json"), JSON.stringify(authored.map(({id,skillId,title,stage,minutes,outcome})=>({id,skillId,title,stage,minutes,outcome})), null, 2)+"\n");
+await writeFile(resolve(root, "metadata.json"), JSON.stringify(authored.map(({id,skillId,title,stage,minutes,outcome,project})=>({id,skillId,title,stage,minutes,outcome,projectTitle:project.title})), null, 2)+"\n");

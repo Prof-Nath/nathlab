@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { clientAPI } from "@/lib/client-api";
 import { milestone7 } from "@/lib/learning/milestone-7";
-import { workshopById } from "@/lib/paths/content";
+import { pathModules } from "@/lib/paths/catalog";
 import { modules } from "@/lib/learning/curriculum";
 import { projectStatuses, type ProjectSubmission } from "@/lib/projects";
 import { SubmissionView } from "@/app/projects/submission-view";
@@ -211,7 +211,7 @@ export default function ReviewProjects() {
                         ? milestone7.title
                         : modules.find((m) => m.id === s.module_id)
                             ?.projectTitle ||
-                          workshopById(s.module_id)?.project.title ||
+                          pathModules.find((m) => m.id === s.module_id)?.projectTitle ||
                           s.module_id}
                     </span>
                     <span className="mt-2 block text-sm text-muted-foreground">
@@ -251,7 +251,7 @@ export default function ReviewProjects() {
                       ? milestone7.title
                       : modules.find((m) => m.id === selected.module_id)
                           ?.projectTitle ||
-                        workshopById(selected.module_id)?.project.title ||
+                        pathModules.find((m) => m.id === selected.module_id)?.projectTitle ||
                         selected.module_id}
                   </h2>
                   <SubmissionView submission={selected} />

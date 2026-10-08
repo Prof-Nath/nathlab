@@ -1,91 +1,12 @@
 [
   {
-    "id": "ai-workshop-1",
-    "skillId": "ai",
-    "title": "AI, rules and useful problems",
-    "stage": "Foundations",
-    "minutes": 45,
-    "outcome": "Choose when a rule, model or human review fits a task."
-  },
-  {
-    "id": "ai-workshop-2",
-    "skillId": "ai",
-    "title": "Data, labels and responsible collection",
-    "stage": "Foundations",
-    "minutes": 45,
-    "outcome": "Identify features, targets and data-quality problems."
-  },
-  {
-    "id": "ai-workshop-3",
-    "skillId": "ai",
-    "title": "Baselines and honest data splits",
-    "stage": "Foundations",
-    "minutes": 45,
-    "outcome": "Separate training, tuning and final evaluation."
-  },
-  {
-    "id": "ai-workshop-4",
-    "skillId": "ai",
-    "title": "Prediction, errors and generalization",
-    "stage": "Applied practice",
-    "minutes": 45,
-    "outcome": "Calculate errors and explain overfitting."
-  },
-  {
-    "id": "ai-workshop-5",
-    "skillId": "ai",
-    "title": "Classification metrics and tradeoffs",
-    "stage": "Applied practice",
-    "minutes": 45,
-    "outcome": "Calculate precision and recall from a confusion table."
-  },
-  {
-    "id": "ai-workshop-6",
-    "skillId": "ai",
-    "title": "Generative AI and grounded instructions",
-    "stage": "Applied practice",
-    "minutes": 45,
-    "outcome": "Write a bounded task with evidence and an abstention rule."
-  },
-  {
-    "id": "ai-workshop-7",
-    "skillId": "ai",
-    "title": "Retrieval and evidence selection",
-    "stage": "Applied practice",
-    "minutes": 45,
-    "outcome": "Choose relevant passages and verify claim support."
-  },
-  {
-    "id": "ai-workshop-8",
-    "skillId": "ai",
-    "title": "Reliability, privacy and human review",
-    "stage": "Build and prove",
-    "minutes": 45,
-    "outcome": "Design operating boundaries for an AI feature."
-  },
-  {
-    "id": "ai-workshop-9",
-    "skillId": "ai",
-    "title": "Evaluate changes and monitor drift",
-    "stage": "Build and prove",
-    "minutes": 45,
-    "outcome": "Use a repeatable test set and release decision."
-  },
-  {
-    "id": "ai-workshop-10",
-    "skillId": "ai",
-    "title": "Capstone: evidence-first assistant",
-    "stage": "Build and prove",
-    "minutes": 90,
-    "outcome": "Specify and evaluate an assistant without buying an API."
-  },
-  {
     "id": "web-workshop-1",
     "skillId": "web",
     "title": "Your first semantic page",
     "stage": "Foundations",
     "minutes": 45,
-    "outcome": "Build meaningful HTML before styling it."
+    "outcome": "Build meaningful HTML before styling it.",
+    "projectTitle": "Semantic event page"
   },
   {
     "id": "web-workshop-2",
@@ -93,7 +14,8 @@
     "title": "CSS and the box model",
     "stage": "Foundations",
     "minutes": 45,
-    "outcome": "Style content predictably with selectors and spacing."
+    "outcome": "Style content predictably with selectors and spacing.",
+    "projectTitle": "Styled workshop cards"
   },
   {
     "id": "web-workshop-3",
@@ -101,7 +23,8 @@
     "title": "Responsive layout",
     "stage": "Foundations",
     "minutes": 45,
-    "outcome": "Adapt layout to available space without losing content."
+    "outcome": "Adapt layout to available space without losing content.",
+    "projectTitle": "Responsive session schedule"
   },
   {
     "id": "web-workshop-4",
@@ -109,7 +32,8 @@
     "title": "Accessible forms and feedback",
     "stage": "Applied practice",
     "minutes": 45,
-    "outcome": "Create labelled controls with useful errors and keyboard access."
+    "outcome": "Create labelled controls with useful errors and keyboard access.",
+    "projectTitle": "Accessible booking form"
   },
   {
     "id": "web-workshop-5",
@@ -117,7 +41,8 @@
     "title": "JavaScript values and decisions",
     "stage": "Applied practice",
     "minutes": 45,
-    "outcome": "Use values, comparisons and functions to calculate results."
+    "outcome": "Use values, comparisons and functions to calculate results.",
+    "projectTitle": "Cumulative event fee calculator"
   },
   {
     "id": "web-workshop-6",
@@ -125,7 +50,8 @@
     "title": "DOM events and state",
     "stage": "Applied practice",
     "minutes": 45,
-    "outcome": "Update a page from actions without duplicate handlers."
+    "outcome": "Update a page from actions without duplicate handlers.",
+    "projectTitle": "Interactive booking controls"
   },
   {
     "id": "web-workshop-7",
@@ -133,7 +59,8 @@
     "title": "Data and asynchronous states",
     "stage": "Applied practice",
     "minutes": 45,
-    "outcome": "Design loading, success, empty and failure states."
+    "outcome": "Design loading, success, empty and failure states.",
+    "projectTitle": "Session loading simulation"
   },
   {
     "id": "web-workshop-8",
@@ -141,7 +68,8 @@
     "title": "Server boundaries and persistent data",
     "stage": "Build and prove",
     "minutes": 45,
-    "outcome": "Explain what a browser prototype cannot securely enforce."
+    "outcome": "Explain what a browser prototype cannot securely enforce.",
+    "projectTitle": "Booking API contract and simulation"
   },
   {
     "id": "web-workshop-9",
@@ -149,7 +77,8 @@
     "title": "Debugging, tests and release habits",
     "stage": "Build and prove",
     "minutes": 45,
-    "outcome": "Reproduce defects and verify fixes with a test plan."
+    "outcome": "Reproduce defects and verify fixes with a test plan.",
+    "projectTitle": "Bug report and regression pack"
   },
   {
     "id": "web-workshop-10",
@@ -157,7 +86,8 @@
     "title": "Capstone: event booking frontend",
     "stage": "Build and prove",
     "minutes": 90,
-    "outcome": "Combine structure, style, interaction and evidence."
+    "outcome": "Combine structure, style, interaction and evidence.",
+    "projectTitle": "Event-booking frontend portfolio"
   },
   {
     "id": "design-workshop-1",
@@ -165,7 +95,8 @@
     "title": "Design starts with a user task",
     "stage": "Foundations",
     "minutes": 45,
-    "outcome": "Separate user experience, interface appearance and business goals."
+    "outcome": "Separate user experience, interface appearance and business goals.",
+    "projectTitle": "User-centred design brief"
   },
   {
     "id": "design-workshop-2",
@@ -173,7 +104,8 @@
     "title": "Research questions and interviews",
     "stage": "Foundations",
     "minutes": 45,
-    "outcome": "Gather observations without leading participants."
+    "outcome": "Gather observations without leading participants.",
+    "projectTitle": "Interview guide and evidence notes"
   },
   {
     "id": "design-workshop-3",
@@ -181,7 +113,8 @@
     "title": "Synthesize needs and define the problem",
     "stage": "Foundations",
     "minutes": 45,
-    "outcome": "Turn observations into a testable problem statement."
+    "outcome": "Turn observations into a testable problem statement.",
+    "projectTitle": "Evidence board and problem statement"
   },
   {
     "id": "design-workshop-4",
@@ -189,7 +122,8 @@
     "title": "Information architecture and navigation",
     "stage": "Applied practice",
     "minutes": 45,
-    "outcome": "Organize content with labels people can predict."
+    "outcome": "Organize content with labels people can predict.",
+    "projectTitle": "Sitemap and findability notes"
   },
   {
     "id": "design-workshop-5",
@@ -197,7 +131,8 @@
     "title": "User flows and recovery paths",
     "stage": "Applied practice",
     "minutes": 45,
-    "outcome": "Map decisions, failures and successful completion."
+    "outcome": "Map decisions, failures and successful completion.",
+    "projectTitle": "Cumulative booking journey"
   },
   {
     "id": "design-workshop-6",
@@ -205,7 +140,8 @@
     "title": "Wireframes and visual hierarchy",
     "stage": "Applied practice",
     "minutes": 45,
-    "outcome": "Arrange information around the next user decision."
+    "outcome": "Arrange information around the next user decision.",
+    "projectTitle": "Annotated booking wireframes"
   },
   {
     "id": "design-workshop-7",
@@ -213,7 +149,8 @@
     "title": "Accessible interfaces and content",
     "stage": "Applied practice",
     "minutes": 45,
-    "outcome": "Design for different ways of reading, seeing and interacting."
+    "outcome": "Design for different ways of reading, seeing and interacting.",
+    "projectTitle": "Accessibility review and revised screens"
   },
   {
     "id": "design-workshop-8",
@@ -221,7 +158,8 @@
     "title": "Components and consistent states",
     "stage": "Build and prove",
     "minutes": 45,
-    "outcome": "Create a reusable design system with explicit behaviour."
+    "outcome": "Create a reusable design system with explicit behaviour.",
+    "projectTitle": "Mini design system"
   },
   {
     "id": "design-workshop-9",
@@ -229,7 +167,8 @@
     "title": "Usability testing and iteration",
     "stage": "Build and prove",
     "minutes": 45,
-    "outcome": "Observe task completion and turn findings into changes."
+    "outcome": "Observe task completion and turn findings into changes.",
+    "projectTitle": "Usability findings and iteration log"
   },
   {
     "id": "design-workshop-10",
@@ -237,7 +176,8 @@
     "title": "Capstone: evidence-led case study",
     "stage": "Build and prove",
     "minutes": 90,
-    "outcome": "Show how research, design and testing connect."
+    "outcome": "Show how research, design and testing connect.",
+    "projectTitle": "Booking design portfolio"
   },
   {
     "id": "cybersecurity-workshop-1",
@@ -245,7 +185,8 @@
     "title": "Assets, risks and permission",
     "stage": "Foundations",
     "minutes": 55,
-    "outcome": "Separate assets, threats, vulnerabilities and controls, then define an authorized scope."
+    "outcome": "Separate assets, threats, vulnerabilities and controls, then define an authorized scope.",
+    "projectTitle": "Learning-centre risk register"
   },
   {
     "id": "cybersecurity-workshop-2",
@@ -253,7 +194,8 @@
     "title": "Computers, files and permissions",
     "stage": "Foundations",
     "minutes": 55,
-    "outcome": "Explain how processes, accounts and file permissions limit damage."
+    "outcome": "Explain how processes, accounts and file permissions limit damage.",
+    "projectTitle": "Access matrix and permission review"
   },
   {
     "id": "cybersecurity-workshop-3",
@@ -261,7 +203,8 @@
     "title": "Networks, DNS and HTTP",
     "stage": "Foundations",
     "minutes": 55,
-    "outcome": "Trace a browser request across naming, connection and application stages."
+    "outcome": "Trace a browser request across naming, connection and application stages.",
+    "projectTitle": "Annotated request journey"
   },
   {
     "id": "cybersecurity-workshop-4",
@@ -269,7 +212,8 @@
     "title": "Identity and account protection",
     "stage": "Applied practice",
     "minutes": 55,
-    "outcome": "Distinguish authentication, authorization and secure account recovery."
+    "outcome": "Distinguish authentication, authorization and secure account recovery.",
+    "projectTitle": "Account lifecycle and negative tests"
   },
   {
     "id": "cybersecurity-workshop-5",
@@ -277,7 +221,8 @@
     "title": "Read logs without jumping to conclusions",
     "stage": "Applied practice",
     "minutes": 55,
-    "outcome": "Build an evidence-based timeline from synthetic events."
+    "outcome": "Build an evidence-based timeline from synthetic events.",
+    "projectTitle": "Cumulative incident triage"
   },
   {
     "id": "cybersecurity-workshop-6",
@@ -285,7 +230,8 @@
     "title": "Phishing and trustworthy verification",
     "stage": "Applied practice",
     "minutes": 55,
-    "outcome": "Assess suspicious requests without interacting with unsafe content."
+    "outcome": "Assess suspicious requests without interacting with unsafe content.",
+    "projectTitle": "Phishing awareness exercise"
   },
   {
     "id": "cybersecurity-workshop-7",
@@ -293,7 +239,8 @@
     "title": "Secure application boundaries",
     "stage": "Applied practice",
     "minutes": 55,
-    "outcome": "Separate validation, safe data handling and authorization."
+    "outcome": "Separate validation, safe data handling and authorization.",
+    "projectTitle": "Defensive endpoint test plan"
   },
   {
     "id": "cybersecurity-workshop-8",
@@ -301,7 +248,8 @@
     "title": "Incident response decisions",
     "stage": "Applied practice",
     "minutes": 55,
-    "outcome": "Write a proportionate response plan with evidence and decision ownership."
+    "outcome": "Write a proportionate response plan with evidence and decision ownership.",
+    "projectTitle": "Incident response playbook"
   },
   {
     "id": "cybersecurity-workshop-9",
@@ -309,7 +257,8 @@
     "title": "Backups, hardening and recovery",
     "stage": "Applied practice",
     "minutes": 55,
-    "outcome": "Design a restore exercise and prioritize protective maintenance."
+    "outcome": "Design a restore exercise and prioritize protective maintenance.",
+    "projectTitle": "Recovery exercise report"
   },
   {
     "id": "cybersecurity-workshop-10",
@@ -317,7 +266,8 @@
     "title": "Capstone: defend a learning centre",
     "stage": "Applied practice",
     "minutes": 90,
-    "outcome": "Combine risk, access, logs, response and recovery into defensible evidence."
+    "outcome": "Combine risk, access, logs, response and recovery into defensible evidence.",
+    "projectTitle": "Learning-centre defence portfolio"
   },
   {
     "id": "cybersecurity-workshop-11",
@@ -325,7 +275,8 @@
     "title": "Protect data with cryptography",
     "stage": "Defensive specialization",
     "minutes": 55,
-    "outcome": "Distinguish encoding, hashing, encryption and signatures, then design key and password handling."
+    "outcome": "Distinguish encoding, hashing, encryption and signatures, then design key and password handling.",
+    "projectTitle": "Protect data with cryptography"
   },
   {
     "id": "cybersecurity-workshop-12",
@@ -333,7 +284,8 @@
     "title": "Triage an endpoint alert",
     "stage": "Defensive specialization",
     "minutes": 55,
-    "outcome": "Separate alert evidence from malware claims and select a safe investigation path."
+    "outcome": "Separate alert evidence from malware claims and select a safe investigation path.",
+    "projectTitle": "Triage an endpoint alert"
   },
   {
     "id": "cybersecurity-workshop-13",
@@ -341,7 +293,8 @@
     "title": "Prioritize vulnerabilities",
     "stage": "Defensive specialization",
     "minutes": 55,
-    "outcome": "Rank exposure and impact alongside vulnerability data, mitigation and verification."
+    "outcome": "Rank exposure and impact alongside vulnerability data, mitigation and verification.",
+    "projectTitle": "Prioritize vulnerabilities"
   },
   {
     "id": "cybersecurity-workshop-14",
@@ -349,7 +302,8 @@
     "title": "Cloud responsibility and recovery",
     "stage": "Defensive specialization",
     "minutes": 55,
-    "outcome": "Assign cloud controls to the right owner and verify access and restore design."
+    "outcome": "Assign cloud controls to the right owner and verify access and restore design.",
+    "projectTitle": "Cloud responsibility and recovery"
   },
   {
     "id": "cybersecurity-workshop-15",
@@ -357,7 +311,8 @@
     "title": "Analyze security logs with Python",
     "stage": "Defensive specialization",
     "minutes": 55,
-    "outcome": "Parse synthetic events defensively and count unique failures without overstating conclusions."
+    "outcome": "Parse synthetic events defensively and count unique failures without overstating conclusions.",
+    "projectTitle": "Analyze security logs with Python"
   },
   {
     "id": "cybersecurity-workshop-16",
@@ -365,6 +320,160 @@
     "title": "Capstone: detect, decide and recover",
     "stage": "Defensive specialization",
     "minutes": 90,
-    "outcome": "Combine scoped analysis, control design, response and recovery into portfolio evidence."
+    "outcome": "Combine scoped analysis, control design, response and recovery into portfolio evidence.",
+    "projectTitle": "Capstone: detect, decide and recover"
+  },
+  {
+    "id": "ai-workshop-1",
+    "skillId": "ai",
+    "title": "AI, rules and useful problems",
+    "stage": "Foundations",
+    "minutes": 60,
+    "outcome": "Choose when a rule, model or human review fits a task.",
+    "projectTitle": "AI opportunity decision brief"
+  },
+  {
+    "id": "ai-workshop-2",
+    "skillId": "ai",
+    "title": "Data, labels and responsible collection",
+    "stage": "Foundations",
+    "minutes": 60,
+    "outcome": "Identify features, targets and data-quality problems.",
+    "projectTitle": "Support-ticket dataset card"
+  },
+  {
+    "id": "ai-workshop-3",
+    "skillId": "ai",
+    "title": "Baselines and honest data splits",
+    "stage": "Foundations",
+    "minutes": 60,
+    "outcome": "Separate training, tuning and final evaluation.",
+    "projectTitle": "Split and baseline evaluation plan"
+  },
+  {
+    "id": "ai-workshop-4",
+    "skillId": "ai",
+    "title": "Prediction, errors and generalization",
+    "stage": "Applied AI practice",
+    "minutes": 60,
+    "outcome": "Calculate errors and explain overfitting.",
+    "projectTitle": "Water-demand baseline comparison"
+  },
+  {
+    "id": "ai-workshop-5",
+    "skillId": "ai",
+    "title": "Classification metrics and tradeoffs",
+    "stage": "Applied AI practice",
+    "minutes": 60,
+    "outcome": "Calculate precision and recall from a confusion table.",
+    "projectTitle": "Urgent-ticket model evaluation case"
+  },
+  {
+    "id": "ai-workshop-6",
+    "skillId": "ai",
+    "title": "Generative AI and grounded instructions",
+    "stage": "Applied AI practice",
+    "minutes": 60,
+    "outcome": "Write a bounded task with evidence and an abstention rule.",
+    "projectTitle": "Grounded assistant prompt and evaluation set"
+  },
+  {
+    "id": "ai-workshop-7",
+    "skillId": "ai",
+    "title": "Retrieval and evidence selection",
+    "stage": "Applied AI practice",
+    "minutes": 60,
+    "outcome": "Choose relevant passages and verify claim support.",
+    "projectTitle": "Opportunity retrieval and evidence map"
+  },
+  {
+    "id": "ai-workshop-8",
+    "skillId": "ai",
+    "title": "Reliability, privacy and human review",
+    "stage": "Applied AI practice",
+    "minutes": 60,
+    "outcome": "Design operating boundaries for an AI feature.",
+    "projectTitle": "Admission-support risk and oversight review"
+  },
+  {
+    "id": "ai-workshop-9",
+    "skillId": "ai",
+    "title": "Evaluate changes and monitor drift",
+    "stage": "Applied AI practice",
+    "minutes": 60,
+    "outcome": "Use a repeatable test set and release decision.",
+    "projectTitle": "Classifier monitoring and rollback card"
+  },
+  {
+    "id": "ai-workshop-10",
+    "skillId": "ai",
+    "title": "Capstone: evidence-first assistant",
+    "stage": "Applied AI practice",
+    "minutes": 95,
+    "outcome": "Specify and evaluate an assistant without buying an API.",
+    "projectTitle": "Evidence-first assistant portfolio"
+  },
+  {
+    "id": "ai-workshop-11",
+    "skillId": "ai",
+    "title": "Prepare data without leakage",
+    "stage": "Build and evaluate",
+    "minutes": 60,
+    "outcome": "Clean a dataset after splitting, document feature choices and compare an honest baseline.",
+    "projectTitle": "Leakage-safe demand dataset"
+  },
+  {
+    "id": "ai-workshop-12",
+    "skillId": "ai",
+    "title": "Find structure without labels",
+    "stage": "Build and evaluate",
+    "minutes": 60,
+    "outcome": "Reason about clusters and anomalies without turning similarity into a diagnosis.",
+    "projectTitle": "Sensor clustering interpretation"
+  },
+  {
+    "id": "ai-workshop-13",
+    "skillId": "ai",
+    "title": "How neural networks learn",
+    "stage": "Build and evaluate",
+    "minutes": 60,
+    "outcome": "Explain weighted inputs, activations, layers and training without treating a network as magic.",
+    "projectTitle": "Neural-network forward-pass explainer"
+  },
+  {
+    "id": "ai-workshop-14",
+    "skillId": "ai",
+    "title": "Text, images and recommendations",
+    "stage": "Build and evaluate",
+    "minutes": 60,
+    "outcome": "Choose suitable representations and evaluations for three AI modalities.",
+    "projectTitle": "Three-modality evaluation map"
+  },
+  {
+    "id": "ai-workshop-15",
+    "skillId": "ai",
+    "title": "Use Python tools for AI work",
+    "stage": "Build and evaluate",
+    "minutes": 60,
+    "outcome": "Map core Python, arrays, tables, plots and model tools to specific workflow needs.",
+    "projectTitle": "Reproducible Python AI workflow plan"
+  },
+  {
+    "id": "ai-workshop-16",
+    "skillId": "ai",
+    "title": "Design a reliable model service",
+    "stage": "Build and evaluate",
+    "minutes": 60,
+    "outcome": "Compare local and hosted inference, integration contracts, latency, cost, privacy and failure handling.",
+    "projectTitle": "Privacy-aware model service design"
+  },
+  {
+    "id": "ai-workshop-17",
+    "skillId": "ai",
+    "title": "Capstone: build and evaluate a small AI solution",
+    "stage": "Build and evaluate",
+    "minutes": 95,
+    "outcome": "Use a synthetic dataset to design, implement a deterministic baseline, evaluate it and document its limits.",
+    "projectTitle": "Water-demand AI portfolio capstone"
   }
 ]

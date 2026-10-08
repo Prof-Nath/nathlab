@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
 import { NathTutor } from "@/app/nath-tutor";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { pathFor, pathHref } from "@/lib/paths/catalog";
 import { previewDocument } from "@/lib/paths/preview";
 import type { PublicPathModule } from "@/lib/paths/types";
+const AILab = lazy(() => import("./ai-lab").then(m => ({default:m.AILab})));
+const Drill = lazy(() => import("@/app/learn/drill").then(m => ({default:m.Drill})));
 
 type State = {
   signedIn: boolean;
@@ -135,6 +137,8 @@ export function Workshop({ module }: { module: PublicPathModule }) {
               lessonId: module.id,
               title: module.title,
               concept: module.sections[0].text,
+              objective: module.outcome,
+              caseFile: module.lab?.data,
               hints: module.hints,
               challenge: module.independent,
               rubric: module.project.rubric,
@@ -191,7 +195,10 @@ export function Workshop({ module }: { module: PublicPathModule }) {
             <ol className="mt-4 list-decimal space-y-3 pl-6">{module.lab.tasks.map(task=><li key={task}>{task}</li>)}</ol>
             <h3 className="mt-5 font-semibold">Evidence to keep</h3>
             <ul className="mt-3 list-disc space-y-2 pl-6">{module.lab.evidence.map(item=><li key={item}>{item}</li>)}</ul>
+            {module.lab.simulation && <Suspense fallback={<p className="mt-4" role="status">Preparing local calculator…</p>}><AILab simulation={module.lab.simulation} /></Suspense>}
           </section>}
+          {module.pythonPrerequisite && <section className="panel"><p className="eyebrow">PYTHON CONNECTION</p><h2 className="mt-2 text-xl font-semibold">Prepare to build it yourself</h2><p className="mt-3 leading-7">{module.pythonPrerequisite}</p><a className="mt-3 inline-block text-primary underline" href="/curriculum/python">Review the Python roadmap</a></section>}
+          {module.pythonDrill && <Suspense fallback={<p role="status" className="panel">Preparing optional Python runner…</p>}><Drill index={0} customDrill={module.pythonDrill} previewLabel="Optional Python practice · local result only" onDirty={()=>{}} onPassed={()=>{}} /></Suspense>}
           <section className="panel">
             <p className="eyebrow">INDEPENDENT PRACTICE</p>
             <h2 className="mt-3 text-2xl font-semibold">Build evidence of understanding</h2>

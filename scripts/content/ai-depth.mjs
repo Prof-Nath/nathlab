@@ -295,9 +295,28 @@ const pythonDataDrill={
     ['Zero temperature',[{id:'a',temperature:0,demand:3}],true],
   ].map(([label,rows,expected])=>({label,setup:{},inputs:[],expected:String(expected?'True':'False'),functionCheck:{name:'valid_demand_rows',args:[rows],expected}})),
 };
+const guidedSteps=[
+  ['Classify the due-date task as a rule and state its exact input.','For request routing, name the label and one uncertain case to escalate.','For scholarship eligibility, identify the missing evidence and the human decision owner.'],
+  ['Mark subject as a possible feature and resolved_team as the target.','Count duplicate IDs and rows without targets before training.','Cross out every field created after the routing decision, then explain why.'],
+  ['Group tickets by user before proposing a new-user test.','Count predictions made by the always-Accounts baseline.','Describe the Billing error and select a class-level measure to expose it.'],
+  ['Calculate each absolute error for the baseline and candidate.','Average each set of errors and inspect the largest candidate miss.','Compare training and held-out evidence before recommending a release.'],
+  ['Place the 20-case TP, FP, FN and TN in a labelled confusion table.','Compute precision, recall, accuracy and F1 with their denominators shown.','Change the eight-score threshold and explain the review-capacity trade-off.'],
+  ['Underline claims supported by the supplied policy excerpt.','Compare answers A and B for invented facts and missing evidence.','Draft an abstention rule and test it against the malicious quoted instruction.'],
+  ['List what each of D1, D2 and D3 actually states.','Choose passages that support the undergraduate answer and cite their IDs.','Write what cannot be concluded from D3 despite a similar title.'],
+  ['Separate observed group outcomes from claims about individual merit.','Identify consent, proxy-feature and false-rejection risks in the admission case.','Write an appeal and human-review path that does not automate rejection.'],
+  ['Calculate precision and recall for January.','Repeat for March, showing the small denominators.','Propose a review trigger without declaring drift from eight examples.'],
+  ['Draw source intake, retrieval, response and evaluation steps.','Score the supplied answerable, missing-evidence and adversarial cases.','Mark any canned response as supplied, then propose a safe escalation.'],
+  ['Hold Friday aside before computing any replacement value.','Calculate the observed training-only temperature mean.','Compare the all-row mean and explain why the difference is leakage.'],
+  ['Plot or tabulate the six sensor points as supplied.','Describe a distance and scaling choice for candidate groups.','Give an alternative explanation and an expert validation step.'],
+  ['Multiply each first input by its weight and add the bias.','Apply ReLU to both supplied weighted sums.','Explain what training would adjust and why more layers cannot fix weak data.'],
+  ['Match text, images and course suggestions to their data representations.','Name a relevant error test for each modality.','Add a consent, shift and human-review check to the three plans.'],
+  ['Read the eight-row CSV task and choose a core-Python first step.','Match NumPy, pandas, matplotlib and scikit-learn to a concrete need.','Write the training-only preprocessing order; label unrun library code honestly.'],
+  ['Specify one input/output contract for the model service.','Compare local and hosted options for privacy, cost and latency.','Handle timeout, malformed output and provider failure without inventing a result.'],
+  ['Name the numeric demand target and prediction-time features.','Compute baseline and candidate errors on the five supplied rehearsal rows.','Draft the data card, evaluation caveat and human override for the portfolio packet.'],
+];
 export function deepenAI(rows){
   const original=rows.filter(row=>row.skillId==='ai');
-  if(original.length!==10||packets.length!==17)throw new Error('AI source drift');
+  if(original.length!==10||packets.length!==17||guidedSteps.length!==packets.length)throw new Error('AI source drift');
   const enriched=packets.map((packet,i)=>{
     const base=original[i]??original[9];
     const title=packet.title??base.title;
@@ -307,10 +326,10 @@ export function deepenAI(rows){
     });
     return {...base,id:`ai-workshop-${i+1}`,title,outcome:packet.outcome??base.outcome,
       stage:i<3?'Foundations':i<10?'Applied AI practice':'Build and evaluate',minutes:i===9||i===16?95:60,
-      sections:[base.sections[0],{title:'Work through the evidence',text:packet.concept},{title:'Worked reasoning',text:packet.demo},{title:'Decision and limitations',text:`Use the supplied synthetic records only. ${packet.task} State what is observed, inferred, executed and still unverified.`}],
+      sections:[{title:'Understand the idea',text:packet.concept},{title:'Work through the evidence',text:packet.demo},{title:'Case-file decision',text:`Use the supplied synthetic records only. ${packet.task} State what is observed, inferred, executed and still unverified.`}],
       demonstration:packet.demo,
-      walkthrough:['Define the task and separate available data from missing evidence.',packet.demo,'Check a boundary or counterexample, then record a limitation.'],
-      guided:['Label the available input, intended output and costly error.',`Work through the supplied case: ${packet.demo}`,'Change one assumption, recompute or revise the conclusion, and note the impact.'],
+      walkthrough:[guidedSteps[i][0],packet.demo,guidedSteps[i][2]],
+      guided:guidedSteps[i],
       independent:packet.task,
       debugging:{prompt:packet.debug,explanation:`Return to the case file and identify the unsupported step. ${packet.demo}`},
       hints:['Name the prediction-time inputs and the evidence for each claim.',`Follow the worked reasoning, then recompute or challenge one step: ${packet.demo}`,'Write your own test table and a cautious conclusion before opening answer feedback.'],

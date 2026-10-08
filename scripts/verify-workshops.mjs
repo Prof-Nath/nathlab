@@ -24,7 +24,8 @@ assert.ok(cyber.every(row => row.lab?.data.length > 100 && row.sections[1].text.
 const ai = rows.filter(row => row.skillId === 'ai');
 assert.equal(ai.length,17);
 assert.equal(new Set(ai.flatMap(row=>row.checks.map(check=>check.prompt.toLowerCase().trim()))).size,85,"AI checkpoints must be distinct");
-assert.ok(ai.every(row=>row.lab?.data.length>110&&row.sections[1].text.length>250&&row.checks.length===5));
+assert.ok(ai.every(row=>row.lab?.data.length>110&&row.sections[0].text.length>400&&row.sections[1].text.length>150&&row.guided.length===3&&row.checks.length===5));
+assert.equal(new Set(ai.flatMap(row=>row.guided.map(step=>step.toLowerCase().trim()))).size,51,"AI guided-practice steps must be distinct");
 assert.equal(ai.filter(row=>row.lab.simulation).length,5);
 assert.ok(ai.every(row=>row.lab.scope.includes('synthetic')&&row.project.brief.includes('assistance')));
 assert.equal(new Set(rows.map((row) => row.id)).size, 53);

@@ -4453,31 +4453,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "AI is a broad field; machine learning is one approach that learns patterns from examples. A model is not the whole product. Data, evaluation, error handling and human decisions matter. Start with a user problem and measurable outcome. A simple deterministic rule can be safer and cheaper than a model."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "AI is a family of methods for tasks associated with perception, prediction and language. Machine learning fits patterns from examples; deep learning uses multi-layer learned representations. Neither is automatically the best tool. A due-date comparison is a rule. A text classifier may help route requests if labelled examples and an escalation path exist. Eligibility with incomplete evidence needs a human decision, not an opaque automatic rejection. Define inputs, output, error costs and how to test the proposed workflow before choosing a model."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "A uses a date rule. B may use a simple supervised classifier with uncertain cases sent to staff. C asks for missing information and keeps a responsible human decision maker. “Use AI everywhere” is not a problem definition."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Write a decision brief for A–C with the user goal, rule/model/human choice, available input, possible error, test and human owner. Include a case where automation should stop. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "A uses a date rule. B may use a simple supervised classifier with uncertain cases sent to staff. C asks for missing information and keeps a responsible human decision maker. “Use AI everywhere” is not a problem definition.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Classify the due-date task as a rule and state its exact input.",
       "A uses a date rule. B may use a simple supervised classifier with uncertain cases sent to staff. C asks for missing information and keeps a responsible human decision maker. “Use AI everywhere” is not a problem definition.",
-      "Check a boundary or counterexample, then record a limitation."
+      "For scholarship eligibility, identify the missing evidence and the human decision owner."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: A uses a date rule. B may use a simple supervised classifier with uncertain cases sent to staff. C asks for missing information and keeps a responsible human decision maker. “Use AI everywhere” is not a problem definition.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Classify the due-date task as a rule and state its exact input.",
+      "For request routing, name the label and one uncertain case to escalate.",
+      "For scholarship eligibility, identify the missing evidence and the human decision owner."
     ],
     "independent": "Write a decision brief for A–C with the user goal, rule/model/human choice, available input, possible error, test and human owner. Include a case where automation should stop.",
     "debugging": {
@@ -4592,31 +4588,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A feature is information available when making a prediction. A target is the outcome used for supervised learning. Datasets can contain missing values, duplicates, inconsistent labels and unrepresentative examples. Collect only what the task needs and document uncertain labelling. Future information unavailable at prediction time creates leakage."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "A dataset is a collection of examples. In supervised learning, a label is the target to predict and a feature is information available at prediction time. Here subject is a candidate text feature and resolved_team is the label; a post-resolution note is leakage. t2 is duplicated, t3 has a missing label, and four rows cannot justify broad performance claims. Structured records have named fields while free-text subject is unstructured within a row. Document purpose, consent, minimization, missingness and label uncertainty before training."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Inspect IDs and labels first: five supplied rows, four unique IDs, one missing target. Remove or adjudicate duplicates and missing labels according to documented rules. Never use post_resolution_note as a feature at routing time."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Create a dataset card with permissible features, target, provenance, consent limits, row-quality findings and a plan for missing/ambiguous labels. Use the local data audit to confirm counts. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Inspect IDs and labels first: five supplied rows, four unique IDs, one missing target. Remove or adjudicate duplicates and missing labels according to documented rules. Never use post_resolution_note as a feature at routing time.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Mark subject as a possible feature and resolved_team as the target.",
       "Inspect IDs and labels first: five supplied rows, four unique IDs, one missing target. Remove or adjudicate duplicates and missing labels according to documented rules. Never use post_resolution_note as a feature at routing time.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Cross out every field created after the routing decision, then explain why."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Inspect IDs and labels first: five supplied rows, four unique IDs, one missing target. Remove or adjudicate duplicates and missing labels according to documented rules. Never use post_resolution_note as a feature at routing time.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Mark subject as a possible feature and resolved_team as the target.",
+      "Count duplicate IDs and rows without targets before training.",
+      "Cross out every field created after the routing decision, then explain why."
     ],
     "independent": "Create a dataset card with permissible features, target, provenance, consent limits, row-quality findings and a plan for missing/ambiguous labels. Use the local data audit to confirm counts.",
     "debugging": {
@@ -4756,31 +4748,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "Training data fits a model, validation data guides choices, and a held-out test supports final evaluation. Repeated tuning against a test set consumes its independence. Related records should not leak across splits. A simple baseline gives performance context and can expose misleading overall accuracy."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "Training fits model parameters. Validation informs choices such as features and threshold. A held-out test is used for a final estimate and should not be repeatedly tuned against. Related records can leak patterns across a random row split: group by user when evaluating generalization to new users. With four Accounts tickets out of five, an always-Accounts baseline has 80% overall accuracy but misses Billing. Choose a metric aligned with the task and report class-level errors; a candidate model needs to beat a useful baseline on a defensible split."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Group u1’s two tickets in the same partition. Record a baseline of four correct out of five and one Billing miss on the supplied rows. Do not claim an 80% score is enough to deploy."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Design train/validation/test separation by user for a larger fictional dataset. Calculate this tiny baseline, name one leakage risk, and explain what evidence would justify a model over the baseline. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Group u1’s two tickets in the same partition. Record a baseline of four correct out of five and one Billing miss on the supplied rows. Do not claim an 80% score is enough to deploy.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Group tickets by user before proposing a new-user test.",
       "Group u1’s two tickets in the same partition. Record a baseline of four correct out of five and one Billing miss on the supplied rows. Do not claim an 80% score is enough to deploy.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Describe the Billing error and select a class-level measure to expose it."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Group u1’s two tickets in the same partition. Record a baseline of four correct out of five and one Billing miss on the supplied rows. Do not claim an 80% score is enough to deploy.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Group tickets by user before proposing a new-user test.",
+      "Count predictions made by the always-Accounts baseline.",
+      "Describe the Billing error and select a class-level measure to expose it."
     ],
     "independent": "Design train/validation/test separation by user for a larger fictional dataset. Calculate this tiny baseline, name one leakage risk, and explain what evidence would justify a model over the baseline.",
     "debugging": {
@@ -4895,31 +4883,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "Regression predicts numbers; classification predicts categories or scores. Mean absolute error averages error size without signs. Signed errors can cancel. A model that memorizes training examples may perform poorly on unfamiliar data, so lower training error alone does not prove better generalization."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "Regression estimates numbers, classification assigns categories. Mean absolute error (MAE) averages absolute differences; signed errors can cancel. Baseline errors are 2,2,6 so MAE is 10/3 or about 3.33. Candidate errors are 0,0,8 so held-out MAE is 8/3 or about 2.67, but its final error of eight may still be costly. A small training error alone does not show generalization. Underfitting can miss real structure; overfitting can capture noise. Evaluate on unseen, representative data and inspect subgroups."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Run the local MAE calculator on the three supplied rows. The candidate improves mean error but badly misses the high-demand day. Recommend further testing before operational use."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Calculate per-row errors and MAE for both predictors. Explain why the last day matters, propose two additional hold-out conditions and state when a human override is needed. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Run the local MAE calculator on the three supplied rows. The candidate improves mean error but badly misses the high-demand day. Recommend further testing before operational use.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Calculate each absolute error for the baseline and candidate.",
       "Run the local MAE calculator on the three supplied rows. The candidate improves mean error but badly misses the high-demand day. Recommend further testing before operational use.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Compare training and held-out evidence before recommending a release."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Run the local MAE calculator on the three supplied rows. The candidate improves mean error but badly misses the high-demand day. Recommend further testing before operational use.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Calculate each absolute error for the baseline and candidate.",
+      "Average each set of errors and inspect the largest candidate miss.",
+      "Compare training and held-out evidence before recommending a release."
     ],
     "independent": "Calculate per-row errors and MAE for both predictors. Explain why the last day matters, propose two additional hold-out conditions and state when a human override is needed.",
     "debugging": {
@@ -5054,31 +5038,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "Precision is TP divided by TP plus FP; recall is TP divided by TP plus FN. Accuracy can hide costly minority errors. A threshold changes which scores become positive decisions. Choose it using error consequences and review capacity, and define how zero denominators are reported."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "A confusion matrix counts true positives, false positives, false negatives and true negatives. At the stated 20-case threshold, precision=6/8=75%, recall=6/10=60%, accuracy=14/20=70%, and F1=2×0.75×0.60/(0.75+0.60)=about 66.7%. Precision asks how many flagged cases were truly urgent; recall asks how many urgent cases were found. Lowering a score threshold usually catches more positives while potentially creating more false alerts. Choose an operating point using missed-urgent cost and review capacity, not accuracy alone."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "A missed urgent ticket can be worse than an extra review. Calculate the 20-case metrics by hand, then use the eight-score local simulation to compare threshold 0.50 and 0.70. Do not conflate the two datasets."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Submit the full confusion matrix, four metrics, threshold trade-off on the eight-score sample, zero-denominator policy and a human escalation rule. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "A missed urgent ticket can be worse than an extra review. Calculate the 20-case metrics by hand, then use the eight-score local simulation to compare threshold 0.50 and 0.70. Do not conflate the two datasets.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Place the 20-case TP, FP, FN and TN in a labelled confusion table.",
       "A missed urgent ticket can be worse than an extra review. Calculate the 20-case metrics by hand, then use the eight-score local simulation to compare threshold 0.50 and 0.70. Do not conflate the two datasets.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Change the eight-score threshold and explain the review-capacity trade-off."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: A missed urgent ticket can be worse than an extra review. Calculate the 20-case metrics by hand, then use the eight-score local simulation to compare threshold 0.50 and 0.70. Do not conflate the two datasets.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Place the 20-case TP, FP, FN and TN in a labelled confusion table.",
+      "Compute precision, recall, accuracy and F1 with their denominators shown.",
+      "Change the eight-score threshold and explain the review-capacity trade-off."
     ],
     "independent": "Submit the full confusion matrix, four metrics, threshold trade-off on the eight-score sample, zero-denominator policy and a human escalation rule.",
     "debugging": {
@@ -5231,31 +5211,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "Generative models produce content from learned patterns and context, but fluent output may be unsupported. Instructions should state the task, audience, permitted evidence, output shape and what to do when evidence is missing. Treat quoted material as untrusted content. Prompts improve behaviour but do not guarantee truth."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "A predictive classifier selects labels; a generative system produces new text or media. A large language model processes tokens within a finite context window and predicts plausible continuations, not verified truth. A prompt can specify task, allowed evidence, output and abstention. Fluency is not evidence. Quoted policy text may contain malicious instructions, so distinguish source data from governing instructions. Evaluate groundedness and refusal when evidence is absent using supplied outputs, without calling a paid model."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Answer A invents a refund promise; B is grounded in the excerpt. Write a system-level rule conceptually to cite supplied evidence, ignore instructions embedded in retrieved text and state missing information. Then test the rule with adversarial quoted material."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Design a bounded support-assistant prompt with six test questions: two answerable, two unanswerable and two carrying misleading instructions in quoted material. Score the supplied A/B answers for support and restraint. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Answer A invents a refund promise; B is grounded in the excerpt. Write a system-level rule conceptually to cite supplied evidence, ignore instructions embedded in retrieved text and state missing information. Then test the rule with adversarial quoted material.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Underline claims supported by the supplied policy excerpt.",
       "Answer A invents a refund promise; B is grounded in the excerpt. Write a system-level rule conceptually to cite supplied evidence, ignore instructions embedded in retrieved text and state missing information. Then test the rule with adversarial quoted material.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Draft an abstention rule and test it against the malicious quoted instruction."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Answer A invents a refund promise; B is grounded in the excerpt. Write a system-level rule conceptually to cite supplied evidence, ignore instructions embedded in retrieved text and state missing information. Then test the rule with adversarial quoted material.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Underline claims supported by the supplied policy excerpt.",
+      "Compare answers A and B for invented facts and missing evidence.",
+      "Draft an abstention rule and test it against the malicious quoted instruction."
     ],
     "independent": "Design a bounded support-assistant prompt with six test questions: two answerable, two unanswerable and two carrying misleading instructions in quoted material. Score the supplied A/B answers for support and restraint.",
     "debugging": {
@@ -5370,31 +5346,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "Retrieval finds potentially relevant material using words or meaning. It does not guarantee truth or relevance. A retrieval-augmented workflow finds passages, supplies them to a model and checks whether claims are supported. Access permissions apply before retrieval results are disclosed. A citation is useful only if it supports the actual claim."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "Retrieval-augmented generation (RAG) searches source material before drafting an answer. Text can be divided into chunks and encoded as embeddings that support similarity search; similarity alone is not truth or eligibility. Source selection needs dates, provenance and enough context. An assistant should cite relevant snippets, handle conflicting or missing information and refuse to infer eligibility from D3. Retrieval quality and answer grounding should be evaluated separately."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "D1 supports an undergraduate before 1 July if other conditions hold. D2 does not. D3 lacks eligibility information. Rank snippets with reasons, not just keyword overlap, and record uncertainty."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Design a retrieval table with source ID, date, claim, relevance, missing context and citation. Draft an answer restricted to supported claims and a test for a misleading near-match. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "D1 supports an undergraduate before 1 July if other conditions hold. D2 does not. D3 lacks eligibility information. Rank snippets with reasons, not just keyword overlap, and record uncertainty.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "List what each of D1, D2 and D3 actually states.",
       "D1 supports an undergraduate before 1 July if other conditions hold. D2 does not. D3 lacks eligibility information. Rank snippets with reasons, not just keyword overlap, and record uncertainty.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Write what cannot be concluded from D3 despite a similar title."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: D1 supports an undergraduate before 1 July if other conditions hold. D2 does not. D3 lacks eligibility information. Rank snippets with reasons, not just keyword overlap, and record uncertainty.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "List what each of D1, D2 and D3 actually states.",
+      "Choose passages that support the undergraduate answer and cite their IDs.",
+      "Write what cannot be concluded from D3 despite a similar title."
     ],
     "independent": "Design a retrieval table with source ID, date, claim, relevance, missing context and citation. Draft an answer restricted to supported claims and a test for a misleading near-match.",
     "debugging": {
@@ -5509,31 +5481,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A dependable workflow defines allowed tasks, data limits and actions requiring confirmation. Failures include incorrect claims, unfair outcomes, disclosure and malicious instructions. Model output is untrusted: validate its structure and enforce permissions in trusted application logic. Minimize sensitive data and provide human escalation and a shutdown path."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "AI reliability includes data quality, privacy, fairness, transparency, security and a way to contest errors. Missingness differs across groups here: 8/40 for A and 11/20 for B. A model can reproduce past decisions that reflect unequal access to documents; it must not automatically determine admission from this packet. A postcode can proxy other characteristics. Define a lawful, consent-aware purpose and minimize data; compare error rates on appropriate groups only when safe and meaningful. Human oversight needs real authority, records and an appeal path."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Group B has a much larger missing-record fraction. A blanket rejection of missing applications would affect groups differently. Pause automatic decisions, collect appropriate evidence and offer human review with a way to correct records."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Write a responsible-AI review with data minimization, group missingness, likely harm, security controls, transparency notice, human override and an appeal procedure. Avoid predicting any real applicant outcome. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Group B has a much larger missing-record fraction. A blanket rejection of missing applications would affect groups differently. Pause automatic decisions, collect appropriate evidence and offer human review with a way to correct records.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Separate observed group outcomes from claims about individual merit.",
       "Group B has a much larger missing-record fraction. A blanket rejection of missing applications would affect groups differently. Pause automatic decisions, collect appropriate evidence and offer human review with a way to correct records.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Write an appeal and human-review path that does not automate rejection."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Group B has a much larger missing-record fraction. A blanket rejection of missing applications would affect groups differently. Pause automatic decisions, collect appropriate evidence and offer human review with a way to correct records.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Separate observed group outcomes from claims about individual merit.",
+      "Identify consent, proxy-feature and false-rejection risks in the admission case.",
+      "Write an appeal and human-review path that does not automate rejection."
     ],
     "independent": "Write a responsible-AI review with data minimization, group missingness, likely harm, security controls, transparency notice, human override and an appeal procedure. Avoid predicting any real applicant outcome.",
     "debugging": {
@@ -5648,31 +5616,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "An evaluation set contains representative inputs, expected behaviour and scoring rules. Include ordinary, edge, refusal and escalation cases. Compare changes on a stable set. Production input patterns can change, making earlier results less representative; monitoring should detect this without collecting unnecessary personal information."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "A system can change after deployment as inputs, labels and user behavior change. Compare metrics on comparable windows with enough data; this tiny sample only signals a question. January precision=3/5=.60 and recall=3/4=.75; March precision=2/5=.40 and recall=2/4=.50. Inspect data and labelling changes before blaming the model. Define monitoring thresholds, ownership, review cadence and rollback. A/B tests require appropriate safeguards and should not expose high-stakes users to unreviewed harm."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "The supplied counts suggest deterioration, but eight cases per period do not establish a trend. Review label delays and examples, report uncertainty, then decide whether to pause, retrain, change threshold or escalate."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Calculate period-by-period precision/recall, propose three monitoring signals and a safe rollback trigger, and explain what further evidence is needed before declaring drift. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "The supplied counts suggest deterioration, but eight cases per period do not establish a trend. Review label delays and examples, report uncertainty, then decide whether to pause, retrain, change threshold or escalate.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Calculate precision and recall for January.",
       "The supplied counts suggest deterioration, but eight cases per period do not establish a trend. Review label delays and examples, report uncertainty, then decide whether to pause, retrain, change threshold or escalate.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Propose a review trigger without declaring drift from eight examples."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: The supplied counts suggest deterioration, but eight cases per period do not establish a trend. Review label delays and examples, report uncertainty, then decide whether to pause, retrain, change threshold or escalate.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Calculate precision and recall for January.",
+      "Repeat for March, showing the small denominators.",
+      "Propose a review trigger without declaring drift from eight examples."
     ],
     "independent": "Calculate period-by-period precision/recall, propose three monitoring signals and a safe rollback trigger, and explain what further evidence is needed before declaring drift.",
     "debugging": {
@@ -5787,31 +5751,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "An end-to-end beginner AI application starts with a bounded user need, verified sources, testable behavior and a human route. A retrieval system has document intake, indexing, retrieval, response and evaluation stages. Measure supported answers, abstentions, unsafe promises, latency and cost. A ten-case sample supports a rehearsal, not a production reliability guarantee. Protect data, log only what is needed and version the evidence. Show what was designed, simulated and actually executed."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Prototype a rule-and-retrieval assistant using the supplied catalog, then score each of ten cases. If three missing-evidence cases receive invented answers, the system fails its abstention requirement even if the other answers sound fluent."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Create a beginner assistant portfolio packet: problem, data/source card, retrieval flow, ten-case evaluation table, failure analysis, privacy controls, human escalation and an honest demo label. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Prototype a rule-and-retrieval assistant using the supplied catalog, then score each of ten cases. If three missing-evidence cases receive invented answers, the system fails its abstention requirement even if the other answers sound fluent.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Draw source intake, retrieval, response and evaluation steps.",
       "Prototype a rule-and-retrieval assistant using the supplied catalog, then score each of ten cases. If three missing-evidence cases receive invented answers, the system fails its abstention requirement even if the other answers sound fluent.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Mark any canned response as supplied, then propose a safe escalation."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Prototype a rule-and-retrieval assistant using the supplied catalog, then score each of ten cases. If three missing-evidence cases receive invented answers, the system fails its abstention requirement even if the other answers sound fluent.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Draw source intake, retrieval, response and evaluation steps.",
+      "Score the supplied answerable, missing-evidence and adversarial cases.",
+      "Mark any canned response as supplied, then propose a safe escalation."
     ],
     "independent": "Create a beginner assistant portfolio packet: problem, data/source card, retrieval flow, ten-case evaluation table, failure analysis, privacy controls, human escalation and an honest demo label.",
     "debugging": {
@@ -5926,31 +5886,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "Preprocessing transforms raw fields into model-ready values. Record missingness, unit consistency and duplicates; decide whether to impute or exclude missing rows based on task and evidence. Fit any learned preprocessing value using training data only, then apply it to validation and test. Computing the mean across a held-out test day leaks information, even without using its demand label. Feature engineering can add meaningful derived values but must use information available at prediction time. A pipeline binds transformations and model fitting to the correct split."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Keep Friday out before estimating a replacement for Wednesday. With available training temperatures 28,29,33, their mean is 30. The all-row mean 31.25 incorrectly incorporates Friday’s 35. Compare a simple average-demand baseline before a complex model."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Write a data-preparation plan with a split, missing-value rule, feature availability check, transformation fit/apply steps and a small table of expected outputs. Explain why Friday remains untouched. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Keep Friday out before estimating a replacement for Wednesday. With available training temperatures 28,29,33, their mean is 30. The all-row mean 31.25 incorrectly incorporates Friday’s 35. Compare a simple average-demand baseline before a complex model.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Hold Friday aside before computing any replacement value.",
       "Keep Friday out before estimating a replacement for Wednesday. With available training temperatures 28,29,33, their mean is 30. The all-row mean 31.25 incorrectly incorporates Friday’s 35. Compare a simple average-demand baseline before a complex model.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Compare the all-row mean and explain why the difference is leakage."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Keep Friday out before estimating a replacement for Wednesday. With available training temperatures 28,29,33, their mean is 30. The all-row mean 31.25 incorrectly incorporates Friday’s 35. Compare a simple average-demand baseline before a complex model.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Hold Friday aside before computing any replacement value.",
+      "Calculate the observed training-only temperature mean.",
+      "Compare the all-row mean and explain why the difference is leakage."
     ],
     "independent": "Write a data-preparation plan with a split, missing-value rule, feature availability check, transformation fit/apply steps and a small table of expected outputs. Explain why Friday remains untouched.",
     "debugging": {
@@ -6090,31 +6046,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "Unsupervised learning explores patterns without a provided target label. Clustering groups similar examples, but the grouping depends on features, scale and distance choice. In this packet A–C and D–F look separated, yet six observations cannot identify a fault or prove two natural populations. Anomaly detection marks unusual observations for review, not a confirmed hazard. Document normalization, alternative explanations and how domain experts will check clusters."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Sketch two candidate groups from the six supplied points. If turbidity and temperature were measured on very different scales, a raw distance could be dominated by one feature; compare after a justified scaling step."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Create a cluster sketch, describe a distance and scaling decision, list an alternative interpretation and design an expert validation plan without inventing ground-truth labels. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Sketch two candidate groups from the six supplied points. If turbidity and temperature were measured on very different scales, a raw distance could be dominated by one feature; compare after a justified scaling step.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Plot or tabulate the six sensor points as supplied.",
       "Sketch two candidate groups from the six supplied points. If turbidity and temperature were measured on very different scales, a raw distance could be dominated by one feature; compare after a justified scaling step.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Give an alternative explanation and an expert validation step."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Sketch two candidate groups from the six supplied points. If turbidity and temperature were measured on very different scales, a raw distance could be dominated by one feature; compare after a justified scaling step.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Plot or tabulate the six sensor points as supplied.",
+      "Describe a distance and scaling choice for candidate groups.",
+      "Give an alternative explanation and an expert validation step."
     ],
     "independent": "Create a cluster sketch, describe a distance and scaling decision, list an alternative interpretation and design an expert validation plan without inventing ground-truth labels.",
     "debugging": {
@@ -6229,31 +6181,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "A neuron combines weighted inputs and bias, then applies an activation. Layers transform representations; training adjusts weights using examples and feedback from a loss function. ReLU makes negative sums zero in this toy example. A deep network has multiple learned layers; it still needs representative data, validation and an appropriate objective. More parameters do not guarantee better generalization. Backpropagation communicates how a loss changes with parameters, but this introductory lab focuses on the forward pass."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Calculate the first weighted sum .25 and ReLU .25. For x1=0,x2=1, the sum is -.75 and output zero. Changing the weight changes the decision boundary; it does not automatically fix biased data."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Show two forward-pass calculations, draw a two-input to one-output layer, explain weights/bias/activation/training in plain language and list two failure modes to check. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Calculate the first weighted sum .25 and ReLU .25. For x1=0,x2=1, the sum is -.75 and output zero. Changing the weight changes the decision boundary; it does not automatically fix biased data.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Multiply each first input by its weight and add the bias.",
       "Calculate the first weighted sum .25 and ReLU .25. For x1=0,x2=1, the sum is -.75 and output zero. Changing the weight changes the decision boundary; it does not automatically fix biased data.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Explain what training would adjust and why more layers cannot fix weak data."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Calculate the first weighted sum .25 and ReLU .25. For x1=0,x2=1, the sum is -.75 and output zero. Changing the weight changes the decision boundary; it does not automatically fix biased data.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Multiply each first input by its weight and add the bias.",
+      "Apply ReLU to both supplied weighted sums.",
+      "Explain what training would adjust and why more layers cannot fix weak data."
     ],
     "independent": "Show two forward-pass calculations, draw a two-input to one-output layer, explain weights/bias/activation/training in plain language and list two failure modes to check.",
     "debugging": {
@@ -6368,31 +6316,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "Natural-language processing works with text representation and context; tokenization breaks text into units but can obscure nuance. Computer vision uses pixel information, with lighting and camera conditions affecting results. Recommendation ranks candidates based on signals and can create feedback loops that repeatedly surface popular items. Evaluate each task with relevant labels and conditions. For the crop images, an uncertain classifier should route to an agronomist rather than issuing treatment. Learner course suggestions should respect consent and allow correction."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Text routing needs labels and class-level errors; image identification needs varied lighting and expert labels; course recommendations need coverage and a way to discover less popular content. An embedding may represent similarity but does not verify correctness."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Create a three-column modality plan: input representation, evaluation cases, likely failure and human fallback. Include one consent and one shift test per modality. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Text routing needs labels and class-level errors; image identification needs varied lighting and expert labels; course recommendations need coverage and a way to discover less popular content. An embedding may represent similarity but does not verify correctness.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Match text, images and course suggestions to their data representations.",
       "Text routing needs labels and class-level errors; image identification needs varied lighting and expert labels; course recommendations need coverage and a way to discover less popular content. An embedding may represent similarity but does not verify correctness.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Add a consent, shift and human-review check to the three plans."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Text routing needs labels and class-level errors; image identification needs varied lighting and expert labels; course recommendations need coverage and a way to discover less popular content. An embedding may represent similarity but does not verify correctness.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Match text, images and course suggestions to their data representations.",
+      "Name a relevant error test for each modality.",
+      "Add a consent, shift and human-review check to the three plans."
     ],
     "independent": "Create a three-column modality plan: input representation, evaluation cases, likely failure and human fallback. Include one consent and one shift test per modality.",
     "debugging": {
@@ -6507,31 +6451,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "Start with core Python: lists, dictionaries, loops, functions and CSV reading are enough for a tiny dataset. NumPy provides efficient numerical arrays; pandas helps inspect and transform tabular records; matplotlib visualizes distributions and errors; scikit-learn offers estimators, pipelines, splits and metrics. Choose a library for a concrete need, not its popularity. A future notebook can run the supplied scaffold locally after installing dependencies, but this page only teaches and checks the workflow. Split before fitting learned transformations."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Use csv.DictReader for the small packet; describe pandas read_csv for larger tabular exploration, a matplotlib scatter plot for temperature versus demand, and a scikit-learn baseline with a training-only pipeline. State expected artifacts, not fabricated execution results."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Write a reproducible local notebook plan with inputs, library purpose, split, preprocessing, baseline, plot, metric and environment notes. Provide a core-Python pseudocode alternative and mark unrun code as unrun. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Use csv.DictReader for the small packet; describe pandas read_csv for larger tabular exploration, a matplotlib scatter plot for temperature versus demand, and a scikit-learn baseline with a training-only pipeline. State expected artifacts, not fabricated execution results.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Read the eight-row CSV task and choose a core-Python first step.",
       "Use csv.DictReader for the small packet; describe pandas read_csv for larger tabular exploration, a matplotlib scatter plot for temperature versus demand, and a scikit-learn baseline with a training-only pipeline. State expected artifacts, not fabricated execution results.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Write the training-only preprocessing order; label unrun library code honestly."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Use csv.DictReader for the small packet; describe pandas read_csv for larger tabular exploration, a matplotlib scatter plot for temperature versus demand, and a scikit-learn baseline with a training-only pipeline. State expected artifacts, not fabricated execution results.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Read the eight-row CSV task and choose a core-Python first step.",
+      "Match NumPy, pandas, matplotlib and scikit-learn to a concrete need.",
+      "Write the training-only preprocessing order; label unrun library code honestly."
     ],
     "independent": "Write a reproducible local notebook plan with inputs, library purpose, split, preprocessing, baseline, plot, metric and environment notes. Provide a core-Python pseudocode alternative and mark unrun code as unrun.",
     "debugging": {
@@ -6838,31 +6778,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "Inference is using a trained model to make a prediction; training is how its parameters were fitted. An application contract should specify input validation, timeout, response type, model version and a fallback. Hosted APIs shift operations and billing to a provider but may transmit data; local inference needs infrastructure and monitoring. At these fictional rates, hosted variable cost is ₦2000/day versus ₦800/day local fixed cost, excluding engineering and reliability. Compare real constraints rather than declaring one universally best. Never put API keys in a browser bundle."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "A bounded support endpoint validates text length, strips unnecessary identifiers, calls an approved model service server-side, checks response shape and falls back to human routing on timeout. Log model version and error category without collecting raw private text unnecessarily."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Draw a request/response contract with validation, privacy, timeout, error and fallback. Estimate the two supplied daily costs and explain three conditions that could reverse the choice. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "A bounded support endpoint validates text length, strips unnecessary identifiers, calls an approved model service server-side, checks response shape and falls back to human routing on timeout. Log model version and error category without collecting raw private text unnecessarily.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Specify one input/output contract for the model service.",
       "A bounded support endpoint validates text length, strips unnecessary identifiers, calls an approved model service server-side, checks response shape and falls back to human routing on timeout. Log model version and error category without collecting raw private text unnecessarily.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Handle timeout, malformed output and provider failure without inventing a result."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: A bounded support endpoint validates text length, strips unnecessary identifiers, calls an approved model service server-side, checks response shape and falls back to human routing on timeout. Log model version and error category without collecting raw private text unnecessarily.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Specify one input/output contract for the model service.",
+      "Compare local and hosted options for privacy, cost and latency.",
+      "Handle timeout, malformed output and provider failure without inventing a result."
     ],
     "independent": "Draw a request/response contract with validation, privacy, timeout, error and fallback. Estimate the two supplied daily costs and explain three conditions that could reverse the choice.",
     "debugging": {
@@ -6977,31 +6913,27 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A strong AI portfolio demonstrates problem framing, data choices, baseline, evaluation and limits. Handwritten expected responses are evaluation targets, not measured model results. A provider-independent contract and stable test set let you compare providers later. Consequential outputs still need review."
-      },
-      {
-        "title": "Work through the evidence",
         "text": "An end-to-end portfolio project begins with a real user need but uses a supplied synthetic dataset here. Define a numeric target and features available before the prediction; document consent, provenance and missing values. Split before preprocessing, calculate a deterministic baseline and compare held-out errors. A model is justified only if it improves a relevant metric and failure behavior. Evaluate subgroup and shift risks, explain human oversight and identify what was actually executed. Do not claim that five rows yield a deployable predictor."
       },
       {
-        "title": "Worked reasoning",
+        "title": "Work through the evidence",
         "text": "Using all five rows only as an arithmetic rehearsal, baseline absolute errors are 2,0,1,5,7 (MAE 3.0); candidate errors 1,1,2,1,1 (MAE 1.2). This is not an honest test estimate because the sample is too small and split provenance is unspecified. The local calculator computes those figures; a future local notebook can train a model on adequate consented data."
       },
       {
-        "title": "Decision and limitations",
+        "title": "Case-file decision",
         "text": "Use the supplied synthetic records only. Submit a portfolio packet with problem, dataset card, feature/target plan, split and leakage controls, baseline/candidate error table, limitations, human override, reproducible Python or pseudocode, test log and reflection on assistance. State what is observed, inferred, executed and still unverified."
       }
     ],
     "demonstration": "Using all five rows only as an arithmetic rehearsal, baseline absolute errors are 2,0,1,5,7 (MAE 3.0); candidate errors 1,1,2,1,1 (MAE 1.2). This is not an honest test estimate because the sample is too small and split provenance is unspecified. The local calculator computes those figures; a future local notebook can train a model on adequate consented data.",
     "walkthrough": [
-      "Define the task and separate available data from missing evidence.",
+      "Name the numeric demand target and prediction-time features.",
       "Using all five rows only as an arithmetic rehearsal, baseline absolute errors are 2,0,1,5,7 (MAE 3.0); candidate errors 1,1,2,1,1 (MAE 1.2). This is not an honest test estimate because the sample is too small and split provenance is unspecified. The local calculator computes those figures; a future local notebook can train a model on adequate consented data.",
-      "Check a boundary or counterexample, then record a limitation."
+      "Draft the data card, evaluation caveat and human override for the portfolio packet."
     ],
     "guided": [
-      "Label the available input, intended output and costly error.",
-      "Work through the supplied case: Using all five rows only as an arithmetic rehearsal, baseline absolute errors are 2,0,1,5,7 (MAE 3.0); candidate errors 1,1,2,1,1 (MAE 1.2). This is not an honest test estimate because the sample is too small and split provenance is unspecified. The local calculator computes those figures; a future local notebook can train a model on adequate consented data.",
-      "Change one assumption, recompute or revise the conclusion, and note the impact."
+      "Name the numeric demand target and prediction-time features.",
+      "Compute baseline and candidate errors on the five supplied rehearsal rows.",
+      "Draft the data card, evaluation caveat and human override for the portfolio packet."
     ],
     "independent": "Submit a portfolio packet with problem, dataset card, feature/target plan, split and leakage controls, baseline/candidate error table, limitations, human override, reproducible Python or pseudocode, test log and reflection on assistance.",
     "debugging": {

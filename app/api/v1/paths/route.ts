@@ -9,6 +9,7 @@ import { hasPath } from "@/lib/paths/catalog";
 import { workshopById } from "@/lib/paths/content";
 import { pathState } from "@/lib/paths/server";
 import { CHECKPOINT_XP } from "@/lib/learning/rewards";
+import { critiqueFeedback, designArtifact } from "@/lib/paths/design-practice";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
@@ -69,6 +70,11 @@ export async function POST(request: Request) {
         403,
       );
     if (value.action === "checkpoint") {
+      if(module.designCase && Number(module.id.split("-").at(-1))>=11){
+        let artifact;
+        try{artifact=JSON.parse(value.draft)}catch{return json({error:"Complete the design workspace and save your artifact before this checkpoint."},422)}
+        if(artifact?.kind!=="design-artifact"||critiqueFeedback(designArtifact(value.draft),module.designCase).some(item=>!item.passed))return json({error:"Include the case findings, rationale, recovery flow and test plan before this checkpoint. Evidence readiness checks completeness; owner review assesses quality."},422);
+      }
       if (
         value.practiceConfirmed !== true ||
         value.draft.trim().length < 40 ||

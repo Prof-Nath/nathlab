@@ -1,12 +1,14 @@
 "use client";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
 import { Button } from "@/components/ui/button";
 import type { CodingDrill } from "@/lib/learning/curriculum";
 import { Drill } from "@/app/learn/drill";
-import { previewDocument } from "@/lib/paths/preview";
+import type { PublicPathModule } from "@/lib/paths/types";
 import { arena } from "@/lib/learning/arena";
 import { AILab } from "@/app/paths/ai-lab";
+const WebPlayground=lazy(()=>import("@/app/paths/web-playground").then(m=>({default:m.WebPlayground})));
+const DesignWorkspace=lazy(()=>import("@/app/paths/design-workspace").then(m=>({default:m.DesignWorkspace})));
 
 type Entry = { id:string; title:string; stage:string; lessonCount:number; assessmentCount:number; challengeCount:number; projectCount:number; checkpointCount:number };
 type Track = { id:string; name:string; moduleCount:number; modules:Entry[] };
@@ -80,14 +82,14 @@ export default function OwnerPreview() {
           <section className="panel"><h3 className="text-xl font-semibold">Guided and independent practice</h3><ol className="mt-3 list-decimal pl-6">{detail.module.guided.map((x:string)=><li key={x}>{x}</li>)}</ol><p className="mt-3">{detail.module.independent}</p><p className="mt-3">Investigate: {detail.module.debugging.prompt}</p><details><summary>Inspect reasoning</summary>{detail.module.debugging.explanation}</details></section>
           {detail.module.lab&&<section className="panel"><h3 className="text-xl font-semibold">{detail.module.lab.title}</h3><p className="mt-3">{detail.module.lab.scope}</p><pre className="mt-3 whitespace-pre-wrap">{detail.module.lab.data}</pre><ol className="mt-3 list-decimal pl-6">{detail.module.lab.tasks.map((x:string)=><li key={x}>{x}</li>)}</ol>{detail.module.lab.simulation&&<AILab key={detail.module.id} simulation={detail.module.lab.simulation}/>}</section>}
           {detail.module.pythonDrill&&<Drill key={detail.module.id} index={0} customDrill={detail.module.pythonDrill} previewLabel="Optional Python practice · no progress writes" onDirty={()=>{}} onPassed={()=>{}} />}
-          {skill==="web"&&<OwnerHtmlPreview key={detail.module.id} starter={detail.module.starter} />}
+          {(skill==="web"||detail.module.designCase)&&<OwnerWorkshopWorkspace key={detail.module.id} module={detail.module}/>}
           <section className="panel"><h3 className="text-xl font-semibold">Checkpoint and project criteria</h3>{detail.module.checks.map((c:any,i:number)=><div key={i} className="mt-4 rounded-lg border p-3"><p>{i+1}. {c.prompt}</p><ol className="mt-2 list-[upper-alpha] pl-6">{c.options.map((x:string)=><li key={x}>{x}</li>)}</ol><details><summary>Inspect answer and explanation</summary><p>{c.options[c.correct]} · {c.explanation}</p></details></div>)}<h4 className="mt-6 font-semibold">{detail.module.project.title}</h4><p>{detail.module.project.brief}</p><ul className="mt-3 list-disc pl-6">{detail.module.project.rubric.map((x:string)=><li key={x}>{x}</li>)}</ul></section>
         </>}
       </>}</main>
     </div></>}
   </PageFrame>;
 }
-function OwnerHtmlPreview({starter}:{starter:string}){
-  const [workspace,setWorkspace]=useState(starter),[rendered,setRendered]=useState<string|null>(null);
-  return <section className="panel"><h3 className="text-xl font-semibold">Local HTML preview</h3><textarea className="mt-3 min-h-44 w-full rounded-lg border bg-background p-3 font-mono" value={workspace} onChange={e=>setWorkspace(e.target.value)}/><div className="mt-3 flex gap-2"><Button onClick={()=>setRendered(workspace)}>Run</Button><Button variant="outline" onClick={()=>{setWorkspace(starter);setRendered(null)}}>Reset</Button></div><iframe title="Owner local HTML preview" sandbox="allow-scripts" className="mt-3 min-h-48 w-full rounded-lg border bg-white" srcDoc={previewDocument(rendered??"<p>Choose Run to preview this local workspace.</p>")}/></section>;
+function OwnerWorkshopWorkspace({module}:{module:PublicPathModule}){
+  const [workspace,setWorkspace]=useState(module.starter);
+  return <section className="panel"><h3 className="text-xl font-semibold">Local practice · no progress writes</h3><Suspense fallback={<p role="status">Preparing workspace…</p>}>{module.skillId==="web"?<WebPlayground draft={workspace} onChange={setWorkspace} challenge={module.webChallenge}/>:module.designCase&&<DesignWorkspace draft={workspace} onChange={setWorkspace} caseFile={module.designCase}/>}</Suspense></section>;
 }

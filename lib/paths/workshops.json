@@ -108,6 +108,34 @@
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
       ]
+    },
+    "webChallenge": {
+      "title": "Semantic event page challenge",
+      "instructions": "Build an event page with one main heading, two sections, a descriptive link and a three-item list. Explain why each element fits its content.",
+      "checks": [
+        {
+          "kind": "exists",
+          "selector": "main h1",
+          "label": "Main page heading exists"
+        },
+        {
+          "kind": "exists",
+          "selector": "section h2",
+          "minimum": 2,
+          "label": "Two sections have semantic headings"
+        },
+        {
+          "kind": "exists",
+          "selector": "ul li",
+          "minimum": 3,
+          "label": "Equipment has three list items"
+        },
+        {
+          "kind": "exists",
+          "selector": "a[href]",
+          "label": "A descriptive navigation link exists"
+        }
+      ]
     }
   },
   {
@@ -1218,6 +1246,19 @@
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
       ]
+    },
+    "designCase": {
+      "title": "Frame the learner’s task",
+      "context": "Scenario: a student uses a phone on a slow connection to choose an evening workshop. A returning learner wants to resume a saved booking. These are fictional research starting points.",
+      "evidence": "Example brief: “Students comparing evening workshops need to see time, prerequisites and availability before committing.” An assumption is that schedule matters more than instructor photos; an observation would require evidence of actual behavior.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "A brief says every student prefers dark mode without research. How should it be labelled?",
+          "taskImpact": "Separate user experience, interface appearance and business goals.",
+          "priority": "high"
+        }
+      ]
     }
   },
   {
@@ -1328,6 +1369,19 @@
         "Keep your artifact or source.",
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
+      ]
+    },
+    "designCase": {
+      "title": "Ask about a recent experience",
+      "context": "Rehearsal participant: a fictional student who tried to book a workshop last week and abandoned after missing the time information. No real participant data is supplied.",
+      "evidence": "Neutral follow-up: “Where did you look for the time?” Leading follow-up: “Was our clear timetable helpful?” Keep the participant’s words separate from your interpretation and label rehearsal responses synthetic.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "A researcher counts three fictional rehearsals as three customer interviews. What is wrong?",
+          "taskImpact": "Gather observations without leading participants.",
+          "priority": "high"
+        }
       ]
     }
   },
@@ -1440,6 +1494,19 @@
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
       ]
+    },
+    "designCase": {
+      "title": "Build themes without losing contradictions",
+      "context": "Synthetic notes: N1 missed session time; N2 checked time before topic; N3 searched for prerequisites; N4 could not find beginner level; N5 compared prices; N6 chose by topic and did not care about time.",
+      "evidence": "Possible problem statement: “A prospective learner needs to judge schedule and preparation fit before booking because key details can be hard to locate.” It does not prescribe a carousel, chatbot or a particular visual layout.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "The board discards N6 because it does not fit the preferred design. Why is that harmful?",
+          "taskImpact": "Turn observations into a testable problem statement.",
+          "priority": "high"
+        }
+      ]
     }
   },
   {
@@ -1550,6 +1617,19 @@
         "Keep your artifact or source.",
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
+      ]
+    },
+    "designCase": {
+      "title": "Test whether labels lead to the right place",
+      "context": "Destinations: Browse workshops, Saved bookings, Learning history, Profile, Help, Billing\nTasks: resume a booking; find a completed course; change email\nAmbiguous proposed label: My stuff.",
+      "evidence": "“Resume a booking” should lead toward Saved bookings, while “Find a completed course” should lead toward Learning history. If both destinations are called My stuff, the wording provides little useful distinction.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "Two unrelated destinations use the same vague label. What would you test first?",
+          "taskImpact": "Organize content with labels people can predict.",
+          "priority": "high"
+        }
       ]
     }
   },
@@ -1662,6 +1742,19 @@
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
       ]
+    },
+    "designCase": {
+      "title": "Design the recovery routes",
+      "context": "Booking states: available, full, invalid email, connection lost\nNormal path: choose session -> enter details -> review -> confirm\nRequirement: preserve useful typed details after a recoverable failure.",
+      "evidence": "Recovery example: submit -> connection error -> explain that confirmation is unknown -> retain details -> allow safe retry or checking booking status. A real implementation must avoid duplicate bookings when retrying.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "An error screen clears every field and offers no next action. What is missing?",
+          "taskImpact": "Map decisions, failures and successful completion.",
+          "priority": "high"
+        }
+      ]
     }
   },
   {
@@ -1772,6 +1865,19 @@
         "Keep your artifact or source.",
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
+      ]
+    },
+    "designCase": {
+      "title": "Sketch three connected screens",
+      "context": "Screens: Session details; Booking details; Confirmation\nMust show: time, prerequisites, price, availability, primary action\nNarrow-screen order must remain understandable.",
+      "evidence": "Session details can present title, time, prerequisites and price before the booking action. The confirmation screen repeats the booked session and next step. The narrow layout preserves this reading order instead of placing important information off-screen.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "A beautiful confirmation screen does not say which session was booked. What task information is missing?",
+          "taskImpact": "Arrange information around the next user decision.",
+          "priority": "high"
+        }
       ]
     }
   },
@@ -1884,6 +1990,19 @@
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
       ]
+    },
+    "designCase": {
+      "title": "Audit more than contrast",
+      "context": "Findings to inspect: unlabeled email field; red-only error; invisible keyboard focus; button labelled Click here; important text inside an image; confirmation not announced.",
+      "evidence": "Replace a red border alone with “Enter an email address such as name@example.test” linked to the field. Keep the entered value. Verify keyboard access and focus visibility; do not assume a visual mockup proves screen-reader behavior.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "The audit declares full accessibility after checking colors only. What is missing?",
+          "taskImpact": "Design for different ways of reading, seeing and interacting.",
+          "priority": "high"
+        }
+      ]
     }
   },
   {
@@ -1994,6 +2113,19 @@
         "Keep your artifact or source.",
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
+      ]
+    },
+    "designCase": {
+      "title": "Specify reusable states",
+      "context": "Components: Button, Email field, Alert, Session card\nButton states: default, focus, loading, disabled\nTokens: spacing-small, spacing-medium, text-primary, surface, focus-ring.",
+      "evidence": "Email field specification: label, helper text, input, error text and focus treatment. Error state retains the value and explains the correction. Button specification distinguishes keyboard focus from disabled state; they are not interchangeable.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "A component library includes only default screenshots. What will a developer have to guess?",
+          "taskImpact": "Create a reusable design system with explicit behaviour.",
+          "priority": "high"
+        }
       ]
     }
   },
@@ -2106,6 +2238,19 @@
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
       ]
+    },
+    "designCase": {
+      "title": "Observe tasks without coaching",
+      "context": "Task: find a beginner evening workshop and reach booking review.\nRehearsal A: succeeds without help. B: opens Billing while seeking price. C: misses prerequisites and asks for help. These are synthetic attempts.",
+      "evidence": "B suggests price may not be visible where a learner expects it; C suggests prerequisites need clearer placement or wording. These are hypotheses to test, not proof that every user has the same difficulty. Revise one issue and repeat a comparable task.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "A facilitator points at the correct button and records independent success. Why is that inaccurate?",
+          "taskImpact": "Observe task completion and turn findings into changes.",
+          "priority": "high"
+        }
+      ]
     }
   },
   {
@@ -2216,6 +2361,19 @@
         "Keep your artifact or source.",
         "Record expected and actual test results.",
         "Explain a decision and one remaining limitation."
+      ]
+    },
+    "designCase": {
+      "title": "A case study that can be inspected",
+      "context": "Deliverables: brief, research guide, labelled evidence board, sitemap, flow, three screens, component states, usability log, accessibility review, handoff notes.\nClearly distinguish synthetic rehearsal from real research.",
+      "evidence": "Honest result: “In the synthetic rehearsal, the revised layout put prerequisites beside the booking action. A real participant test is the next step.” Do not replace that with an unsupported claim that customer conversion increased by 40%.",
+      "issues": [
+        {
+          "id": "task",
+          "observation": "The case study reports a 40% conversion increase without any real measurements. What should replace it?",
+          "taskImpact": "Show how research, design and testing connect.",
+          "priority": "high"
+        }
       ]
     }
   },
@@ -7068,5 +7226,1907 @@
       }
     },
     "pythonPrerequisite": "Recommended: Python variables, lists/dictionaries, loops, functions and CSV/files. The local browser calculator executes only deterministic arithmetic, not model training."
+  },
+  {
+    "id": "web-workshop-11",
+    "skillId": "web",
+    "title": "Build a portfolio with a clear web model",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Explain a request and build a semantic portfolio whose links and content have a purpose.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A browser requests a resource from a server and renders the returned HTML; CSS controls presentation and JavaScript adds behavior. A URL identifies a resource, while an HTTP status describes a response. Opening this sandbox runs only a local document: there is no real server or published URL. A portfolio should communicate your contribution, source and evidence without pretending a fictional project is a paying client. Use semantic headings, descriptive anchors and a text alternative for meaningful images. A relative link resolves against the document location, so deployment needs a deliberate folder structure."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Request: GET /projects/timer -> server responds 200 with a page; a missing page could return 404. In the local prototype use #projects for an in-page link and explain how a deployed project route would differ."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Fictional portfolio brief: a student built a water-demand calculator and a study timer. Show name, two projects, contribution, test evidence and contact instructions. No real client details or personal contact data are supplied."
+      }
+    ],
+    "demonstration": "Request: GET /projects/timer -> server responds 200 with a page; a missing page could return 404. In the local prototype use #projects for an in-page link and explain how a deployed project route would differ.",
+    "walkthrough": [
+      "Draw browser -> request -> server -> response -> render.",
+      "Replace the generic div with two semantic project articles.",
+      "Check link destinations, heading order and the difference between local and deployed behavior."
+    ],
+    "guided": [
+      "Draw browser -> request -> server -> response -> render.",
+      "Replace the generic div with two semantic project articles.",
+      "Check link destinations, heading order and the difference between local and deployed behavior."
+    ],
+    "independent": "Build a portfolio with main, one h1, a nav link to #projects, two project articles and a section id=\"projects\". Document a successful request and a 404 recovery. Explain your own contribution and label fictional evidence.",
+    "debugging": {
+      "prompt": "A portfolio claims a sandbox preview URL is a deployed backend. Identify what actually ran.",
+      "explanation": "A browser requests a resource from a server and renders the returned HTML; CSS controls presentation and JavaScript adds behavior. A URL identifies a resource, while an HTTP status describes a response. Opening this sandbox runs only a local document: there is no real server or published URL. A portfolio should communicate your contribution, source and evidence without pretending a fictional project is a paying client. Use semantic headings, descriptive anchors and a text alternative for meaningful images. A relative link resolves against the document location, so deployment needs a deliberate folder structure."
+    },
+    "hints": [
+      "Draw browser -> request -> server -> response -> render.",
+      "Replace the generic div with two semantic project articles.",
+      "Check link destinations, heading order and the difference between local and deployed behavior."
+    ],
+    "starter": "<nav><a href=\"#\">Projects</a></nav>\n<main><h1>My portfolio</h1><div id=\"projects\">Add two projects here.</div></main>",
+    "checks": [
+      {
+        "prompt": "What does HTTP 404 normally describe?",
+        "options": [
+          "A successful saved payment",
+          "A requested resource was not found",
+          "A CSS color error"
+        ],
+        "correct": 1,
+        "explanation": "A requested resource was not found. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Which link targets this page’s projects section?",
+        "options": [
+          "href=\"javascript:alert(1)\"",
+          "An anchor without href",
+          "href=\"#projects\""
+        ],
+        "correct": 2,
+        "explanation": "href=\"#projects\". Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Why add a meaningful alt text to a project image?",
+        "options": [
+          "Convey its essential information when the image is unavailable",
+          "Improve password security",
+          "Replace all visible headings"
+        ],
+        "correct": 0,
+        "explanation": "Convey its essential information when the image is unavailable. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What can this local preview prove?",
+        "options": [
+          "The server persisted customer data",
+          "The supplied HTML/CSS/JS runs locally under sandbox restrictions",
+          "The portfolio is publicly deployed"
+        ],
+        "correct": 1,
+        "explanation": "The supplied HTML/CSS/JS runs locally under sandbox restrictions. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should project evidence describe?",
+        "options": [
+          "Invented client praise",
+          "A guaranteed employment claim",
+          "Your contribution, tests and limitations"
+        ],
+        "correct": 2,
+        "explanation": "Your contribution, tests and limitations. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Personal portfolio evidence packet",
+      "brief": "Build a portfolio with main, one h1, a nav link to #projects, two project articles and a section id=\"projects\". Document a successful request and a 404 recovery. Explain your own contribution and label fictional evidence. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ],
+    "lab": {
+      "title": "Build a portfolio with a clear web model · fictional practice case",
+      "scope": "Real local HTML/CSS/JavaScript execution with supplied data. No real application, payment or persistent server is connected.",
+      "data": "Fictional portfolio brief: a student built a water-demand calculator and a study timer. Show name, two projects, contribution, test evidence and contact instructions. No real client details or personal contact data are supplied.",
+      "tasks": [
+        "Draw browser -> request -> server -> response -> render.",
+        "Replace the generic div with two semantic project articles.",
+        "Check link destinations, heading order and the difference between local and deployed behavior."
+      ],
+      "evidence": [
+        "Source and working local preview",
+        "Expected/actual tests at three widths and keyboard/error checks",
+        "Implementation explanation, limitations and assistance"
+      ]
+    },
+    "webChallenge": {
+      "title": "Personal portfolio evidence packet · independent challenge",
+      "instructions": "Build a portfolio with main, one h1, a nav link to #projects, two project articles and a section id=\"projects\". Document a successful request and a 404 recovery. Explain your own contribution and label fictional evidence.",
+      "checks": [
+        {
+          "kind": "exists",
+          "selector": "main h1",
+          "label": "Main contains a page heading"
+        },
+        {
+          "kind": "attribute",
+          "selector": "nav a",
+          "attribute": "href",
+          "value": "#projects",
+          "label": "Navigation targets the projects section"
+        },
+        {
+          "kind": "exists",
+          "selector": "#projects article",
+          "minimum": 2,
+          "label": "Two semantic project articles exist"
+        }
+      ]
+    }
+  },
+  {
+    "id": "web-workshop-12",
+    "skillId": "web",
+    "title": "Responsive landing page with Grid and Flexbox",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Build a card layout and navigation that adapt without shrinking the text.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Flexbox arranges items mainly along one axis; Grid defines rows and columns. A mobile-first layout begins with an understandable single-column reading order, then adds columns when content has enough space. The cascade resolves competing declarations through origin, importance, specificity and order; adding important everywhere hides the underlying conflict. The box model includes content, padding and borders, and border-box makes sizing easier to reason about. Use relative text sizes, flexible tracks and min-width:0 for content that may overflow. Test actual long text and keyboard focus rather than relying on a single screenshot."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Use .cards{display:grid;grid-template-columns:1fr;gap:1rem} then @media(min-width:48rem){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}. A wrapping flex navigation handles longer labels without hiding them."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Synthetic campus workshop landing page: three course cards with long titles, a navigation group, intro and a primary booking anchor. Required test sizes: 360, 768 and 1024 pixels. No real registration occurs."
+      }
+    ],
+    "demonstration": "Use .cards{display:grid;grid-template-columns:1fr;gap:1rem} then @media(min-width:48rem){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}. A wrapping flex navigation handles longer labels without hiding them.",
+    "walkthrough": [
+      "Remove the fixed width and establish the narrow reading order.",
+      "Create flexible grid tracks and a media query at a content-driven breakpoint.",
+      "Run at three widths and use Tab to inspect navigation focus."
+    ],
+    "guided": [
+      "Remove the fixed width and establish the narrow reading order.",
+      "Create flexible grid tracks and a media query at a content-driven breakpoint.",
+      "Run at three widths and use Tab to inspect navigation focus."
+    ],
+    "independent": "Build a landing page with nav, main, three article cards inside .cards and a meaningful booking link. Use CSS Grid and wrapping navigation. Test all three preview widths, long titles and visible focus; record overflow and fixes.",
+    "debugging": {
+      "prompt": "Three 400px cards overflow a 360px viewport. Explain why smaller fonts do not solve the fixed-width layout.",
+      "explanation": "Flexbox arranges items mainly along one axis; Grid defines rows and columns. A mobile-first layout begins with an understandable single-column reading order, then adds columns when content has enough space. The cascade resolves competing declarations through origin, importance, specificity and order; adding important everywhere hides the underlying conflict. The box model includes content, padding and borders, and border-box makes sizing easier to reason about. Use relative text sizes, flexible tracks and min-width:0 for content that may overflow. Test actual long text and keyboard focus rather than relying on a single screenshot."
+    },
+    "hints": [
+      "Remove the fixed width and establish the narrow reading order.",
+      "Create flexible grid tracks and a media query at a content-driven breakpoint.",
+      "Run at three widths and use Tab to inspect navigation focus."
+    ],
+    "starter": "<nav><a href=\"#courses\">Courses</a> <a href=\"#booking\">Book</a></nav><main><h1>Campus workshops</h1><section id=\"courses\" class=\"cards\"><article><h2>Python</h2></article><article><h2>Web</h2></article><article><h2>Design</h2></article></section><section id=\"booking\">Booking prototype</section></main>\n<style>.cards{width:1200px;display:flex}nav{white-space:nowrap}</style>",
+    "checks": [
+      {
+        "prompt": "Which layout tool describes both rows and columns?",
+        "options": [
+          "Only inline text",
+          "A form label",
+          "Grid"
+        ],
+        "correct": 2,
+        "explanation": "Grid. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What does mobile-first start with?",
+        "options": [
+          "A usable narrow layout before adding wider rules",
+          "The widest fixed layout",
+          "Hidden essential content"
+        ],
+        "correct": 0,
+        "explanation": "A usable narrow layout before adding wider rules. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Why use minmax(0,1fr) for flexible tracks?",
+        "options": [
+          "Guarantee every image is accessible",
+          "Allow tracks to shrink without an intrinsic minimum forcing overflow",
+          "Make the server faster"
+        ],
+        "correct": 1,
+        "explanation": "Allow tracks to shrink without an intrinsic minimum forcing overflow. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What helps long navigation labels?",
+        "options": [
+          "Preventing all wrapping",
+          "Reducing text to unreadable sizes",
+          "Wrapping with meaningful spacing"
+        ],
+        "correct": 2,
+        "explanation": "Wrapping with meaningful spacing. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Which test is useful beyond a screenshot?",
+        "options": [
+          "Keyboard focus and long-content checks",
+          "Only checking a logo",
+          "Only counting CSS lines"
+        ],
+        "correct": 0,
+        "explanation": "Keyboard focus and long-content checks. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Responsive landing page and QA log",
+      "brief": "Build a landing page with nav, main, three article cards inside .cards and a meaningful booking link. Use CSS Grid and wrapping navigation. Test all three preview widths, long titles and visible focus; record overflow and fixes. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ],
+    "lab": {
+      "title": "Responsive landing page with Grid and Flexbox · fictional practice case",
+      "scope": "Real local HTML/CSS/JavaScript execution with supplied data. No real application, payment or persistent server is connected.",
+      "data": "Synthetic campus workshop landing page: three course cards with long titles, a navigation group, intro and a primary booking anchor. Required test sizes: 360, 768 and 1024 pixels. No real registration occurs.",
+      "tasks": [
+        "Remove the fixed width and establish the narrow reading order.",
+        "Create flexible grid tracks and a media query at a content-driven breakpoint.",
+        "Run at three widths and use Tab to inspect navigation focus."
+      ],
+      "evidence": [
+        "Source and working local preview",
+        "Expected/actual tests at three widths and keyboard/error checks",
+        "Implementation explanation, limitations and assistance"
+      ]
+    },
+    "webChallenge": {
+      "title": "Responsive landing page and QA log · independent challenge",
+      "instructions": "Build a landing page with nav, main, three article cards inside .cards and a meaningful booking link. Use CSS Grid and wrapping navigation. Test all three preview widths, long titles and visible focus; record overflow and fixes.",
+      "checks": [
+        {
+          "kind": "exists",
+          "selector": ".cards article",
+          "minimum": 3,
+          "label": "Three course cards exist"
+        },
+        {
+          "kind": "exists",
+          "selector": "nav a",
+          "minimum": 2,
+          "label": "Navigation has two actual links"
+        },
+        {
+          "kind": "noOverflow",
+          "label": "Document has no horizontal overflow at the selected viewport"
+        }
+      ]
+    }
+  },
+  {
+    "id": "web-workshop-13",
+    "skillId": "web",
+    "title": "Filter data with reusable JavaScript functions",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Build a filterable list from arrays and render safe text with an empty state.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "An array groups records; each object names fields such as title and category. A function makes a transformation reusable and testable. Separate a filter operation from DOM rendering so changing a query does not mutate the source list. Normalize case for a search task, but preserve the display title. Use textContent for supplied text instead of inserting arbitrary HTML. Listen to input for typing changes and render an explicit empty state when no record matches. Conditions, loops and functions should serve this behavior instead of appearing as unrelated syntax examples."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "const matches = courses.filter(course=>course.title.toLowerCase().includes(query.toLowerCase())); Build li nodes with textContent. Re-render from the original array after clearing the query."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Synthetic list: Python, Design and Cloud. A case-insensitive search for \"py\" should show one Python item; \"zzz\" should show zero items and a helpful empty message. No external API is queried."
+      }
+    ],
+    "demonstration": "const matches = courses.filter(course=>course.title.toLowerCase().includes(query.toLowerCase())); Build li nodes with textContent. Re-render from the original array after clearing the query.",
+    "walkthrough": [
+      "Write a pure case-insensitive filter function for the three objects.",
+      "Create list nodes and set their textContent.",
+      "Connect input events, then test matching, empty and restored states."
+    ],
+    "guided": [
+      "Write a pure case-insensitive filter function for the three objects.",
+      "Create list nodes and set their textContent.",
+      "Connect input events, then test matching, empty and restored states."
+    ],
+    "independent": "Build #search with a persistent label, #results with list items and #empty for no matches. Typing py must show one item; zzz must show none and an empty message. Clearing search restores all three. Explain why source data should not be overwritten.",
+    "debugging": {
+      "prompt": "After a search, courses is overwritten with matches, so clearing the field cannot restore the full list. Find the state mutation.",
+      "explanation": "An array groups records; each object names fields such as title and category. A function makes a transformation reusable and testable. Separate a filter operation from DOM rendering so changing a query does not mutate the source list. Normalize case for a search task, but preserve the display title. Use textContent for supplied text instead of inserting arbitrary HTML. Listen to input for typing changes and render an explicit empty state when no record matches. Conditions, loops and functions should serve this behavior instead of appearing as unrelated syntax examples."
+    },
+    "hints": [
+      "Write a pure case-insensitive filter function for the three objects.",
+      "Create list nodes and set their textContent.",
+      "Connect input events, then test matching, empty and restored states."
+    ],
+    "starter": "<label for=\"search\">Find a course</label><input id=\"search\"><ul id=\"results\"></ul><p id=\"empty\"></p>\n<script>const courses=[{title:\"Python\"},{title:\"Design\"},{title:\"Cloud\"}];\n// Write render(query), then listen for input.\n</script>",
+    "checks": [
+      {
+        "prompt": "Which operation keeps the source array unchanged?",
+        "options": [
+          "filter returning a new array",
+          "Assigning matches back to the only source",
+          "Deleting all nonmatches"
+        ],
+        "correct": 0,
+        "explanation": "filter returning a new array. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Which event follows each search text change?",
+        "options": [
+          "Only window load",
+          "input",
+          "Only focus"
+        ],
+        "correct": 1,
+        "explanation": "input. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "How should an unknown title be inserted as text?",
+        "options": [
+          "Unescaped innerHTML",
+          "A script tag",
+          "textContent"
+        ],
+        "correct": 2,
+        "explanation": "textContent. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should clearing the query do?",
+        "options": [
+          "Restore all original records",
+          "Keep the last narrowed subset",
+          "Clear source data"
+        ],
+        "correct": 0,
+        "explanation": "Restore all original records. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should a no-match state communicate?",
+        "options": [
+          "An unexplained blank list",
+          "No matching courses and a next step",
+          "A successful booking"
+        ],
+        "correct": 1,
+        "explanation": "No matching courses and a next step. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Filterable course directory",
+      "brief": "Build #search with a persistent label, #results with list items and #empty for no matches. Typing py must show one item; zzz must show none and an empty message. Clearing search restores all three. Explain why source data should not be overwritten. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ],
+    "lab": {
+      "title": "Filter data with reusable JavaScript functions · fictional practice case",
+      "scope": "Real local HTML/CSS/JavaScript execution with supplied data. No real application, payment or persistent server is connected.",
+      "data": "Synthetic list: Python, Design and Cloud. A case-insensitive search for \"py\" should show one Python item; \"zzz\" should show zero items and a helpful empty message. No external API is queried.",
+      "tasks": [
+        "Write a pure case-insensitive filter function for the three objects.",
+        "Create list nodes and set their textContent.",
+        "Connect input events, then test matching, empty and restored states."
+      ],
+      "evidence": [
+        "Source and working local preview",
+        "Expected/actual tests at three widths and keyboard/error checks",
+        "Implementation explanation, limitations and assistance"
+      ]
+    },
+    "webChallenge": {
+      "title": "Filterable course directory · independent challenge",
+      "instructions": "Build #search with a persistent label, #results with list items and #empty for no matches. Typing py must show one item; zzz must show none and an empty message. Clearing search restores all three. Explain why source data should not be overwritten.",
+      "checks": [
+        {
+          "kind": "exists",
+          "selector": "label[for=\"search\"]",
+          "label": "Search has a persistent label"
+        },
+        {
+          "kind": "input",
+          "selector": "#search",
+          "value": "py",
+          "target": "#results li",
+          "count": 1,
+          "label": "Typing py renders one matching item"
+        },
+        {
+          "kind": "input",
+          "selector": "#search",
+          "value": "zzz",
+          "target": "#results li",
+          "count": 0,
+          "label": "Typing zzz removes all unmatched list items"
+        },
+        {
+          "kind": "input",
+          "selector": "#search",
+          "value": "",
+          "target": "#results li",
+          "count": 3,
+          "label": "Clearing search restores all three records"
+        }
+      ]
+    }
+  },
+  {
+    "id": "web-workshop-14",
+    "skillId": "web",
+    "title": "Validate forms and support recovery",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Build accessible validation that preserves input and never invents a successful submission.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Client-side validation helps the user correct input; a real server must still validate and authorize the request. A form needs persistent labels, constraints explained before submission and useful error text linked to the invalid control. Prevent the default action in this local exercise. Validate trim(), display a correction and mark aria-invalid only after validation. Success text must distinguish a local validation pass from a real booking. Keep useful input on failure, focus the first invalid field where appropriate and avoid duplicate event handlers."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Handle submit once, preventDefault(), inspect email.validity, then update #status using textContent and aria-live. Do not claim that the server accepted the application because client validation succeeded."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Fictional scholarship interest form: name and email, a review action and an error summary. Blank email must report a correction; a valid format proceeds to a local review only. This is not a real scholarship application."
+      }
+    ],
+    "demonstration": "Handle submit once, preventDefault(), inspect email.validity, then update #status using textContent and aria-live. Do not claim that the server accepted the application because client validation succeeded.",
+    "walkthrough": [
+      "Connect label, helper/error text and field IDs.",
+      "Use one submit handler and update aria-invalid after a failed validation.",
+      "Test blank, invalid, valid and repeat submission with keyboard operation."
+    ],
+    "guided": [
+      "Connect label, helper/error text and field IDs.",
+      "Use one submit handler and update aria-invalid after a failed validation.",
+      "Test blank, invalid, valid and repeat submission with keyboard operation."
+    ],
+    "independent": "Build a labelled email input id=\"email\", form id=\"application\", #status with aria-live=\"polite\" and button id=\"review\". Blank email must display \"Enter an email address\" in #status. Add a valid-input review state, input preservation and a keyboard test log.",
+    "debugging": {
+      "prompt": "The error is red only and the form resets after every failed attempt. Identify the inaccessible and destructive behavior.",
+      "explanation": "Client-side validation helps the user correct input; a real server must still validate and authorize the request. A form needs persistent labels, constraints explained before submission and useful error text linked to the invalid control. Prevent the default action in this local exercise. Validate trim(), display a correction and mark aria-invalid only after validation. Success text must distinguish a local validation pass from a real booking. Keep useful input on failure, focus the first invalid field where appropriate and avoid duplicate event handlers."
+    },
+    "hints": [
+      "Connect label, helper/error text and field IDs.",
+      "Use one submit handler and update aria-invalid after a failed validation.",
+      "Test blank, invalid, valid and repeat submission with keyboard operation."
+    ],
+    "starter": "<form id=\"application\" novalidate><label for=\"email\">Email address</label><input id=\"email\" type=\"email\" required><button id=\"review\">Review application</button></form><p id=\"status\"></p>\n<script>// Handle submit, validate, report a correction and preserve the field.</script>",
+    "checks": [
+      {
+        "prompt": "What does client validation guarantee?",
+        "options": [
+          "Authorized persistence",
+          "Only a local input check, not server acceptance",
+          "A completed scholarship application"
+        ],
+        "correct": 1,
+        "explanation": "Only a local input check, not server acceptance. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should accompany an error color?",
+        "options": [
+          "Only a darker shade",
+          "A hidden comment",
+          "Specific text linked to the affected field"
+        ],
+        "correct": 2,
+        "explanation": "Specific text linked to the affected field. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "When should aria-invalid become true?",
+        "options": [
+          "After the field is found invalid",
+          "For every untouched field forever",
+          "Only after a successful save"
+        ],
+        "correct": 0,
+        "explanation": "After the field is found invalid. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should happen to valid typed details after an error?",
+        "options": [
+          "Always be erased",
+          "Remain available for correction",
+          "Be publicly logged"
+        ],
+        "correct": 1,
+        "explanation": "Remain available for correction. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Why use a single submit handler?",
+        "options": [
+          "Remove the need for server validation",
+          "Disable keyboard access",
+          "Avoid duplicate processing and inconsistent state"
+        ],
+        "correct": 2,
+        "explanation": "Avoid duplicate processing and inconsistent state. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Accessible form and recovery evidence",
+      "brief": "Build a labelled email input id=\"email\", form id=\"application\", #status with aria-live=\"polite\" and button id=\"review\". Blank email must display \"Enter an email address\" in #status. Add a valid-input review state, input preservation and a keyboard test log. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ],
+    "lab": {
+      "title": "Validate forms and support recovery · fictional practice case",
+      "scope": "Real local HTML/CSS/JavaScript execution with supplied data. No real application, payment or persistent server is connected.",
+      "data": "Fictional scholarship interest form: name and email, a review action and an error summary. Blank email must report a correction; a valid format proceeds to a local review only. This is not a real scholarship application.",
+      "tasks": [
+        "Connect label, helper/error text and field IDs.",
+        "Use one submit handler and update aria-invalid after a failed validation.",
+        "Test blank, invalid, valid and repeat submission with keyboard operation."
+      ],
+      "evidence": [
+        "Source and working local preview",
+        "Expected/actual tests at three widths and keyboard/error checks",
+        "Implementation explanation, limitations and assistance"
+      ]
+    },
+    "webChallenge": {
+      "title": "Accessible form and recovery evidence · independent challenge",
+      "instructions": "Build a labelled email input id=\"email\", form id=\"application\", #status with aria-live=\"polite\" and button id=\"review\". Blank email must display \"Enter an email address\" in #status. Add a valid-input review state, input preservation and a keyboard test log.",
+      "checks": [
+        {
+          "kind": "attribute",
+          "selector": "label",
+          "attribute": "for",
+          "value": "email",
+          "label": "Visible label identifies the email field"
+        },
+        {
+          "kind": "attribute",
+          "selector": "#status",
+          "attribute": "aria-live",
+          "value": "polite",
+          "label": "Status can announce dynamic feedback"
+        },
+        {
+          "kind": "click",
+          "selector": "#review",
+          "target": "#status",
+          "text": "Enter an email address",
+          "label": "Blank submission reports a specific correction"
+        }
+      ]
+    }
+  },
+  {
+    "id": "web-workshop-15",
+    "skillId": "web",
+    "title": "Dashboard components, state and storage boundaries",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Build reusable dashboard rendering with honest loading, empty and error states.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A component is a repeatable interface unit with a clear input and behavior contract. Keep application state separate from the DOM and derive display from it; updating scattered text without state makes recovery difficult. Async work needs pending, success, empty and error states. Browser storage belongs to an origin and is not secure storage for authentication secrets. The opaque-origin workshop intentionally cannot access persistent localStorage. Use an explicitly labelled in-memory adapter for this rehearsal, then describe where a real authenticated API and persistence layer would sit. Memory is lost on reload; saving your source draft is separate from persisting the app’s data."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "render(state) updates cards and count. A button changes state.completed then calls render. A repository interface can use read/write functions; memory is a rehearsal adapter and a server implementation needs ownership checks and conflict handling."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Fictional student dashboard with two courses, completed count and retry behavior. Provided data is local, and storage is an in-memory simulation. No learner account data or network calls enter this preview."
+      }
+    ],
+    "demonstration": "render(state) updates cards and count. A button changes state.completed then calls render. A repository interface can use read/write functions; memory is a rehearsal adapter and a server implementation needs ownership checks and conflict handling.",
+    "walkthrough": [
+      "Define state fields and a render function that owns each output.",
+      "Connect one event handler to increment state and render.",
+      "Rehearse pending/error/retry and document that memory disappears on reload."
+    ],
+    "guided": [
+      "Define state fields and a render function that owns each output.",
+      "Connect one event handler to increment state and render.",
+      "Rehearse pending/error/retry and document that memory disappears on reload."
+    ],
+    "independent": "Build two reusable course cards and #completed starting at 0. Button #complete increments to 1 without duplicate listeners. Add loading, empty and error/retry views using provided data. Explain memory vs saved source vs a real server and write a persistence adapter contract.",
+    "debugging": {
+      "prompt": "A demo says localStorage saved real learner progress, but it is a sandbox with an in-memory array. Correct both the architecture and claim.",
+      "explanation": "A component is a repeatable interface unit with a clear input and behavior contract. Keep application state separate from the DOM and derive display from it; updating scattered text without state makes recovery difficult. Async work needs pending, success, empty and error states. Browser storage belongs to an origin and is not secure storage for authentication secrets. The opaque-origin workshop intentionally cannot access persistent localStorage. Use an explicitly labelled in-memory adapter for this rehearsal, then describe where a real authenticated API and persistence layer would sit. Memory is lost on reload; saving your source draft is separate from persisting the app’s data."
+    },
+    "hints": [
+      "Define state fields and a render function that owns each output.",
+      "Connect one event handler to increment state and render.",
+      "Rehearse pending/error/retry and document that memory disappears on reload."
+    ],
+    "starter": "<main><h1>Student dashboard</h1><p>Completed: <span id=\"completed\">0</span></p><button id=\"complete\">Complete one local example</button><section id=\"cards\"></section><p id=\"status\"></p></main>\n<script>const state={completed:0,courses:[\"Python\",\"Design\"]};\n// Build reusable render functions and state transitions.\n</script>",
+    "checks": [
+      {
+        "prompt": "Where should private account progress be authorized?",
+        "options": [
+          "In a hidden CSS class",
+          "By a client-supplied username alone",
+          "On the server for the authenticated learner"
+        ],
+        "correct": 2,
+        "explanation": "On the server for the authenticated learner. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What happens to this in-memory adapter on reload?",
+        "options": [
+          "Its application data is lost",
+          "It becomes a database",
+          "It preserves every account"
+        ],
+        "correct": 0,
+        "explanation": "Its application data is lost. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should an error/retry state avoid?",
+        "options": [
+          "Explaining a feasible next step",
+          "Claiming success before confirmation",
+          "Retaining useful state"
+        ],
+        "correct": 1,
+        "explanation": "Claiming success before confirmation. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Why separate state and rendering?",
+        "options": [
+          "Guarantee no bugs",
+          "Remove all tests",
+          "Make transitions and repeated rendering predictable"
+        ],
+        "correct": 2,
+        "explanation": "Make transitions and repeated rendering predictable. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Where should authentication secrets be placed in this rehearsal?",
+        "options": [
+          "Nowhere in learner source or browser storage",
+          "Inside the sample array",
+          "In a published CSS file"
+        ],
+        "correct": 0,
+        "explanation": "Nowhere in learner source or browser storage. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Accessible dashboard with state/test map",
+      "brief": "Build two reusable course cards and #completed starting at 0. Button #complete increments to 1 without duplicate listeners. Add loading, empty and error/retry views using provided data. Explain memory vs saved source vs a real server and write a persistence adapter contract. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ],
+    "lab": {
+      "title": "Dashboard components, state and storage boundaries · fictional practice case",
+      "scope": "Real local HTML/CSS/JavaScript execution with supplied data. No real application, payment or persistent server is connected.",
+      "data": "Fictional student dashboard with two courses, completed count and retry behavior. Provided data is local, and storage is an in-memory simulation. No learner account data or network calls enter this preview.",
+      "tasks": [
+        "Define state fields and a render function that owns each output.",
+        "Connect one event handler to increment state and render.",
+        "Rehearse pending/error/retry and document that memory disappears on reload."
+      ],
+      "evidence": [
+        "Source and working local preview",
+        "Expected/actual tests at three widths and keyboard/error checks",
+        "Implementation explanation, limitations and assistance"
+      ]
+    },
+    "webChallenge": {
+      "title": "Accessible dashboard with state/test map · independent challenge",
+      "instructions": "Build two reusable course cards and #completed starting at 0. Button #complete increments to 1 without duplicate listeners. Add loading, empty and error/retry views using provided data. Explain memory vs saved source vs a real server and write a persistence adapter contract.",
+      "checks": [
+        {
+          "kind": "exists",
+          "selector": "#cards article",
+          "minimum": 2,
+          "label": "Two reusable course cards render"
+        },
+        {
+          "kind": "text",
+          "selector": "#completed",
+          "text": "0",
+          "label": "Initial count is zero"
+        },
+        {
+          "kind": "click",
+          "selector": "#complete",
+          "target": "#completed",
+          "text": "1",
+          "label": "One click increments count exactly once"
+        }
+      ]
+    }
+  },
+  {
+    "id": "web-workshop-16",
+    "skillId": "web",
+    "title": "Capstone: build, test and present a student web app",
+    "stage": "Build, test and demonstrate",
+    "minutes": 120,
+    "outcome": "Integrate semantic structure, responsive layout, safe interactions and evidence into a reviewable application.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A capstone combines a bounded user task with implemented behavior, tests and a clear presentation. A student course explorer can integrate filtering, card layout, local state and a review form without pretending to be a production enrollment service. Test narrow and wide widths, long content, keyboard operation, input boundaries and error recovery. Track defects before and after a change with expected and actual behavior. Reduce unnecessary script work and images, organize source by responsibility and document deployment requirements. Publishing a site does not prove its security or accessibility; explain the limits of a local prototype and the work needed for a real backend."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Use a test table: search py -> one Python item; empty query -> all items; narrow viewport -> no horizontal document overflow; Tab -> visible focus. Record failures honestly, fix one and repeat the same test before claiming improvement."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Shared fictional dashboard brief: learners must find courses, read prerequisites and review a plan. Required artifact: source, working local preview, three-width QA, keyboard/error tests, limitation list and handoff rationale. Optional UI/UX companion module: design-workshop-16."
+      }
+    ],
+    "demonstration": "Use a test table: search py -> one Python item; empty query -> all items; narrow viewport -> no horizontal document overflow; Tab -> visible focus. Record failures honestly, fix one and repeat the same test before claiming improvement.",
+    "walkthrough": [
+      "Translate the shared task brief into observable acceptance criteria.",
+      "Build and test the narrow version before adding wider layouts.",
+      "Fix one measured defect, rerun its test and assemble evidence for review."
+    ],
+    "guided": [
+      "Translate the shared task brief into observable acceptance criteria.",
+      "Build and test the narrow version before adding wider layouts.",
+      "Fix one measured defect, rerun its test and assemble evidence for review."
+    ],
+    "independent": "Build an accessible course explorer with nav, main h1, three article cards, search/filter, empty state and local plan review. Submit source, expected/actual tests, responsive evidence or descriptions, accessibility notes, one before/after fix and deployment README. Label every simulated feature.",
+    "debugging": {
+      "prompt": "A README says the app stores real enrollments, yet only a local array exists. Replace the claim and list the missing server responsibilities.",
+      "explanation": "A capstone combines a bounded user task with implemented behavior, tests and a clear presentation. A student course explorer can integrate filtering, card layout, local state and a review form without pretending to be a production enrollment service. Test narrow and wide widths, long content, keyboard operation, input boundaries and error recovery. Track defects before and after a change with expected and actual behavior. Reduce unnecessary script work and images, organize source by responsibility and document deployment requirements. Publishing a site does not prove its security or accessibility; explain the limits of a local prototype and the work needed for a real backend."
+    },
+    "hints": [
+      "Translate the shared task brief into observable acceptance criteria.",
+      "Build and test the narrow version before adding wider layouts.",
+      "Fix one measured defect, rerun its test and assemble evidence for review."
+    ],
+    "starter": "<nav><a href=\"#courses\">Courses</a></nav><main><h1>Student course explorer</h1><label for=\"search\">Find a course</label><input id=\"search\"><section id=\"courses\"><ul id=\"results\"></ul></section><p id=\"empty\"></p></main>\n<style>/* Start narrow and add responsive card layout. */</style>\n<script>// Render provided course objects and implement filtering.\n</script>",
+    "checks": [
+      {
+        "prompt": "What supports a claimed improvement?",
+        "options": [
+          "Comparable before/after test evidence",
+          "More gradients",
+          "A fabricated testimonial"
+        ],
+        "correct": 0,
+        "explanation": "Comparable before/after test evidence. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What belongs in source evidence?",
+        "options": [
+          "Only a cover image",
+          "HTML, CSS, JavaScript and clear run instructions",
+          "Only the project title"
+        ],
+        "correct": 1,
+        "explanation": "HTML, CSS, JavaScript and clear run instructions. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What needs testing at multiple widths?",
+        "options": [
+          "Only page count",
+          "Only server name",
+          "Reading order, overflow and interactions"
+        ],
+        "correct": 2,
+        "explanation": "Reading order, overflow and interactions. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should a deployment README explain?",
+        "options": [
+          "Build/run steps, configuration and known limitations",
+          "Public passwords",
+          "Unsupported guarantees"
+        ],
+        "correct": 0,
+        "explanation": "Build/run steps, configuration and known limitations. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Does passing public DOM checks certify the entire project?",
+        "options": [
+          "Yes, automatically",
+          "No, review and broader tests remain necessary",
+          "Only if the source is long"
+        ],
+        "correct": 1,
+        "explanation": "No, review and broader tests remain necessary. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Student web application capstone",
+      "brief": "Build an accessible course explorer with nav, main h1, three article cards, search/filter, empty state and local plan review. Submit source, expected/actual tests, responsive evidence or descriptions, accessibility notes, one before/after fix and deployment README. Label every simulated feature. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "MDN Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "title": "W3C Web Accessibility Initiative",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+      }
+    ],
+    "lab": {
+      "title": "Capstone: build, test and present a student web app · fictional practice case",
+      "scope": "Real local HTML/CSS/JavaScript execution with supplied data. No real application, payment or persistent server is connected.",
+      "data": "Shared fictional dashboard brief: learners must find courses, read prerequisites and review a plan. Required artifact: source, working local preview, three-width QA, keyboard/error tests, limitation list and handoff rationale. Optional UI/UX companion module: design-workshop-16.",
+      "tasks": [
+        "Translate the shared task brief into observable acceptance criteria.",
+        "Build and test the narrow version before adding wider layouts.",
+        "Fix one measured defect, rerun its test and assemble evidence for review."
+      ],
+      "evidence": [
+        "Source and working local preview",
+        "Expected/actual tests at three widths and keyboard/error checks",
+        "Implementation explanation, limitations and assistance"
+      ]
+    },
+    "webChallenge": {
+      "title": "Student web application capstone · independent challenge",
+      "instructions": "Build an accessible course explorer with nav, main h1, three article cards, search/filter, empty state and local plan review. Submit source, expected/actual tests, responsive evidence or descriptions, accessibility notes, one before/after fix and deployment README. Label every simulated feature.",
+      "checks": [
+        {
+          "kind": "exists",
+          "selector": "main h1",
+          "label": "A semantic main heading exists"
+        },
+        {
+          "kind": "exists",
+          "selector": "article",
+          "minimum": 3,
+          "label": "Three course cards exist"
+        },
+        {
+          "kind": "exists",
+          "selector": "label[for=\"search\"]",
+          "label": "Search has a persistent label"
+        },
+        {
+          "kind": "noOverflow",
+          "label": "No document overflow at the selected viewport"
+        }
+      ]
+    },
+    "crossTrack": {
+      "skill": "design",
+      "module": "design-workshop-16",
+      "brief": "Compare the optional design brief without switching your primary skill."
+    }
+  },
+  {
+    "id": "design-workshop-11",
+    "skillId": "design",
+    "title": "Visual hierarchy, type and accessible color",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Use information order, spacing and contrast to support a task.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Visual hierarchy should help a person locate task-critical information before a commitment. Typography, spacing and color create relationships; none should be the only signal for an error or selected state. Establish a small consistent type scale, readable line lengths and spacing tokens before polishing decorative details. Contrast calculation checks the luminance of a foreground/background pair, not the accessibility of the whole interface. Normal text generally needs a 4.5:1 contrast ratio under WCAG AA, while other text and controls have their own conditions. Test long content, zoom and focus as well as color."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Move time and prerequisites near the action, use a repeatable spacing scale, and pair success color with text. Compare #aaaaaa on white with a darker readable text pair in the local contrast tool."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Fictional student dashboard: a large decoration precedes session time, gray instructions on white are hard to read and success is shown by green alone. Synthetic rehearsal: two of three attempts miss the time; this is not a population statistic."
+      }
+    ],
+    "demonstration": "Move time and prerequisites near the action, use a repeatable spacing scale, and pair success color with text. Compare #aaaaaa on white with a darker readable text pair in the local contrast tool.",
+    "walkthrough": [
+      "Identify the decision-critical information in the case.",
+      "Edit the prototype’s heading, spacing and color pair and calculate contrast.",
+      "Specify keyboard, zoom and non-color status checks for the implemented version."
+    ],
+    "guided": [
+      "Identify the decision-critical information in the case.",
+      "Edit the prototype’s heading, spacing and color pair and calculate contrast.",
+      "Specify keyboard, zoom and non-color status checks for the implemented version."
+    ],
+    "independent": "Create a before/after hierarchy description, type/spacing tokens, contrast calculations and an inspection plan at narrow/wide widths and zoom. Explain what the synthetic evidence can and cannot justify.",
+    "debugging": {
+      "prompt": "An audit declares full accessibility after one color pair passes. Name the missing behavior tests.",
+      "explanation": "Visual hierarchy should help a person locate task-critical information before a commitment. Typography, spacing and color create relationships; none should be the only signal for an error or selected state. Establish a small consistent type scale, readable line lengths and spacing tokens before polishing decorative details. Contrast calculation checks the luminance of a foreground/background pair, not the accessibility of the whole interface. Normal text generally needs a 4.5:1 contrast ratio under WCAG AA, while other text and controls have their own conditions. Test long content, zoom and focus as well as color."
+    },
+    "hints": [
+      "Identify the decision-critical information in the case.",
+      "Edit the prototype’s heading, spacing and color pair and calculate contrast.",
+      "Specify keyboard, zoom and non-color status checks for the implemented version."
+    ],
+    "starter": "Problem and context:\n\nSupplied evidence and assumptions:\n\nArtifact and before/after rationale:\n\nTests, limitations and assistance:\n",
+    "checks": [
+      {
+        "prompt": "What should hierarchy prioritize?",
+        "options": [
+          "Decoration before every decision",
+          "Information needed for the user task",
+          "The largest possible logo"
+        ],
+        "correct": 1,
+        "explanation": "Information needed for the user task. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What does a contrast calculation check?",
+        "options": [
+          "All keyboard behavior",
+          "Every screen reader",
+          "One foreground/background luminance relationship"
+        ],
+        "correct": 2,
+        "explanation": "One foreground/background luminance relationship. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What helps a status beyond color?",
+        "options": [
+          "A clear text description",
+          "Only a brighter shade",
+          "An unlabeled icon"
+        ],
+        "correct": 0,
+        "explanation": "A clear text description. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What does synthetic rehearsal prove?",
+        "options": [
+          "Population-wide prevalence",
+          "An illustrative issue to investigate",
+          "A real conversion improvement"
+        ],
+        "correct": 1,
+        "explanation": "An illustrative issue to investigate. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should spacing tokens support?",
+        "options": [
+          "Arbitrary values on every screen",
+          "Hiding essential text",
+          "Consistent relationships and maintainable changes"
+        ],
+        "correct": 2,
+        "explanation": "Consistent relationships and maintainable changes. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Hierarchy and accessibility revision",
+      "brief": "Create a before/after hierarchy description, type/spacing tokens, contrast calculations and an inspection plan at narrow/wide widths and zoom. Explain what the synthetic evidence can and cannot justify. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ],
+    "lab": {
+      "title": "Visual hierarchy, type and accessible color · fictional practice case",
+      "scope": "Fictional scenario and synthetic rehearsal evidence. The small editor rehearses labels, spacing, colors and validation states; it does not prove a complete design.",
+      "data": "Fictional student dashboard: a large decoration precedes session time, gray instructions on white are hard to read and success is shown by green alone. Synthetic rehearsal: two of three attempts miss the time; this is not a population statistic.",
+      "tasks": [
+        "Identify the decision-critical information in the case.",
+        "Edit the prototype’s heading, spacing and color pair and calculate contrast.",
+        "Specify keyboard, zoom and non-color status checks for the implemented version."
+      ],
+      "evidence": [
+        "Critique, flow and before/after rationale",
+        "Wireframe/prototype specification and state map",
+        "Labelled test findings, accessibility plan and assistance"
+      ]
+    },
+    "designCase": {
+      "title": "Visual hierarchy, type and accessible color",
+      "context": "Fictional student dashboard: a large decoration precedes session time, gray instructions on white are hard to read and success is shown by green alone. Synthetic rehearsal: two of three attempts miss the time; this is not a population statistic.",
+      "evidence": "Move time and prerequisites near the action, use a repeatable spacing scale, and pair success color with text. Compare #aaaaaa on white with a darker readable text pair in the local contrast tool.",
+      "prototypeType": "dashboard",
+      "issues": [
+        {
+          "id": "time",
+          "observation": "Session time sits below decoration",
+          "taskImpact": "Learner may commit without schedule information",
+          "priority": "high"
+        },
+        {
+          "id": "contrast",
+          "observation": "Instructions have weak contrast",
+          "taskImpact": "Reading becomes difficult",
+          "priority": "high"
+        },
+        {
+          "id": "status",
+          "observation": "Success is communicated only with green",
+          "taskImpact": "Some users miss the outcome",
+          "priority": "medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "design-workshop-12",
+    "skillId": "design",
+    "title": "Redesign a scholarship application form",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Reduce form friction with clear labels, privacy boundaries and recovery.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Form design starts with the information genuinely needed for a task. A multi-step flow should explain purpose, required fields, progress and correction before collecting sensitive data. Placeholders vanish while typing and cannot replace persistent labels. Errors must identify the field, explain a correction and preserve useful input. High-stakes eligibility outcomes require transparent review and appeal; a prototype must not make real eligibility decisions. Use synthetic records, separate required from optional fields, and define retention/consent requirements before any real research or integration."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Begin with a low-data interest step. Use Email address as a persistent label, Review application as the action and a correction linked to the field. Present requirements and privacy purpose before sensitive collection."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Fictional scholarship interest flow asks for a passport before explaining eligibility. Email uses placeholder only. A failed submission clears all details. Three synthetic walkthroughs show hesitation, lost work and uncertainty about what Submit does."
+      }
+    ],
+    "demonstration": "Begin with a low-data interest step. Use Email address as a persistent label, Review application as the action and a correction linked to the field. Present requirements and privacy purpose before sensitive collection.",
+    "walkthrough": [
+      "Separate necessary data from premature sensitive collection.",
+      "Rewrite labels, action and correction in the prototype.",
+      "Draw an error-recovery branch and define an observable unassisted success task."
+    ],
+    "guided": [
+      "Separate necessary data from premature sensitive collection.",
+      "Rewrite labels, action and correction in the prototype.",
+      "Draw an error-recovery branch and define an observable unassisted success task."
+    ],
+    "independent": "Design a three-step user flow with required/optional fields, a privacy explanation, labelled validation, retained input and review/appeal. Edit the small prototype and submit rationale plus a consented usability-test plan.",
+    "debugging": {
+      "prompt": "The redesign quietly removes privacy information to shorten the form. Explain why fewer words alone are not a reliable improvement.",
+      "explanation": "Form design starts with the information genuinely needed for a task. A multi-step flow should explain purpose, required fields, progress and correction before collecting sensitive data. Placeholders vanish while typing and cannot replace persistent labels. Errors must identify the field, explain a correction and preserve useful input. High-stakes eligibility outcomes require transparent review and appeal; a prototype must not make real eligibility decisions. Use synthetic records, separate required from optional fields, and define retention/consent requirements before any real research or integration."
+    },
+    "hints": [
+      "Separate necessary data from premature sensitive collection.",
+      "Rewrite labels, action and correction in the prototype.",
+      "Draw an error-recovery branch and define an observable unassisted success task."
+    ],
+    "starter": "Problem and context:\n\nSupplied evidence and assumptions:\n\nArtifact and before/after rationale:\n\nTests, limitations and assistance:\n",
+    "checks": [
+      {
+        "prompt": "Why is a placeholder insufficient as the only label?",
+        "options": [
+          "It guarantees consent",
+          "It validates eligibility",
+          "It disappears and may not provide a persistent association"
+        ],
+        "correct": 2,
+        "explanation": "It disappears and may not provide a persistent association. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should happen after a recoverable error?",
+        "options": [
+          "Retain useful input and show a correction",
+          "Erase all fields",
+          "Pretend success"
+        ],
+        "correct": 0,
+        "explanation": "Retain useful input and show a correction. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "When should sensitive collection be justified?",
+        "options": [
+          "After an unexplained upload",
+          "Before collecting it for a defined purpose",
+          "Never tell the user"
+        ],
+        "correct": 1,
+        "explanation": "Before collecting it for a defined purpose. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What is a useful action label before commitment?",
+        "options": [
+          "Go",
+          "Click here",
+          "Review application"
+        ],
+        "correct": 2,
+        "explanation": "Review application. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What does this prototype do with real eligibility?",
+        "options": [
+          "Nothing; it only rehearses a design",
+          "Reject applicants automatically",
+          "Grant scholarships"
+        ],
+        "correct": 0,
+        "explanation": "Nothing; it only rehearses a design. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Scholarship form redesign case",
+      "brief": "Design a three-step user flow with required/optional fields, a privacy explanation, labelled validation, retained input and review/appeal. Edit the small prototype and submit rationale plus a consented usability-test plan. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ],
+    "lab": {
+      "title": "Redesign a scholarship application form · fictional practice case",
+      "scope": "Fictional scenario and synthetic rehearsal evidence. The small editor rehearses labels, spacing, colors and validation states; it does not prove a complete design.",
+      "data": "Fictional scholarship interest flow asks for a passport before explaining eligibility. Email uses placeholder only. A failed submission clears all details. Three synthetic walkthroughs show hesitation, lost work and uncertainty about what Submit does.",
+      "tasks": [
+        "Separate necessary data from premature sensitive collection.",
+        "Rewrite labels, action and correction in the prototype.",
+        "Draw an error-recovery branch and define an observable unassisted success task."
+      ],
+      "evidence": [
+        "Critique, flow and before/after rationale",
+        "Wireframe/prototype specification and state map",
+        "Labelled test findings, accessibility plan and assistance"
+      ]
+    },
+    "designCase": {
+      "title": "Redesign a scholarship application form",
+      "context": "Fictional scholarship interest flow asks for a passport before explaining eligibility. Email uses placeholder only. A failed submission clears all details. Three synthetic walkthroughs show hesitation, lost work and uncertainty about what Submit does.",
+      "evidence": "Begin with a low-data interest step. Use Email address as a persistent label, Review application as the action and a correction linked to the field. Present requirements and privacy purpose before sensitive collection.",
+      "prototypeType": "form",
+      "issues": [
+        {
+          "id": "privacy",
+          "observation": "Passport requested before purpose is explained",
+          "taskImpact": "Premature sensitive collection blocks trust",
+          "priority": "critical"
+        },
+        {
+          "id": "label",
+          "observation": "Email has placeholder only",
+          "taskImpact": "Field purpose disappears while typing",
+          "priority": "high"
+        },
+        {
+          "id": "recovery",
+          "observation": "Failed submission clears all details",
+          "taskImpact": "User loses work and recovery path",
+          "priority": "high"
+        }
+      ]
+    }
+  },
+  {
+    "id": "design-workshop-13",
+    "skillId": "design",
+    "title": "Recording controls and interaction state",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Specify understandable recording states and safe recovery for a music interface.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "An interaction specification explains what each control does before, during and after an action. A recording interface needs distinguishable ready, recording, stopped, saved and error states. Record and Play must not share an ambiguous unlabeled icon. A visible timer and text status help communicate activity; permission denial needs a recovery path without pretending a take was recorded. Preserve unsaved work where feasible and clarify destructive actions. This lesson designs a fictional interface; the small prototype does not access a microphone or generate audio."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Ready: Record take. Recording: Stop recording with elapsed time. Stopped: Preview / Save take. Permission error: explain microphone access and offer retry. Destructive deletion requires an explicit separate action."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Fictional music-studio mockup: one unlabeled circle starts recording, permission denial leaves a spinner and Stop immediately discards the take. Synthetic rehearsal: one attempt cannot tell whether recording began; another loses work."
+      }
+    ],
+    "demonstration": "Ready: Record take. Recording: Stop recording with elapsed time. Stopped: Preview / Save take. Permission error: explain microphone access and offer retry. Destructive deletion requires an explicit separate action.",
+    "walkthrough": [
+      "List ready, recording, stopped, saved and error states.",
+      "For each state, specify the trigger and visible status.",
+      "Draw recovery from denied permission and accidental stop without silent deletion."
+    ],
+    "guided": [
+      "List ready, recording, stopped, saved and error states.",
+      "For each state, specify the trigger and visible status.",
+      "Draw recovery from denied permission and accidental stop without silent deletion."
+    ],
+    "independent": "Produce a recording state table with triggers, controls, feedback and retained work. Compare two layouts, prioritize failures and write a keyboard/permission-denial test plan without claiming real audio execution.",
+    "debugging": {
+      "prompt": "An interface shows Saved immediately after Stop even though persistence failed. Identify the false confirmation.",
+      "explanation": "An interaction specification explains what each control does before, during and after an action. A recording interface needs distinguishable ready, recording, stopped, saved and error states. Record and Play must not share an ambiguous unlabeled icon. A visible timer and text status help communicate activity; permission denial needs a recovery path without pretending a take was recorded. Preserve unsaved work where feasible and clarify destructive actions. This lesson designs a fictional interface; the small prototype does not access a microphone or generate audio."
+    },
+    "hints": [
+      "List ready, recording, stopped, saved and error states.",
+      "For each state, specify the trigger and visible status.",
+      "Draw recovery from denied permission and accidental stop without silent deletion."
+    ],
+    "starter": "Problem and context:\n\nSupplied evidence and assumptions:\n\nArtifact and before/after rationale:\n\nTests, limitations and assistance:\n",
+    "checks": [
+      {
+        "prompt": "What should Stop recording do by default in this brief?",
+        "options": [
+          "End capture and preserve a reviewable take",
+          "Silently discard all audio",
+          "Claim permanent save"
+        ],
+        "correct": 0,
+        "explanation": "End capture and preserve a reviewable take. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should permission denial provide?",
+        "options": [
+          "An endless unexplained spinner",
+          "An explanation and feasible retry route",
+          "A fabricated recorded take"
+        ],
+        "correct": 1,
+        "explanation": "An explanation and feasible retry route. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What distinguishes state from visual polish?",
+        "options": [
+          "Only a brand color",
+          "Only a larger icon",
+          "Observable triggers, behavior and feedback"
+        ],
+        "correct": 2,
+        "explanation": "Observable triggers, behavior and feedback. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should Saved mean?",
+        "options": [
+          "Confirmed persistence",
+          "Any stop click",
+          "A stopped spinner"
+        ],
+        "correct": 0,
+        "explanation": "Confirmed persistence. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Does this design prototype record microphone audio?",
+        "options": [
+          "Yes, automatically",
+          "No, it rehearses interface decisions",
+          "Only with dark mode"
+        ],
+        "correct": 1,
+        "explanation": "No, it rehearses interface decisions. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Recording interaction specification",
+      "brief": "Produce a recording state table with triggers, controls, feedback and retained work. Compare two layouts, prioritize failures and write a keyboard/permission-denial test plan without claiming real audio execution. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ],
+    "lab": {
+      "title": "Recording controls and interaction state · fictional practice case",
+      "scope": "Fictional scenario and synthetic rehearsal evidence. The small editor rehearses labels, spacing, colors and validation states; it does not prove a complete design.",
+      "data": "Fictional music-studio mockup: one unlabeled circle starts recording, permission denial leaves a spinner and Stop immediately discards the take. Synthetic rehearsal: one attempt cannot tell whether recording began; another loses work.",
+      "tasks": [
+        "List ready, recording, stopped, saved and error states.",
+        "For each state, specify the trigger and visible status.",
+        "Draw recovery from denied permission and accidental stop without silent deletion."
+      ],
+      "evidence": [
+        "Critique, flow and before/after rationale",
+        "Wireframe/prototype specification and state map",
+        "Labelled test findings, accessibility plan and assistance"
+      ]
+    },
+    "designCase": {
+      "title": "Recording controls and interaction state",
+      "context": "Fictional music-studio mockup: one unlabeled circle starts recording, permission denial leaves a spinner and Stop immediately discards the take. Synthetic rehearsal: one attempt cannot tell whether recording began; another loses work.",
+      "evidence": "Ready: Record take. Recording: Stop recording with elapsed time. Stopped: Preview / Save take. Permission error: explain microphone access and offer retry. Destructive deletion requires an explicit separate action.",
+      "prototypeType": "recording",
+      "issues": [
+        {
+          "id": "record",
+          "observation": "Record and Play share an unlabeled circle",
+          "taskImpact": "User cannot predict the action",
+          "priority": "high"
+        },
+        {
+          "id": "permission",
+          "observation": "Permission denial never leaves loading",
+          "taskImpact": "No recovery action exists",
+          "priority": "critical"
+        },
+        {
+          "id": "discard",
+          "observation": "Stop discards the take silently",
+          "taskImpact": "Work is lost unexpectedly",
+          "priority": "critical"
+        }
+      ]
+    }
+  },
+  {
+    "id": "design-workshop-14",
+    "skillId": "design",
+    "title": "Public-service navigation and user journeys",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Organize a service around goals and trace friction through a journey.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "Information architecture groups content by the user’s expectations and task dependencies. A journey includes context, entry point, actions, emotions as hypotheses, evidence and recovery; it is not just a polished persona. A task flow narrows attention to steps through one goal. Test labels using a text tree and record wrong turns before polishing screens. A public-service flow should work on slow connections and explain requirements early. Avoid assuming all users have the same reading level, device or document access."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "A service-based navigation group can include Report a leak, Track a report and Service information. Link N1 to report findability and N3 to draft/retry needs; do not invent emotions or success rates."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Fictional water-service portal: a leak report is hidden under Corporate; requirements appear after five screens; connection failure loses the report. Synthetic notes N1 seeks urgent reporting, N2 reads on a small phone, N3 has intermittent connectivity."
+      }
+    ],
+    "demonstration": "A service-based navigation group can include Report a leak, Track a report and Service information. Link N1 to report findability and N3 to draft/retry needs; do not invent emotions or success rates.",
+    "walkthrough": [
+      "Trace each synthetic note to one task and requirement.",
+      "Draft service-based labels and run a text-tree rehearsal.",
+      "Add interruption/retry states without fabricating a confirmed report."
+    ],
+    "guided": [
+      "Trace each synthetic note to one task and requirement.",
+      "Draft service-based labels and run a text-tree rehearsal.",
+      "Add interruption/retry states without fabricating a confirmed report."
+    ],
+    "independent": "Create a sitemap, a leak-report journey and recovery flow. Compare two label alternatives with a labelled rehearsal tree test. Document content hierarchy, slow-connection behavior and which findings need real validation.",
+    "debugging": {
+      "prompt": "A persona invents demographic preferences and is treated as measured evidence. How should uncertainty be represented?",
+      "explanation": "Information architecture groups content by the user’s expectations and task dependencies. A journey includes context, entry point, actions, emotions as hypotheses, evidence and recovery; it is not just a polished persona. A task flow narrows attention to steps through one goal. Test labels using a text tree and record wrong turns before polishing screens. A public-service flow should work on slow connections and explain requirements early. Avoid assuming all users have the same reading level, device or document access."
+    },
+    "hints": [
+      "Trace each synthetic note to one task and requirement.",
+      "Draft service-based labels and run a text-tree rehearsal.",
+      "Add interruption/retry states without fabricating a confirmed report."
+    ],
+    "starter": "Problem and context:\n\nSupplied evidence and assumptions:\n\nArtifact and before/after rationale:\n\nTests, limitations and assistance:\n",
+    "checks": [
+      {
+        "prompt": "What does a text-tree test investigate?",
+        "options": [
+          "Only font quality",
+          "Whether labels lead to intended destinations",
+          "Server uptime"
+        ],
+        "correct": 1,
+        "explanation": "Whether labels lead to intended destinations. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Which label best supports the stated urgent task?",
+        "options": [
+          "Corporate",
+          "Our vision",
+          "Report a leak"
+        ],
+        "correct": 2,
+        "explanation": "Report a leak. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should a journey distinguish?",
+        "options": [
+          "Observed evidence and inferred hypotheses",
+          "Every inference as measured fact",
+          "Only visual colors"
+        ],
+        "correct": 0,
+        "explanation": "Observed evidence and inferred hypotheses. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What supports interrupted connectivity?",
+        "options": [
+          "Erasing all input",
+          "Draft/retry planning and honest status",
+          "Automatic success claims"
+        ],
+        "correct": 1,
+        "explanation": "Draft/retry planning and honest status. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What do N1–N3 represent?",
+        "options": [
+          "Verified population research",
+          "Real named testimonials",
+          "Synthetic notes for practice"
+        ],
+        "correct": 2,
+        "explanation": "Synthetic notes for practice. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Public-service journey and navigation case",
+      "brief": "Create a sitemap, a leak-report journey and recovery flow. Compare two label alternatives with a labelled rehearsal tree test. Document content hierarchy, slow-connection behavior and which findings need real validation. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ],
+    "lab": {
+      "title": "Public-service navigation and user journeys · fictional practice case",
+      "scope": "Fictional scenario and synthetic rehearsal evidence. The small editor rehearses labels, spacing, colors and validation states; it does not prove a complete design.",
+      "data": "Fictional water-service portal: a leak report is hidden under Corporate; requirements appear after five screens; connection failure loses the report. Synthetic notes N1 seeks urgent reporting, N2 reads on a small phone, N3 has intermittent connectivity.",
+      "tasks": [
+        "Trace each synthetic note to one task and requirement.",
+        "Draft service-based labels and run a text-tree rehearsal.",
+        "Add interruption/retry states without fabricating a confirmed report."
+      ],
+      "evidence": [
+        "Critique, flow and before/after rationale",
+        "Wireframe/prototype specification and state map",
+        "Labelled test findings, accessibility plan and assistance"
+      ]
+    },
+    "designCase": {
+      "title": "Public-service navigation and user journeys",
+      "context": "Fictional water-service portal: a leak report is hidden under Corporate; requirements appear after five screens; connection failure loses the report. Synthetic notes N1 seeks urgent reporting, N2 reads on a small phone, N3 has intermittent connectivity.",
+      "evidence": "A service-based navigation group can include Report a leak, Track a report and Service information. Link N1 to report findability and N3 to draft/retry needs; do not invent emotions or success rates.",
+      "prototypeType": "navigation",
+      "issues": [
+        {
+          "id": "navigation",
+          "observation": "Leak reporting is under Corporate",
+          "taskImpact": "Urgent task is difficult to find",
+          "priority": "high"
+        },
+        {
+          "id": "requirements",
+          "observation": "Requirements appear after five screens",
+          "taskImpact": "User discovers blockers too late",
+          "priority": "high"
+        },
+        {
+          "id": "connection",
+          "observation": "Connection failure erases the report",
+          "taskImpact": "Interrupted users cannot recover",
+          "priority": "critical"
+        }
+      ]
+    }
+  },
+  {
+    "id": "design-workshop-15",
+    "skillId": "design",
+    "title": "Responsive checkout prototype and usability evidence",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Plan a prototype, observe tasks and prioritize evidence-based revisions.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A prototype should be detailed enough to test a specific question, not more polished than the question requires. Low fidelity can reveal content and flow problems; higher fidelity can investigate visual states and interaction details. Responsive design changes hierarchy and behavior when space changes, not simply screen dimensions. Usability tasks should define success, record assistance and avoid coaching. Synthetic rehearsal can prepare a study but cannot produce real conversion metrics. Prioritize barriers by severity, affected task and confidence; retest the same task after a targeted change."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Keep the total before commitment, give a specific address correction and specify a pending state that avoids duplicate actions. Compare narrow/wide layouts and write success/assistance criteria before observing a consenting participant."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Fictional mobile checkout: price summary is off-screen, address error says Invalid, and a repeated Continue click creates uncertainty. Synthetic attempts: A misses the total, B needs help fixing address, C wonders if two requests were sent."
+      }
+    ],
+    "demonstration": "Keep the total before commitment, give a specific address correction and specify a pending state that avoids duplicate actions. Compare narrow/wide layouts and write success/assistance criteria before observing a consenting participant.",
+    "walkthrough": [
+      "Choose one task and the lowest prototype fidelity needed to test it.",
+      "Define success and assistance before examining synthetic attempts.",
+      "Prioritize one blocking change and repeat a comparable task after the revision."
+    ],
+    "guided": [
+      "Choose one task and the lowest prototype fidelity needed to test it.",
+      "Define success and assistance before examining synthetic attempts.",
+      "Prioritize one blocking change and repeat a comparable task after the revision."
+    ],
+    "independent": "Build a before/after checkout description and prototype plan, test script, assistance log, severity table and comparable retest. Use the small form surface to rehearse labels, status and responsive order; label its limits.",
+    "debugging": {
+      "prompt": "A coached completion is recorded as independent success. Explain why it invalidates that claim.",
+      "explanation": "A prototype should be detailed enough to test a specific question, not more polished than the question requires. Low fidelity can reveal content and flow problems; higher fidelity can investigate visual states and interaction details. Responsive design changes hierarchy and behavior when space changes, not simply screen dimensions. Usability tasks should define success, record assistance and avoid coaching. Synthetic rehearsal can prepare a study but cannot produce real conversion metrics. Prioritize barriers by severity, affected task and confidence; retest the same task after a targeted change."
+    },
+    "hints": [
+      "Choose one task and the lowest prototype fidelity needed to test it.",
+      "Define success and assistance before examining synthetic attempts.",
+      "Prioritize one blocking change and repeat a comparable task after the revision."
+    ],
+    "starter": "Problem and context:\n\nSupplied evidence and assumptions:\n\nArtifact and before/after rationale:\n\nTests, limitations and assistance:\n",
+    "checks": [
+      {
+        "prompt": "What determines prototype fidelity?",
+        "options": [
+          "Maximum polish in every case",
+          "The number of gradients",
+          "The question and behavior being tested"
+        ],
+        "correct": 2,
+        "explanation": "The question and behavior being tested. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should precede commitment?",
+        "options": [
+          "A visible understandable total",
+          "A hidden price summary",
+          "A real payment in the exercise"
+        ],
+        "correct": 0,
+        "explanation": "A visible understandable total. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "How should coached completion be recorded?",
+        "options": [
+          "Independent success",
+          "Assisted with the help described",
+          "Discarded without notes"
+        ],
+        "correct": 1,
+        "explanation": "Assisted with the help described. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What supports an improvement claim?",
+        "options": [
+          "Invented conversion percentages",
+          "A longer slide deck",
+          "Comparable actual observations with limits"
+        ],
+        "correct": 2,
+        "explanation": "Comparable actual observations with limits. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should pending state clarify?",
+        "options": [
+          "Progress and whether another action is allowed",
+          "Guaranteed completion",
+          "Nothing happened"
+        ],
+        "correct": 0,
+        "explanation": "Progress and whether another action is allowed. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Mobile checkout usability revision",
+      "brief": "Build a before/after checkout description and prototype plan, test script, assistance log, severity table and comparable retest. Use the small form surface to rehearse labels, status and responsive order; label its limits. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ],
+    "lab": {
+      "title": "Responsive checkout prototype and usability evidence · fictional practice case",
+      "scope": "Fictional scenario and synthetic rehearsal evidence. The small editor rehearses labels, spacing, colors and validation states; it does not prove a complete design.",
+      "data": "Fictional mobile checkout: price summary is off-screen, address error says Invalid, and a repeated Continue click creates uncertainty. Synthetic attempts: A misses the total, B needs help fixing address, C wonders if two requests were sent.",
+      "tasks": [
+        "Choose one task and the lowest prototype fidelity needed to test it.",
+        "Define success and assistance before examining synthetic attempts.",
+        "Prioritize one blocking change and repeat a comparable task after the revision."
+      ],
+      "evidence": [
+        "Critique, flow and before/after rationale",
+        "Wireframe/prototype specification and state map",
+        "Labelled test findings, accessibility plan and assistance"
+      ]
+    },
+    "designCase": {
+      "title": "Responsive checkout prototype and usability evidence",
+      "context": "Fictional mobile checkout: price summary is off-screen, address error says Invalid, and a repeated Continue click creates uncertainty. Synthetic attempts: A misses the total, B needs help fixing address, C wonders if two requests were sent.",
+      "evidence": "Keep the total before commitment, give a specific address correction and specify a pending state that avoids duplicate actions. Compare narrow/wide layouts and write success/assistance criteria before observing a consenting participant.",
+      "prototypeType": "form",
+      "issues": [
+        {
+          "id": "total",
+          "observation": "Total is outside the decision area",
+          "taskImpact": "User commits without understanding cost",
+          "priority": "critical"
+        },
+        {
+          "id": "error",
+          "observation": "Address error says only Invalid",
+          "taskImpact": "User cannot identify a correction",
+          "priority": "high"
+        },
+        {
+          "id": "duplicate",
+          "observation": "Continue gives no pending feedback",
+          "taskImpact": "Repeated actions create uncertainty",
+          "priority": "high"
+        }
+      ]
+    }
+  },
+  {
+    "id": "design-workshop-16",
+    "skillId": "design",
+    "title": "Capstone: accessible student dashboard case study",
+    "stage": "Build, test and demonstrate",
+    "minutes": 120,
+    "outcome": "Present a traceable design decision, prototype, testing evidence and developer handoff.",
+    "sections": [
+      {
+        "title": "Understand the idea",
+        "text": "A case study should make reasoning inspectable: problem, constraints, evidence, alternatives, decision, artifact, tests and limits. Distinguish what you personally designed from supplied material or assistance. A developer handoff needs component states, content, responsive order and recovery behavior; a single image leaves many decisions undefined. Connect findings to changes rather than claiming universal perfection. This optional shared dashboard brief can be implemented in the Web Development path without requiring both enrollments. Keep the chosen primary skill and submit evidence within this design track."
+      },
+      {
+        "title": "Work through the evidence",
+        "text": "Finding -> task impact -> revised design -> expected behavior -> test -> outcome. Example: move prerequisites beside the course action, then observe whether the learner finds them before reviewing a plan. Synthetic rehearsals stay labelled; a real measured improvement needs actual comparison."
+      },
+      {
+        "title": "Your fictional practice brief",
+        "text": "Shared fictional dashboard: learners need to find courses, read prerequisites and review a plan. Existing mockup hides prerequisites, uses unlabeled status icons and drops an in-progress plan after an error. Deliver a flow, wireframe specification, prototype, critique and test log."
+      }
+    ],
+    "demonstration": "Finding -> task impact -> revised design -> expected behavior -> test -> outcome. Example: move prerequisites beside the course action, then observe whether the learner finds them before reviewing a plan. Synthetic rehearsals stay labelled; a real measured improvement needs actual comparison.",
+    "walkthrough": [
+      "Map each supplied barrier to a task and acceptance criterion.",
+      "Connect screens and states, including empty/error/recovery behavior.",
+      "Prepare a developer handoff and a defensible case-study presentation."
+    ],
+    "guided": [
+      "Map each supplied barrier to a task and acceptance criterion.",
+      "Connect screens and states, including empty/error/recovery behavior.",
+      "Prepare a developer handoff and a defensible case-study presentation."
+    ],
+    "independent": "Assemble a dashboard design packet with brief, evidence map, alternatives, flow, narrow/wide wireframe descriptions, component states, accessibility plan, critique priorities and developer handoff. Include before/after reasoning, test results or labelled untested hypotheses, limitations and assistance.",
+    "debugging": {
+      "prompt": "The case study shows only polished final screens and no evidence of decisions. What is needed to inspect the claimed ability?",
+      "explanation": "A case study should make reasoning inspectable: problem, constraints, evidence, alternatives, decision, artifact, tests and limits. Distinguish what you personally designed from supplied material or assistance. A developer handoff needs component states, content, responsive order and recovery behavior; a single image leaves many decisions undefined. Connect findings to changes rather than claiming universal perfection. This optional shared dashboard brief can be implemented in the Web Development path without requiring both enrollments. Keep the chosen primary skill and submit evidence within this design track."
+    },
+    "hints": [
+      "Map each supplied barrier to a task and acceptance criterion.",
+      "Connect screens and states, including empty/error/recovery behavior.",
+      "Prepare a developer handoff and a defensible case-study presentation."
+    ],
+    "starter": "Problem and context:\n\nSupplied evidence and assumptions:\n\nArtifact and before/after rationale:\n\nTests, limitations and assistance:\n",
+    "checks": [
+      {
+        "prompt": "What connects a finding to a design decision?",
+        "options": [
+          "Traceable task impact and reasoning",
+          "An unsupported preference",
+          "A claim of perfection"
+        ],
+        "correct": 0,
+        "explanation": "Traceable task impact and reasoning. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What belongs in developer handoff?",
+        "options": [
+          "Only a cover image",
+          "States, content, responsive order and recovery",
+          "Only a color name"
+        ],
+        "correct": 1,
+        "explanation": "States, content, responsive order and recovery. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "Must the learner enroll in Web Development for this case?",
+        "options": [
+          "Yes, progress must be reset",
+          "Yes, a second account is needed",
+          "No, companion exploration is optional"
+        ],
+        "correct": 2,
+        "explanation": "No, companion exploration is optional. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What should assistance disclosure explain?",
+        "options": [
+          "What support was used and what you contributed",
+          "Nothing about copied work",
+          "A guaranteed independent result"
+        ],
+        "correct": 0,
+        "explanation": "What support was used and what you contributed. Compare your artifact with the stated case requirements."
+      },
+      {
+        "prompt": "What supports portfolio evidence?",
+        "options": [
+          "Only a certificate icon",
+          "Artifacts, decisions, tests and limitations",
+          "An invented user interview"
+        ],
+        "correct": 1,
+        "explanation": "Artifacts, decisions, tests and limitations. Compare your artifact with the stated case requirements."
+      }
+    ],
+    "project": {
+      "title": "Student dashboard design portfolio packet",
+      "brief": "Assemble a dashboard design packet with brief, evidence map, alternatives, flow, narrow/wide wireframe descriptions, component states, accessibility plan, critique priorities and developer handoff. Include before/after reasoning, test results or labelled untested hypotheses, limitations and assistance. Submit your source or design artifact with traceable evidence, tests, known limitations and assistance disclosure. Opening this page does not complete the project.",
+      "rubric": [
+        "Meets the stated user task and acceptance criteria",
+        "Provides inspectable source or design artifacts and decision rationale",
+        "Documents expected/actual tests, accessibility and responsive behavior",
+        "States evidence provenance, limitations and assistance honestly"
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C Involving Users",
+        "url": "https://www.w3.org/WAI/planning/involving-users/"
+      },
+      {
+        "title": "GOV.UK User Research",
+        "url": "https://www.gov.uk/service-manual/user-research"
+      }
+    ],
+    "lab": {
+      "title": "Capstone: accessible student dashboard case study · fictional practice case",
+      "scope": "Fictional scenario and synthetic rehearsal evidence. The small editor rehearses labels, spacing, colors and validation states; it does not prove a complete design.",
+      "data": "Shared fictional dashboard: learners need to find courses, read prerequisites and review a plan. Existing mockup hides prerequisites, uses unlabeled status icons and drops an in-progress plan after an error. Deliver a flow, wireframe specification, prototype, critique and test log.",
+      "tasks": [
+        "Map each supplied barrier to a task and acceptance criterion.",
+        "Connect screens and states, including empty/error/recovery behavior.",
+        "Prepare a developer handoff and a defensible case-study presentation."
+      ],
+      "evidence": [
+        "Critique, flow and before/after rationale",
+        "Wireframe/prototype specification and state map",
+        "Labelled test findings, accessibility plan and assistance"
+      ]
+    },
+    "designCase": {
+      "title": "Capstone: accessible student dashboard case study",
+      "context": "Shared fictional dashboard: learners need to find courses, read prerequisites and review a plan. Existing mockup hides prerequisites, uses unlabeled status icons and drops an in-progress plan after an error. Deliver a flow, wireframe specification, prototype, critique and test log.",
+      "evidence": "Finding -> task impact -> revised design -> expected behavior -> test -> outcome. Example: move prerequisites beside the course action, then observe whether the learner finds them before reviewing a plan. Synthetic rehearsals stay labelled; a real measured improvement needs actual comparison.",
+      "prototypeType": "dashboard",
+      "issues": [
+        {
+          "id": "prerequisites",
+          "observation": "Prerequisites are hidden",
+          "taskImpact": "Learner cannot judge course fit",
+          "priority": "high"
+        },
+        {
+          "id": "icons",
+          "observation": "Status uses unlabeled icons",
+          "taskImpact": "Progress is ambiguous",
+          "priority": "high"
+        },
+        {
+          "id": "plan",
+          "observation": "An error drops the in-progress plan",
+          "taskImpact": "Recovery loses learner work",
+          "priority": "critical"
+        }
+      ],
+      "crossTrack": {
+        "skill": "web",
+        "module": "web-workshop-16",
+        "brief": "Explore the implementation challenge for this same fictional dashboard."
+      }
+    },
+    "crossTrack": {
+      "skill": "web",
+      "module": "web-workshop-16",
+      "brief": "Explore the implementation challenge for this same fictional dashboard."
+    }
   }
 ]

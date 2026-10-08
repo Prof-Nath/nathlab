@@ -475,5 +475,113 @@
     "minutes": 95,
     "outcome": "Use a synthetic dataset to design, implement a deterministic baseline, evaluate it and document its limits.",
     "projectTitle": "Water-demand AI portfolio capstone"
+  },
+  {
+    "id": "web-workshop-11",
+    "skillId": "web",
+    "title": "Build a portfolio with a clear web model",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Explain a request and build a semantic portfolio whose links and content have a purpose.",
+    "projectTitle": "Personal portfolio evidence packet"
+  },
+  {
+    "id": "web-workshop-12",
+    "skillId": "web",
+    "title": "Responsive landing page with Grid and Flexbox",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Build a card layout and navigation that adapt without shrinking the text.",
+    "projectTitle": "Responsive landing page and QA log"
+  },
+  {
+    "id": "web-workshop-13",
+    "skillId": "web",
+    "title": "Filter data with reusable JavaScript functions",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Build a filterable list from arrays and render safe text with an empty state.",
+    "projectTitle": "Filterable course directory"
+  },
+  {
+    "id": "web-workshop-14",
+    "skillId": "web",
+    "title": "Validate forms and support recovery",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Build accessible validation that preserves input and never invents a successful submission.",
+    "projectTitle": "Accessible form and recovery evidence"
+  },
+  {
+    "id": "web-workshop-15",
+    "skillId": "web",
+    "title": "Dashboard components, state and storage boundaries",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Build reusable dashboard rendering with honest loading, empty and error states.",
+    "projectTitle": "Accessible dashboard with state/test map"
+  },
+  {
+    "id": "web-workshop-16",
+    "skillId": "web",
+    "title": "Capstone: build, test and present a student web app",
+    "stage": "Build, test and demonstrate",
+    "minutes": 120,
+    "outcome": "Integrate semantic structure, responsive layout, safe interactions and evidence into a reviewable application.",
+    "projectTitle": "Student web application capstone"
+  },
+  {
+    "id": "design-workshop-11",
+    "skillId": "design",
+    "title": "Visual hierarchy, type and accessible color",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Use information order, spacing and contrast to support a task.",
+    "projectTitle": "Hierarchy and accessibility revision"
+  },
+  {
+    "id": "design-workshop-12",
+    "skillId": "design",
+    "title": "Redesign a scholarship application form",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Reduce form friction with clear labels, privacy boundaries and recovery.",
+    "projectTitle": "Scholarship form redesign case"
+  },
+  {
+    "id": "design-workshop-13",
+    "skillId": "design",
+    "title": "Recording controls and interaction state",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Specify understandable recording states and safe recovery for a music interface.",
+    "projectTitle": "Recording interaction specification"
+  },
+  {
+    "id": "design-workshop-14",
+    "skillId": "design",
+    "title": "Public-service navigation and user journeys",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Organize a service around goals and trace friction through a journey.",
+    "projectTitle": "Public-service journey and navigation case"
+  },
+  {
+    "id": "design-workshop-15",
+    "skillId": "design",
+    "title": "Responsive checkout prototype and usability evidence",
+    "stage": "Build, test and demonstrate",
+    "minutes": 75,
+    "outcome": "Plan a prototype, observe tasks and prioritize evidence-based revisions.",
+    "projectTitle": "Mobile checkout usability revision"
+  },
+  {
+    "id": "design-workshop-16",
+    "skillId": "design",
+    "title": "Capstone: accessible student dashboard case study",
+    "stage": "Build, test and demonstrate",
+    "minutes": 120,
+    "outcome": "Present a traceable design decision, prototype, testing evidence and developer handoff.",
+    "projectTitle": "Student dashboard design portfolio packet"
   }
 ]

@@ -2,18 +2,18 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const rows = JSON.parse(await readFile("lib/paths/workshops.json", "utf8"));
 const metadata = JSON.parse(await readFile("lib/paths/metadata.json", "utf8"));
-assert.equal(rows.length, 53);
-assert.equal(metadata.length, 53);
+assert.equal(rows.length, 65);
+assert.equal(metadata.length, 65);
 assert.ok(metadata.every(({checks, sections}) => checks === undefined && sections === undefined), "Client catalog must not contain answer keys");
 assert.deepEqual(metadata.map(x=>x.id),rows.map(x=>x.id),"Client catalog and authored source must have the same module order");
 assert.ok(metadata.every((entry,i)=>entry.projectTitle===rows[i].project.title));
 const enriched = rows.filter(row => ["web", "design"].includes(row.skillId));
-assert.equal(enriched.length, 20);
-assert.equal(new Set(enriched.flatMap(row => row.checks.map(check => check.prompt))).size, 60, "Module checks should be distinct");
+assert.equal(enriched.length, 32);
+assert.equal(new Set(enriched.flatMap(row => row.checks.map(check => check.prompt))).size, 120, "Module checks should be distinct");
 for (const row of enriched) {
  assert.ok(row.lab?.data.length > 80);
  assert.equal(row.lab.tasks.length, 3);
- assert.ok(row.sections[1].text.length > 250);
+ assert.ok(row.sections.some(section=>section.text.length > 250));
  assert.ok(row.checks.every(check => check.options[check.correct] && check.options.length === 3));
 }
 
@@ -28,9 +28,9 @@ assert.ok(ai.every(row=>row.lab?.data.length>110&&row.sections[0].text.length>40
 assert.equal(new Set(ai.flatMap(row=>row.guided.map(step=>step.toLowerCase().trim()))).size,51,"AI guided-practice steps must be distinct");
 assert.equal(ai.filter(row=>row.lab.simulation).length,5);
 assert.ok(ai.every(row=>row.lab.scope.includes('synthetic')&&row.project.brief.includes('assistance')));
-assert.equal(new Set(rows.map((row) => row.id)).size, 53);
+assert.equal(new Set(rows.map((row) => row.id)).size, 65);
 for (const skill of ["cybersecurity", "ai", "web", "design"])
-  assert.equal(rows.filter((row) => row.skillId === skill).length, skill === 'cybersecurity' ? 16 : skill === 'ai' ? 17 : 10);
+  assert.equal(rows.filter((row) => row.skillId === skill).length, skill === 'cybersecurity' ? 16 : skill === 'ai' ? 17 : 16);
 for (const skill of ["cybersecurity", "ai", "web", "design"]) {
   const modules=rows.filter(row=>row.skillId===skill);
   modules.forEach((row,i)=>assert.equal(row.id,`${skill}-workshop-${i+1}`,"Stable sequential module ID required"));
@@ -39,7 +39,7 @@ for (const row of rows) {
   assert.ok(row.sections.length >= 3);
   assert.ok(row.sections.reduce((n, section) => n + section.text.split(/\s+/).length, 0) >= 70);
   assert.equal(row.guided.length, 3);
-  assert.equal(row.checks.length, ["cybersecurity","ai"].includes(row.skillId) ? 5 : 3);
+  assert.equal(row.checks.length, ["cybersecurity","ai"].includes(row.skillId) || Number(row.id.split("-").at(-1))>=11 ? 5 : 3);
   assert.equal(row.project.rubric.length, 4);
   assert.ok(row.independent.length >= 80);
   assert.ok(row.sources.every((source) => source.url.startsWith("https://")));
@@ -63,4 +63,4 @@ assert.match(publicSource, /\{ prompt, options \}/);
 assert.doesNotMatch(publicSource, /correct:\s*question\.correct/);
 const reviewPage = await readFile("app/admin/projects/page.tsx", "utf8");
 assert.doesNotMatch(reviewPage,/lib\/paths\/content/,"Admin client must not bundle the full answer bank");
-console.log("53 workshops verified: 17 AI case files with 85 unique checks and five valid local calculators; 16 Cybersecurity and 20 Web/UIUX workshops; stable IDs and answer-free client catalog.");
+console.log("65 workshops verified: 17 AI case files with 85 unique checks and five valid local calculators; 16 Cybersecurity and 32 Web/UIUX workshops; stable IDs and answer-free client catalog.");

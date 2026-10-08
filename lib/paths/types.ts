@@ -19,6 +19,9 @@ export type PathModule = {
   lab?: { title: string; scope: string; data: string; tasks: string[]; evidence: string[]; simulation?: AISimulation };
   pythonPrerequisite?: string;
   pythonDrill?: import("@/lib/learning/curriculum").CodingDrill;
+  webChallenge?: import("./web-challenge").WebChallenge;
+  designCase?: import("./design-practice").DesignCase;
+  crossTrack?: {skill:string;module:string;brief:string};
   demonstration: string;
   walkthrough: string[];
   guided: string[];

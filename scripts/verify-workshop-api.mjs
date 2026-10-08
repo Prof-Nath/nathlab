@@ -65,7 +65,7 @@ try {
   const beforePreview = await db.prepare("SELECT count(*) AS n FROM lesson_progress").first();
   const inventory = await request(preview,"GET",undefined,owner);
   assert.equal(inventory.status,200);
-  assert.deepEqual(inventory.data.tracks.map(t=>t.moduleCount),[26,16,17,10,10]);
+  assert.deepEqual(inventory.data.tracks.map(t=>t.moduleCount),[26,16,17,16,16]);
   const cyberPreview = await request(preview+"?skill=cybersecurity&module=cybersecurity-workshop-16","GET",undefined,owner);
   assert.equal(cyberPreview.status,200);
   assert.equal(cyberPreview.data.module.checks.length,5);
@@ -137,6 +137,31 @@ try {
       const other=await request("/api/v1/paths?skill=ai","GET",undefined,{"oai-authenticated-user-id":"ai-isolated","oai-authenticated-user-email":"ai@example.test"});
       assert.equal(other.data.progress.length,0);
     }
+  }
+  for(const skill of ['web','design']){
+    await request('/api/v1/learning','POST',{action:'focus',skill});
+    const module=bank.find(row=>row.id===skill+'-workshop-11');
+    const answers=module.checks.map(check=>check.correct);
+    assert.equal((await request('/api/v1/paths','POST',{action:'draft',moduleId:module.id,draft:'Unfinished work to be saved after prerequisites are met.',revision:0})).status,403);
+    for(let i=2;i<=10;i++)await db.prepare("INSERT INTO lesson_progress(user_id,lesson_id,completed_at,updated_at) VALUES(?,?,?,?)").bind('path-learner',skill+'-workshop-'+i,'2026-01-01','2026-01-01').run();
+    assert.ok((await request('/api/v1/paths?skill='+skill)).data.unlocked.includes(module.id));
+    const source=skill==='web'?'<main><h1>Portfolio</h1><nav><a href="#projects">Projects</a></nav><section id="projects"><article>Source and tests</article><article>My contribution</article></section></main>':JSON.stringify({kind:'design-artifact',version:1,selectedIssues:module.designCase.issues.map(issue=>issue.id),rationale:'I prioritize the task barrier and explain the supplied observation, alternative and trade-off. No real research is claimed.',flow:'Choose session, enter details, review; invalid input retains values and gives a correction before retry.',testPlan:'Ask a consenting participant to find a suitable session without coaching, record assistance and repeat the same task after one change.'});
+    if(skill==='design')for(const draft of ['null','{}','Some generic notes that do not contain the required design artifact.'])assert.equal((await request('/api/v1/paths','POST',{action:'checkpoint',moduleId:module.id,draft,revision:0,answers,practiceConfirmed:true})).status,422);
+    const saved=await request('/api/v1/paths','POST',{action:'draft',moduleId:module.id,draft:source,revision:0});assert.equal(saved.status,200);
+    const record=saved.data.progress.find(row=>row.lesson_id===module.id);
+    assert.equal((await request('/api/v1/paths?skill='+skill)).data.progress.find(row=>row.lesson_id===module.id).draft,source);
+    assert.equal((await request('/api/v1/projects?module='+module.id)).data.canSubmit,false);
+    const passed=await request('/api/v1/paths','POST',{action:'checkpoint',moduleId:module.id,draft:source,revision:record.revision,answers,practiceConfirmed:true});assert.equal(passed.status,200);assert.equal(passed.data.earnedXP,50);
+    assert.ok(passed.data.unlocked.includes(skill+'-workshop-12'));
+    assert.equal((await request('/api/v1/paths','POST',{action:'checkpoint',moduleId:module.id,draft:source,revision:record.revision,answers,practiceConfirmed:true})).data.earnedXP,0);
+    assert.equal((await request('/api/v1/projects?module='+module.id)).data.canSubmit,true);
+    const other=await request('/api/v1/paths?skill='+skill,'GET',undefined,{'oai-authenticated-user-id':'v25-other','oai-authenticated-user-email':'other@example.test'});assert.equal(other.data.progress.length,0);
+    const focusBefore=(await request('/api/v1/paths?skill='+skill)).data.primarySkill;
+    assert.equal((await request('/paths/'+(skill==='web'?'design':'web'))).status,200);
+    assert.equal((await request('/api/v1/paths?skill='+skill)).data.primarySkill,focusBefore);
+    const ownerBefore=await db.prepare('SELECT count(*) AS n FROM lesson_progress').first();
+    const inspection=await request(preview+'?skill='+skill+'&module='+skill+'-workshop-16','GET',undefined,owner);assert.equal(inspection.status,200);assert.equal(inspection.data.module.checks.length,5);
+    assert.deepEqual(await db.prepare('SELECT count(*) AS n FROM lesson_progress').first(),ownerBefore);
   }
   for (const [path, visible] of [
     ["/curriculum/python", "Python"],

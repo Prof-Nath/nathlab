@@ -73,7 +73,7 @@ export const skills: Skill[] = [
     difficulty:
       "Beginner friendly. Start with a simple page before adding an application.",
     journey:
-      "Ten workshops covering semantic HTML, CSS, responsive design, forms, JavaScript, DOM state, data states, backend boundaries, testing and a capstone.",
+      "Sixteen workshops covering semantic HTML, responsive CSS, JavaScript, safe DOM rendering, forms, state, testing and practical portfolio, landing-page and application projects.",
     project: "An accessible booking application with a working form.",
     question:
       "Which changes a heading's appearance: its HTML structure or its CSS?",
@@ -199,7 +199,7 @@ export const skills: Skill[] = [
     difficulty:
       "No coding required to begin. Practice observation and clear communication.",
     journey:
-      "Ten workshops covering user tasks, research, synthesis, navigation, flows, wireframes, accessibility, components, testing and a case-study capstone.",
+      "Sixteen workshops covering research, navigation, flows, wireframes, accessibility, hierarchy, interaction states, critique, responsive prototypes and evidence-led case studies.",
     project: "A booking prototype improved through usability feedback.",
     question:
       "Is an attractive button enough if people cannot tell what it does?",

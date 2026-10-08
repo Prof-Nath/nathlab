@@ -7,10 +7,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
 import { pathFor, pathHref } from "@/lib/paths/catalog";
-import { previewDocument } from "@/lib/paths/preview";
 import type { PublicPathModule } from "@/lib/paths/types";
 const AILab = lazy(() => import("./ai-lab").then(m => ({default:m.AILab})));
 const Drill = lazy(() => import("@/app/learn/drill").then(m => ({default:m.Drill})));
+const WebPlayground = lazy(() => import("./web-playground").then(m=>({default:m.WebPlayground})));
+const DesignWorkspace = lazy(() => import("./design-workspace").then(m=>({default:m.DesignWorkspace})));
 
 type State = {
   signedIn: boolean;
@@ -37,7 +38,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
     [showHint, setShowHint] = useState(0),
-    [rendered, setRendered] = useState<string | null>(null);
+    [workspaceKey, setWorkspaceKey] = useState(0);
   const modules = pathFor(module.skillId),
     index = modules.findIndex((item) => item.id === module.id),
     next = modules[index + 1],
@@ -203,7 +204,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
             <p className="eyebrow">INDEPENDENT PRACTICE</p>
             <h2 className="mt-3 text-2xl font-semibold">Build evidence of understanding</h2>
             <p className="mt-4 leading-7">{module.independent}</p>
-            <div className={`mt-5 grid gap-4 ${web ? "lg:grid-cols-2" : ""}`}>
+            {web ? <Suspense fallback={<p role="status">Preparing code workspace…</p>}><WebPlayground key={workspaceKey} draft={draft} onChange={setDraft} challenge={module.webChallenge}/></Suspense> : module.designCase ? <Suspense fallback={<p role="status">Preparing design workspace…</p>}><DesignWorkspace key={workspaceKey} draft={draft} onChange={setDraft} caseFile={module.designCase}/></Suspense> : <div className="mt-5 grid gap-4">
               <div>
                 <label className="mb-2 block font-medium" htmlFor="workshop-draft">
                   {web ? "HTML, CSS and JavaScript workspace" : "Your working notes and solution"}
@@ -216,25 +217,13 @@ export function Workshop({ module }: { module: PublicPathModule }) {
                   maxLength={16000}
                 />
               </div>
-              {web && (
-                <div>
-                  <p className="mb-2 font-medium">Live browser preview</p>
-                  <iframe
-                    title="Isolated workshop preview"
-                    className="min-h-80 w-full rounded-xl border bg-white"
-                    sandbox="allow-scripts"
-                    srcDoc={previewDocument(rendered ?? "<p>Choose Run to update the preview.</p>")}
-                  />
-                </div>
-              )}
-            </div>
+            </div>}
             <div className="mt-4 flex flex-wrap gap-3">
-              {web && <Button onClick={() => setRendered(draft)}>Run</Button>}
               <Button
                 variant="outline"
                 onClick={() => {
                   setDraft(module.starter);
-                  setRendered(null);
+                  setWorkspaceKey(value=>value+1);
                 }}
               >
                 Reset
@@ -263,6 +252,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
               </p>
             ))}
           </section>
+          {module.crossTrack&&<section className="panel"><h2 className="text-xl font-semibold">Optional companion practice</h2><p className="mt-3">{module.crossTrack.brief}</p><a className="mt-3 inline-block text-primary underline" href={pathHref(module.crossTrack.skill,module.crossTrack.module)}>Explore the companion module</a><p className="mt-3 text-sm">Exploring keeps your primary skill and saved progress.</p></section>}
           <section className="panel">
             <p className="eyebrow">DEBUGGING & PROBLEM SOLVING</p>
             <h2 className="mt-3 text-2xl font-semibold">Find what is missing</h2>

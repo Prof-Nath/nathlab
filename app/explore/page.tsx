@@ -13,9 +13,9 @@ export default function Explore() {
         focus. Every introduction is free to explore.
       </p>
       <div className="mb-8 mt-6 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-4 text-slate-300">
-        Start Here, Python foundations and loops are ready to study. Other
-        skills currently offer introductions; their full learning paths are in
-        preparation.
+        Start with Python or explore practical workshops in Cybersecurity,
+        Artificial Intelligence, Web Development and UI/UX. Other skills have
+        introductions while their learning paths are in preparation.
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {skills.map((s) => (

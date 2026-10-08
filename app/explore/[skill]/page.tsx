@@ -4,7 +4,7 @@ import { skillById } from "@/lib/learning/catalog";
 import { FocusChoice } from "../focus-choice";
 import { LessonVideo } from "@/app/lesson-video";
 import { videoFor } from "@/lib/learning/media";
-import { hasPath, pathHref } from "@/lib/paths/catalog";
+import { hasPath, pathFor, pathHref } from "@/lib/paths/catalog";
 export default async function SkillPage({
   params,
 }: {
@@ -51,7 +51,7 @@ export default async function SkillPage({
               href={pathHref(s.id)}
               className="inline-block text-cyan-300 underline"
             >
-              View the ten-module learning roadmap →
+              View the {pathFor(s.id).length}-module learning roadmap →
             </a>
           )}
           <h2>A project to work toward</h2>

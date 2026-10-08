@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useLearning } from "@/lib/learning/use-learning";
 import { skillById } from "@/lib/learning/catalog";
-import { hasPath } from "@/lib/paths/catalog";
+import { hasPath, pathFor } from "@/lib/paths/catalog";
 export function FocusChoice({ skill }: { skill: string }) {
   const { data, loading, error, reload, mutate } = useLearning(),
     [busy, setBusy] = useState(false),
@@ -33,7 +33,7 @@ export function FocusChoice({ skill }: { skill: string }) {
       <p className="mt-3 leading-7 text-slate-300">
         {s.available
           ? hasPath(s.id)
-            ? "Study ten practical modules with saved practice, checkpoints and reviewable projects."
+            ? `Study ${pathFor(s.id).length} practical modules with saved practice, checkpoints and reviewable projects.`
             : "Study the available Python modules and drills for free. More modules will follow."
           : "You can choose this interest now and read its introduction. The complete course is not available yet."}
       </p>

@@ -51,7 +51,7 @@ export const skills: Skill[] = [
     difficulty:
       "Beginner introduction. Practical security builds on computer and network fundamentals.",
     journey:
-      "Ten workshops covering risk, permissions, networking, identity, logs, phishing, secure boundaries, response, recovery and a defensive capstone.",
+      "Sixteen workshops covering authorized defensive work, systems, networks, identity, logs, incident response, recovery and case-based projects.",
     project: "Investigate a fictional login log and write an incident report.",
     question:
       "Is a backup mainly about preventing every incident, or recovering from one?",
@@ -137,7 +137,7 @@ export const skills: Skill[] = [
     difficulty:
       "Accessible introduction. Building dependable systems requires programming and evaluation.",
     journey:
-      "Ten workshops covering problem framing, data, baselines, prediction, metrics, grounded generation, retrieval, risk, evaluation and a capstone.",
+      "Seventeen workshops covering problem framing, data quality, prediction, evaluation, generative AI, responsible design, Python tools and practical capstones.",
     project:
       "A document question assistant that cites evidence and handles missing answers.",
     question: "Does a confident AI answer prove that it is correct?",

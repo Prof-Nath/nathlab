@@ -224,6 +224,7 @@ export function SiteHeader() {
                     {link("Feedback inbox", "/admin/feedback")}
                     {link("Project reviews", "/admin/projects")}
                     {link("Plans & temporary access", "/admin/billing")}
+                    {link("Nath AI controls", "/admin/tutor")}
                   </div>
                 )}
               </nav>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { courseLessons, requiredMask } from "@/lib/learning/curriculum";
 import { Button } from "@/components/ui/button";
+import {NathTutor} from '@/app/nath-tutor';
 
 export function DeepLesson({
   index,
@@ -75,6 +76,7 @@ export function DeepLesson({
   }
   return (
     <div className="deep-content">
+      <NathTutor scope={section==='practice'?'practice':'lesson'} context={{skill:'python',lessonId:courseLessons[index].id,title:courseLessons[index].lesson.title,concept:courseLessons[index].lesson.intro,hints:courseLessons[index].drill.hints,challenge:courseLessons[index].drill.brief}}/>
       {section === "learn" && (
         <>
           <section className="lesson">

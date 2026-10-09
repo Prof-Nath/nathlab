@@ -5,6 +5,9 @@ import {
   index,
   primaryKey,
 } from "drizzle-orm/sqlite-core";
+export const aiSettings = sqliteTable('ai_settings',{id:text('id').primaryKey(),policy:text('policy').notNull(),revision:integer('revision').notNull().default(0),updatedAt:text('updated_at').notNull()});
+export const aiTurns = sqliteTable('ai_turns',{userId:text('user_id').notNull(),requestId:text('request_id').notNull(),contextId:text('context_id').notNull(),fingerprint:text('fingerprint').notNull(),question:text('question').notNull(),response:text('response').notNull(),createdAt:text('created_at').notNull()},t=>[primaryKey({columns:[t.userId,t.requestId]}),index('ai_turns_user_context_date').on(t.userId,t.contextId,t.createdAt)]);
+export const aiUsage = sqliteTable('ai_usage',{userId:text('user_id').notNull(),requestId:text('request_id').notNull(),fingerprint:text('fingerprint').notNull(),plan:text('plan').notNull(),provider:text('provider').notNull(),model:text('model').notNull(),environment:text('environment').notNull(),status:text('status').notNull(),reservedMicros:integer('reserved_micros').notNull(),costMicros:integer('cost_micros'),inputTokens:integer('input_tokens'),outputTokens:integer('output_tokens'),usageSource:text('usage_source').notNull().default('unknown'),createdAt:text('created_at').notNull(),updatedAt:text('updated_at')},t=>[primaryKey({columns:[t.userId,t.requestId]}),index('ai_usage_environment_date').on(t.environment,t.createdAt),index('ai_usage_user_date').on(t.userId,t.createdAt)]);
 export const profiles = sqliteTable("profiles", {
   userId: text("user_id").primaryKey(),
   email: text("email").notNull(),

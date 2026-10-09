@@ -1,4 +1,5 @@
 "use client";
+import {NathTutor} from '@/app/nath-tutor';
 import {AccessNotice} from "@/components/access-notice";
 import { useEffect, useRef, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
@@ -130,6 +131,7 @@ export default function Projects() {
   const pending = data?.pending;
   return (
     <PageFrame>{moduleId&&<AccessNotice id={moduleId}/>}
+      {data&&<NathTutor scope="project" context={{skill:data.skillId??'python',lessonId:moduleId,title:data.title,concept:data.brief,challenge:data.brief,rubric:data.rubric,draft:JSON.stringify(content)}}/>}
       <a
         href={data?.briefHref || "/practice?view=project&module=" + moduleId}
         className="text-primary underline"

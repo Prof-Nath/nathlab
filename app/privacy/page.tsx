@@ -97,10 +97,31 @@ export default function Privacy() {
           notices on the Appearance page while keeping access to your Updates
           inbox.
         </p>
+        <h2>Nath AI guidance and privacy</h2>
+        <p>
+          Live AI tutoring is inactive. No external AI provider receives your
+          question, code or project information. Loading guidance while signed in
+          saves your question and the curriculum resources returned, privately
+          under your account. Shared attempts are processed only when you select
+          the sharing option; they are not retained as a separate code transcript.
+          Responses can retain the error feedback or owner feedback you choose
+          to include. Do not share passwords or sensitive personal data.
+        </p>
+        <p>
+          Recent conversations are limited to 20 turns per activity and 100 total.
+          Turns older than 30 days are hidden and cleaned when you next request
+          guidance. You can delete an activity's saved conversation from its
+          tutor panel. A separate metadata ledger retains request identifiers,
+          hashed request fingerprints and dates for rate limiting and replay
+          protection; it contains no question or code text and is not deleted
+          with conversation history. No model charges or token usage are implied
+          by guided-resource requests. Owner metrics show aggregate usage, not
+          your conversation text.
+        </p>
         <h2>Access and changes</h2>
         <p>
           Only the owner can open the analytics and subscriber dashboard. The
-          site is currently private. You can edit your profile or withdraw
+          site is currently in open beta. You can edit your profile or withdraw
           consent at any time. Contact the person who invited you to {brand.name} to
           request removal of your stored profile or subscription record.
         </p>

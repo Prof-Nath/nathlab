@@ -1,4 +1,6 @@
 "use client";
+import {NathTutor} from '@/app/nath-tutor';
+import {arena} from '@/lib/learning/arena';
 import { useEffect, useRef, useState } from "react";
 import { Play, Square, CheckCheck, Download, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -287,6 +289,7 @@ export function Drill({
         {drill.title}
       </h2>
       <p className="mt-3 leading-7 text-slate-300">{drill.brief}</p>
+      <div className="mt-4"><NathTutor scope="practice" context={{skill:'python',lessonId:customDrill?arena.find(a=>a.drill.id===customDrill.id)?.id:courseLessons[index].id,title:drill.title,challenge:drill.brief,hints:drill.hints,draft:code}}/></div>
       <details className="mt-4 rounded-xl border border-foreground/10 p-4">
         <summary className="cursor-pointer font-medium">
           See the {drill.cases.length} test cases

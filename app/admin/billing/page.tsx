@@ -1,4 +1,5 @@
 'use client';
+import {PageFrame} from '@/app/site-shell';
 import {useCallback,useEffect,useState} from 'react';
 import {Button} from '@/components/ui/button';
 import {featureKeys,type Policy} from '@/lib/billing/policy';
@@ -8,7 +9,7 @@ export default function AdminBilling(){
  const load=useCallback(async()=>{const r=await fetch('/api/v1/owner/billing');const d=await r.json() as AdminData & {error?:string};if(!r.ok)throw Error(d.error);setData(d);setPolicy(d.policy)},[]);
  useEffect(()=>{let active=true;fetch('/api/v1/owner/billing').then(async r=>{const d=await r.json() as AdminData & {error?:string};if(!r.ok)throw Error(d.error);if(active){setData(d);setPolicy(d.policy)}}).catch(e=>{if(active)setMessage(e.message)});return()=>{active=false}},[]);
  async function update(body:unknown){setBusy(true);setMessage('');try{const r=await fetch('/api/v1/owner/billing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json() as AdminData & {error?:string};if(!r.ok)throw Error(d.error);await load();setMessage('Saved. The change is recorded in the audit history.')}catch(e){setMessage(e instanceof Error?e.message:'Unable to save. Your edits remain here.')}finally{setBusy(false)}}
- return <main className="mx-auto max-w-5xl px-5 py-10"><h1 className="text-3xl font-bold">Plans & temporary access</h1><p className="mt-3 text-muted-foreground">Owner-only controls. Billing remains disabled. Draft prices do not create checkout sessions. No payment provider can be enabled from this page.</p><a className="my-4 inline-block underline" href="/admin">Back to owner dashboard</a><p role="status" className="my-3">{message}</p>
+ return <PageFrame><section className="mx-auto max-w-5xl px-5 py-10"><h1 className="text-3xl font-bold">Plans & temporary access</h1><p className="mt-3 text-muted-foreground">Owner-only controls. Billing remains disabled. Draft prices do not create checkout sessions. No payment provider can be enabled from this page.</p><a className="my-4 inline-block underline" href="/admin">Back to owner dashboard</a><p role="status" className="my-3">{message}</p>
  {data&&policy&&<>
  <section className="rounded-xl border p-5"><h2 className="text-xl font-semibold">Recorded counts</h2><dl className="mt-3 grid gap-3 sm:grid-cols-3">{Object.entries(data.counts).map(([k,v])=><div key={k}><dt>{k.replaceAll('_',' ')}</dt><dd className="font-bold">{v??0}</dd></div>)}</dl><p className="mt-3 text-sm">Paid/trial counts, test events and owner grants are separate. Conversion and revenue are not estimated. Counts can overlap if a learner has both a grant and subscription.</p></section>
  <form className="mt-6 rounded-xl border p-5" onSubmit={e=>{e.preventDefault();if(policy.mode==='enforced'&&data.policy.mode==='open_beta'&&!window.confirm('Enable enforcement for new learners? Existing learner access and started work will remain protected. Payments remain disabled.'))return;void update({action:'config',policy,revision:data.revision})}}>
@@ -22,5 +23,5 @@ export default function AdminBilling(){
  <section className="mt-6 rounded-xl border p-5"><h2 className="text-xl font-semibold">Recent grants</h2>{data.grants.length?data.grants.map(g=><div className="border-b py-3" key={g.id}><p>{g.name??g.user_id} · {g.email}</p><p>Expires: {new Date(g.expires_at).toLocaleString()} · {g.revoked_at?'Revoked':'Grant recorded'}</p><p>{g.reason}</p>{!g.revoked_at&&<Button variant="outline" disabled={busy||reason.trim().length<8} onClick={()=>void update({action:'revoke',id:g.id,reason})}>Revoke grant using reason above</Button>}</div>):<p>No grants recorded.</p>}</section>
  <section className="mt-6 rounded-xl border p-5"><h2 className="text-xl font-semibold">Recent audit history</h2><p className="my-2 text-sm">Latest 50 changes. No card information is stored.</p>{data.audit.map((a,i)=><details key={i} className="border-b py-3"><summary>{a.action} · {a.target} · {a.created_at}</summary><pre className="mt-2 whitespace-pre-wrap break-all text-sm">{a.detail}</pre></details>)}</section>
  </>}
- </main>
+ </section></PageFrame>
 }

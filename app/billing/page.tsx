@@ -1,4 +1,5 @@
 'use client';
+import {PageFrame} from '@/app/site-shell';
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {Button} from '@/components/ui/button';
@@ -8,7 +9,7 @@ type BillingData={signedIn:boolean;policy:Policy;subscription:{plan:string;state
 export default function BillingPage(){
  const [data,setData]=useState<BillingData|null>(null),[error,setError]=useState('');
  useEffect(()=>{let active=true;fetch('/api/v1/billing').then(async r=>{const d=await r.json() as BillingData & {error?:string};if(!r.ok)throw Error(d.error);if(active)setData(d)}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[]);
- return <main className="mx-auto max-w-5xl px-5 py-8 sm:py-12">
+ return <PageFrame><section className="mx-auto max-w-5xl px-5 py-8 sm:py-12">
   <p className="text-sm font-semibold text-cyan-700 dark:text-cyan-300">PLANS & ACCESS · {brand.parent}</p>
   <h1 className="mt-3 text-3xl font-bold">Learn freely. Grow deeper.</h1>
   <p className="mt-3 text-muted-foreground">Pro subscriptions are being prepared. Payments are not yet active. No checkout, recurring charge or paid live {brand.assistant} service is available.</p>
@@ -33,5 +34,5 @@ export default function BillingPage(){
    <section className="mt-6 rounded-2xl border p-5"><h2 className="text-xl font-semibold">Billing history</h2>{!data.signedIn?<p>Sign in to view your own billing records.</p>:data.history.length?data.history.map((h,i)=><p key={i}>{h.environment==='test'?'TEST ONLY · ':''}{h.kind} · {h.created_at}{h.amount!==null?` · ${h.currency} ${(h.amount/100).toFixed(2)}`:''}</p>):<p className="mt-2">No recorded payment events. Administrative access is not revenue.</p>}<p className="mt-3 text-sm">Cancellation and refunds cannot be processed through a provider until billing is configured. Temporary grants expire automatically and do not renew.</p></section>
    <Button asChild variant="outline" className="mt-6"><a href="/my-learning">Continue learning</a></Button>
   </>}
- </main>
+ </section></PageFrame>
 }

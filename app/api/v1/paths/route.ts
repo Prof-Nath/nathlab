@@ -1,3 +1,4 @@
+import { enforce } from '@/lib/billing/server';
 import {
   database,
   identity,
@@ -58,6 +59,8 @@ export async function POST(request: Request) {
       value.revision < 0
     )
       return json({ error: "Invalid draft or action." }, 400);
+    const blocked = await enforce(user.userId, module.id);
+    if (blocked) return blocked;
     const state = await pathState(user.userId, module.skillId);
     if (state.primarySkill !== module.skillId)
       return json(

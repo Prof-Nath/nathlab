@@ -213,6 +213,7 @@ export function SiteHeader() {
                   Your account and resources
                 </p>
                 {secondary.map(([name, url]) => link(name, url))}
+                {link("Plans & access", "/billing")}
                 {account?.isOwner && (
                   <div className="mt-5 border-t border-foreground/10 pt-4">
                     <p className="px-4 pb-2 text-sm text-slate-400">
@@ -222,6 +223,7 @@ export function SiteHeader() {
                     {link("Owner Preview", "/admin/preview")}
                     {link("Feedback inbox", "/admin/feedback")}
                     {link("Project reviews", "/admin/projects")}
+                    {link("Plans & temporary access", "/admin/billing")}
                   </div>
                 )}
               </nav>

@@ -1,3 +1,4 @@
+import { enforce } from '@/lib/billing/server';
 import {database,identity,json,sameOrigin,unavailable} from '@/lib/server';
 import {labById} from '@/lib/labs/catalog';
 import {labAccess} from '@/lib/labs/server';
@@ -10,6 +11,7 @@ export async function POST(request:Request){
   const raw=await request.text();if(raw.length>1000)return json({error:'Update too large.'},413);
   let v;try{v=JSON.parse(raw)}catch{return json({error:'Invalid lab reference.'},400)}
   const lab=labById(v?.id);if(!lab||!Number.isInteger(v.revision)||v.revision<0)return json({error:'Invalid lab reference.'},400);
+  const blocked=await enforce(user.userId,lab.id);if(blocked)return blocked;
   if(!await labAccess(user.userId,lab))return json({error:'Choose this primary skill and complete the lab prerequisites first.'},403);
   const db=database(),draft=await db.prepare('SELECT content,revision FROM project_drafts WHERE user_id=? AND module_id=?').bind(user.userId,lab.id).first();
   if(!draft||draft.revision!==v.revision)return json({error:'Save your current lab draft, then check that saved revision.'},409);

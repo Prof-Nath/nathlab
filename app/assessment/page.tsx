@@ -1,4 +1,5 @@
 "use client";
+import {AccessNotice} from "@/components/access-notice";
 import { useEffect, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
 import { Button } from "@/components/ui/button";
@@ -94,7 +95,7 @@ export default function Assessment() {
       ).filter(Boolean).length
     : 0;
   return (
-    <PageFrame>
+    <PageFrame>{moduleId&&<AccessNotice id={moduleId}/>}
       <a className="text-cyan-300 underline" href="/my-learning">
         ← Back to My Learning
       </a>

@@ -194,3 +194,23 @@ export const milestoneProgress = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.milestoneId] })],
 );
+
+// V27 additions. Existing learning and evidence tables are untouched.
+export const billingConfig = sqliteTable('billing_config', {
+ id: text('id').primaryKey(), policy: text('policy').notNull(), revision:integer('revision').notNull().default(0), updatedAt:text('updated_at').notNull(),
+});
+export const proGrants = sqliteTable('pro_grants', {
+ id:text('id').primaryKey(), userId:text('user_id').notNull(), expiresAt:text('expires_at').notNull(), revokedAt:text('revoked_at'), actorId:text('actor_id').notNull(), reason:text('reason').notNull(), createdAt:text('created_at').notNull(),
+},t=>[index('grants_user_expiry').on(t.userId,t.expiresAt)]);
+export const billingAudit = sqliteTable('billing_audit', {
+ id:text('id').primaryKey(), actorId:text('actor_id').notNull(), action:text('action').notNull(), target:text('target').notNull(), detail:text('detail').notNull(), createdAt:text('created_at').notNull(),
+},t=>[index('billing_audit_date').on(t.createdAt)]);
+export const billingSubscriptions = sqliteTable('billing_subscriptions', {
+ userId:text('user_id').primaryKey(), state:text('state').notNull(), periodEnd:text('period_end'), cancelAtEnd:integer('cancel_at_end').notNull().default(0), revision:integer('revision').notNull().default(0), provider:text('provider').notNull(), providerReference:text('provider_reference').notNull(), environment:text('environment').notNull(), updatedAt:text('updated_at').notNull(),
+});
+export const billingEvents = sqliteTable('billing_events', {
+ id:text('id').primaryKey(), userId:text('user_id').notNull(), kind:text('kind').notNull(), environment:text('environment').notNull(), amount:integer('amount'), currency:text('currency'), createdAt:text('created_at').notNull(),
+},t=>[index('billing_events_user_date').on(t.userId,t.createdAt)]);
+export const billingLegacyAccess = sqliteTable('billing_legacy_access', {
+ userId:text('user_id').primaryKey(), protectedAt:text('protected_at').notNull(),
+});

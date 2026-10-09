@@ -1,4 +1,5 @@
 "use client";
+import {AccessNotice} from "@/components/access-notice";
 import { assessmentLink } from "@/lib/learning/module-gates";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -244,6 +245,7 @@ export default function Learn() {
   return (
     <main className="min-h-screen bg-background text-slate-100">
       <SiteHeader />
+      <div className="mx-auto max-w-[1500px] px-5"><AccessNotice id={lessonId(index)}/></div>
       <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[310px_1fr]">
         <aside
           className={`fixed inset-y-0 left-0 z-50 w-[310px] overflow-y-auto border-r border-foreground/8 bg-card p-5 transition lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-64px)] lg:translate-x-0 ${drawer ? "translate-x-0" : "-translate-x-full"}`}

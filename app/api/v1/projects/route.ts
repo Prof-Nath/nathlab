@@ -1,3 +1,4 @@
+import { enforce, access } from '@/lib/billing/server';
 import { milestone7 } from "@/lib/learning/milestone-7";
 import { milestoneState } from "@/lib/learning/milestone-server";
 import {
@@ -122,7 +123,7 @@ async function pathWorkspace(uid: string, moduleId: string, page = 0) {
     pending: !!pending,
   };
 }
-async function workspace(uid: string, moduleId: string, page = 0) {
+async function rawWorkspace(uid: string, moduleId: string, page = 0) {
   const path = await pathWorkspace(uid, moduleId, page);
   if (path) return path;
   const milestone = moduleId === milestone7.id;
@@ -199,6 +200,10 @@ async function workspace(uid: string, moduleId: string, page = 0) {
     hasMore: history.results.length > 10,
     pending: !!pending,
   };
+}
+async function workspace(uid:string,moduleId:string,page=0){
+ const [data,decision]=await Promise.all([rawWorkspace(uid,moduleId,page),access(uid,moduleId,'projects')]);
+ return data?{...data,canEdit:data.canEdit&&decision.allowed,canSubmit:data.canSubmit&&decision.allowed,access:decision}:null;
 }
 export async function GET(request: Request) {
   try {
@@ -361,6 +366,8 @@ export async function POST(request: Request) {
       return json({ error: "Unknown project action." }, 400);
     const data = await workspace(uid, v.moduleId);
     if (!data) return json({ error: "Unknown project module." }, 404);
+    const blocked = await enforce(user.userId, v.moduleId, "projects");
+    if (blocked) return blocked;
     if (!data.canEdit)
       return json(
         {

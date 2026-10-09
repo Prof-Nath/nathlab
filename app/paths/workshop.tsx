@@ -1,4 +1,5 @@
 "use client";
+import {AccessNotice} from "@/components/access-notice";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
 import { NathTutor } from "@/app/nath-tutor";
@@ -121,7 +122,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
   }
 
   return (
-    <PageFrame>
+    <PageFrame><AccessNotice id={module.id}/>
       <a className="text-primary underline" href={pathHref(module.skillId)}>
         Back to roadmap
       </a>

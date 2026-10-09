@@ -1,3 +1,4 @@
+import { enforce } from '@/lib/billing/server';
 import {
   database,
   identity,
@@ -71,6 +72,8 @@ export async function POST(request: Request) {
     const uid = user.userId,
       db = database(),
       now = new Date().toISOString();
+    const blocked = typeof v.moduleId === "string" ? await enforce(uid,v.moduleId) : null;
+    if (blocked) return blocked;
     let c = await context(uid, v.moduleId);
     if (!c) return json({ error: "Unknown module assessment." }, 404);
     if (!c.ready)

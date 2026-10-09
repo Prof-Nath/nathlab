@@ -1,3 +1,4 @@
+import { enforce } from '@/lib/billing/server';
 import { gateState, canStudyModule } from "@/lib/learning/gate-server";
 import {
   database,
@@ -101,6 +102,8 @@ export async function POST(request: Request) {
       typeof v.lessonId === "string" ? lessonIndex(v.lessonId) : v.index;
     if (!Number.isInteger(i) || i < 0 || i >= courseLessons.length)
       return json({ error: "Unknown lesson." }, 400);
+    const blocked = await enforce(uid, courseLessons[i].id);
+    if (blocked) return blocked;
     const record = courseLessons[i],
       id = record.id,
       mask = requiredMask(i);

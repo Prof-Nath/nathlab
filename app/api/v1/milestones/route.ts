@@ -1,3 +1,4 @@
+import { enforce } from '@/lib/billing/server';
 import {
   database,
   identity,
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
       v.revision < 0
     )
       return json({ error: "Invalid challenge draft." }, 400);
+    const blocked=await enforce(u.userId,"python-milestone-7");if(blocked)return blocked;
     if (!(await milestoneState(u.userId)).ready)
       return json(
         {

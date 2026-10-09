@@ -1,4 +1,5 @@
 "use client";
+import {AccessNotice} from "@/components/access-notice";
 import { useEffect, useRef, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
 import { Button } from "@/components/ui/button";
@@ -128,7 +129,7 @@ export default function Projects() {
   }
   const pending = data?.pending;
   return (
-    <PageFrame>
+    <PageFrame>{moduleId&&<AccessNotice id={moduleId}/>}
       <a
         href={data?.briefHref || "/practice?view=project&module=" + moduleId}
         className="text-primary underline"

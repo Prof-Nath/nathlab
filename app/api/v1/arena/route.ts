@@ -1,3 +1,4 @@
+import { enforce } from '@/lib/billing/server';
 import { database, identity, json, sameOrigin, unavailable } from "@/lib/server";
 import { arena } from "@/lib/learning/arena";
 import { coreModules } from "@/lib/learning/module-gates";
@@ -33,6 +34,7 @@ export async function POST(request:Request){
     const selected=arena.find(item=>item.id===body?.id);
     if(!selected||!["draft","check"].includes(body.action)||typeof body.code!=="string"||body.code.length>16000||!Number.isInteger(body.revision)||body.revision<0)
       return json({error:"Invalid Arena draft."},400);
+    const blocked=await enforce(user.userId,selected.id);if(blocked)return blocked;
     const current=await state(user.userId);
     if(!current.challenges.find(c=>c.id===selected.id)?.ready)return json({error:`Choose Python and finish lessons and assessments through Module ${selected.after} first.`},403);
     if(body.action==="check"&&!selected.reviewRequired&&(!Array.isArray(body.results)||body.results.length!==selected.drill.cases.length||!body.results.every((r:any,i:number)=>r?.passed===true&&!r.error&&Array.isArray(r.issues)&&!r.issues.length&&r.actual===selected.drill.cases[i].expected)))

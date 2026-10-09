@@ -6,7 +6,7 @@ const cases = (name: string, examples: [string, unknown[], boolean][]) =>
     functionCheck: { name, args, expected },
   }));
 
-export const arena: {id:string; after:number; title:string; concepts:string[]; drill:CodingDrill}[] = [
+export const arena: {id:string; after:number; title:string; concepts:string[]; reviewRequired?:boolean; drill:CodingDrill}[] = [
   {
     id:"arena-python-3",after:3,title:"Normalize a username",
     concepts:["Strings and loops", "Conditionals", "Boundary cases"],
@@ -33,6 +33,34 @@ export const arena: {id:string; after:number; title:string; concepts:string[]; d
     concepts:["Deduplication", "Parsing structured records", "Evidence limits"],
     drill:{id:"arena-python-10-v1",title:"Does an account reach the alert threshold?",brief:"Write alert_threshold(events, account, minimum). events is a list of dictionaries containing id, account and outcome. Count unique event IDs for the named account with outcome exactly 'fail'; duplicate IDs count once. Return True if the count is at least minimum. Treat empty events as zero. Do not mutate the records. This is a count of observations, not proof of an attack.",starter:"def alert_threshold(events, account, minimum):\n    # Track IDs already counted and increment only matching failures.\n    pass\n",hints:["Use a set to remember event IDs.","Only matching accounts and the exact outcome 'fail' qualify.","Check the boundary where the count equals minimum."],rules:{requireLoop:true},cases:cases("alert_threshold",[
       ["No events",[[],"ada",1],false],["One failure meets one",[[{id:"a",account:"ada",outcome:"fail"}],"ada",1],true],["Duplicate ID",[[{id:"a",account:"ada",outcome:"fail"},{id:"a",account:"ada",outcome:"fail"}],"ada",2],false],["Two unique",[[{id:"a",account:"ada",outcome:"fail"},{id:"b",account:"ada",outcome:"fail"}],"ada",2],true],["Other account",[[{id:"a",account:"ben",outcome:"fail"}],"ada",1],false],["Success ignored",[[{id:"a",account:"ada",outcome:"success"}],"ada",1],false],["Exact outcome",[[{id:"a",account:"ada",outcome:"FAIL"}],"ada",1],false],["Zero threshold",[[],"ada",0],true],
+    ])},
+  },
+  {
+    id:"arena-python-anagram",after:4,title:"Compare character counts",reviewRequired:true,
+    concepts:["Strings", "Loops", "Dictionaries", "Frequency counting"],
+    drill:{id:"arena-python-anagram-v1",title:"Case-sensitive anagrams",brief:"Write is_anagram(s, t). Return True when both strings contain exactly the same characters with the same counts. Order may differ. Treat uppercase and lowercase differently and count spaces as characters. Empty strings match each other. Use a loop to count characters; do not use sorted or Counter. These are public practice examples; final evidence requires owner review.",starter:"def is_anagram(s, t):\n    # Count each character without sorting.\n    pass\n",hints:["Check that the lengths can match.","Use a dictionary to count occurrences, including repeats.","Compare both character-count maps, not only the set of characters."],rules:{requireLoop:true,forbiddenNames:["sorted","Counter"]},cases:cases("is_anagram",[
+      ["Reordered",["listen","silent"],true],["Different",["hello","world"],false],["Empty",["",""],true],["Unequal length",["a","aa"],false],["Repeated counts",["aab","abb"],false],["Case matters",["A","a"],false],["Mixed case rearranged",["Aa","aA"],true],["Space counted",["a b","ab "],true],["Missing space",["a b","ab"],false],["Unicode character",["été","téé"],true],
+    ])},
+  },
+  {
+    id:"arena-python-readings",after:6,title:"Validate supplied readings",reviewRequired:true,
+    concepts:["Type conversion", "Exceptions", "Boundary checks", "Lists"],
+    drill:{id:"arena-python-readings-v1",title:"A bounded integer dataset",brief:"Write valid_readings(values, lower, upper). values contains strings. Return True only if lower <= upper and every string converts with int() to a value within the inclusive bounds. An empty list is valid when the bounds are valid. Return False on a failed conversion. Do not mutate values. No real sensor or file is connected. Final evidence requires review.",starter:"def valid_readings(values, lower, upper):\n    # Check bounds, convert each string and handle conversion errors.\n    pass\n",hints:["Reject reversed bounds before checking the list.","Wrap integer conversion in a suitable exception handler.","Equality at either boundary is allowed."],rules:{requireLoop:true},cases:cases("valid_readings",[
+      ["Normal",[["2","3"],0,5],true],["Boundaries",[["0","5"],0,5],true],["Below",[["-1"],0,5],false],["Above",[["6"],0,5],false],["Invalid text",[["abc"],0,5],false],["Decimal",[["2.5"],0,5],false],["Whitespace",[[" 2 "],0,5],true],["Empty valid",[[],0,5],true],["Reversed bounds",[[],5,0],false],
+    ])},
+  },
+  {
+    id:"arena-python-roster",after:8,title:"Reconcile a workshop roster",reviewRequired:true,
+    concepts:["Tuples", "Sets", "Dictionaries", "Duplicate handling"],
+    drill:{id:"arena-python-roster-v1",title:"Exactly the expected attendees",brief:"Write roster_matches(records, expected). records contains (name, attended) pairs. Count a name only when attended is exactly True, then compare the unique names with the supplied expected list. Duplicate attendance records and duplicate expected names do not change membership. Names are case-sensitive. Return a Boolean; do not mutate inputs. Final evidence requires review.",starter:"def roster_matches(records, expected):\n    # Accumulate unique attendees and compare membership.\n    pass\n",hints:["A set represents membership without repeated counts.","The Boolean field must be exactly True, not merely truthy.","Check extra attendees as well as missing attendees."],rules:{requireLoop:true},cases:cases("roster_matches",[
+      ["Empty",[[],[]],true],["Present",[[["Ada",true]],["Ada"]],true],["Absent",[[["Ada",false]],["Ada"]],false],["Duplicate",[[["Ada",true],["Ada",true]],["Ada","Ada"]],true],["Extra",[[["Ada",true],["Ben",true]],["Ada"]],false],["Case",[[["ada",true]],["Ada"]],false],["Truthy not Boolean",[[["Ada",1]],["Ada"]],false],["Ignored absent",[[["Ada",true],["Ben",false]],["Ada"]],true],
+    ])},
+  },
+  {
+    id:"arena-python-report",after:10,title:"Process a bounded text report",reviewRequired:true,
+    concepts:["Text data", "Parsing", "Functions", "Error handling"],
+    drill:{id:"arena-python-report-v1",title:"Reconcile a supplied report",brief:"Write report_matches(text, expected). Each nonblank line is item,quantity with exactly one comma, a nonempty stripped item and an integer quantity. Ignore blank lines; sum quantities, including negative corrections. Return False for any malformed line or if the total differs from expected. There is no header. An empty report totals zero. This uses supplied text, not host filesystem access. Final evidence requires review.",starter:"def report_matches(text, expected):\n    # Split lines, validate fields and accumulate integer quantities.\n    pass\n",hints:["Ignore blank lines before splitting fields.","Validate the number of fields and stripped item name.","Handle invalid integer quantities and compare the final total."],rules:{requireLoop:true},cases:cases("report_matches",[
+      ["Empty",["",0],true],["Normal",["pen,2\nbook,3",5],true],["Correction",["pen,5\npen,-2",3],true],["Whitespace",[" pen , 2 \n\nbook,3",5],true],["Wrong total",["pen,2",3],false],["Missing comma",["pen 2",2],false],["Extra field",["pen,2,3",2],false],["Empty name",[",2",2],false],["Invalid quantity",["pen,two",0],false],
     ])},
   },
 ];

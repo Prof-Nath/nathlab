@@ -321,7 +321,7 @@ try{
  assert.equal((await request(arenaAPI,'POST',{action:'draft',id:arenaId,code:'pass',revision:0},learner)).status,403);
  assert.equal((await request(arenaAPI,'POST',{action:'draft',id:arenaId,code:'pass',revision:0},moduleUser,'https://evil.test')).status,403);
  const arenaReady=await request(arenaAPI,'GET',undefined,moduleUser);
- assert.equal(arenaReady.status,200);assert.equal(arenaReady.data.challenges.length,4);
+ assert.equal(arenaReady.status,200);assert.equal(arenaReady.data.challenges.length,8);
  assert.ok(arenaReady.data.challenges.every(c=>c.ready));
  assert.equal((await request(arenaAPI,'POST',{action:'check',id:arenaId,code:'bad',revision:0,results:[]},moduleUser)).status,422);
  const arenaDraft=await request(arenaAPI,'POST',{action:'draft',id:arenaId,code:'# saved',revision:0},moduleUser);

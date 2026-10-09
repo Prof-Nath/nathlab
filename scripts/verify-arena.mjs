@@ -34,11 +34,50 @@ const solutions=[
             total += 1
     return total >= minimum`,
 ];
+solutions.push(
+ `def is_anagram(s, t):
+    a, b = {}, {}
+    for ch in s:
+        a[ch] = a.get(ch, 0) + 1
+    for ch in t:
+        b[ch] = b.get(ch, 0) + 1
+    return a == b`,
+ `def valid_readings(values, lower, upper):
+    if lower > upper:
+        return False
+    for value in values:
+        try:
+            number = int(value)
+        except ValueError:
+            return False
+        if number < lower or number > upper:
+            return False
+    return True`,
+ `def roster_matches(records, expected):
+    actual = set()
+    for name, attended in records:
+        if attended is True:
+            actual.add(name)
+    return actual == set(expected)`,
+ `def report_matches(text, expected):
+    total = 0
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split(',')
+        if len(parts) != 2 or not parts[0].strip():
+            return False
+        try:
+            total += int(parts[1])
+        except ValueError:
+            return False
+    return total == expected`
+);
 const worker=new Worker(new URL('./drill-worker-test.mjs',import.meta.url));
 function run(drill,code){return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{clear();reject(new Error('Arena runner timeout'))},35000);function clear(){clearTimeout(timeout);worker.off('message',message);worker.off('error',error)}function error(e){clear();reject(e)}function message(value){if(value.type==='running')return;clear();resolve(value)}worker.on('message',message);worker.on('error',error);worker.postMessage({id:drill.id,customDrill:drill,code,mode:'check',inputs:[]})})}
 try {
-  assert.equal(arena.length,4);
-  assert.equal(new Set(arena.map(a=>a.id)).size,4);
+  assert.equal(arena.length,8);
+  assert.equal(new Set(arena.map(a=>a.id)).size,8);
   for(let i=0;i<arena.length;i++){
     const good=await run(arena[i].drill,solutions[i]);
     assert.equal(good.error,null,JSON.stringify(good));
@@ -47,5 +86,5 @@ try {
     const blank=await run(arena[i].drill,arena[i].drill.starter);
     assert.ok(blank.error||blank.results.some(r=>!r.passed),'Starter must not pass');
   }
-  console.log('Python Arena passed: 34 real Pyodide cases across four cumulative problems; blank starters rejected.');
+  console.log('Python Arena passed: 70 real Pyodide public practice cases across eight problems; all original 34 preserved; blank starters rejected.');
 } finally {await worker.terminate()}

@@ -35,12 +35,12 @@ export async function POST(request:Request){
       return json({error:"Invalid Arena draft."},400);
     const current=await state(user.userId);
     if(!current.challenges.find(c=>c.id===selected.id)?.ready)return json({error:`Choose Python and finish lessons and assessments through Module ${selected.after} first.`},403);
-    if(body.action==="check"&&(!Array.isArray(body.results)||body.results.length!==selected.drill.cases.length||!body.results.every((r:any,i:number)=>r?.passed===true&&!r.error&&Array.isArray(r.issues)&&!r.issues.length&&r.actual===selected.drill.cases[i].expected)))
+    if(body.action==="check"&&!selected.reviewRequired&&(!Array.isArray(body.results)||body.results.length!==selected.drill.cases.length||!body.results.every((r:any,i:number)=>r?.passed===true&&!r.error&&Array.isArray(r.issues)&&!r.issues.length&&r.actual===selected.drill.cases[i].expected)))
       return json({error:"Pass every local code test before saving the Arena result."},422);
     const db=database(),now=new Date().toISOString();
     await db.prepare("INSERT OR IGNORE INTO milestone_progress(user_id,milestone_id,updated_at) VALUES(?,?,?)").bind(user.userId,selected.id,now).run();
     const result=await db.prepare("UPDATE milestone_progress SET draft=?,revision=revision+CASE WHEN draft=? THEN 0 ELSE 1 END,passed_at=CASE WHEN ?='check' THEN COALESCE(passed_at,?) ELSE passed_at END,updated_at=? WHERE user_id=? AND milestone_id=? AND (revision=? OR draft=?)")
-      .bind(body.code,body.code,body.action,now,now,user.userId,selected.id,body.revision,body.code).run();
+      .bind(body.code,body.code,selected.reviewRequired?"draft":body.action,now,now,user.userId,selected.id,body.revision,body.code).run();
     if(!result.meta.changes)return json({error:"A newer draft exists. Download your code before reloading to compare it."},409);
     // Browser-reported tests are practice evidence only, never a verified credential or XP source.
     return json(await state(user.userId));

@@ -46,6 +46,7 @@ export default function Practice() {
   }
   return (
     <PageFrame>
+      <div className="mb-5 flex flex-wrap gap-4"><a href="/labs" className="text-primary underline">Practical labs</a><a href="/portfolio" className="text-primary underline">My private portfolio</a></div>
       <p className="eyebrow">PRACTICE & PROJECTS</p>
       <h1 className="mt-3 text-3xl font-bold sm:text-4xl">
         Put your learning to work.

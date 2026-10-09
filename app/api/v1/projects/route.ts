@@ -14,6 +14,11 @@ import { emptyProject, validProjectContent } from "@/lib/projects";
 import { uuid, textValue } from "@/lib/feedback";
 import { workshopById } from "@/lib/paths/content";
 import { pathFor, pathHref } from "@/lib/paths/catalog";
+import { arena } from "@/lib/learning/arena";
+import { coreModules } from "@/lib/learning/module-gates";
+import { labById } from "@/lib/labs/catalog";
+import { labAccess } from "@/lib/labs/server";
+import { evaluateLab } from "@/lib/labs/evaluate";
 export const dynamic = "force-dynamic";
 function unpack(row: Record<string, unknown>) {
   return {
@@ -24,6 +29,32 @@ function unpack(row: Record<string, unknown>) {
   };
 }
 async function pathWorkspace(uid: string, moduleId: string, page = 0) {
+  const challenge=arena.find(a=>a.id===moduleId&&a.reviewRequired);
+  if(challenge){
+    const db=database();const [focus,progress,assessments,draft,history,pending,saved]=await Promise.all([
+      gateState(uid),db.prepare("SELECT lesson_id FROM lesson_progress WHERE user_id=? AND completed_at IS NOT NULL").bind(uid).all(),
+      db.prepare("SELECT module_id FROM module_assessments WHERE user_id=? AND completed_at IS NOT NULL").bind(uid).all(),
+      db.prepare("SELECT content,revision FROM project_drafts WHERE user_id=? AND module_id=?").bind(uid,moduleId).first(),
+      db.prepare("SELECT * FROM project_submissions WHERE user_id=? AND module_id=? ORDER BY created_at DESC,id DESC LIMIT 11 OFFSET ?").bind(uid,moduleId,page*10).all(),
+      db.prepare("SELECT id FROM project_submissions WHERE user_id=? AND module_id=? AND status='submitted' LIMIT 1").bind(uid,moduleId).first(),
+      db.prepare("SELECT draft FROM milestone_progress WHERE user_id=? AND milestone_id=?").bind(uid,moduleId).first(),
+    ]);
+    const done=new Set(progress.results.map(p=>p.lesson_id)),assessed=new Set(assessments.results.map(a=>a.module_id));
+    const canEdit=focus?.primary_skill==='python'&&coreModules.slice(0,challenge.after).every(m=>m.lessons.every(l=>done.has(l.id))&&assessed.has(m.id));
+    return {moduleId,skillId:'python',artifactLabel:'Python challenge source',title:challenge.title,brief:challenge.drill.brief,briefHref:'/arena/python',rubric:['Source meets the stated requirements and edge cases','Explain the algorithm and preserve input data','Include reproducible tests, limitations and assistance disclosure'],beginner:false,canEdit,canSubmit:canEdit,draft:draft?{content:JSON.parse(String(draft.content)),revision:Number(draft.revision)}:{content:{...emptyProject,code:String(saved?.draft??'')},revision:0},submissions:history.results.slice(0,10).map(unpack),hasMore:history.results.length>10,pending:!!pending};
+  }
+  const lab = labById(moduleId);
+  if (lab) {
+    const db=database();
+    const [canEdit,draft,history,pending]=await Promise.all([
+      labAccess(uid,lab),
+      db.prepare("SELECT content,revision FROM project_drafts WHERE user_id=? AND module_id=?").bind(uid,moduleId).first(),
+      db.prepare("SELECT * FROM project_submissions WHERE user_id=? AND module_id=? ORDER BY created_at DESC,id DESC LIMIT 11 OFFSET ?").bind(uid,moduleId,page*10).all(),
+      db.prepare("SELECT id FROM project_submissions WHERE user_id=? AND module_id=? AND status='submitted' LIMIT 1").bind(uid,moduleId).first(),
+    ]);
+    const content=draft?JSON.parse(String(draft.content)):emptyProject;
+    return {moduleId,skillId:lab.skill,artifactLabel:"Lab artifact (saved JSON)",title:lab.title,brief:lab.task,briefHref:"/labs?lab="+lab.id,rubric:lab.rubric,beginner:false,canEdit,canSubmit:canEdit&&evaluateLab(lab,content.code).passed,draft:{content,revision:Number(draft?.revision??0)},submissions:history.results.slice(0,10).map(unpack),hasMore:history.results.length>10,pending:!!pending};
+  }
   const workshop = workshopById(moduleId);
   if (!workshop) return null;
   const db = database(),
@@ -403,7 +434,7 @@ export async function POST(request: Request) {
           error:
             v.moduleId === milestone7.id
               ? "Finish Modules 1–7 and their assessments, then pass the anagram challenge before submitting this milestone project."
-              : "Complete this module’s lesson checkpoints and module assessment before submitting.",
+              : labById(v.moduleId) ? "Complete the prerequisite workshops and save a lab artifact meeting its rule checks before submitting for review." : "Complete this module’s lesson checkpoints and module assessment before submitting.",
         },
         403,
       );

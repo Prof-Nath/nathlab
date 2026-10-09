@@ -158,6 +158,8 @@ export function SiteHeader() {
     ["Updates & replies", "/updates"],
     ["Beginner guide", "/start"],
     ["My profile", "/profile"],
+    ["My portfolio", "/portfolio"],
+    ["Practical labs", "/labs"],
     ["Newsletter preferences", "/newsletter"],
     ["Privacy and data", "/privacy"],
   ];

@@ -5,6 +5,7 @@ import { PageFrame, Greeting } from "./site-shell";
 import { WelcomeInvite } from "./welcome/welcome-flow";
 import { LearningActivity } from "./learning-activity";
 import { brand } from "@/lib/site-config";
+import { OpportunitiesLink } from './opportunities-link';
 import { useLearning } from "@/lib/learning/use-learning";
 import { skillById } from "@/lib/learning/catalog";
 import { assessmentLink } from "@/lib/learning/module-gates";
@@ -226,7 +227,7 @@ export default function Home() {
               </a>
             </section>
           )}
-          {skill.available && (
+          {skill.id === 'python' && skill.available && (
             <details className="mt-6 rounded-2xl border border-foreground/10 p-5">
               <summary className="cursor-pointer text-slate-300">
                 Try a quick Python question
@@ -271,6 +272,7 @@ export default function Home() {
           )}
         </>
       )}
+      <OpportunitiesLink />
       <section className="mt-8 grid gap-4 md:grid-cols-3">
         {[
           ["Beginner introductions", "Start with everyday examples.", "/start"],

@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { NoticeBell } from "./notice-bell";
 import { brand } from "@/lib/site-config";
 import { activityTargets } from "@/lib/validation";
+import { LearnerAvatar, type AvatarChoice } from "@/components/learner-avatar";
 export type Account = {
   signedIn: boolean;
   email?: string;
@@ -28,6 +29,7 @@ export type Account = {
   profile?: {
     name: string;
     linkedin: string;
+    avatar: AvatarChoice;
     analytics_consent: number;
   } | null;
 };
@@ -265,7 +267,7 @@ export function SiteHeader() {
             className="flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/5 px-3 py-2"
             aria-label="Open your profile"
           >
-            <UserRound size={19} />
+            {account?.profile?.avatar ? <LearnerAvatar choice={account.profile.avatar} size={28} /> : <UserRound size={19} />}
             <span className="hidden max-w-28 truncate text-sm sm:inline">
               {account?.profile?.name || "My profile"}
             </span>

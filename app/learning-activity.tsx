@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Flame, Sparkles, Check } from "lucide-react";
 import { lessons } from "@/lib/learning/lessons";
 import type { RewardsResponse } from "@/lib/learning/rewards";
+import { dailyMotivation } from "@/lib/learning/daily-motivation";
 function useRewards() {
   const { account } = useAccount(),
     [data, setData] = useState<RewardsResponse | null>(null),
@@ -54,9 +55,12 @@ export function LearningActivity({
   }, [data]);
   useEffect(() => {
     if (preferences || !data?.preferences.motivation) return;
-    setVisible(true);
-    const timer = setTimeout(() => setVisible(false), 3000);
-    return () => clearTimeout(timer);
+    try {
+      if (sessionStorage.getItem('nathlab-daily-motivation-shown')) return;
+      sessionStorage.setItem('nathlab-daily-motivation-shown', '1');
+    } catch { /* The message still works when storage is unavailable. */ }
+    const frame = requestAnimationFrame(() => setVisible(true));
+    return () => cancelAnimationFrame(frame);
   }, [data, preferences]);
   if (!account?.signedIn) return null;
   async function save(event: React.FormEvent) {
@@ -106,14 +110,13 @@ export function LearningActivity({
       {!preferences && visible && (
         <div
           className="motivation-note mb-4 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-4"
-          role="status"
+          role="note"
+          aria-label="Professor's Daily Motivation"
         >
-          <p className="text-sm font-semibold text-cyan-200">
-            Professor's Daily Motivation
-          </p>
+          <div className="flex items-start justify-between gap-3"><p className="text-sm font-semibold text-cyan-200">Professor&apos;s Daily Motivation</p><button type="button" onClick={() => setVisible(false)} className="rounded px-2 py-1 text-sm text-cyan-200 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300" aria-label="Dismiss daily motivation">Dismiss</button></div>
           <p className="mt-1 leading-7 text-slate-200">
             {account.profile?.name || "Dev"},{" "}
-            {s.motivation.charAt(0).toLowerCase() + s.motivation.slice(1)}
+            {dailyMotivation(s).replace(/^./, c => c.toLowerCase())}
           </p>
         </div>
       )}

@@ -13,6 +13,7 @@ export const profiles = sqliteTable("profiles", {
   email: text("email").notNull(),
   name: text("name").notNull(),
   linkedin: text("linkedin").notNull().default(""),
+  avatar: text("avatar").notNull().default("neutral"),
   analyticsConsent: integer("analytics_consent").notNull().default(0),
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),

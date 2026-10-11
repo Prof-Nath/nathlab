@@ -28,9 +28,7 @@
   }
 }
 .motivation-note {
-  animation:
-    motivation-appear 0.25s ease-out,
-    motivation-disappear 0.4s ease-in 2.6s forwards;
+  animation: motivation-appear 2.8s ease-out both;
 }
 .reward-celebration {
   animation: reward-appear 0.5s ease-out;
@@ -45,11 +43,8 @@
     transform: none;
   }
 }
-@keyframes motivation-disappear {
-  to {
-    opacity: 0;
-  }
-}
+.learner-avatar { animation: avatar-breathe 3.5s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes avatar-breathe { 50% { transform: translateY(-2px) scale(1.025); } }
 @keyframes reward-appear {
   from {
     opacity: 0.3;
@@ -65,6 +60,7 @@
   .reward-celebration {
     animation: none;
   }
+  .learner-avatar { animation: none; }
 }
 :root {
   --background: #07101f;

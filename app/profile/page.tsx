@@ -1,10 +1,12 @@
 import { PageFrame } from "@/app/site-shell";
 import { ProfileForm } from "./profile-form";
 import { LearningActivity } from "@/app/learning-activity";
+import { AvatarPicker } from "./avatar-picker";
 export default function Profile() {
   return (
     <PageFrame>
       <ProfileForm />
+      <AvatarPicker />
       <LearningActivity preferences />
       <div className="mt-6 flex flex-wrap gap-5 text-cyan-300 underline">
         <a href="/welcome">Replay the welcome</a>

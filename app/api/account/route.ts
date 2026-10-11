@@ -7,6 +7,7 @@ import {
   unavailable,
 } from "@/lib/server";
 import { profileInput } from "@/lib/validation";
+import { avatarChoices } from "@/components/learner-avatar";
 export const dynamic = "force-dynamic";
 export async function GET() {
   try {
@@ -16,7 +17,7 @@ export async function GET() {
     const [profile, newsletter] = await Promise.all([
       db
         .prepare(
-          "SELECT name, linkedin, analytics_consent FROM profiles WHERE user_id = ?",
+          "SELECT name, linkedin, avatar, analytics_consent FROM profiles WHERE user_id = ?",
         )
         .bind(user.userId)
         .first(),
@@ -91,9 +92,20 @@ export async function PATCH(request: Request) {
   try {
     const user = await identity();
     if (!user) return json({ error: "Sign in to save your name." }, 401);
+    let body: { name?: unknown; avatar?: unknown };
+    try { body = await request.json() as typeof body; }
+    catch { return json({ error: 'Invalid profile update.' }, 400); }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'Invalid profile update.' }, 400);
+    if (body && Object.prototype.hasOwnProperty.call(body, 'avatar')) {
+      if (typeof body.avatar !== 'string' || !avatarChoices.includes(body.avatar as typeof avatarChoices[number]))
+        return json({ error: 'Choose one of the available character avatars.' }, 400);
+      const updated = await database().prepare('UPDATE profiles SET avatar=?,updated_at=? WHERE user_id=?')
+        .bind(body.avatar, new Date().toISOString(), user.userId).run();
+      if (!updated.meta.changes) return json({ error: 'Save your learner name first.' }, 409);
+      return json({ saved: true, avatar: body.avatar });
+    }
     let name: string;
     try {
-      const body = (await request.json()) as { name?: unknown };
       name = profileInput({
         name: body?.name,
         linkedin: "",

@@ -24,6 +24,7 @@ import { SiteHeader } from "@/app/site-shell";
 import { LessonVideo } from "@/app/lesson-video";
 import { ModuleRecap } from "./module-recap";
 import { videoFor } from "@/lib/learning/media";
+import roadmap from "@/lib/learning/python-roadmap.json";
 
 import { lessons } from "@/lib/learning/lessons";
 import { lessonId } from "@/lib/learning/catalog";
@@ -47,6 +48,7 @@ import {
 export default function Learn() {
   const { data, loading, error, reload, mutate } = useLearning();
   const [index, setIndex] = useState(lessonIndex(firstLessonId)),
+    [expandedModule, setExpandedModule] = useState('python-start'),
     [choice, setChoice] = useState<number | null>(null),
     [result, setResult] = useState<"right" | "wrong" | null>(null),
     [drawer, setDrawer] = useState(false);
@@ -124,6 +126,7 @@ export default function Learn() {
       lessonStatus(data, target).unlocked
     ) {
       setIndex(target);
+      setExpandedModule(moduleFor(target).id);
       if (focused && (params.has("lesson") || params.has("lessonId")))
         void mutate({ action: "resume", lessonId: lessonId(target) }).catch(
           (e) =>
@@ -172,6 +175,7 @@ export default function Learn() {
       return;
     }
     if (lessonStatus(data, i).unlocked) {
+      setExpandedModule(moduleFor(i).id);
       setMessage("");
       if (focused) {
         try {
@@ -267,14 +271,16 @@ export default function Learn() {
               <X />
             </button>
           </div>
-          <div className="space-y-5">
-            {modules.map((m, mi) => (
-              <section key={m.id}>
-                <h3 className="mb-3 text-sm font-semibold text-cyan-200">
-                  {moduleLabel(m)}
-                  {m.id !== "python-start" ? " · " + m.title : ""}
-                </h3>
-                <div className="space-y-2">
+          <nav className="space-y-6" aria-label="Python stages and lessons">
+            {roadmap.phases.map((phase) => <section key={phase.id} aria-labelledby={'stage-' + phase.id}>
+              <h3 id={'stage-' + phase.id} className="mb-3 border-b border-foreground/10 pb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{phase.title}</h3>
+              <div className="space-y-2">
+              {modules.filter(m => roadmap.modules.find(item => item.id === m.id)?.phase === phase.id).map((m) => (
+              <section key={m.id} className="rounded-xl border border-foreground/10">
+                <h4><button type="button" aria-expanded={expandedModule === m.id} aria-controls={'lessons-' + m.id} onClick={() => setExpandedModule(value => value === m.id ? '' : m.id)} className="flex w-full items-center justify-between gap-2 rounded-xl p-3 text-left text-sm font-semibold text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                  <span className="min-w-0 break-words">{moduleLabel(m)}{m.id !== 'python-start' ? ' · ' + m.title : ''}</span><ChevronRight size={16} className={expandedModule === m.id ? 'rotate-90 shrink-0' : 'shrink-0'} aria-hidden="true" />
+                </button></h4>
+                {expandedModule === m.id && <div id={'lessons-' + m.id} className="space-y-1 px-2 pb-2">
                   {m.lessons.map((entry, li) => {
                     const i = lessonIndex(entry.id),
                       l = entry.lesson,
@@ -285,6 +291,7 @@ export default function Learn() {
                         onClick={() => selectLesson(i)}
                         disabled={!unlocked}
                         aria-current={i === index ? "step" : undefined}
+                        aria-label={`${li + 1}. ${l.title}${completed.includes(i) ? ', completed' : unlocked ? '' : ', locked'}`}
                         className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition ${i === index ? "border-cyan-300/25 bg-cyan-300/8" : "border-transparent hover:bg-foreground/5"} ${!unlocked ? "cursor-not-allowed opacity-45" : ""}`}
                       >
                         <span
@@ -298,8 +305,8 @@ export default function Learn() {
                             <LockKeyhole size={15} />
                           )}
                         </span>
-                        <span>
-                          <b className="block text-sm">
+                        <span className="min-w-0">
+                          <b className="block break-words text-sm leading-snug">
                             {li + 1}. {l.title}
                           </b>
                           <span className="text-sm text-slate-400">
@@ -309,10 +316,10 @@ export default function Learn() {
                       </button>
                     );
                   })}
-                </div>
+                </div>}
               </section>
-            ))}
-          </div>
+            ))}</div></section>)}
+          </nav>
         </aside>
         {drawer && (
           <button
@@ -635,7 +642,7 @@ export default function Learn() {
                   {!codePassed
                     ? "Pass the coding drill and save its result."
                     : !reasoningPassed
-                      ? `Your coding drill is saved. Complete ${checkCount - reasoningCount} remaining written reasoning check(s).`
+                      ? `${focused ? 'Your coding drill is saved to your account.' : 'Your coding drill passed in this preview; it is not saved to an account.'} Complete ${checkCount - reasoningCount} remaining written reasoning check(s).`
                       : "Both practice requirements are complete. You can now answer the checkpoint question."}
                 </p>
                 {!codePassed ? (
@@ -866,7 +873,7 @@ export default function Learn() {
             <span className="text-xs text-slate-500 sm:text-sm">
               {focused
                 ? "Checkpoints saved to your account"
-                : "Preview · progress lasts for this session"}
+                : "Preview only · progress is not saved to an account"}
             </span>
           </div>
         </article>

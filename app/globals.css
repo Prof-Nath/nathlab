@@ -131,6 +131,33 @@ body {
   border-radius: 24px;
   padding: clamp(1.25rem, 3vw, 1.75rem);
 }
+.next-learning {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--primary) 11%, var(--card)), var(--card) 62%);
+  box-shadow: 0 20px 65px -50px var(--primary);
+}
+.first-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  padding: 1rem;
+  background: color-mix(in srgb, var(--card) 82%, var(--primary));
+}
+.first-step span {
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.first-step strong {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
 .eyebrow {
   font-size: 0.75rem;
   font-weight: 700;

@@ -11,7 +11,8 @@ export function LessonVideo({
 }) {
   const player = useRef<HTMLVideoElement>(null),
     [failed, setFailed] = useState(false),
-    [captionError, setCaptionError] = useState(false);
+    [captionError, setCaptionError] = useState(false),
+    [showYouTube, setShowYouTube] = useState(false);
   useEffect(() => {
     if (!active) player.current?.pause();
   }, [active]);
@@ -30,6 +31,27 @@ export function LessonVideo({
         Watch when it helps. The explanation and transcript are available
         without playing the video.
       </p>
+      {video.youtubeId ? (
+        <div className="overflow-hidden rounded-xl bg-black">
+          {active && showYouTube ? (
+            <iframe
+              title={video.title}
+              src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              className="aspect-video w-full"
+            />
+          ) : (
+            <div className="flex aspect-video flex-col items-center justify-center gap-3 p-6 text-center">
+              <p>Play this reviewed lesson on YouTube</p>
+              <Button onClick={() => setShowYouTube(true)}>Load video</Button>
+              <p className="max-w-lg text-sm text-slate-300">YouTube loads only when you choose to play. The written transcript is below.</p>
+            </div>
+          )}
+        </div>
+      ) : (
       <video
         ref={player}
         controls
@@ -42,7 +64,7 @@ export function LessonVideo({
       >
         <source
           src={video.src}
-          type={video.src.endsWith(".webm") ? "video/webm" : "video/mp4"}
+          type={video.src?.endsWith(".webm") ? "video/webm" : "video/mp4"}
         />
         {video.captions.map((track, i) => (
           <track
@@ -57,6 +79,7 @@ export function LessonVideo({
         ))}
         Your browser cannot play this video. Read the transcript below.
       </video>
+      )}
       {failed && (
         <div role="alert" className="mt-4 text-orange-200">
           <p>

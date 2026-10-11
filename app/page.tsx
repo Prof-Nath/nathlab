@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { PageFrame, Greeting } from "./site-shell";
 import { WelcomeInvite } from "./welcome/welcome-flow";
 import { LearningActivity } from "./learning-activity";
@@ -8,6 +9,8 @@ import { useLearning } from "@/lib/learning/use-learning";
 import { skillById } from "@/lib/learning/catalog";
 import { assessmentLink } from "@/lib/learning/module-gates";
 import { modulesFor } from "@/lib/learning/curriculum";
+import { courseLessons } from "@/lib/learning/curriculum";
+import { lessonLink, lessonStatus, resumeIndex } from "@/lib/learning/navigation";
 import { hasPath, pathFor, pathHref } from "@/lib/paths/catalog";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -41,6 +44,19 @@ export default function Home() {
   );
   const finished = total > 0 && completed === total,
     learningHref = hasPath(skill?.id) ? pathHref(skill!.id) : "/learn",
+    nextPythonIndex = skill?.id === "python" ? resumeIndex(data) : -1,
+    nextPython = nextPythonIndex >= 0 ? courseLessons[nextPythonIndex] : null,
+    nextWorkshop = pathEntries.find((entry) =>
+      !data?.progress.some((row) => row.lesson_id === entry.id && row.completed_at),
+    ),
+    nextTitle = nextPython?.lesson.title || nextWorkshop?.title || "Review your project",
+    nextHref = nextPython
+      ? lessonLink(nextPythonIndex, lessonStatus(data, nextPythonIndex).row?.drill_passed ? "checkpoint" : "learn")
+      : nextWorkshop
+        ? pathHref(skill!.id, nextWorkshop.id)
+        : hasPath(skill?.id)
+          ? "/projects?module=" + pathEntries[pathEntries.length - 1]?.id
+          : "/my-learning",
     projectHref =
       hasPath(skill?.id) && pathEntries.length
         ? "/projects?module=" +
@@ -59,9 +75,9 @@ export default function Home() {
         <p className="text-slate-300">
           <Greeting />
         </p>
-        <a href="/explore" className="text-sm text-cyan-300">
+        <Link href="/explore" className="text-sm text-cyan-300">
           Explore all skills ↗
-        </a>
+        </Link>
       </div>
       {loading ? (
         <section className="panel" role="status">
@@ -85,10 +101,10 @@ export default function Home() {
             and choose the path you want to study first.
           </p>
           <Button asChild className="mt-6">
-            <a href="/explore">
+            <Link href="/explore">
               Explore the skill catalog
               <ArrowRight />
-            </a>
+            </Link>
           </Button>
           <a
             href="/learn?sample=1"
@@ -96,14 +112,17 @@ export default function Home() {
           >
             Try a Python lesson
           </a>
+          <ol className="mt-8 grid gap-3 border-t border-foreground/10 pt-6 sm:grid-cols-3" aria-label="Your first learning session">
+            <li className="first-step"><span>01 · EXPLORE</span><strong>See what each skill does</strong></li>
+            <li className="first-step"><span>02 · FOCUS</span><strong>Choose your primary path</strong></li>
+            <li className="first-step"><span>03 · LEARN</span><strong>Complete your first activity</strong></li>
+          </ol>
         </section>
       ) : (
         <>
           <section className="panel border-cyan-300/20 themed-hero">
             <p className="eyebrow">FOCUS MODE · YOUR PRIMARY PATH</p>
-            <h1 className="mt-3 text-3xl font-bold sm:text-5xl">
-              {skill.name}
-            </h1>
+            <h1 className="mt-3 text-3xl font-bold sm:text-5xl">{skill.name}</h1>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
               {skill.available
                 ? pendingAssessment
@@ -122,7 +141,7 @@ export default function Home() {
                         ? assessmentLink(pendingAssessment.id)
                         : finished
                           ? projectHref
-                          : learningHref
+                          : nextHref
                       : "/explore/" + skill.id
                   }
                 >
@@ -136,13 +155,31 @@ export default function Home() {
                   <ArrowRight />
                 </a>
               </Button>
-              <a href="/explore" className="text-sm text-cyan-300 underline">
+              <Link href="/explore" className="text-sm text-cyan-300 underline">
                 Change primary path
-              </a>
+              </Link>
             </div>
           </section>
+          {skill.available && !pendingAssessment && !finished && (
+            <section className="next-learning mt-6 rounded-3xl border border-cyan-300/20 p-6 sm:p-8" aria-labelledby="next-learning-title">
+              <div className="flex flex-wrap items-start justify-between gap-5">
+                <div className="max-w-2xl">
+                  <p className="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+                  <h2 id="next-learning-title" className="mt-2 text-2xl font-semibold sm:text-3xl">{nextTitle}</h2>
+                  <p className="mt-3 leading-7 text-slate-300">
+                    {nextPython?.lesson.intro || nextWorkshop?.outcome || "Choose your next activity from the roadmap."}
+                  </p>
+                </div>
+                <Button asChild><a href={nextHref}>Open this lesson <ArrowRight /></a></Button>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-foreground/10 pt-5">
+                <span className="text-sm text-slate-300">{completed} of {total} checkpoints passed</span>
+                <a href="/my-learning" className="text-sm text-cyan-200 underline">See the full roadmap</a>
+              </div>
+            </section>
+          )}
           {skill.available && <LearningActivity />}
-          {skill.available && (
+          {skill.id === "python" && skill.available && (
             <section className="mt-6 grid gap-4 sm:grid-cols-3">
               <a href="/my-learning" className="panel hover:border-cyan-300/30">
                 <p className="eyebrow">MY LEARNING</p>
@@ -267,11 +304,11 @@ export default function Home() {
         <DialogContent className="bg-card">
           <DialogHeader>
             <DialogTitle>{brand.assistant}</DialogTitle>
-            <DialogDescription>Tutor preview</DialogDescription>
+            <DialogDescription>Lesson guidance</DialogDescription>
           </DialogHeader>
           <p className="leading-7 text-slate-300">
-            The AI tutor is not connected yet. For now, use the explanations and
-            expandable hints in your lessons.
+            Open a lesson to see its explanations and ask for structured hints.
+            Live AI responses are not active yet.
           </p>
           <Button asChild>
             <a href={skill?.available ? learningHref : "/explore"}>

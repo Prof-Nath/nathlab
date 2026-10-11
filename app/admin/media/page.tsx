@@ -1,6 +1,7 @@
 import { PageFrame } from "@/app/site-shell";
+import Link from "next/link";
 import { identity, owner } from "@/lib/server";
-import { media } from "@/lib/learning/media";
+import { media, publishedVideos } from "@/lib/learning/media";
 export const dynamic = "force-dynamic";
 export default async function MediaProduction() {
   const user = await identity();
@@ -11,12 +12,12 @@ export default async function MediaProduction() {
         <p className="mt-4 text-slate-300">
           Sign in with the owner account to view video production.
         </p>
-        <a href="/" className="mt-5 inline-block text-cyan-300">
+        <Link href="/" className="mt-5 inline-block text-cyan-300">
           Back to dashboard
-        </a>
+        </Link>
       </PageFrame>
     );
-  const published = media.filter((v) => v.status === "published").length;
+  const published = publishedVideos().length;
   return (
     <PageFrame>
       <a href="/admin" className="text-cyan-300">
@@ -26,7 +27,7 @@ export default async function MediaProduction() {
       <h1 className="mt-3 text-4xl font-bold">Visual lesson production</h1>
       <p className="mt-5 max-w-3xl leading-8 text-slate-300">
         {published} published · {media.length - published} planned. The player
-        supports videos, captions and transcripts. Planned tutorials appear here
+        supports hosted videos and reviewed YouTube embeds with transcripts. Planned tutorials appear here
         until they have been produced, checked for accuracy and published.
       </p>
       <section className="panel my-7">
@@ -39,6 +40,11 @@ export default async function MediaProduction() {
           A script or an AI-generated recording needs a teaching review before
           learners see it. Uploading and reviewing media from this dashboard is
           a later step; this list currently comes from the course source files.
+        </p>
+        <p className="mt-3 leading-7 text-slate-400">
+          A reviewed YouTube video can be published by adding its eleven-character video ID,
+          duration, review date and transcript to the media catalog. The learner chooses
+          when to load the privacy-enhanced player. Videos without a transcript stay hidden.
         </p>
       </section>
       <div className="grid gap-5 md:grid-cols-2">

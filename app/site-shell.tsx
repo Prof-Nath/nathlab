@@ -276,15 +276,15 @@ export function SiteHeader() {
       </div>
       <nav
         aria-label="Mobile learning navigation"
-        className="grid grid-cols-3 border-t border-foreground/5 px-2 lg:hidden"
+        className="grid grid-cols-4 border-t border-foreground/5 px-2 lg:hidden"
       >
-        {primary.slice(1).map(([name, url]) => (
+        {primary.map(([name, url]) => (
           <a
             key={url}
             href={url}
             aria-current={active(url) ? "page" : undefined}
             className={
-              "px-1 py-3 text-center text-sm " +
+              "min-w-0 px-1 py-3 text-center text-xs sm:text-sm " +
               (active(url)
                 ? "border-b-2 border-cyan-300 text-cyan-200"
                 : "text-slate-400")

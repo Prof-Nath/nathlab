@@ -1,0 +1,55 @@
+# NathLab owner handbook
+
+This handbook describes controls that exist in the current repository. NathLab is a temporary configurable product name. Nath AI remains the tutor name.
+
+## Owner access
+
+Owner authorization is enforced by the existing server-side owner policy. Owner pages live under `/admin`; normal learners must not be given owner configuration or review permissions.
+
+Current owner surfaces include:
+
+- `/admin` — overview
+- `/admin/preview` — read-only curriculum preview
+- `/admin/projects` — submitted project review
+- `/admin/feedback` — learner feedback and partner enquiries
+- `/admin/media` — lesson-media status
+- `/admin/tutor` — Nath AI policy and usage state
+- `/admin/billing` — plan configuration, grants, and billing state
+
+Preview Mode must remain read-only. It must not award XP, pass checkpoints, alter streaks, or create project evidence.
+
+## Curriculum and lesson editing
+
+Python curriculum definitions are in `lib/learning/curriculum.ts` and drill fixtures are under `public/drills`. Cross-track workshop content is in `lib/paths/workshops.json`, with privileged checkpoint answers served only through authorized server routes. Preserve all published IDs because progress records reference them.
+
+Use `docs/COURSE-AUTHORING.md` for course conventions and `docs/VISUAL-LEARNING.md` for diagrams. Run the curriculum, drill, Arena, workshop, and build checks before publishing.
+
+## Exercises and assessments
+
+Python drills use the local Pyodide worker under `public/drills`. It is suitable for learning practice; it is not a secure, cheating-resistant server assessment environment. Arena privileged cases remain server-controlled. Web previews retain their sandbox and restrictive resource policy. Never move answer banks into public client data.
+
+## Projects, reviews, and career evidence
+
+Learners save project drafts and submit immutable versions. Owner review is separate from automated checks. The private career panel includes only accepted submissions with complete stored review checks. A submission does not become a verified achievement merely because it was opened or submitted.
+
+There is no public portfolio publishing or credential-issuance registry in this release. LinkedIn preparation is manual and learner-controlled.
+
+## Nath AI
+
+Nath AI uses the provider-independent architecture described in `docs/V28-NATH-AI.md`. The owner tutor page shows the configured policy and usage records. Keep provider keys on the server. A model provider must not be enabled or spending limits raised without an owner-approved cost and privacy review.
+
+## Feedback and partner enquiries
+
+The public `/feedback` and `/partners` flows store private enquiries for the signed-in learner and owner queue. Reply and status changes occur through the authorized feedback API. Keep enquiry content private and do not treat an enquiry as a partnership agreement.
+
+## Plans and subscriptions
+
+`docs/V27-ACCESS-AND-BILLING.md` describes the entitlement system. Payment routes remain disabled until a verified merchant provider, webhook validation, legal terms, and explicit owner approval are in place. Never store raw card data.
+
+## Branding and external links
+
+Brand values live in the central brand configuration. The Opportunity Checker URL is configured with `NEXT_PUBLIC_OPPORTUNITY_CHECKER_URL`. Do not infer or transfer identity through that referral link. The logo directions remain proposals; no deployed logo or favicon should change without owner approval.
+
+## Deployment and recovery
+
+Build with `npm run build`. Publishing uses the existing Sites project ID in `.openai/hosting.json` and the established Sites workflow. Do not create a replacement Site. Apply D1 migrations in numeric order and never replay a production migration blindly. See `docs/RECOVERY-HANDOFF.md` before maintenance or handoff.

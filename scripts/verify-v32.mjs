@@ -11,7 +11,8 @@ assert.equal(career.safeWorkLink('https://example.test/work'),'https://example.t
 const notes = (await load('lib/learning/lesson-notes.ts')).lessonNotes;
 const workshops = JSON.parse(await readFile('lib/paths/workshops.json','utf8'));
 assert.equal(Object.keys(notes).length,5);
-for(const [id,note] of Object.entries(notes)) { assert.ok(id === 'python-start-hello' || workshops.some(w=>w.id===id)); assert.ok(note.concepts.length>=2&&note.practice&&note.conclusion); }
+const visualKinds=new Set(['python-execution','cyber-risk','ai-evaluation','web-request','design-evidence']);
+for(const [id,note] of Object.entries(notes)) { assert.ok(id === 'python-start-hello' || workshops.some(w=>w.id===id)); assert.ok(note.concepts.length>=2&&note.practice&&note.conclusion); assert.ok(visualKinds.has(note.visual)); }
 assert.deepEqual(notes['ai-workshop-5'].matrix,{tp:2,fp:1,fn:1,tn:6});
 const require=createRequire(import.meta.url), wranglerRequire=createRequire(require.resolve('wrangler/package.json'));
 const {Miniflare}=wranglerRequire('miniflare');

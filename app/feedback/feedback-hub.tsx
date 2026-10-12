@@ -177,7 +177,14 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
       ) : !account?.signedIn ? (
         <a
           className="text-primary underline"
-          href="/signin-with-chatgpt?return_to=%2Ffeedback"
+          href={
+            "/signin-with-chatgpt?return_to=" +
+            encodeURIComponent(
+              context && (kind === "sponsorship" || kind === "partnership")
+                ? "/feedback?kind=" + kind + "&from=" + encodeURIComponent(context)
+                : "/feedback",
+            )
+          }
         >
           Sign in to send and track feedback
         </a>

@@ -1,4 +1,5 @@
 "use client";
+import { LearningNote } from '@/components/learning-note';
 import {AccessNotice} from "@/components/access-notice";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
@@ -164,6 +165,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
 
       <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <main className="space-y-6">
+          <LearningNote id={module.id}/>
           {module.sections.map((section) => (
             <section className="panel prose-copy" key={section.title}>
               <h2>{section.title}</h2>

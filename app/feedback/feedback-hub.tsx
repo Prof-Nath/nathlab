@@ -1,4 +1,5 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PageFrame, useAccount } from "@/app/site-shell";
 import { Button } from "@/components/ui/button";
@@ -12,59 +13,52 @@ import {
 import { clientAPI } from "@/lib/client-api";
 import type { Ticket, FeedbackMessage } from "@/lib/feedback";
 export function FeedbackHub({ admin = false }: { admin?: boolean }) {
+  const { account } = useAccount();
+  return <FeedbackSession key={`${admin}-${account?.email || "anonymous"}`} admin={admin}/>;
+}
+function FeedbackSession({ admin }: { admin: boolean }) {
+  const params = useSearchParams();
   const { account, loading: accountLoading } = useAccount();
   const [tickets, setTickets] = useState<Ticket[]>([]),
     [page, setPage] = useState(0),
     [more, setMore] = useState(false),
-    [selected, setSelected] = useState(""),
+    [selected, setSelected] = useState(params.get("id") || ""),
     [thread, setThread] = useState<{
       ticket: Ticket;
       messages: FeedbackMessage[];
     } | null>(null);
-  const [kind, setKind] = useState("problem"),
+  const [kind, setKind] = useState(["sponsorship", "partnership"].includes(params.get("kind") || "") ? params.get("kind")! : "problem"),
     [subject, setSubject] = useState(""),
     [body, setBody] = useState(""),
-    [context, setContext] = useState(""),
+    [context] = useState(params.get("from") || ""),
     [reply, setReply] = useState(""),
     [error, setError] = useState(""),
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false),
-    [loading, setLoading] = useState(false);
+    [loadedList, setLoadedList] = useState("");
   const requestId = useRef(""),
     replyId = useRef("");
   const base = "/api/v1/feedback?" + (admin ? "owner=1&" : "");
+  const loading = !!account?.signedIn && loadedList !== base + page;
   const loadList = useCallback(async () => {
-    const v = await clientAPI<{ tickets: Ticket[]; hasMore: boolean }>(
-      base + "page=" + page,
-    );
-    setTickets(v.tickets);
-    setMore(v.hasMore);
+    try {
+      const v = await clientAPI<{ tickets: Ticket[]; hasMore: boolean }>(base + "page=" + page);
+      setTickets(v.tickets);
+      setMore(v.hasMore);
+    } finally { setLoadedList(base + page); }
   }, [base, page]);
-  useEffect(() => {
-    const p = new URLSearchParams(location.search);
-    setContext(p.get("from") || "");
-    setSelected(p.get("id") || "");
-    const enquiryKind = p.get("kind");
-    if (enquiryKind === "sponsorship" || enquiryKind === "partnership") setKind(enquiryKind);
-  }, []);
   useEffect(() => {
     if (!account?.signedIn || (admin && !account.isOwner)) return;
     let active = true;
-    setLoading(true);
     loadList()
       .catch((e) => {
         if (active) setError(e.message);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
       });
     return () => {
       active = false;
     };
   }, [account?.signedIn, account?.isOwner, admin, loadList]);
   useEffect(() => {
-    setThread(null);
-    setReply("");
     replyId.current = "";
     if (!selected || !account?.signedIn) return;
     let active = true;
@@ -111,6 +105,7 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
       requestId.current = "";
       setSubject("");
       setBody("");
+      setReply("");
       setSelected(v.id);
       setMessage(
         "Sent privately to the owner. Replies will appear here and in Updates.",
@@ -150,6 +145,8 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
     });
   }
   function select(id: string) {
+    setReply("");
+    setThread(null);
     setSelected(id);
     setError("");
     setMessage("");
@@ -291,7 +288,7 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
             </section>
             {selected ? (
               <section className="panel">
-                {!thread ? (
+                {!thread || thread.ticket.id !== selected ? (
                   <p role="status">Loading conversation…</p>
                 ) : (
                   <>

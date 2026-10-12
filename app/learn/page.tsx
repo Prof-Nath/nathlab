@@ -1,7 +1,8 @@
 "use client";
+import { LearningNote } from '@/components/learning-note';
 import {AccessNotice} from "@/components/access-notice";
 import { assessmentLink } from "@/lib/learning/module-gates";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   BookOpen,
@@ -19,7 +20,8 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { LegacyProgress } from "./legacy-progress";
 import { DeepLesson } from "./deep-lesson";
-import { Drill } from "./drill";
+const LazyDrill = lazy(() => import("./drill").then(module => ({default:module.Drill})));
+function Drill(props: React.ComponentProps<typeof import("./drill").Drill>) { return <Suspense fallback={<p role="status">Preparing Python practice…</p>}><LazyDrill {...props}/></Suspense>; }
 import { SiteHeader } from "@/app/site-shell";
 import { LessonVideo } from "@/app/lesson-video";
 import { ModuleRecap } from "./module-recap";
@@ -27,7 +29,7 @@ import { videoFor } from "@/lib/learning/media";
 import roadmap from "@/lib/learning/python-roadmap.json";
 
 import { lessons } from "@/lib/learning/lessons";
-import { lessonId } from "@/lib/learning/catalog";
+import { lessonId } from "@/lib/learning/curriculum";
 import { useLearning } from "@/lib/learning/use-learning";
 import {
   courseLessons,
@@ -490,6 +492,7 @@ export default function Learn() {
                   <p>{lesson.tip}</p>
                 </div>
               </section>
+              <LearningNote id={lessonId(index)}/>
               <DeepLesson
                 key={"concept-" + index}
                 index={index}

@@ -230,4 +230,3 @@ export const skills: Skill[] = [
 ];
 export const skillById = (id: string | null | undefined) =>
   skills.find((s) => s.id === id);
-export { lessonId } from "./curriculum";

@@ -17,6 +17,7 @@ export default function Profile() {
         <a href="/welcome">Replay the welcome</a>
         <a href="/newsletter">Newsletter preferences</a>
         <a href="/portfolio">My private portfolio</a>
+        <a href="/portfolio#career-profile">LinkedIn career profile tools</a>
         <a href="/labs">Practical labs</a>
         <a href="/my-learning">My learning progress</a>
         <a href="/privacy">Privacy and data</a>

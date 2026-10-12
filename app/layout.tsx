@@ -7,10 +7,10 @@ import { brand } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: brand.name + " | " + brand.tagline,
   description:
-    "Practical technology learning through guided lessons, assignments and projects.",
+    "Explore technology, focus on a skill, practise with feedback and build work you can explain. A product of THE BLUES.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: brand.favicon,
+    shortcut: brand.favicon,
   },
 };
 

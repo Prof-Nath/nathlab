@@ -44,6 +44,8 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
     const p = new URLSearchParams(location.search);
     setContext(p.get("from") || "");
     setSelected(p.get("id") || "");
+    const enquiryKind = p.get("kind");
+    if (enquiryKind === "sponsorship" || enquiryKind === "partnership") setKind(enquiryKind);
   }, []);
   useEffect(() => {
     if (!account?.signedIn || (admin && !account.isOwner)) return;
@@ -168,7 +170,7 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
       <p className="my-4 max-w-3xl leading-7 text-muted-foreground">
         {admin
           ? "Read private reports, reply to learners and track what needs attention. Replies appear in the learner’s on-site inbox; email opens your own mail app."
-          : "Tell us what could be better or report something that stopped you learning. Your report and signed-in email are shared with the owner, never posted publicly. Please leave out passwords and sensitive information."}
+          : "Send feedback, report a problem or enquire about working together. Your message and signed-in email are shared with the owner, never posted publicly. Please leave out passwords and sensitive information."}
       </p>
       {accountLoading ? (
         <p role="status">Loading your account…</p>
@@ -250,7 +252,7 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
                     }
                   >
                     <span className="text-sm text-muted-foreground">
-                      {t.kind === "problem" ? "Problem" : "Suggestion"} ·{" "}
+                      {({ problem: "Problem", suggestion: "Suggestion", sponsorship: "Sponsorship enquiry", partnership: "Partnership enquiry" } as Record<string, string>)[t.kind] || "Feedback"} ·{" "}
                       {t.status}
                     </span>
                     <b className="mt-1 block break-words">{t.subject}</b>
@@ -406,6 +408,8 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
                       <SelectItem value="suggestion">
                         Suggestion or feedback
                       </SelectItem>
+                      <SelectItem value="sponsorship">Sponsorship enquiry</SelectItem>
+                      <SelectItem value="partnership">Partnership enquiry</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -424,7 +428,7 @@ export function FeedbackHub({ admin = false }: { admin?: boolean }) {
                 <label className="block" htmlFor="feedback-body">
                   {kind === "problem"
                     ? "What happened? What did you expect, and how can we repeat it?"
-                    : "Your feedback"}
+                    : kind === "sponsorship" || kind === "partnership" ? "Tell us about your organization, idea and how we could work together" : "Your feedback"}
                   <textarea
                     id="feedback-body"
                     className="form-field"

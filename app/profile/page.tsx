@@ -5,6 +5,11 @@ import { AvatarPicker } from "./avatar-picker";
 export default function Profile() {
   return (
     <PageFrame>
+      <header className="mb-8 max-w-2xl">
+        <p className="eyebrow">YOUR LEARNING IDENTITY</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-5xl">A profile that grows with you.</h1>
+        <p className="mt-3 leading-7 text-muted-foreground">Choose how you appear in your learning space, manage your preferences and revisit the work you have built.</p>
+      </header>
       <ProfileForm />
       <AvatarPicker />
       <LearningActivity preferences />

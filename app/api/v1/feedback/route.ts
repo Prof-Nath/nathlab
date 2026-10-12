@@ -76,7 +76,7 @@ export async function POST(request: Request) {
         !uuid(id) ||
         !subject ||
         !body ||
-        !["problem", "suggestion"].includes(v.kind)
+        !["problem", "suggestion", "sponsorship", "partnership"].includes(v.kind)
       )
         return json(
           {

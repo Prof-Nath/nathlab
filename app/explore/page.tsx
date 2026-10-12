@@ -17,12 +17,12 @@ export default function Explore() {
         Artificial Intelligence, Web Development and UI/UX. Other skills have
         introductions while their learning paths are in preparation.
       </div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="Technology skills">
         {skills.map((s) => (
           <a
             href={"/explore/" + s.id}
             key={s.id}
-            className="panel group flex flex-col transition hover:border-cyan-300/40 focus-visible:outline-2 focus-visible:outline-cyan-300"
+            className="panel group flex flex-col transition hover:-translate-y-1 hover:border-cyan-300/40 focus-visible:outline-2 focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <div className="flex items-center justify-between">
               <span

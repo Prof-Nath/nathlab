@@ -304,6 +304,9 @@ export function PageFrame({ children }: { children: React.ReactNode }) {
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:py-12">
         {children}
       </main>
+      <footer className="mx-auto max-w-6xl border-t border-foreground/10 px-4 py-5 text-xs text-muted-foreground sm:px-7">
+        A product of {brand.parent}
+      </footer>
     </>
   );
 }

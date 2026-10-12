@@ -6,6 +6,11 @@ export const brand = {
   accentName: "Lab",
   assistant: "Nath AI",
   tagline: "Learn. Build. Prove.",
+  favicon: "/favicon.svg",
+  // Keep unset until the owner has verified a public contact address.
+  emailIdentity: null as string | null,
+  colors: { ink: "#07101f", accent: "#67e8f9" },
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://nathlab.prof-nath.chatgpt.site",
 };
 
 // Verified owner-operated companion application. Override on a future domain change.

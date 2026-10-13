@@ -1,6 +1,10 @@
-// Public classifications contain no assessment answers, prices or provider secrets.
+// Public policy metadata contains no assessment answers or provider secrets.
 export const featureKeys = ['pathways', 'arena', 'labs', 'projects'] as const;
 export type Feature = typeof featureKeys[number];
+// Owner-proposed launch price. This is neither an offer for sale nor billing activation.
+export const focusProProposal = {
+  name: 'Focus Pro', currency: 'NGN', monthlyMinor: 225000, status: 'draft',
+} as const;
 export type Policy = {
   mode: 'open_beta' | 'enforced'; protectedBefore: string | null;
   freeModules: {python: number; cybersecurity: number; ai: number; web: number; design: number};
@@ -12,7 +16,7 @@ export const defaultPolicy: Policy = {
  mode:'open_beta', protectedBefore:null,
  freeModules:{python:7,cybersecurity:4,ai:10,web:4,design:4},
  proFeatures:{pathways:true,arena:true,labs:true,projects:true},
- prices:{NGN:{monthly:null,annual:null},USD:{monthly:null,annual:null}},aiDaily:0,aiMonthly:0,
+ prices:{NGN:{monthly:focusProProposal.monthlyMinor,annual:null},USD:{monthly:null,annual:null}},aiDaily:0,aiMonthly:0,
 };
 export function validPolicy(value: unknown): value is Policy {
  if(!value||typeof value!=='object')return false;

@@ -1,3 +1,9 @@
+// Public addresses only. The private owner address stays in lib/server.ts.
+export const contacts = {
+  official: 'thebluesinternational@gmail.com',
+  support: 'thebluessupport@gmail.com',
+} as const;
+
 // Content and branding are independent so the site can be renamed later.
 export const brand = {
   name: "NathLab",
@@ -7,8 +13,8 @@ export const brand = {
   assistant: "Nath AI",
   tagline: "Learn. Build. Prove.",
   favicon: "/favicon.svg",
-  // Keep unset until the owner has verified a public contact address.
-  emailIdentity: null as string | null,
+  // Owner-approved public identity. This does not configure email delivery.
+  emailIdentity: contacts.official,
   colors: { ink: "#07101f", accent: "#67e8f9" },
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://nathlab.prof-nath.chatgpt.site",
 };

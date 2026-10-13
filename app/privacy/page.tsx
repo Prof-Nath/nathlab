@@ -1,13 +1,14 @@
 import { PageFrame } from "@/app/site-shell";
-import { brand } from "@/lib/site-config";
+import { brand, contacts } from "@/lib/site-config";
 export default function Privacy() {
   return (
     <PageFrame>
       <article className="panel prose-copy max-w-3xl">
         <p className="eyebrow">YOUR DATA</p>
         <h1>What {brand.name} records</h1>
+        <p>This describes current beta functionality. Full privacy and legal launch review remains pending.</p>
         <p>
-          Your account identifies you through the site's sign-in service. When
+          Your account identifies you through the site’s sign-in service. When
           you save a profile, we store your learner name, account email,
           optional LinkedIn profile link and analytics preference. Your LinkedIn
           link is private and does not connect your LinkedIn account.
@@ -110,7 +111,7 @@ export default function Privacy() {
         <p>
           Recent conversations are limited to 20 turns per activity and 100 total.
           Turns older than 30 days are hidden and cleaned when you next request
-          guidance. You can delete an activity's saved conversation from its
+          guidance. You can delete an activity’s saved conversation from its
           tutor panel. A separate metadata ledger retains request identifiers,
           hashed request fingerprints and dates for rate limiting and replay
           protection; it contains no question or code text and is not deleted
@@ -122,8 +123,11 @@ export default function Privacy() {
         <p>
           Only the owner can open the analytics and subscriber dashboard. The
           site is currently in open beta. You can edit your profile or withdraw
-          consent at any time. Contact the person who invited you to {brand.name} to
-          request removal of your stored profile or subscription record.
+          consent at any time. For a data access, export or removal request, email{' '}
+          <a href={`mailto:${contacts.support}`}>{contacts.support}</a>. Self-service
+          account deletion and full data export are not available. Requests need
+          identity verification and manual handling; this page does not promise
+          immediate deletion or a recovery capability that has not been tested.
         </p>
         <a href="/profile" className="text-cyan-300 underline">
           Manage my profile and preferences

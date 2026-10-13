@@ -8,10 +8,12 @@ Checkpoint reverified on 13 October 2026 (Africa/Lagos). See `docs/PROGRESS-CHEC
 - Production URL: `https://nathlab.prof-nath.chatgpt.site`
 - V32 career checkpoint: repository commit `40db310afddf30fa79c1a9cd72d9ab6affa1d600`, deployed as production revision 36
 - Current production checkpoint: revision 37, commit `d1cf3d3880f636afc496292865f4311dac0bc828`
+- Latest verified production: revision 38, navigation fix `e4b21a81e8c5656b1300f19451790b6624a06e63`
+- Launch-sprint source is saved separately without deployment; read `FEATURE_ROADMAP.md`, `docs/LAUNCH-SPRINT-2026-10-13.md`, and `docs/GITHUB-RECOVERY.md`.
 - Source hosting configuration: `.openai/hosting.json`
 - Runtime: Node.js 22+, vinext/React, Cloudflare Worker, D1/Drizzle
 
-The deployed source was recovered from the existing source repository after automated workspace maintenance removed the local checkout. A subsequent documentation-only Git commit may be newer than the production commit. A separate offline source export and production D1 data export were not created; do not describe them as backups.
+The deployed source was recovered from the existing source repository after automated workspace maintenance removed the local checkout. Undeployed sprint commits may be newer than the production commit. Use the tracked-source ZIP and Git-history bundle delivered with the sprint report for code recovery. No production D1 data export or verified restore was created; source exports are not learner-data backups.
 
 ## Restore prerequisites
 

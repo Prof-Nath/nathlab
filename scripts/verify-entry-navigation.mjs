@@ -6,13 +6,13 @@ import ts from 'typescript';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-// Render the actual landing component. Replace only its imported image/icon
+// Render the actual landing component. Replace imported presentation
 // dependencies; link elements and hrefs remain the production implementation.
 let landing = await readFile('app/public-landing.tsx', 'utf8');
 assert.ok(!landing.includes("from 'next/link'"), 'Primary entry links must not depend on the broken client router');
 landing = landing.replace(/^import .*;\n/gm, '');
 const symbols = ['ArrowRight','ArrowUpRight','BookOpen','Braces','Code2','Compass','Layers3','Palette','ShieldCheck','Sparkles'];
-const source = `const React=__React; const Image=p=>React.createElement('img',p); const {${symbols.join(',')}}=__icons; const brand=__brand; const relatedApps=__related; const skills=__skills;\n${landing}`;
+const source = `const React=__React; const Image=p=>React.createElement('img',p); const SupportContacts=()=>null; const {${symbols.join(',')}}=__icons; const brand=__brand; const relatedApps=__related; const skills=__skills;\n${landing}`;
 const js = ts.transpileModule(source, { compilerOptions: { jsx: ts.JsxEmit.React, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const exports = {};
 new Function('exports','__React','__icons','__brand','__related','__skills',js)(exports,React,Object.fromEntries(symbols.map(s=>[s,()=>React.createElement('svg')])),{name:'Temporary brand',parent:'THE BLUES',assistant:'Nath AI'},{opportunityChecker:'https://opportunity.example.test'},['python','cybersecurity','ai','web','design'].map(id=>({id,name:id,intro:'Skill introduction'})));

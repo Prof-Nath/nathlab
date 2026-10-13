@@ -1,4 +1,5 @@
 "use client";
+import { SupportContacts } from '@/components/support-contacts';
 import {
   createContext,
   useContext,
@@ -306,6 +307,7 @@ export function PageFrame({ children }: { children: React.ReactNode }) {
       </main>
       <footer className="mx-auto max-w-6xl border-t border-foreground/10 px-4 py-5 text-xs text-muted-foreground sm:px-7">
         A product of {brand.parent}
+        <SupportContacts />
       </footer>
     </>
   );

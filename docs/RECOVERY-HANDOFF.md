@@ -1,16 +1,17 @@
 # NathLab recovery and continuation handoff
 
-Verified on 12 October 2026. This file records what can be recovered from the repository without exposing secrets.
+Checkpoint reverified on 13 October 2026 (Africa/Lagos). See `docs/PROGRESS-CHECKPOINT-2026-10-13.md` for phase status and testing limits. This file records what can be recovered without exposing secrets.
 
 ## Identity and deployment
 
 - Existing Sites project ID: `appgprj_6ab6ebb4d8348191af7ff384b69335c7`
 - Production URL: `https://nathlab.prof-nath.chatgpt.site`
 - V32 career checkpoint: repository commit `40db310afddf30fa79c1a9cd72d9ab6affa1d600`, deployed as production revision 36
+- Current production checkpoint: revision 37, commit `d1cf3d3880f636afc496292865f4311dac0bc828`
 - Source hosting configuration: `.openai/hosting.json`
 - Runtime: Node.js 22+, vinext/React, Cloudflare Worker, D1/Drizzle
 
-The repository commit is verified and deployable. A separate offline source export and a production D1 data export were not created by this work; do not describe them as backups.
+The deployed source was recovered from the existing source repository after automated workspace maintenance removed the local checkout. A subsequent documentation-only Git commit may be newer than the production commit. A separate offline source export and production D1 data export were not created; do not describe them as backups.
 
 ## Restore prerequisites
 

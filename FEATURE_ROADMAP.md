@@ -1,6 +1,6 @@
 # Feature roadmap
 
-Document version: 1.0 · 13 October 2026 · THE BLUES
+Document version: 1.1 · 13 October 2026 · THE BLUES
 
 Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e63`. Launch-sprint source changes are not deployed without owner approval. NathLab remains a replaceable codename; Nath AI keeps its name.
 
@@ -17,8 +17,8 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 | Data Analysis / Data Science / Cloud / SQL / GIS | Planned full paths | Introductions/sample discovery only. Do not advertise full authored courses |
 | New skills | Planned | Expand after validating current learning quality and launch reliability |
 | Structured learning progression | Completed | Lesson/practice/checkpoint gates, stable IDs and persisted drafts; actual signed-in production journey remains Blocked for acceptance |
-| Videos | Partial framework; Planned production | Player, captions/transcript support, lazy loading and alternative material; 0 published, 30 planned briefs |
-| Instructional diagrams | Partial | 5 reviewed foundational concept flows and AI matrix; no all-lesson visual coverage |
+| Videos | Partial framework; Planned production | Hosted/YouTube metadata validation aligned, caption filename fix, workshop placements and transcript readability; 0 published, 30 planned briefs |
+| Instructional diagrams | Partial | 5 reviewed foundational concept flows and AI matrix; available in Owner Preview, numbered narrow-screen fallback; no all-lesson visual coverage |
 | Coding/playgrounds/labs | Partial | Real local Pyodide practice, sandboxed browser preview, deterministic defensive/AI/design labs; local Python is not a secure high-stakes assessment runner |
 | Projects / evidence / review | Completed foundation | Private drafts, immutable submissions, review criteria, owner feedback and revision workflow; human review capacity must be planned |
 | Private portfolio / career preparation | Partial | Reviewed-evidence summaries and manual LinkedIn-ready copies; edited descriptions session-only |
@@ -31,6 +31,7 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 | Profile / avatars / themes | Completed foundation | Profile preferences and code-rendered character choices; original supplied avatar references Blocked because assets are missing |
 | LinkedIn | Partial | Private validated profile URL + manual project preparation; no OAuth, auto-posting or credential synchronization |
 | Newsletter | Partial | Consent/subscription records and owner counts; email delivery is not connected |
+| Owner Preview | Completed bounded sprint; authenticated browser acceptance Blocked | Server-authorized inventory for five authored paths, ten introductions, nine labs, Python Arena, assessments/project briefs and honest media status; local-only hints and no learning-state writes in isolated tests |
 | Owner analytics | Partial | Real recorded counts, consented activity, paths, projects, feedback, billing/tutor foundations; no invented revenue, retention or conversions |
 | Sponsorships / partnerships | Partial | Enquiry information and private owner queue; no funded-cohort allocation, scholarship administration, donation processing or existing-partner claims |
 | Free/Pro | Partial | Server entitlement rules, open-beta protection, administrative grants, subscription-state foundations; billing remains disabled |
@@ -71,3 +72,7 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 - Sponsorship: consented funded-cohort allocation, auditable access grants and real partnership operations.
 
 Update this file in the same commit as future implementation changes. Preserve status history through Git; do not silently relabel planned work as completed.
+
+## Sprint 1 checkpoint · source only
+
+See `docs/SPRINT-1-LEARNER-EXPERIENCE.md` for the audit, fixes and evidence. Production remains revision 38. Source synchronization is not deployment. All existing future requirements above are preserved; no planned feature became complete solely through navigation improvements. The five previously reported invisible features were not individually named in the documents or recoverable conversation context, so their exact acceptance list remains unresolved.

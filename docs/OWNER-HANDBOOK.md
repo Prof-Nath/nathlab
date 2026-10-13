@@ -18,6 +18,16 @@ Current owner surfaces include:
 
 Preview Mode must remain read-only. It must not award XP, pass checkpoints, alter streaks, or create project evidence.
 
+### Sprint 1 preview navigation
+
+Open `/admin/preview`, then choose one of the five visible path cards. Use the path selector and module buttons to inspect every authored lesson/workshop, project rubric and Python assessment. The teaching notes and five original diagrams are now visible here too. The standalone **Practical labs** view includes all three defensive investigations and six AI prompt exercises; **Introductions and samples** includes all ten catalogue subjects. A sample is not a full course. **Media** separates actual published videos from unproduced briefs; `/admin/media` is also in the owner menu.
+
+Direct selection URLs are supported, for example `/admin/preview?skill=ai&module=ai-workshop-5`, `/admin/preview?lab=lab-cyber-auth` and `/admin/preview?introduction=sql`. Server authorization is required on both the page and the preview API; a query parameter or client flag cannot grant ownership. Wrong-path IDs fail closed.
+
+Run/check/reset in Python, Web and design preview workspaces are local. Lab checks send an unsaved artifact to an owner-only, same-origin endpoint using the existing rule checker; the endpoint does not save drafts, submissions, tutor questions, XP or passes. Preview Nath AI offers local progressive curriculum hints only. No provider is activated. Edits are temporary and should be copied/downloaded before leaving.
+
+The explicitly labeled **Learner Mode** link leaves preview. Normal account locks, saving, XP and prerequisites apply there. It is not a read-only owner shortcut.
+
 ## Curriculum and lesson editing
 
 Python curriculum definitions are in `lib/learning/curriculum.ts` and drill fixtures are under `public/drills`. Cross-track workshop content is in `lib/paths/workshops.json`, with privileged checkpoint answers served only through authorized server routes. Preserve all published IDs because progress records reference them.

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 export type InstructionalVisualKind =
   | 'python-execution'
   | 'cyber-risk'
@@ -45,12 +46,13 @@ const visuals: Record<InstructionalVisualKind, {
 
 export function InstructionalVisual({ kind }: { kind: InstructionalVisualKind }) {
   const visual = visuals[kind];
-  const titleId = `visual-${kind}-title`;
-  const descriptionId = `visual-${kind}-description`;
+  const instance = useId();
+  const titleId = `visual-${kind}-${instance}-title`;
+  const descriptionId = `visual-${kind}-${instance}-description`;
 
   return (
     <figure className="my-5 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
-      <div className="overflow-x-auto" tabIndex={0} aria-label={`${visual.title} diagram`}>
+      <div className="hidden overflow-x-auto sm:block" tabIndex={0} aria-label={`${visual.title} diagram`}>
         <svg
           viewBox="0 0 760 210"
           className="h-auto w-full min-w-[620px]"
@@ -60,7 +62,7 @@ export function InstructionalVisual({ kind }: { kind: InstructionalVisualKind })
         <title id={titleId}>{visual.title}</title>
         <desc id={descriptionId}>{visual.description}</desc>
         <defs>
-          <marker id={`arrow-${kind}`} markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <marker id={`arrow-${kind}-${instance}`} markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
             <path d="M0,0 L0,6 L9,3 z" className="fill-primary" />
           </marker>
         </defs>
@@ -76,7 +78,7 @@ export function InstructionalVisual({ kind }: { kind: InstructionalVisualKind })
                   y2="92"
                   className="stroke-primary"
                   strokeWidth="3"
-                  markerEnd={`url(#arrow-${kind})`}
+                  markerEnd={`url(#arrow-${kind}-${instance})`}
                 />
               )}
               <rect x={x} y="45" width="150" height="94" rx="18" className="fill-background stroke-primary/40" strokeWidth="2" />
@@ -88,9 +90,10 @@ export function InstructionalVisual({ kind }: { kind: InstructionalVisualKind })
         })}
         </svg>
       </div>
+      <ol className="space-y-3 sm:hidden" aria-label={visual.title}>{visual.labels.map((label, index) => <li key={label} className="flex items-center gap-3 rounded-xl border border-primary/30 bg-background p-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{index + 1}</span><span className="font-semibold">{label}</span></li>)}</ol>
       <figcaption className="mt-2 text-sm leading-6 text-muted-foreground">
         <strong className="text-foreground">{visual.title}.</strong> {visual.caption}
-        <span className="block sm:hidden"> Swipe horizontally to inspect every step.</span>
+        <span className="block sm:hidden">Read the steps in numbered order.</span>
       </figcaption>
     </figure>
   );

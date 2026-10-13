@@ -1,4 +1,6 @@
 "use client";
+import { LessonVideo } from "@/app/lesson-video";
+import { videoFor } from "@/lib/learning/media";
 import { LearningNote } from '@/components/learning-note';
 import {AccessNotice} from "@/components/access-notice";
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -41,6 +43,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
     [busy, setBusy] = useState(false),
     [showHint, setShowHint] = useState(0),
     [workspaceKey, setWorkspaceKey] = useState(0);
+  const video = videoFor("module", module.id) ?? videoFor("lesson", module.id);
   const modules = pathFor(module.skillId),
     index = modules.findIndex((item) => item.id === module.id),
     next = modules[index + 1],
@@ -166,6 +169,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
       <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <main className="space-y-6">
           <LearningNote id={module.id}/>
+          {video && <LessonVideo key={video.id} video={video}/>}
           {module.sections.map((section) => (
             <section className="panel prose-copy" key={section.title}>
               <h2>{section.title}</h2>
@@ -202,7 +206,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
             {module.lab.simulation && <Suspense fallback={<p className="mt-4" role="status">Preparing local calculator…</p>}><AILab simulation={module.lab.simulation} /></Suspense>}
           </section>}
           {module.pythonPrerequisite && <section className="panel"><p className="eyebrow">PYTHON CONNECTION</p><h2 className="mt-2 text-xl font-semibold">Prepare to build it yourself</h2><p className="mt-3 leading-7">{module.pythonPrerequisite}</p><a className="mt-3 inline-block text-primary underline" href="/curriculum/python">Review the Python roadmap</a></section>}
-          {module.pythonDrill && <Suspense fallback={<p role="status" className="panel">Preparing optional Python runner…</p>}><Drill index={0} customDrill={module.pythonDrill} previewLabel="Optional Python practice · local result only" onDirty={()=>{}} onPassed={()=>{}} /></Suspense>}
+          {module.pythonDrill && <Suspense fallback={<p role="status" className="panel">Preparing optional Python runner…</p>}><Drill index={0} customDrill={module.pythonDrill} tutorContext={{skill:module.skillId,lessonId:module.id,title:module.title,hints:module.pythonDrill.hints,challenge:module.pythonDrill.brief}} previewLabel="Optional Python practice · local result only" onDirty={()=>{}} onPassed={()=>{}} /></Suspense>}
           <section className="panel">
             <p className="eyebrow">INDEPENDENT PRACTICE</p>
             <h2 className="mt-3 text-2xl font-semibold">Build evidence of understanding</h2>

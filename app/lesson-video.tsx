@@ -27,7 +27,7 @@ export function LessonVideo({
       <h2 id={video.id + "-heading"} className="my-3 text-xl font-semibold">
         {video.title}
       </h2>
-      <p className="mb-4 text-sm leading-6 text-slate-400">
+      <p className="mb-4 text-sm leading-6 text-muted-foreground">
         Watch when it helps. The explanation and transcript are available
         without playing the video.
       </p>
@@ -38,7 +38,7 @@ export function LessonVideo({
               title={video.title}
               src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
               referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allow="encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
               loading="lazy"
               className="aspect-video w-full"
@@ -46,10 +46,11 @@ export function LessonVideo({
           ) : (
             <div className="flex aspect-video flex-col items-center justify-center gap-3 p-6 text-center">
               <p>Play this reviewed lesson on YouTube</p>
-              <Button onClick={() => setShowYouTube(true)}>Load video</Button>
+              <Button disabled={!active} onClick={() => setShowYouTube(true)}>Load video</Button>
               <p className="max-w-lg text-sm text-slate-300">YouTube loads only when you choose to play. The written transcript is below.</p>
             </div>
           )}
+          {showYouTube && active && <Button variant="outline" className="m-3" onClick={() => setShowYouTube(false)}>Unload video · read transcript</Button>}
         </div>
       ) : (
       <video
@@ -81,7 +82,7 @@ export function LessonVideo({
       </video>
       )}
       {failed && (
-        <div role="alert" className="mt-4 text-orange-200">
+        <div role="alert" className="mt-4 text-foreground">
           <p>
             The video could not load. You can keep learning with the transcript.
           </p>
@@ -98,7 +99,7 @@ export function LessonVideo({
         </div>
       )}
       {captionError && (
-        <p role="status" className="mt-3 text-orange-200">
+        <p role="status" className="mt-3 text-foreground">
           Captions could not load. The transcript is available below.
         </p>
       )}
@@ -106,14 +107,14 @@ export function LessonVideo({
         open={failed || captionError ? true : undefined}
         className="mt-4 rounded-xl border border-foreground/10 p-4"
       >
-        <summary className="cursor-pointer font-semibold text-cyan-200">
+        <summary className="cursor-pointer font-semibold text-primary">
           Read the full transcript
         </summary>
-        <div className="mt-4 whitespace-pre-wrap leading-8 text-slate-300">
+        <div className="mt-4 whitespace-pre-wrap leading-8 text-foreground">
           {video.transcript}
         </div>
       </details>
-      <p className="mt-4 text-sm text-slate-400">
+      <p className="mt-4 text-sm text-muted-foreground">
         Watching is optional. Your practice and checkpoint demonstrate what you
         learned.
       </p>

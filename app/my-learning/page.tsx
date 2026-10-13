@@ -69,7 +69,7 @@ export default function MyLearning() {
       ) : !entries.length && skill && hasPath(skill.id) ? (
         <section className="mt-6 space-y-4">
           <div className="panel themed-hero">
-            <p className="eyebrow">TEN-MODULE FOUNDATION SERIES</p>
+            <p className="eyebrow">{pathFor(skill.id).length}-WORKSHOP FOUNDATION SERIES</p>
             <h2 className="mt-3 text-2xl font-semibold">
               Learn, practise, checkpoint and build.
             </h2>

@@ -1,3 +1,4 @@
+import { validPublishedMetadata } from "./media-validation";
 import records from "./media.json";
 type VideoBase = {
   id: string;
@@ -22,9 +23,7 @@ export type PlannedVideo = {
 };
 export const media = records as (PublishedVideo | PlannedVideo)[];
 export function isPublishedVideo(item: PublishedVideo | PlannedVideo): item is PublishedVideo {
-  if (item.status !== "published" || typeof item.transcript !== "string" || !item.transcript.trim()) return false;
-  if ("youtubeId" in item) return typeof item.youtubeId === "string" && /^[A-Za-z0-9_-]{11}$/.test(item.youtubeId);
-  return "src" in item && typeof item.src === "string" && /^\/(?!\/)/.test(item.src);
+  return validPublishedMetadata(item);
 }
 export function publishedVideos() {
   return media.filter(isPublishedVideo);

@@ -228,6 +228,7 @@ export function SiteHeader() {
                     {link("Project reviews", "/admin/projects")}
                     {link("Plans & temporary access", "/admin/billing")}
                     {link("Nath AI controls", "/admin/tutor")}
+                    {link("Teaching media", "/admin/media")}
                   </div>
                 )}
               </nav>

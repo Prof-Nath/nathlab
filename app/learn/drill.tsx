@@ -1,7 +1,8 @@
 "use client";
+import type { TutorContext } from '@/lib/ai/contract';
 import {NathTutor} from '@/app/nath-tutor';
 import {arena} from '@/lib/learning/arena';
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Play, Square, CheckCheck, Download, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +34,8 @@ export function Drill({
   initialRevision = 0,
   initialPassed = false,
   previewLabel,
+  readOnly = false,
+  tutorContext,
   onDirty,
   onBusy,
   onSave,
@@ -45,6 +48,8 @@ export function Drill({
   initialRevision?: number;
   initialPassed?: boolean;
   previewLabel?: string;
+  readOnly?: boolean;
+  tutorContext?: TutorContext;
   onDirty: (dirty: boolean) => void;
   onBusy?: (busy: boolean) => void;
   onSave?: (code: string, revision: number) => Promise<number>;
@@ -55,14 +60,19 @@ export function Drill({
   ) => Promise<number>;
   onPassed: () => void;
 }) {
+  const instance = useId();
+  const editorId = `drill-code-${instance}`, titleId = `drill-title-${instance}`, helpId = `drill-help-${instance}`, inputId = `drill-input-${instance}`;
   const drill = customDrill ?? courseLessons[index].drill;
+  const contextId = customDrill
+    ? arena.find(a => a.drill.id === customDrill.id)?.id ?? courseLessons.find(l => l.drill.id === customDrill.id)?.id
+    : courseLessons[index].id;
   const [code, setCode] = useState(initialDraft ?? drill.starter);
   const [inputs, setInputs] = useState(drill.cases[0].inputs.join("\n"));
   const [phase, setPhase] = useState<"idle" | "loading" | "running">("idle");
   const [mode, setMode] = useState<"run" | "check">("run");
   const [results, setResults] = useState<Result[]>([]);
   const [message, setMessage] = useState("");
-  const [passed, setPassed] = useState(initialPassed),
+  const [localPassed, setPassed] = useState(false),
     [saving, setSaving] = useState(false),
     [dirty, setDirty] = useState(false),
     [saveMessage, setSaveMessage] = useState("");
@@ -80,12 +90,10 @@ export function Drill({
     worker.current = null;
   }
   useEffect(() => {
-    if (initialPassed) onPassed();
+    if (initialPassed && !readOnly) onPassed();
     return () => dispose();
   }, []);
-  useEffect(() => {
-    if (initialPassed) setPassed(true);
-  }, [initialPassed]);
+  const passed = initialPassed || localPassed;
   useEffect(() => {
     onBusy?.(phase !== "idle" || saving);
     return () => onBusy?.(false);
@@ -102,7 +110,7 @@ export function Drill({
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
   async function save(value: string) {
-    if (!onSave) return;
+    if (readOnly || !onSave) return;
     setSaving(true);
     setSaveMessage("");
     try {
@@ -132,9 +140,9 @@ export function Drill({
   }
   async function savePass(attempt: { code: string; results: Result[] }) {
     setSaving(true);
-    setMessage("All code tests passed. Saving your result…");
+    setMessage(readOnly ? "All local code tests passed. No result will be saved." : "All code tests passed. Saving your result…");
     try {
-      if (onReport) {
+      if (!readOnly && onReport) {
         revision.current = await onReport(
           attempt.results,
           attempt.code,
@@ -146,9 +154,9 @@ export function Drill({
       }
       setPendingPass(null);
       setPassed(true);
-      onPassed();
+      if (!readOnly) onPassed();
       setMessage(
-        onReport
+        !readOnly && onReport
           ? "Coding drill passed and saved. Check the practice checklist for your next step."
           : "Drill passed in this preview.",
       );
@@ -272,10 +280,10 @@ export function Drill({
   const busy = phase !== "idle" || saving;
   return (
     <section
-      id="coding-drill"
+      id={readOnly ? `coding-drill-${instance}` : "coding-drill"}
       tabIndex={-1}
       className="drill-panel scroll-mt-40"
-      aria-labelledby="drill-title"
+      aria-labelledby={titleId}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="eyebrow">HANDS-ON DRILL</p>
@@ -285,11 +293,11 @@ export function Drill({
             : "Required for new checkpoints")}
         </span>
       </div>
-      <h2 id="drill-title" className="mt-3 text-2xl font-bold">
+      <h2 id={titleId} className="mt-3 text-2xl font-bold">
         {drill.title}
       </h2>
       <p className="mt-3 leading-7 text-slate-300">{drill.brief}</p>
-      <div className="mt-4"><NathTutor scope="practice" context={{skill:'python',lessonId:customDrill?arena.find(a=>a.drill.id===customDrill.id)?.id:courseLessons[index].id,title:drill.title,challenge:drill.brief,hints:drill.hints,draft:code}}/></div>
+      <div className="mt-4"><NathTutor readOnly={readOnly} scope="practice" context={{skill:'python',lessonId:contextId,title:drill.title,challenge:drill.brief,hints:drill.hints,...tutorContext,draft:code}}/></div>
       <details className="mt-4 rounded-xl border border-foreground/10 p-4">
         <summary className="cursor-pointer font-medium">
           See the {drill.cases.length} test cases
@@ -323,7 +331,7 @@ export function Drill({
       <div className="mt-5 overflow-hidden rounded-2xl border border-cyan-300/20 bg-[var(--code-bg)]">
         <div className="flex items-center justify-between border-b border-foreground/10 px-4 py-3">
           <label
-            htmlFor="drill-code"
+            htmlFor={editorId}
             className="font-mono text-sm text-cyan-200"
           >
             drill.py
@@ -331,7 +339,7 @@ export function Drill({
           <span className="text-sm text-slate-400">Python 3</span>
         </div>
         <textarea
-          id="drill-code"
+          id={editorId}
           value={code}
           onChange={(e) => edit(e.target.value)}
           disabled={busy}
@@ -340,13 +348,13 @@ export function Drill({
           autoCorrect="off"
           rows={drill.beginner ? 5 : 14}
           maxLength={16000}
-          aria-describedby="drill-editor-help"
+          aria-describedby={helpId}
           className={"drill-editor" + (drill.beginner ? " min-h-[160px]" : "")}
         />
       </div>
       {drill.beginner ? (
         <p
-          id="drill-editor-help"
+          id={helpId}
           className="mt-3 text-sm leading-6 text-slate-300"
         >
           1. Type or change the code. 2. Choose Run code. 3. Find Your output
@@ -360,7 +368,7 @@ export function Drill({
               disabled={busy}
               onClick={() => {
                 const field = document.getElementById(
-                  "drill-code",
+                  editorId,
                 ) as HTMLTextAreaElement | null;
                 if (field) {
                   const start = field.selectionStart,
@@ -375,18 +383,18 @@ export function Drill({
             >
               Insert 4 spaces
             </Button>
-            <p id="drill-editor-help" className="text-sm text-slate-400">
+            <p id={helpId} className="text-sm text-slate-400">
               Use four spaces for indentation. Tab moves to the next control.
             </p>
           </div>
           <label
-            htmlFor="drill-input"
+            htmlFor={inputId}
             className="mb-2 mt-5 block text-sm font-medium"
           >
             Input for Run code (one value per line)
           </label>
           <textarea
-            id="drill-input"
+            id={inputId}
             value={inputs}
             onChange={(e) => setInputs(e.target.value)}
             disabled={busy}
@@ -424,7 +432,7 @@ export function Drill({
             Stop
           </Button>
         )}
-        {onSave && (
+        {onSave && !readOnly && (
           <Button
             variant="outline"
             disabled={busy}
@@ -547,7 +555,7 @@ export function Drill({
             : "")}
       </p>
       <p className="mt-4 text-sm leading-6 text-slate-400">
-        {onSave
+        {onSave && !readOnly
           ? "Use Save draft to keep edits in your account; passing Check drill also saves your draft."
           : "Preview drafts last for this session. Download your code to keep it."}{" "}
         These practice checks run in your browser and are not a verified

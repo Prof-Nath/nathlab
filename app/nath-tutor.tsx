@@ -27,16 +27,18 @@ type State = {
     turns: Turn[];
 };
 const labels: Record<TutorAction, string> = { explain: 'Explain', hint: 'Give a hint', walkthrough: 'Walk me through it', debug: 'Debug my code', quiz: 'Practice reflection', example: 'Give an example', review: 'Review my approach', different: 'Explain differently' };
-export function NathTutor({ context, scope = 'lesson' }: {
+export function NathTutor({ context, scope = 'lesson', readOnly = false }: {
     context: TutorContext;
     scope?: 'lesson' | 'practice' | 'assessment' | 'project';
-}) { return <TutorSession key={(context.lessonId ?? context.skill) + scope} context={context} scope={scope}/>; }
-function TutorSession({ context, scope }: {
+    readOnly?: boolean;
+}) { return <TutorSession key={(context.lessonId ?? context.skill) + scope + readOnly} context={context} scope={scope} readOnly={readOnly}/>; }
+function TutorSession({ context, scope, readOnly }: {
     context: TutorContext;
     scope: string;
+    readOnly: boolean;
 }) {
-    const [mode, setMode] = useState<TutorMode>('Teacher'), [action, setAction] = useState<TutorAction>('explain'), [question, setQuestion] = useState(''), [code, setCode] = useState(context.draft ?? ''), [feedback, setFeedback] = useState(''), [shareCode, setShareCode] = useState(false), [shareFeedback, setShareFeedback] = useState(false), [includeOwnerFeedback, setOwnerFeedback] = useState(false), [includeProgress, setProgress] = useState(false), [hintLevel, setLevel] = useState(1), [data, setData] = useState<State | null>(null), [reply, setReply] = useState<Reply | null>(null), [message, setMessage] = useState(''), [busy, setBusy] = useState(false);
-    async function load() { if (!context.lessonId)
+    const [mode, setMode] = useState<TutorMode>('Coach'), [action, setAction] = useState<TutorAction>('hint'), [question, setQuestion] = useState(''), [code, setCode] = useState(context.draft ?? ''), [feedback, setFeedback] = useState(''), [shareCode, setShareCode] = useState(false), [shareFeedback, setShareFeedback] = useState(false), [includeOwnerFeedback, setOwnerFeedback] = useState(false), [includeProgress, setProgress] = useState(false), [hintLevel, setLevel] = useState(1), [data, setData] = useState<State | null>(null), [reply, setReply] = useState<Reply | null>(null), [message, setMessage] = useState(''), [busy, setBusy] = useState(false);
+    async function load() { if (readOnly || !context.lessonId)
         return; try {
         const r = await fetch('/api/v1/tutor?context=' + encodeURIComponent(context.lessonId));
         const d = await r.json() as State & {
@@ -49,7 +51,7 @@ function TutorSession({ context, scope }: {
     catch (e) {
         setMessage(e instanceof Error ? e.message : 'Guidance unavailable. Your question remains here.');
     } }
-    async function send() { setBusy(true); setMessage(''); try {
+    async function send() { if (readOnly) return; setBusy(true); setMessage(''); try {
         const r = await fetch('/api/v1/tutor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ requestId: crypto.randomUUID(), contextId: context.lessonId, scope, question, action, mode, hintLevel, shareCode, code: shareCode ? code : undefined, shareFeedback, feedback: shareFeedback ? feedback : undefined, includeOwnerFeedback, includeProgress }) });
         const d = await r.json() as Reply & {
             error?: string;
@@ -65,7 +67,7 @@ function TutorSession({ context, scope }: {
     finally {
         setBusy(false);
     } }
-    async function clear() { if (!window.confirm('Delete your saved conversation for this activity? This cannot be undone. Learning progress and project evidence remain.'))
+    async function clear() { if (readOnly) return; if (!window.confirm('Delete your saved conversation for this activity? This cannot be undone. Learning progress and project evidence remain.'))
         return; setBusy(true); try {
         const r = await fetch('/api/v1/tutor?context=' + encodeURIComponent(context.lessonId ?? ''), { method: 'DELETE' });
         if (!r.ok)
@@ -86,10 +88,11 @@ function TutorSession({ context, scope }: {
             setCode(context.draft ?? code);
         void load();
     } }}><DialogTrigger asChild><Button variant="outline">Ask {brand.assistant}</Button></DialogTrigger><DialogContent className="max-h-[88dvh] max-w-2xl overflow-y-auto bg-card"><DialogHeader><DialogTitle>{brand.assistant}</DialogTitle><DialogDescription>{data?.context?.title ?? context.title}. Live AI tutoring is inactive.</DialogDescription></DialogHeader>
- <p className="rounded-lg border p-3 text-sm">Curriculum guidance and deterministic checks only. Questions are saved privately when signed in; these resources are not generated answers. No external provider receives your question or code.</p>
+ <p className="rounded-lg border p-3 text-sm">Curriculum guidance and deterministic checks only. {readOnly ? 'Owner preview: guidance stays on this page; no questions, usage or conversations are saved.' : 'Questions are saved privately when signed in; these resources are not generated answers.'} No external provider receives your question or code.</p>
  <label id="tutor-mode-label">Tutor mode</label><Select value={mode} onValueChange={v => setMode(v as TutorMode)}><SelectTrigger aria-labelledby="tutor-mode-label"><SelectValue /></SelectTrigger><SelectContent>{tutorModes.map(m => <SelectItem value={m} key={m}>{m} Mode</SelectItem>)}</SelectContent></Select>
  <div className="space-y-2 text-base leading-7">{resources.filter(Boolean).map((r, i) => <p key={i} className="whitespace-pre-wrap">{r}</p>)}</div>
- {context.lessonId && <><label id="tutor-action-label">How would you like to study?</label><Select value={action} onValueChange={v => setAction(v as TutorAction)}><SelectTrigger aria-labelledby="tutor-action-label"><SelectValue /></SelectTrigger><SelectContent>{actions.map(a => <SelectItem value={a} key={a}>{labels[a]}</SelectItem>)}</SelectContent></Select>
+ {readOnly && <div className="flex items-center gap-3"><span>Hint level {hintLevel}</span><Button variant="outline" disabled={hintLevel >= Math.max(1, context.hints?.length ?? 1)} onClick={() => setLevel(n => n + 1)}>Next hint</Button></div>}
+ {context.lessonId && !readOnly && <><label id="tutor-action-label">How would you like to study?</label><Select value={action} onValueChange={v => setAction(v as TutorAction)}><SelectTrigger aria-labelledby="tutor-action-label"><SelectValue /></SelectTrigger><SelectContent>{actions.map(a => <SelectItem value={a} key={a}>{labels[a]}</SelectItem>)}</SelectContent></Select>
  <label className="block">Your question<textarea maxLength={2000} className="mt-2 min-h-24 w-full rounded-lg border bg-background p-3" value={question} onChange={e => setQuestion(e.target.value)} placeholder="What are you trying to understand?"/></label>
  <label className="flex items-center gap-2"><Checkbox checked={shareCode} onCheckedChange={v => setShareCode(v === true)}/>Share an attempt excerpt with this guidance request</label>{shareCode && <label className="block">Code or design attempt (remove passwords and personal data)<textarea maxLength={6000} className="mt-2 min-h-32 w-full rounded-lg border bg-background p-3 font-mono" value={code} onChange={e => setCode(e.target.value)}/></label>}
  <label className="flex items-center gap-2"><Checkbox checked={shareFeedback} onCheckedChange={v => setShareFeedback(v === true)}/>Share execution feedback</label>{shareFeedback && <label>Paste observed feedback. It will be labeled learner-shared, not verified execution.<textarea maxLength={2000} className="mt-2 w-full rounded-lg border bg-background p-3" value={feedback} onChange={e => setFeedback(e.target.value)}/></label>}

@@ -3777,7 +3777,7 @@
     "sections": [
       {
         "title": "Understand the idea",
-        "text": "A portfolio report states scope, evidence, supported conclusions and uncertainty. Severity relates to plausible impact rather than dramatic language. Recommendations need an owner and a verification method. A scoped review demonstrates reasoning; it cannot guarantee that a real organization is completely secure."
+        "text": "Encoding changes representation, not confidentiality: Base64 can be decoded without a secret. A cryptographic hash is a one-way digest used in integrity checks; an attacker who can replace both a file and its unauthenticated hash can bypass that comparison. Password verification needs a dedicated salted, deliberately costly password-hashing scheme rather than reversible encryption or a fast general-purpose hash alone. Encryption protects confidentiality when keys and implementation are managed correctly. Digital signatures support integrity and signer authentication when the verification key is trusted. None of these controls automatically grants authorization or proves that a document is truthful. Choose the control for the actual security goal and include key custody, recovery and verification in the design."
       },
       {
         "title": "Work through the evidence",

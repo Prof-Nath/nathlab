@@ -12,5 +12,6 @@ async function moduleURL(file){
  for(const match of matches){const path=resolve(dirname(file),match[1]+(extname(match[1])?"":".ts"));const url=await moduleURL(path);source=source.replace(match[0],"from "+JSON.stringify(url))}
  const url="data:text/javascript;base64,"+Buffer.from(source).toString("base64");cache.set(file,url);return url;
 }
+export async function sourceModule(file){return import(await moduleURL(file));}
 export const curriculum=await import(await moduleURL("lib/learning/curriculum.ts"));
 export const navigation=await import(await moduleURL("lib/learning/navigation.ts"));

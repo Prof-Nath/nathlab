@@ -90,7 +90,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
     setBusy(true);
     setError("");
     setNotice("");
-    setFeedback([]);
+    if (action === "checkpoint") setFeedback([]);
     try {
       const response = await fetch("/api/v1/paths", {
         method: "POST",
@@ -108,7 +108,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
         error?: string;
         feedback?: { passed: boolean; message: string }[];
       };
-      setFeedback(value.feedback || []);
+      if (action === "checkpoint") setFeedback(value.feedback || []);
       if (!response.ok) throw new Error(value.error || "Could not save.");
       setState(value);
       const saved = value.progress.find((row) => row.lesson_id === module.id);
@@ -169,6 +169,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
       <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <main className="space-y-6">
           <LearningNote id={module.id}/>
+          <section className="panel" aria-label="Practice workflow"><h2 className="text-xl font-semibold">From explanation to your own evidence</h2><ol className="mt-3 list-decimal space-y-2 pl-6"><li>Predict the demonstration, then compare with its explanation.</li><li>Complete guided practice before your independent artifact.</li><li>{web ? 'Run / refresh the code workspace and compare actual behavior with your prediction.' : module.designCase ? 'Use the prototype and evidence fields. This is a local rehearsal, not a real backend or participant study.' : 'Write an evidence and test table in the notes workspace. Calculators use supplied synthetic rows only.'}</li><li>Test a typical case and a boundary or failure case, then save your own draft.</li><li>Answer concept checks and submit project evidence separately for review.</li></ol><div className="mt-4 flex flex-wrap gap-4"><a href="#workshop-workspace" className="text-primary underline">Go to independent workspace</a><a href="#workshop-checkpoint" className="text-primary underline">Go to concept checkpoint</a><a href={"/projects?module="+module.id} className="text-primary underline">Open project evidence</a></div></section>
           {video && <LessonVideo key={video.id} video={video}/>}
           {module.sections.map((section) => (
             <section className="panel prose-copy" key={section.title}>
@@ -207,7 +208,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
           </section>}
           {module.pythonPrerequisite && <section className="panel"><p className="eyebrow">PYTHON CONNECTION</p><h2 className="mt-2 text-xl font-semibold">Prepare to build it yourself</h2><p className="mt-3 leading-7">{module.pythonPrerequisite}</p><a className="mt-3 inline-block text-primary underline" href="/curriculum/python">Review the Python roadmap</a></section>}
           {module.pythonDrill && <Suspense fallback={<p role="status" className="panel">Preparing optional Python runner…</p>}><Drill index={0} customDrill={module.pythonDrill} tutorContext={{skill:module.skillId,lessonId:module.id,title:module.title,hints:module.pythonDrill.hints,challenge:module.pythonDrill.brief}} previewLabel="Optional Python practice · local result only" onDirty={()=>{}} onPassed={()=>{}} /></Suspense>}
-          <section className="panel">
+          <section id="workshop-workspace" tabIndex={-1} className="panel scroll-mt-40">
             <p className="eyebrow">INDEPENDENT PRACTICE</p>
             <h2 className="mt-3 text-2xl font-semibold">Build evidence of understanding</h2>
             <p className="mt-4 leading-7">{module.independent}</p>
@@ -269,7 +270,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
               <p className="mt-3 leading-7">{module.debugging.explanation}</p>
             </details>
           </section>
-          <section className="panel">
+          <section id="workshop-checkpoint" tabIndex={-1} className="panel scroll-mt-40">
             <p className="eyebrow">CHECKPOINT</p>
             <h2 className="mt-3 text-2xl font-semibold">Prove the concept, then move on</h2>
             <p className="mt-3 text-sm text-muted-foreground">This checks concepts. Your submitted project evidence is reviewed separately.</p>
@@ -284,12 +285,10 @@ export function Workshop({ module }: { module: PublicPathModule }) {
                           type="radio"
                           name={`question-${q}`}
                           checked={answers[q] === choice}
-                          onChange={() => setAnswers((current) => {
-                            const next = [...current];
-                            next[q] = choice;
+                          onChange={() => {
+                            setAnswers(current => { const next=[...current]; next[q]=choice; return next; });
                             setFeedback([]);
-                            return next;
-                          })}
+                          }}
                         />
                         <span>{option}</span>
                       </label>
@@ -303,7 +302,8 @@ export function Workshop({ module }: { module: PublicPathModule }) {
               <Checkbox checked={confirmed} onCheckedChange={(value) => setConfirmed(value === true)} />
               <span>I completed and tested my own independent practice before this checkpoint.</span>
             </label>
-            <Button className="mt-5" disabled={!canSave || busy || complete} onClick={() => void update("checkpoint")}>
+            <p className="mt-4 text-sm" role="status">{module.checks.filter((_,q)=>Number.isInteger(answers[q])).length} of {module.checks.length} questions answered. {confirmed ? 'Independent practice confirmed.' : 'Complete your practice and confirm it before checking.'}</p>
+            <Button className="mt-5" disabled={!canSave || busy || complete || !confirmed || module.checks.some((_,q)=>!Number.isInteger(answers[q]))} onClick={() => void update("checkpoint")}>
               {complete ? "Checkpoint passed" : busy ? "Checking…" : "Check answers"}
             </Button>
             {notice && <p className="mt-4 text-emerald-300" role="status">{notice}</p>}

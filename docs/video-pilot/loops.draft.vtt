@@ -1,0 +1,215 @@
+WEBVTT
+
+NOTE Draft rehearsal timings only. No corresponding finished video exists. Retime and review against the final audio before publication.
+
+1
+00:00:00.000 --> 00:00:09.000
+A while loop repeats work while its
+condition remains true. Imagine two boxes
+
+2
+00:00:09.000 --> 00:00:18.000
+waiting to be inspected. We need a rule
+for entering the work and an update that
+
+3
+00:00:18.000 --> 00:00:27.000
+eventually ends it. We will predict the
+output, trace the state, and test what
+
+4
+00:00:27.000 --> 00:00:36.000
+happens when there are no boxes. We will
+also identify a missing update without
+
+5
+00:00:36.000 --> 00:00:45.000
+deliberately running an unbounded loop in
+the recording.
+
+6
+00:00:45.000 --> 00:00:54.000
+Begin at initialization. Remaining starts
+at two. The condition asks whether
+
+7
+00:00:54.000 --> 00:01:03.000
+remaining is greater than zero. If true,
+Python enters the body, does its work and
+
+8
+00:01:03.000 --> 00:01:12.000
+updates the state. Control then returns to
+the condition. If false, the body is
+
+9
+00:01:12.000 --> 00:01:21.000
+skipped and execution continues after the
+loop. Follow the arrows rather than
+
+10
+00:01:21.000 --> 00:01:30.000
+guessing from the shape or color of a box.
+They represent the program’s control flow.
+
+11
+00:01:30.000 --> 00:01:39.000
+On the first turn, two is positive, so the
+condition is true. The program prints two
+
+12
+00:01:39.000 --> 00:01:48.000
+and subtracts one. Remaining becomes one.
+Notice that the subtraction is inside the
+
+13
+00:01:48.000 --> 00:01:57.000
+indented body. It happens on each turn.
+The order matters: printing before the
+
+14
+00:01:57.000 --> 00:02:06.000
+update displays the old value for that
+turn. Record the condition, output and
+
+15
+00:02:06.000 --> 00:02:15.000
+updated state in separate columns instead
+of compressing them into one guess.
+
+16
+00:02:15.000 --> 00:02:24.000
+The next check uses one, not the original
+two. One is positive, so print one and
+
+17
+00:02:24.000 --> 00:02:33.000
+subtract one again. Remaining becomes
+zero. Now the condition is false, so the
+
+18
+00:02:33.000 --> 00:02:42.000
+body does not print zero. Done prints once
+after the loop. Predict the complete
+
+19
+00:02:42.000 --> 00:02:51.000
+output: two, one, and Done. The
+indentation explains which statements
+
+20
+00:02:51.000 --> 00:03:00.000
+repeat and which statement runs after the
+repeated work has finished.
+
+21
+00:03:00.000 --> 00:03:07.500
+Run the example and compare it with your
+trace. If you see an extra zero, check
+
+22
+00:03:07.500 --> 00:03:15.000
+whether the subtraction moved above
+printing. If Done appears every turn,
+
+23
+00:03:15.000 --> 00:03:22.500
+check whether it was indented into the
+body. State the exact mismatch before
+
+24
+00:03:22.500 --> 00:03:30.000
+editing. Change one relevant instruction,
+then run again. The goal is not to make a
+
+25
+00:03:30.000 --> 00:03:37.500
+display look right by chance; it is to
+understand why the program produces each
+
+26
+00:03:37.500 --> 00:03:45.000
+line.
+
+27
+00:03:45.000 --> 00:03:54.000
+Start remaining at zero. The first
+condition is already false, so the body
+
+28
+00:03:54.000 --> 00:04:03.000
+never runs. Done still prints once. Keep
+this result in your test table. It checks
+
+29
+00:04:03.000 --> 00:04:12.000
+the idea that a while condition is tested
+before entering the body. A typical
+
+30
+00:04:12.000 --> 00:04:21.000
+positive input alone cannot establish this
+behavior. Use a boundary case
+
+31
+00:04:21.000 --> 00:04:30.000
+deliberately, and explain what it tells
+you about the order of execution.
+
+32
+00:04:30.000 --> 00:04:37.500
+Remove the subtraction in your mental
+trace while remaining starts at two. The
+
+33
+00:04:37.500 --> 00:04:45.000
+value never changes, so the condition
+stays true. The loop would keep printing
+
+34
+00:04:45.000 --> 00:04:52.500
+two until interrupted. We can establish
+that from the trace without running
+
+35
+00:04:52.500 --> 00:05:00.000
+forever. If browser practice becomes
+stuck, use Stop. Then inspect whether an
+
+36
+00:05:00.000 --> 00:05:07.500
+update runs inside the body and whether it
+actually moves the state toward a false
+
+37
+00:05:07.500 --> 00:05:15.000
+condition or a deliberate exit.
+
+38
+00:05:15.000 --> 00:05:22.500
+Now use the exercise’s supplied start.
+Keep start unchanged, update remaining,
+
+39
+00:05:22.500 --> 00:05:30.000
+and follow the exact printed-output
+requirement. Do not hard-code the two from
+
+40
+00:05:30.000 --> 00:05:37.500
+this demonstration. Complete the separate
+reasoning checks as well as the coding
+
+41
+00:05:37.500 --> 00:05:45.000
+drill. Explain the condition, body, update
+and exit in your own words. Next, running
+
+42
+00:05:45.000 --> 00:05:52.500
+totals introduce another state value, but
+the same careful trace remains useful for
+
+43
+00:05:52.500 --> 00:06:00.000
+understanding and debugging repeated work.

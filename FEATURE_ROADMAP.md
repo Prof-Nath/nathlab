@@ -1,6 +1,6 @@
 # Feature roadmap
 
-Document version: 1.1 · 13 October 2026 · THE BLUES
+Document version: 1.2 · 14 October 2026 · THE BLUES
 
 Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e63`. Launch-sprint source changes are not deployed without owner approval. NathLab remains a replaceable codename; Nath AI keeps its name.
 
@@ -17,8 +17,8 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 | Data Analysis / Data Science / Cloud / SQL / GIS | Planned full paths | Introductions/sample discovery only. Do not advertise full authored courses |
 | New skills | Planned | Expand after validating current learning quality and launch reliability |
 | Structured learning progression | Completed | Lesson/practice/checkpoint gates, stable IDs and persisted drafts; actual signed-in production journey remains Blocked for acceptance |
-| Videos | Partial framework; Planned production | Hosted/YouTube metadata validation aligned, caption filename fix, workshop placements and transcript readability; 0 published, 30 planned briefs |
-| Instructional diagrams | Partial | 5 reviewed foundational concept flows and AI matrix; available in Owner Preview, numbered narrow-screen fallback; no all-lesson visual coverage |
+| Videos | Partial framework; Planned production | Hosted/YouTube metadata validation aligned, caption filename fix, workshop placements and transcript readability; 0 published, 30 planned briefs; three original unrecorded pilot scripts with narration, scenes, tested demos and draft captions |
+| Instructional diagrams | Partial | 19 supported teaching placements: five original diagrams plus 14 topic-specific SVG diagrams and explanations; learner/owner integration and mobile text alternatives; full coverage and real-device acceptance remain incomplete |
 | Coding/playgrounds/labs | Partial | Real local Pyodide practice, sandboxed browser preview, deterministic defensive/AI/design labs; local Python is not a secure high-stakes assessment runner |
 | Projects / evidence / review | Completed foundation | Private drafts, immutable submissions, review criteria, owner feedback and revision workflow; human review capacity must be planned |
 | Private portfolio / career preparation | Partial | Reviewed-evidence summaries and manual LinkedIn-ready copies; edited descriptions session-only |
@@ -76,3 +76,7 @@ Update this file in the same commit as future implementation changes. Preserve s
 ## Sprint 1 checkpoint · source only
 
 See `docs/SPRINT-1-LEARNER-EXPERIENCE.md` for the audit, fixes and evidence. Production remains revision 38. Source synchronization is not deployment. All existing future requirements above are preserved; no planned feature became complete solely through navigation improvements. The five previously reported invisible features were not individually named in the documents or recoverable conversation context, so their exact acceptance list remains unresolved.
+
+## Sprint 2 checkpoint · source only
+
+See `docs/SPRINT-2-LEARNING-QUALITY.md` for the 14 reviewed targets, exact learner locations, teaching/practice fixes, three unrecorded pilot packages and manual acceptance checklist. All previous roadmap requirements are retained. Production remains revision 38. Lesson IDs, task cases and assessment banks are preserved. Visual coverage and pilot scripts do not establish complete curricula, published videos or launch readiness.

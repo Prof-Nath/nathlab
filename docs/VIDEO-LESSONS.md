@@ -41,3 +41,7 @@ Prompt: One original small friendly robot learning companion for a premium adult
 ## Sprint 1 media checks
 
 Hosted MP4/WebM and YouTube use the same metadata checks. Exactly one source is required, with a real duration, valid past/current review date, full transcript and captions. Language-suffixed caption filenames (for example `.en.vtt`) are supported. Python and all four workshop paths have validated lesson/module placements. Owner Preview lists planned briefs as unavailable recordings. Learner workshop pages render only valid published placements. No recording was created or published in this sprint. YouTube is loaded only on request and can be unloaded; transcripts use theme-aware readable colors. Metadata checks do not prove availability, rights, caption synchronization or teaching accuracy.
+
+## Sprint 2 pilot package
+
+Three existing planned IDs have original recording packages in `docs/video-pilot/`: `python-values`, `python-repetition-2-recap`, and `cybersecurity-introduction`. Scripts, scene directions, demonstration fixtures, planned narration/visual-description transcripts and draft VTT timings are ready for rehearsal. No video or narration audio exists; captions require synchronization to a real recording. Target durations include demonstration and reflection holds. None of these documents is wired to the player or changes publication status. Run the instructional-content checks, then follow the actual recording/review workflow above.

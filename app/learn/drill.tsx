@@ -1,4 +1,5 @@
 "use client";
+import { practiceHints } from "@/lib/learning/practice-guidance";
 import type { TutorContext } from '@/lib/ai/contract';
 import {NathTutor} from '@/app/nath-tutor';
 import {arena} from '@/lib/learning/arena';
@@ -63,6 +64,7 @@ export function Drill({
   const instance = useId();
   const editorId = `drill-code-${instance}`, titleId = `drill-title-${instance}`, helpId = `drill-help-${instance}`, inputId = `drill-input-${instance}`;
   const drill = customDrill ?? courseLessons[index].drill;
+  const hints = practiceHints(drill);
   const contextId = customDrill
     ? arena.find(a => a.drill.id === customDrill.id)?.id ?? courseLessons.find(l => l.drill.id === customDrill.id)?.id
     : courseLessons[index].id;
@@ -297,7 +299,7 @@ export function Drill({
         {drill.title}
       </h2>
       <p className="mt-3 leading-7 text-slate-300">{drill.brief}</p>
-      <div className="mt-4"><NathTutor readOnly={readOnly} scope="practice" context={{skill:'python',lessonId:contextId,title:drill.title,challenge:drill.brief,hints:drill.hints,...tutorContext,draft:code}}/></div>
+      <div className="mt-4"><NathTutor readOnly={readOnly} scope="practice" context={{skill:'python',lessonId:contextId,title:drill.title,challenge:drill.brief,hints,...tutorContext,draft:code}}/></div>
       <details className="mt-4 rounded-xl border border-foreground/10 p-4">
         <summary className="cursor-pointer font-medium">
           See the {drill.cases.length} test cases
@@ -535,7 +537,7 @@ export function Drill({
         </div>
       )}
       <div className="mt-5 space-y-2">
-        {drill.hints.map((hint, i) => (
+        {hints.map((hint, i) => (
           <details
             key={hint}
             className="rounded-xl border border-foreground/10 p-4"

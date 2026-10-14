@@ -1,7 +1,11 @@
+import type { ConceptDiagramKind } from './concept-diagrams';
+import { focusedLessonNotes } from './focused-lesson-notes';
 import type { InstructionalVisualKind } from '@/components/instructional-visual';
 
 // Reviewed teaching additions. Original lesson IDs, tasks and grading rules stay intact.
-export const lessonNotes: Record<string, { title: string; concepts: string[]; example: string; practice: string; conclusion: string; visual: InstructionalVisualKind; matrix?: { tp: number; fp: number; fn: number; tn: number } }> = {
+export type TeachingNote = { title:string; concepts:string[]; example:string; practice:string; conclusion:string; visual?:InstructionalVisualKind; diagram?:ConceptDiagramKind; code?:{language:'python'|'html'|'text';source:string;output:string}; trace?:{headers:string[];rows:string[][]}; matrix?:{tp:number;fp:number;fn:number;tn:number} };
+export const lessonNotes:Record<string,TeachingNote> = {
+  ...focusedLessonNotes,
   'python-start-hello': {
     title: 'From writing a line to checking a result',
     visual: 'python-execution',

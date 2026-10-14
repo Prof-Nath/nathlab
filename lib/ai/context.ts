@@ -1,3 +1,4 @@
+import { practiceHints } from '@/lib/learning/practice-guidance';
 import { courseLessons, modules } from '@/lib/learning/curriculum';
 import { workshopById } from '@/lib/paths/content';
 import { arena } from '@/lib/learning/arena';
@@ -21,7 +22,7 @@ export type VerifiedContext = {
 export function curriculumContext(id: string, project = false): VerifiedContext | null {
     const lesson = courseLessons.find(l => l.id === id), courseModule = modules.find(m => m.id === (lesson?.moduleId ?? id));
     if (lesson)
-        return { id, skill: 'python', title: lesson.lesson.title, stage: courseModule?.title ?? 'Python', objectives: lesson.lesson.objectives, concept: lesson.lesson.intro + '\n' + lesson.lesson.detail, example: lesson.lesson.code, task: lesson.drill.brief, hints: lesson.drill.hints, rubric: lesson.content.rubric, restricted: false, source: 'verified_curriculum' };
+        return { id, skill: 'python', title: lesson.lesson.title, stage: courseModule?.title ?? 'Python', objectives: lesson.lesson.objectives, concept: lesson.lesson.intro + '\n' + lesson.lesson.detail, example: lesson.lesson.code, task: lesson.drill.brief, hints: practiceHints(lesson.drill), rubric: lesson.content.rubric, restricted: false, source: 'verified_curriculum' };
     const w = workshopById(id);
     if (w)
         return { id, skill: w.skillId, title: w.title, stage: w.stage, objectives: [w.outcome], concept: w.sections.slice(0, 2).map(s => s.text).join('\n'), example: w.demonstration, task: project ? w.project.brief : w.independent, hints: w.hints, rubric: w.project.rubric, restricted: project, source: 'verified_curriculum' };

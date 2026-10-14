@@ -1,0 +1,239 @@
+{
+  "status": "not-recorded",
+  "pilots": [
+    {
+      "id": "python-values",
+      "slug": "variables",
+      "title": "Variables: follow the name, then the value",
+      "lessonIds": [
+        "python-foundations-1-1"
+      ],
+      "diagram": "python-bindings",
+      "objective": "Predict reassignment while retaining an earlier value.",
+      "status": "script-ready-not-recorded",
+      "plannedDurationSeconds": 360,
+      "narrationWords": 532,
+      "demos": [
+        {
+          "language": "python",
+          "source": "counter = 4\noriginal = counter\ncounter = counter + 1\nprint(original)\nprint(counter)",
+          "expectedOutput": "4\n5\n"
+        }
+      ],
+      "scenes": [
+        {
+          "title": "A reason to keep two values",
+          "visual": "Show a fictional stationery shelf with four items, then a plain editor. Label this as an additional example.",
+          "narration": "Suppose you are keeping track of four items on a shelf. You need the current count and the count before another item arrives. Naming values makes this small record easier to follow. By the end of this lesson, you should predict two output lines and explain why changing one name does not make another name follow it. We will use fictional numbers, and then return to the actual checked task.",
+          "plannedStartSeconds": 0,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Evaluate and bind",
+          "visual": "Highlight counter = 4, then show the conceptual name-binding diagram.",
+          "narration": "Write counter equals four. Python evaluates the right side of this assignment, then makes the name on the left refer to the result. Here, the equals sign is assignment, not an equality comparison. Imagine a label pointing to a value. That is a useful explanation of this program, rather than a map of physical memory. Descriptive names help another person understand what your program is tracking.",
+          "plannedStartSeconds": 45,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Keep the earlier reference",
+          "visual": "Add original = counter and show both names pointing to 4. Hold for a prediction.",
+          "narration": "Next, write original equals counter. At this moment counter refers to four, so original is bound to that integer too. We have not told original to monitor future assignments. Pause and predict what happens when we increase counter. Will both names change, or only one? Commit to your prediction before running the program. A mistaken prediction is useful when you can explain which step you misunderstood.",
+          "plannedStartSeconds": 90,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Rebind one name",
+          "visual": "Highlight 4 + 1 before moving only the counter reference to 5.",
+          "narration": "Now write counter equals counter plus one. Read the right side first: the current counter value is four, and the addition produces five. The assignment then rebinds counter to that result. Original still refers to four. Python did not go back and rewrite the earlier assignment. The order of these statements explains the outcome. The diagram is showing name bindings, not permanent boxes that automatically stay synchronized.",
+          "plannedStartSeconds": 135,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Run and compare",
+          "visual": "Execute the manifest fixture. Keep source and output labelled separately; show 4, then 5.",
+          "narration": "Print original and then print counter. Run the complete example. You should see four on the first line and five on the second. Compare this with your prediction. The editor contains instructions; output is the result of one execution. If you change the source without running again, the existing output does not update itself. Distinguish a source edit from the later action that actually runs it.",
+          "plannedStartSeconds": 180,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Try a controlled variation",
+          "visual": "Change the initial count to 7. Ask for a prediction, then run to show 7 and 8.",
+          "narration": "Change only the initial four to seven, leaving the other instructions in the same order. Predict again before running. Original keeps seven; counter becomes eight. If your output differs, check where you assigned original, and whether you ran the updated file. Changing one thing at a time makes a bug easier to explain. Avoid fixing several lines at once before you know which one caused the mismatch.",
+          "plannedStartSeconds": 225,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Use the actual brief",
+          "visual": "Open the real Practice step. Point to starting_count, the stated increase and test cases without pasting a full solution.",
+          "narration": "The checked exercise supplies its own starting count and specifies a different increase. Do not hard-code four, five, seven or eight from this demonstration. Read the brief and preserve the supplied input while updating the separate counter. Use Run to investigate your code, then Check drill for all listed cases. A successful run for one input is not the same as a passed task contract.",
+          "plannedStartSeconds": 270,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Explain before moving on",
+          "visual": "Show three exit questions, then the existing next lesson about types. Hold for reflection.",
+          "narration": "Explain which expression was evaluated, which name was rebound, and which earlier reference stayed unchanged. Complete both the written reasoning and the coding drill; they are separate requirements. Next, you will connect values to their data types and supported operations. Later, lists introduce shared mutable objects. Changing a shared list is a different action from rebinding one name, so keep this distinction as you continue.",
+          "plannedStartSeconds": 315,
+          "plannedSeconds": 45
+        }
+      ]
+    },
+    {
+      "id": "python-repetition-2-recap",
+      "slug": "loops",
+      "title": "While loops: condition, work, update, repeat",
+      "lessonIds": [
+        "python-repetition-2-while"
+      ],
+      "diagram": "python-while",
+      "objective": "Trace a terminating loop and its zero-input boundary.",
+      "status": "script-ready-not-recorded",
+      "plannedDurationSeconds": 360,
+      "narrationWords": 535,
+      "demos": [
+        {
+          "language": "python",
+          "source": "remaining = 2\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1\nprint(\"Done\")",
+          "expectedOutput": "2\n1\nDone\n"
+        },
+        {
+          "language": "python",
+          "source": "remaining = 0\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1\nprint(\"Done\")",
+          "expectedOutput": "Done\n"
+        }
+      ],
+      "scenes": [
+        {
+          "title": "A stopping rule",
+          "visual": "Show two fictional boxes and a short objective. Keep the diagram static and readable.",
+          "narration": "A while loop repeats work while its condition remains true. Imagine two boxes waiting to be inspected. We need a rule for entering the work and an update that eventually ends it. We will predict the output, trace the state, and test what happens when there are no boxes. We will also identify a missing update without deliberately running an unbounded loop in the recording.",
+          "plannedStartSeconds": 0,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Read the control flow",
+          "visual": "Show python-while and point to true, false, work and loop-back relationships.",
+          "narration": "Begin at initialization. Remaining starts at two. The condition asks whether remaining is greater than zero. If true, Python enters the body, does its work and updates the state. Control then returns to the condition. If false, the body is skipped and execution continues after the loop. Follow the arrows rather than guessing from the shape or color of a box. They represent the program’s control flow.",
+          "plannedStartSeconds": 45,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "First turn",
+          "visual": "Highlight the first trace row: 2, true, output 2, next state 1. Show indentation.",
+          "narration": "On the first turn, two is positive, so the condition is true. The program prints two and subtracts one. Remaining becomes one. Notice that the subtraction is inside the indented body. It happens on each turn. The order matters: printing before the update displays the old value for that turn. Record the condition, output and updated state in separate columns instead of compressing them into one guess.",
+          "plannedStartSeconds": 90,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Second turn and exit",
+          "visual": "Add trace rows for 1 and 0. Highlight Done outside the loop.",
+          "narration": "The next check uses one, not the original two. One is positive, so print one and subtract one again. Remaining becomes zero. Now the condition is false, so the body does not print zero. Done prints once after the loop. Predict the complete output: two, one, and Done. The indentation explains which statements repeat and which statement runs after the repeated work has finished.",
+          "plannedStartSeconds": 135,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Execute and investigate",
+          "visual": "Run the positive fixture, showing source and exact output together.",
+          "narration": "Run the example and compare it with your trace. If you see an extra zero, check whether the subtraction moved above printing. If Done appears every turn, check whether it was indented into the body. State the exact mismatch before editing. Change one relevant instruction, then run again. The goal is not to make a display look right by chance; it is to understand why the program produces each line.",
+          "plannedStartSeconds": 180,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Zero is a useful boundary",
+          "visual": "Run the zero fixture, showing a false first condition and one Done output.",
+          "narration": "Start remaining at zero. The first condition is already false, so the body never runs. Done still prints once. Keep this result in your test table. It checks the idea that a while condition is tested before entering the body. A typical positive input alone cannot establish this behavior. Use a boundary case deliberately, and explain what it tells you about the order of execution.",
+          "plannedStartSeconds": 225,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Missing update",
+          "visual": "Cross out the decrement in a static example and show the repeated state. Point to Stop; do not execute an endless loop.",
+          "narration": "Remove the subtraction in your mental trace while remaining starts at two. The value never changes, so the condition stays true. The loop would keep printing two until interrupted. We can establish that from the trace without running forever. If browser practice becomes stuck, use Stop. Then inspect whether an update runs inside the body and whether it actually moves the state toward a false condition or a deliberate exit.",
+          "plannedStartSeconds": 270,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Apply and continue",
+          "visual": "Show supplied start and the exact checked brief, then running-total next-step guidance.",
+          "narration": "Now use the exercise’s supplied start. Keep start unchanged, update remaining, and follow the exact printed-output requirement. Do not hard-code the two from this demonstration. Complete the separate reasoning checks as well as the coding drill. Explain the condition, body, update and exit in your own words. Next, running totals introduce another state value, but the same careful trace remains useful for understanding and debugging repeated work.",
+          "plannedStartSeconds": 315,
+          "plannedSeconds": 45
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity-introduction",
+      "slug": "cybersecurity",
+      "title": "Cybersecurity: evidence, permission and useful protection",
+      "lessonIds": [
+        "cybersecurity-workshop-1",
+        "cybersecurity-workshop-4"
+      ],
+      "diagram": "cyber-identity-permission",
+      "objective": "Separate evidence from incident claims and identity from object permission.",
+      "status": "script-ready-not-recorded",
+      "plannedDurationSeconds": 360,
+      "narrationWords": 558,
+      "demos": [],
+      "scenes": [
+        {
+          "title": "Start with an asset",
+          "visual": "Show a fictional learning centre with private student projects. No real account or organization appears.",
+          "narration": "Cybersecurity begins with something people need to protect: information, accounts, services, and the ability to recover useful work. Imagine a fictional learning centre with private student projects. Our aim is to understand what matters, what could go wrong and what the evidence supports. We will choose a limited, authorized next step rather than making dramatic claims. Everything in this example is supplied fictional evidence, not a real target.",
+          "plannedStartSeconds": 0,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Name the consequence",
+          "visual": "Show a simple asset, impact and control table. Explain labels aloud.",
+          "narration": "A private project should be readable only by permitted people. Disclosing it to the wrong person affects confidentiality. An unwanted change affects integrity. A service that cannot be used affects availability. These goals are connected, but not interchangeable. State the asset, the task and the possible impact before choosing a control. A large technical word does not make a recommendation useful unless you can connect it to this concrete need.",
+          "plannedStartSeconds": 45,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Observation is not proof of an incident",
+          "visual": "Separate observed permission weakness from an unproven claim of past modification.",
+          "narration": "Suppose a fictional grade sheet has public edit permission. That is evidence of a weakness. It is not yet evidence that someone changed a grade. Record the observed fact, a possible event, its impact, and what remains unknown. Do not fill the gap with an invented incident. A defensible report uses uncertainty carefully. It explains what evidence would strengthen or challenge the conclusion before a responsible person takes action.",
+          "plannedStartSeconds": 90,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Identity and permission",
+          "visual": "Use cyber-identity-permission; narrate both server checks and the deny branch.",
+          "narration": "Authentication establishes who the caller is. Authorization decides what that caller may do with this object and action. Being signed in does not mean every student’s project is available. The server must enforce the permission boundary. Hiding a link only changes presentation, and an address is not a permission token. Follow both checks in the diagram. A guessed client role cannot replace a trusted session or an actual resource policy.",
+          "plannedStartSeconds": 135,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Work through callers",
+          "visual": "Use fictional A, B and project 42. Show expected decisions only; send no real requests.",
+          "narration": "Project forty-two belongs to learner B in this fictional ownership model. With a valid session, B may perform the permitted action. Learner A is denied even if A knows the address. An anonymous caller must receive no private project content. These are expected outcomes in the supplied scenario. We have not accessed another person’s account or tested a real service. Keep expected decisions separate from any results you have actually observed.",
+          "plannedStartSeconds": 180,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Plan negative tests",
+          "visual": "Display expected and observed columns. Keep observed cells empty until an authorized test runs.",
+          "narration": "A positive test alone is incomplete. Plan the permitted-owner case, another learner, an anonymous caller, and an invalid session or recovery state. Write expected outcomes first. Record observed results only after an authorized test actually executes. A designed test is still planned. Never invent an observed result to make a report look complete. Negative tests help reveal a boundary that succeeds for the owner but fails to protect someone else’s records.",
+          "plannedStartSeconds": 225,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Build the learning artifact",
+          "visual": "Show the course’s fictional notes workspace and the evidence, owner and validation fields.",
+          "narration": "Use the workshop notes to record the flaw, the proposed control, the person responsible, a safe validation step, and a remaining limitation. Stay within the supplied evidence. Do not scan a real system simply because you are studying security. These labs are fictional defensive exercises, not a live professional cyber range. The concept checkpoint and the reviewed project artifact assess different things, so preserve your reasoning and expected-versus-actual test notes.",
+          "plannedStartSeconds": 270,
+          "plannedSeconds": 45
+        },
+        {
+          "title": "Include recovery and limits",
+          "visual": "Finish on a scoped evidence checklist and the actual foundation path.",
+          "narration": "Protection includes recovering from mistakes and failures. A backup needs a proven way to restore useful data, and recovery must not undermine account protection. As you continue, separate facts from assumptions and test both allowed and forbidden behavior. No course or single diagram guarantees an organization is secure. Your next step is an honest, scoped artifact that another person can inspect, question and reproduce without exposing private learner information.",
+          "plannedStartSeconds": 315,
+          "plannedSeconds": 45
+        }
+      ]
+    }
+  ]
+}

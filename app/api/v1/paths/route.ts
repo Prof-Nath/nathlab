@@ -1,3 +1,4 @@
+import { workshopHint } from "@/lib/paths/teaching-feedback";
 import { enforce } from '@/lib/billing/server';
 import {
   database,
@@ -101,7 +102,7 @@ export async function POST(request: Request) {
         message:
           value.answers[index] === question.correct
             ? question.explanation
-            : "Review the concept and demonstration, then try again.",
+            : "Try this next: " + workshopHint(module.id, index, module.guided),
       }));
       if (feedback.some((item) => !item.passed))
         return json(

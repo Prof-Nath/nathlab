@@ -63,3 +63,11 @@ Brand values live in the central brand configuration. The Opportunity Checker UR
 ## Deployment and recovery
 
 Build with `npm run build`. Publishing uses the existing Sites project ID in `.openai/hosting.json` and the established Sites workflow. Do not create a replacement Site. Apply D1 migrations in numeric order and never replay a production migration blindly. See `docs/RECOVERY-HANDOFF.md` before maintenance or handoff.
+
+## Sprint 2 teaching and pilot controls
+
+There are now 19 supported teaching-note placements: five original visuals plus 14 focused topic diagrams. Learner and owner views use the same definitions. New diagram data lives in `lib/learning/concept-diagrams.ts`; `components/concept-diagram.tsx` renders labelled SVGs and text alternatives. Additive teaching notes, worked examples and traces live in `lib/learning/focused-lesson-notes.ts`. Preserve stable IDs and task contracts when editing.
+
+Run `node scripts/verify-instructional-content.mjs` for diagram geometry, placement, executed examples and pilot fixtures, then build before `node scripts/verify-teaching-feedback.mjs` and the existing owner/progression/project tests. Incorrect workshop feedback uses safe conceptual prompts in `lib/paths/teaching-feedback.ts`. Task-specific Python hints are in `lib/learning/practice-guidance.ts`; these do not change scoring.
+
+Three original recording packages are in `docs/video-pilot/`. They include narration, scene directions, demonstration fixtures, transcripts for planned narration and draft VTT timings. They are not actual recordings or published captions. Retiming, actual-media checks and separate publishing approval remain required. The media page correctly remains zero published / 30 planned. See the Sprint 2 handoff for exact lesson locations and the acceptance checklist.

@@ -4,7 +4,9 @@ NathLab uses instructional visuals to clarify a specific concept. A visual is pa
 
 ## Current verified coverage
 
-Five reviewed foundational lessons have an original, code-native diagram:
+The five original diagram placements below are preserved. Sprint 2 adds 14 reviewed topic-specific placements (19 total); see the exact inventory in `docs/SPRINT-2-LEARNING-QUALITY.md`. Coverage remains partial.
+
+Original placements:
 
 | Track | Lesson | Visual purpose |
 | --- | --- | --- |
@@ -38,3 +40,7 @@ The reusable renderer is `components/instructional-visual.tsx`. Reviewed lesson 
 5. Record the reviewed coverage here. Do not label planned artwork as published.
 
 Video plans remain in `lib/learning/media.json`. Entries marked `planned` are briefs only. A published video requires a reviewed source, captions, and transcript as described in `docs/VIDEO-LESSONS.md`.
+
+## Topic-specific diagrams
+
+`lib/learning/concept-diagrams.ts` defines SVG nodes, labelled edges, captions, descriptions and equivalent ordered reading steps. `components/concept-diagram.tsx` preserves unique accessible IDs, legible larger diagrams with a focusable scroller, and a text route on phones. Compare/branch/reference diagrams replace a one-layout-for-every-concept approach. `focused-lesson-notes.ts` integrates them into the actual learner lessons and read-only Owner Preview. Five executed Python examples and trace tables support prediction before practice. Run `verify-instructional-content.mjs` and the documented browser/device checklist before any publication. Static SVG render review is not browser acceptance.

@@ -83,3 +83,7 @@ Run `verify-learner-usability.mjs` (component fixtures), `verify-learner-page-st
 The variables pilot now has eight original SVG scenes and an executable demo in `docs/video-pilot/variables-kit/`. Follow its `RECORDING.md` before recording; the caption tool requires measured timings and refuses overwriting. No voice/audio/video is supplied. The other two scripts remain queued until this pilot is recorded and reviewed.
 
 Production D1 backup and isolated restore are not available through the exposed inspection controls. `docs/DATA-RECOVERY-READINESS.md` gives the precise supported-operator handoff. Keep source backup distinct from learner-data backup. No deployment or production restore is authorized by this handbook or a passing test.
+
+## Sprint 4: current public-beta decision
+
+Read `docs/SPRINT-4-READINESS-GATES.md` before planning release: 0 mandatory gates PASS, 1 FAIL and 6 BLOCKED. No new application defect, recording or real-user/device acceptance is claimed. `docs/SITES-OPERATOR-HANDOFF.md` identifies the concrete supported-access, isolated testing and safe recovery assistance to request. The existing manual acceptance checklist remains pending; production remains revision 38.

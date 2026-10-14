@@ -33,3 +33,11 @@ Until those artifacts and the isolated restore test exist, **production learner-
 ## Launch gate
 
 Authenticated staging acceptance and a restorable production-data backup remain separate blockers. Automated fixture tests, GitHub synchronization, source archives and an existing successful deployment cannot mark either gate complete. Use `docs/OWNER-ACCEPTANCE-CHECKLIST.md`; obtain explicit approval before deployment or any production restore.
+
+## Sprint 4: fresh live control and provider verification
+
+On 14 October 2026, Sites owner access, successful revision 38 and native database overview were reverified. `DB` exposes 24 exact application table names with no omitted identifiers. No rows, exports, snapshots or provider database UUID were retrieved. Exposed tools still offer no full export/import, Time Travel or staging provisioning operation. Direct Cloudflare administrative access and this database's backend/recovery window remain unverified.
+
+Cloudflare's current [import/export documentation](https://developers.cloudflare.com/d1/best-practices/import-export-data/) supports SQL schema/data export and import into a chosen target. Export can block other database requests and has virtual-table/numeric-precision limitations; an operator must assess applicability and the production interruption plan. Do not remove production tables to work around export limitations. [Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) is point-in-time recovery on supported databases, with a plan-dependent window; restore overwrites the selected database rather than cloning it. [Environment bindings](https://developers.cloudflare.com/d1/configuration/environments/) can select different databases for staging/production. These are provider features, not confirmed Sites account controls or performed operations.
+
+No production backup/restore or isolated provisioning was attempted. `docs/SITES-OPERATOR-HANDOFF.md` gives the exact owner/operator request, separation of clean authenticated acceptance from confidential restore verification, and evidence required to unblock the gates.

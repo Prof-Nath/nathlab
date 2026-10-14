@@ -1,6 +1,6 @@
 # Feature roadmap
 
-Document version: 1.3 · 14 October 2026 · THE BLUES
+Document version: 1.4 · 14 October 2026 · THE BLUES
 
 Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e63`. Launch-sprint source changes are not deployed without owner approval. NathLab remains a replaceable codename; Nath AI keeps its name.
 
@@ -84,3 +84,7 @@ See `docs/SPRINT-2-LEARNING-QUALITY.md` for the 14 reviewed targets, exact learn
 ## Sprint 3 checkpoint · source only
 
 See `docs/SPRINT-3-ACCEPTANCE-READINESS.md` for source-confirmed usability repairs, isolated test evidence and capability limits. `docs/OWNER-ACCEPTANCE-CHECKLIST.md` records pending authenticated/browser/device gates; `docs/DATA-RECOVERY-READINESS.md` identifies the exact backup/isolated-restore operator assistance required. The first recording kit is complete as artwork/instructions, not as a recorded video. No new course, provider, billing activation, production data change or deployment is included. All future requirements above remain tracked.
+
+## Sprint 4 gates · no runtime change
+
+`docs/SPRINT-4-READINESS-GATES.md` records fresh capability/live-metadata verification: **0 PASS, 1 FAIL, 6 BLOCKED** across the seven mandatory public-beta gates. Legal/operational readiness is unmet; real authenticated/device acceptance, security/privacy acceptance, production backup/isolated restore and deployment/rollback evidence remain blocked. Database overview confirms `DB` and 24 table names only. Provider-documented recovery features do not grant Sites administrative access. Use `docs/SITES-OPERATOR-HANDOFF.md` for the concrete owner/operator actions. No application defect was newly reproduced; no runtime change, regression-suite rerun, recording, paid activation or deployment is claimed. Production remains revision 38; all future requirements above are preserved.

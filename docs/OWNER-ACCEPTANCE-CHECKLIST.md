@@ -1,6 +1,6 @@
 # Owner acceptance and launch gates
 
-Updated 14 October 2026 for Sprint 3. Production stays revision 38. The source has improvements not deployed there. **Every manual item below is pending**, unless a tester records a date, source commit, environment, device/browser, steps, actual result and evidence. Automated checks are listed in the sprint report and do not complete these manual gates.
+Updated 14 October 2026; Sprint 4 capability review retains the Sprint 3 journey steps. Production stays revision 38. The source has improvements not deployed there. **Every manual item below is pending**, unless a tester records a date, source commit, environment, device/browser, steps, actual result and evidence. Automated checks are listed in the sprint report and do not complete these manual gates.
 
 ## Prepare an isolated session
 
@@ -40,3 +40,5 @@ Updated 14 October 2026 for Sprint 3. Production stays revision 38. The source h
 - [ ] Obtain a supported production-data backup and successful isolated restore proof using `docs/DATA-RECOVERY-READINESS.md`. A Git bundle is code history, not learner-data backup.
 - [ ] Record unresolved defects and owner acceptance before any public-beta decision. Review privacy/data requests, support inbox ownership, legal terms, monitoring and review capacity. Keep payments/live AI/public leaderboard/credentials and planned future paths accurately labelled.
 - [ ] Deployment remains a separate explicit owner decision, identifying the exact tested commit and recovery plan. Passing these checks or pushing GitHub does not authorize deployment. Stop after Sprint 3.
+
+Sprint 4 outcome: **0 mandatory gates passed, 1 failed, 6 blocked**. No manual item above was completed in that review. See `docs/SPRINT-4-READINESS-GATES.md` for precise evidence and `docs/SITES-OPERATOR-HANDOFF.md` for the access/setup request. A connected GitHub/Sites owner session or service credential is not an authenticated learner-browser session.

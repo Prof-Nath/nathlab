@@ -190,6 +190,8 @@ export function SiteHeader() {
     </a>
   );
   return (
+    <>
+    <a href="#main-content" className="skip-link">Skip to learning content</a>
     <header className="sticky top-0 z-30 border-b border-foreground/10 bg-background/95 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-3 px-4 sm:px-7">
         <div className="flex min-w-0 items-center gap-3">
@@ -297,13 +299,14 @@ export function SiteHeader() {
         ))}
       </nav>
     </header>
+    </>
   );
 }
 export function PageFrame({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:py-12">
+      <main id="main-content" tabIndex={-1} className="mx-auto min-w-0 max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:py-12">
         {children}
       </main>
       <footer className="mx-auto max-w-6xl border-t border-foreground/10 px-4 py-5 text-xs text-muted-foreground sm:px-7">

@@ -45,3 +45,7 @@ Hosted MP4/WebM and YouTube use the same metadata checks. Exactly one source is 
 ## Sprint 2 pilot package
 
 Three existing planned IDs have original recording packages in `docs/video-pilot/`: `python-values`, `python-repetition-2-recap`, and `cybersecurity-introduction`. Scripts, scene directions, demonstration fixtures, planned narration/visual-description transcripts and draft VTT timings are ready for rehearsal. No video or narration audio exists; captions require synchronization to a real recording. Target durations include demonstration and reflection holds. None of these documents is wired to the player or changes publication status. Run the instructional-content checks, then follow the actual recording/review workflow above.
+
+## Sprint 3 first-pilot recording kit
+
+`docs/video-pilot/variables-kit/RECORDING.md` is the priority handoff: eight original 1920×1080 SVG scenes, tested Python fixture/output, original-artwork hash manifest and untimed caption template. Rebuild artwork with `node scripts/prepare-video-pilot.mjs`. It does not generate audio/video. Record and review this pilot before the other two. Use `scripts/retime-pilot-captions.mjs` only with actual measured cue times; output is a candidate caption file requiring human synchronization review. No pilot is recorded or published. The media catalog, stable placements and player activation remain unchanged.

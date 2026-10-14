@@ -7,7 +7,7 @@ Checkpoint reverified on 13 October 2026 (Africa/Lagos). See `docs/PROGRESS-CHEC
 - Existing Sites project ID: `appgprj_6ab6ebb4d8348191af7ff384b69335c7`
 - Production URL: `https://nathlab.prof-nath.chatgpt.site`
 - V32 career checkpoint: repository commit `40db310afddf30fa79c1a9cd72d9ab6affa1d600`, deployed as production revision 36
-- Current production checkpoint: revision 37, commit `d1cf3d3880f636afc496292865f4311dac0bc828`
+- Historical production checkpoint: revision 37, commit `d1cf3d3880f636afc496292865f4311dac0bc828`
 - Latest verified production: revision 38, navigation fix `e4b21a81e8c5656b1300f19451790b6624a06e63`
 - Launch-sprint source is saved separately without deployment; read `FEATURE_ROADMAP.md`, `docs/LAUNCH-SPRINT-2026-10-13.md`, and `docs/GITHUB-RECOVERY.md`.
 - Source hosting configuration: `.openai/hosting.json`
@@ -71,14 +71,10 @@ Not active: real payments, public portfolio links, automatic LinkedIn posting, c
 
 The repository contains `public/images/welcome-guide.png`, `public/images/python-lesson-preview.jpg`, the current favicon, and code-rendered avatar choices. The original owner-supplied avatar reference files are not present in the tracked asset inventory. The Path, The Signal, and The Proof are proposals; final logo adoption remains pending owner approval.
 
-## Immediate next work
+## Current acceptance and recovery work
 
-1. Conduct authorized signed-in acceptance with two isolated learner accounts and one owner test account.
-2. Inspect the five new instructional diagrams at phone, tablet, and desktop widths.
-3. Continue reviewed visual coverage for high-difficulty lessons, recording each reviewed lesson in `docs/VISUAL-LEARNING.md`.
-4. Produce and review video scripts before rendering or publishing any media.
-5. Design public portfolio snapshots and credential verification only after privacy, revocation, and issuance rules are approved.
+Sprint 3 starts from GitHub commit `c530f9285a0f58802a858c8eb602ba6d72ba80c9` and preserves its 44 commits. Read `docs/SPRINT-3-ACCEPTANCE-READINESS.md`, `docs/OWNER-ACCEPTANCE-CHECKLIST.md` and `docs/DATA-RECOVERY-READINESS.md` for the current source changes, pending real-user checks and required provider backup/isolated-restore evidence. The 19 teaching-note placements and three video scripts do not imply complete visual coverage or produced videos.
 
 ## Reusable continuation prompt
 
-> Continue from the existing NathLab Site and the exact current Git HEAD. Read `.openai/hosting.json`, `docs/RECOVERY-HANDOFF.md`, and `docs/VISUAL-LEARNING.md`. Verify the deployed Site revision before editing. Preserve all IDs and learner data. Run the documented tests, complete the next highest-priority reviewed visual or acceptance task, commit it, and deploy only to the existing Site. Do not activate payments, paid AI, public portfolios, credentials, or a new logo without explicit owner approval.
+> Continue the existing NathLab source from the verified current GitHub main commit. Read FEATURE_ROADMAP.md, docs/OWNER-HANDBOOK.md and the latest sprint handoff. Verify complete ancestry and the existing Sites project/revision before editing. Preserve curriculum IDs, learner data, assessments and branding. Use isolated test data; never treat local identity fixtures as real OAuth or device acceptance. Commit verified work and synchronize without force. Do not create a replacement Site, deploy, restore production data, enable paid AI/payments, publish portfolios/credentials or adopt a new logo without explicit owner approval.

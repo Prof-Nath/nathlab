@@ -44,3 +44,5 @@ Video plans remain in `lib/learning/media.json`. Entries marked `planned` are br
 ## Topic-specific diagrams
 
 `lib/learning/concept-diagrams.ts` defines SVG nodes, labelled edges, captions, descriptions and equivalent ordered reading steps. `components/concept-diagram.tsx` preserves unique accessible IDs, legible larger diagrams with a focusable scroller, and a text route on phones. Compare/branch/reference diagrams replace a one-layout-for-every-concept approach. `focused-lesson-notes.ts` integrates them into the actual learner lessons and read-only Owner Preview. Five executed Python examples and trace tables support prediction before practice. Run `verify-instructional-content.mjs` and the documented browser/device checklist before any publication. Static SVG render review is not browser acceptance.
+
+Sprint 3: the 14 focused SVGs now remain available on small screens in labelled, focusable horizontal scrollers, alongside the same visible ordered text explanations. Coarse-pointer and keyboard focus styles are preserved. This is a source/component improvement, not proof of physical-device or screen-reader acceptance; record those checks separately.

@@ -13,7 +13,6 @@ import {
   LockKeyhole,
   Menu,
   PlayCircle,
-  X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +21,7 @@ import { LegacyProgress } from "./legacy-progress";
 import { DeepLesson } from "./deep-lesson";
 const LazyDrill = lazy(() => import("./drill").then(module => ({default:module.Drill})));
 function Drill(props: React.ComponentProps<typeof import("./drill").Drill>) { return <Suspense fallback={<p role="status">Preparing Python practice…</p>}><LazyDrill {...props}/></Suspense>; }
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { SiteHeader } from "@/app/site-shell";
 import { LessonVideo } from "@/app/lesson-video";
 import { ModuleRecap } from "./module-recap";
@@ -64,6 +64,12 @@ export default function Learn() {
   const [step, setStep] = useState("learn"),
     [earnedXP, setEarnedXP] = useState(0);
   const initialized = useRef(false);
+  useEffect(() => {
+    const desktop = matchMedia('(min-width: 1024px)');
+    const closeMobile = () => { if (desktop.matches) setDrawer(false); };
+    desktop.addEventListener('change', closeMobile);
+    return () => desktop.removeEventListener('change', closeMobile);
+  }, []);
   function goStep(value: string) {
     setStep(value);
     const url = new URL(window.location.href);
@@ -232,57 +238,18 @@ export default function Learn() {
     if (nextIndex >= 0 && completed.includes(index))
       void selectLesson(nextIndex);
   }
-  if (loading || !data)
-    return (
-      <main>
-        <SiteHeader />
-        <section className="panel mx-auto mt-8 max-w-3xl">
-          {error ? (
-            <>
-              <p role="alert">{error}</p>
-              <Button onClick={() => void reload()}>Retry</Button>
-            </>
-          ) : (
-            <p role="status">Loading your saved lessons…</p>
-          )}
-        </section>
-      </main>
-    );
-  return (
-    <main className="min-h-screen bg-background text-slate-100">
-      <SiteHeader />
-      <div className="mx-auto max-w-[1500px] px-5"><AccessNotice id={lessonId(index)}/></div>
-      <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[310px_1fr]">
-        <aside
-          className={`fixed inset-y-0 left-0 z-50 w-[310px] overflow-y-auto border-r border-foreground/8 bg-card p-5 transition lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-64px)] lg:translate-x-0 ${drawer ? "translate-x-0" : "-translate-x-full"}`}
-        >
-          <div className="mb-6 flex justify-between">
-            <div>
-              <p className="eyebrow">PYTHON LEARNING PATH</p>
-              <h2 className="mt-2 text-xl font-bold">Your modules</h2>
-              <p className="mt-2 text-sm text-slate-400">
-                {completed.length} of {lessons.length} available checkpoints
-                passed
-              </p>
-            </div>
-            <button
-              onClick={() => setDrawer(false)}
-              className="lg:hidden"
-              aria-label="Close lesson menu"
-            >
-              <X />
-            </button>
-          </div>
+  // Separate IDs keep the desktop navigation and open mobile dialog distinct.
+  const lessonNavigation = (prefix: string) => (
           <nav className="space-y-6" aria-label="Python stages and lessons">
-            {roadmap.phases.map((phase) => <section key={phase.id} aria-labelledby={'stage-' + phase.id}>
-              <h3 id={'stage-' + phase.id} className="mb-3 border-b border-foreground/10 pb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{phase.title}</h3>
+            {roadmap.phases.map((phase) => <section key={phase.id} aria-labelledby={prefix + '-stage-' + phase.id}>
+              <h3 id={prefix + '-stage-' + phase.id} className="mb-3 border-b border-foreground/10 pb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{phase.title}</h3>
               <div className="space-y-2">
               {modules.filter(m => roadmap.modules.find(item => item.id === m.id)?.phase === phase.id).map((m) => (
               <section key={m.id} className="rounded-xl border border-foreground/10">
-                <h4><button type="button" aria-expanded={expandedModule === m.id} aria-controls={'lessons-' + m.id} onClick={() => setExpandedModule(value => value === m.id ? '' : m.id)} className="flex w-full items-center justify-between gap-2 rounded-xl p-3 text-left text-sm font-semibold text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                <h4><button type="button" aria-expanded={expandedModule === m.id} aria-controls={prefix + '-lessons-' + m.id} onClick={() => setExpandedModule(value => value === m.id ? '' : m.id)} className="flex w-full items-center justify-between gap-2 rounded-xl p-3 text-left text-sm font-semibold text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
                   <span className="min-w-0 break-words">{moduleLabel(m)}{m.id !== 'python-start' ? ' · ' + m.title : ''}</span><ChevronRight size={16} className={expandedModule === m.id ? 'rotate-90 shrink-0' : 'shrink-0'} aria-hidden="true" />
                 </button></h4>
-                {expandedModule === m.id && <div id={'lessons-' + m.id} className="space-y-1 px-2 pb-2">
+                {expandedModule === m.id && <div id={prefix + '-lessons-' + m.id} className="space-y-1 px-2 pb-2">
                   {m.lessons.map((entry, li) => {
                     const i = lessonIndex(entry.id),
                       l = entry.lesson,
@@ -322,14 +289,37 @@ export default function Learn() {
               </section>
             ))}</div></section>)}
           </nav>
+  );
+  if (loading || !data)
+    return (
+      <>
+        <SiteHeader />
+        <main id="main-content" tabIndex={-1}>
+        <section className="panel mx-auto mt-8 max-w-3xl">
+          {error ? (
+            <>
+              <p role="alert">{error}</p>
+              <Button onClick={() => void reload()}>Retry</Button>
+            </>
+          ) : (
+            <p role="status">Loading your saved lessons…</p>
+          )}
+        </section>
+        </main>
+      </>
+    );
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1} className="min-h-screen min-w-0 bg-background text-slate-100">
+      <div className="mx-auto max-w-[1500px] px-5"><AccessNotice id={lessonId(index)}/></div>
+      <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[310px_1fr]">
+        <aside className="hidden min-w-0 overflow-y-auto border-r border-foreground/8 bg-card p-5 lg:sticky lg:top-16 lg:block lg:h-[calc(100dvh-64px)]">
+          <p className="eyebrow">PYTHON LEARNING PATH</p>
+          <h2 className="mt-2 text-xl font-bold">Your modules</h2>
+          <p className="mb-6 mt-2 text-sm text-slate-400">{completed.length} of {lessons.length} available checkpoints passed</p>
+          {lessonNavigation('desktop')}
         </aside>
-        {drawer && (
-          <button
-            onClick={() => setDrawer(false)}
-            className="fixed inset-0 z-40 bg-black/60 lg:hidden"
-            aria-label="Close lessons"
-          />
-        )}
         <article className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-8 lg:py-12">
           <div className="mb-6 flex items-center justify-between">
             <a
@@ -339,14 +329,14 @@ export default function Learn() {
               <ArrowLeft size={16} />
               My Learning
             </a>
-            <Button
-              variant="outline"
-              className="lg:hidden"
-              onClick={() => setDrawer(true)}
-            >
-              <Menu size={16} />
-              Lessons
-            </Button>
+            <Sheet open={drawer} onOpenChange={setDrawer}>
+              <SheetTrigger asChild><Button variant="outline" className="lg:hidden"><Menu size={16} />Lessons</Button></SheetTrigger>
+              <SheetContent side="left" className="w-[min(360px,90vw)] overflow-y-auto bg-card">
+                <SheetHeader><SheetTitle>Your Python modules</SheetTitle><SheetDescription>{completed.length} of {lessons.length} available checkpoints passed. Choose an unlocked lesson.</SheetDescription></SheetHeader>
+                {message && <p role="alert" className="px-4 text-orange-200">{message}</p>}
+                <div className="px-4 pb-6">{lessonNavigation('mobile')}</div>
+              </SheetContent>
+            </Sheet>
           </div>
           <div className="mb-8">
             <p className="mb-3 text-sm text-cyan-200">
@@ -881,6 +871,7 @@ export default function Learn() {
           </div>
         </article>
       </div>
-    </main>
+      </main>
+    </>
   );
 }

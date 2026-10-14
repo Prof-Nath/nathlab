@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir,mkdtemp} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {timedVtt} from './retime-pilot-captions.mjs';
+const root='docs/video-pilot/variables-kit',manifest=JSON.parse(await readFile(root+'/asset-manifest.json','utf8'));
+assert.equal(manifest.pilotId,'python-values');assert.equal(manifest.status,'recording-artwork-only');assert.equal(manifest.placement.id,'python-foundations-1-1');assert.equal(manifest.files.length,8);
+for(const file of manifest.files){const source=await readFile(root+'/'+file.path,'utf8');assert.equal(createHash('sha256').update(source).digest('hex'),file.sha256);assert.ok(source.includes('viewBox="0 0 1920 1080"')&&source.includes('<title')&&source.includes('<desc'));assert.ok(!/<image|<script|https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(source),'Artwork must remain original, static and offline');}
+const run=spawnSync('python3',[root+'/demo.py'],{encoding:'utf8',timeout:3000});assert.equal(run.status,0,run.stderr);assert.equal(run.stdout,await readFile(root+'/demo.expected.txt','utf8'));
+const variation=spawnSync('python3',['-c',(await readFile(root+'/demo.py','utf8')).replace('counter = 4','counter = 7')],{encoding:'utf8',timeout:3000});assert.equal(variation.status,0,variation.stderr);assert.equal(variation.stdout,'7\n8\n');
+const template=JSON.parse(await readFile(root+'/caption-timings.template.json','utf8'));assert.ok(template.cues.length>20);assert.ok(template.cues.every(c=>c.start===null&&c.end===null&&c.text));assert.throws(()=>timedVtt(template),/actual duration/);
+const example={status:'timed-against-recording',durationSeconds:4,cues:[{start:0,end:1.6,text:'Caption validation fixture.'},{start:2,end:4,text:'This is not a recorded pilot.'}]};
+const vtt=timedVtt(example);assert.ok(vtt.includes('00:00:00.000 --> 00:00:01.600'));
+for(const patch of [{status:'unrecorded'},{durationSeconds:null},{cues:[]},{cues:[{start:null,end:1,text:'Untimed'}]},{cues:[{start:0,end:5,text:'Too long'}]},{cues:[{start:0,end:2,text:'a'},{start:1,end:3,text:'Overlap'}]},{cues:[{start:1.0001,end:1.0002,text:'Rounds to zero'}]},{cues:[{start:0,end:1,text:'<unsafe>'}]}])assert.throws(()=>timedVtt({...example,...patch}));
+const temp=await mkdtemp(join(tmpdir(),'nathlab-captions-')),output=join(temp,'test.vtt');
+const {writeFile}=await import('node:fs/promises');const input=join(temp,'measured-fixture.json');await writeFile(input,JSON.stringify(example));
+assert.equal(spawnSync('node',['scripts/retime-pilot-captions.mjs',input,output]).status,0);assert.notEqual(spawnSync('node',['scripts/retime-pilot-captions.mjs',input,output]).status,0,'Caption tool must refuse overwriting a prior file');
+const media=JSON.parse(await readFile('lib/learning/media.json','utf8'));assert.equal(media.filter(x=>x.status==='published').length,0);assert.equal(media.find(x=>x.id===manifest.pilotId).status,'planned');assert.ok(!(await readdir('public')).some(x=>/variables-kit/.test(x)));
+console.log('Video recording kit passed: eight original SVGs/hash inventory, real executable demo, untimed caption template, measured-cue validation and overwrite protection. No video/audio or synchronization acceptance is claimed.');

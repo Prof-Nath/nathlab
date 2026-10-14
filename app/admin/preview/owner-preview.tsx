@@ -73,9 +73,9 @@ export function OwnerPreview({ initial }: { initial: PreviewSelection }) {
             </button>)}
           </> : selection.lab ? <><h2 className="font-semibold">Fictional practical labs</h2>{inventory.labs.map(l => <button type="button" key={l.id} aria-current={selection.lab === l.id ? 'page' : undefined} onClick={() => choose({ lab: l.id })} className={'w-full rounded-lg border p-3 text-left ' + (selection.lab === l.id ? 'border-primary' : '')}><strong className="block">{l.title}</strong><span className="text-sm text-muted-foreground">{l.skill} · {l.level}</span></button>)}</> : selection.introduction ? <><h2 className="font-semibold">Skill introductions</h2>{inventory.introductions.map(i => <button type="button" key={i.id} aria-current={selection.introduction === i.id ? 'page' : undefined} onClick={() => choose({ introduction: i.id })} className={'w-full rounded-lg border p-3 text-left ' + (selection.introduction === i.id ? 'border-primary' : '')}>{i.name}</button>)}</> : <p>Planned videos are production briefs. Only reviewed published media can play here.</p>}
         </aside>
-        <main className="min-w-0 space-y-5">
+        <div className="min-w-0 space-y-5">
           <PreviewContent key={query} query={query} choose={choose} />
-        </main>
+        </div>
       </div>
       <details className="panel mt-6"><summary className="cursor-pointer font-semibold">Python Arena · {arena.length} local challenges</summary><p className="mt-3">Testing here does not record a pass or unlock a module. Local Python practice is not a secure credential assessment.</p><div className="mt-4 flex flex-wrap gap-2">{arena.map(a => <Button variant={arenaId === a.id ? 'default' : 'outline'} key={a.id} onClick={() => setArenaId(a.id)}>{a.title}</Button>)}</div><Suspense fallback={<p role="status">Preparing local Python…</p>}><Drill readOnly key={arenaId} index={0} customDrill={arena.find(a => a.id === arenaId)!.drill} previewLabel="Owner preview · local result only" onDirty={noop} onPassed={noop}/></Suspense></details>
     </>}

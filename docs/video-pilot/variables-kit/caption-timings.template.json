@@ -1,0 +1,270 @@
+{
+  "status": "unrecorded",
+  "durationSeconds": null,
+  "cues": [
+    {
+      "id": 1,
+      "start": null,
+      "end": null,
+      "text": "Suppose you are keeping track of four\nitems on a shelf. You need the current"
+    },
+    {
+      "id": 2,
+      "start": null,
+      "end": null,
+      "text": "count and the count before another item\narrives. Naming values makes this small"
+    },
+    {
+      "id": 3,
+      "start": null,
+      "end": null,
+      "text": "record easier to follow. By the end of\nthis lesson, you should predict two output"
+    },
+    {
+      "id": 4,
+      "start": null,
+      "end": null,
+      "text": "lines and explain why changing one name\ndoes not make another name follow it. We"
+    },
+    {
+      "id": 5,
+      "start": null,
+      "end": null,
+      "text": "will use fictional numbers, and then\nreturn to the actual checked task."
+    },
+    {
+      "id": 6,
+      "start": null,
+      "end": null,
+      "text": "Write counter equals four. Python\nevaluates the right side of this"
+    },
+    {
+      "id": 7,
+      "start": null,
+      "end": null,
+      "text": "assignment, then makes the name on the\nleft refer to the result. Here, the equals"
+    },
+    {
+      "id": 8,
+      "start": null,
+      "end": null,
+      "text": "sign is assignment, not an equality\ncomparison. Imagine a label pointing to a"
+    },
+    {
+      "id": 9,
+      "start": null,
+      "end": null,
+      "text": "value. That is a useful explanation of\nthis program, rather than a map of"
+    },
+    {
+      "id": 10,
+      "start": null,
+      "end": null,
+      "text": "physical memory. Descriptive names help\nanother person understand what your"
+    },
+    {
+      "id": 11,
+      "start": null,
+      "end": null,
+      "text": "program is tracking."
+    },
+    {
+      "id": 12,
+      "start": null,
+      "end": null,
+      "text": "Next, write original equals counter. At\nthis moment counter refers to four, so"
+    },
+    {
+      "id": 13,
+      "start": null,
+      "end": null,
+      "text": "original is bound to that integer too. We\nhave not told original to monitor future"
+    },
+    {
+      "id": 14,
+      "start": null,
+      "end": null,
+      "text": "assignments. Pause and predict what\nhappens when we increase counter. Will"
+    },
+    {
+      "id": 15,
+      "start": null,
+      "end": null,
+      "text": "both names change, or only one? Commit to\nyour prediction before running the"
+    },
+    {
+      "id": 16,
+      "start": null,
+      "end": null,
+      "text": "program. A mistaken prediction is useful\nwhen you can explain which step you"
+    },
+    {
+      "id": 17,
+      "start": null,
+      "end": null,
+      "text": "misunderstood."
+    },
+    {
+      "id": 18,
+      "start": null,
+      "end": null,
+      "text": "Now write counter equals counter plus one.\nRead the right side first: the current"
+    },
+    {
+      "id": 19,
+      "start": null,
+      "end": null,
+      "text": "counter value is four, and the addition\nproduces five. The assignment then rebinds"
+    },
+    {
+      "id": 20,
+      "start": null,
+      "end": null,
+      "text": "counter to that result. Original still\nrefers to four. Python did not go back and"
+    },
+    {
+      "id": 21,
+      "start": null,
+      "end": null,
+      "text": "rewrite the earlier assignment. The order\nof these statements explains the outcome."
+    },
+    {
+      "id": 22,
+      "start": null,
+      "end": null,
+      "text": "The diagram is showing name bindings, not\npermanent boxes that automatically stay"
+    },
+    {
+      "id": 23,
+      "start": null,
+      "end": null,
+      "text": "synchronized."
+    },
+    {
+      "id": 24,
+      "start": null,
+      "end": null,
+      "text": "Print original and then print counter. Run\nthe complete example. You should see four"
+    },
+    {
+      "id": 25,
+      "start": null,
+      "end": null,
+      "text": "on the first line and five on the second.\nCompare this with your prediction. The"
+    },
+    {
+      "id": 26,
+      "start": null,
+      "end": null,
+      "text": "editor contains instructions; output is\nthe result of one execution. If you change"
+    },
+    {
+      "id": 27,
+      "start": null,
+      "end": null,
+      "text": "the source without running again, the\nexisting output does not update itself."
+    },
+    {
+      "id": 28,
+      "start": null,
+      "end": null,
+      "text": "Distinguish a source edit from the later\naction that actually runs it."
+    },
+    {
+      "id": 29,
+      "start": null,
+      "end": null,
+      "text": "Change only the initial four to seven,\nleaving the other instructions in the same"
+    },
+    {
+      "id": 30,
+      "start": null,
+      "end": null,
+      "text": "order. Predict again before running.\nOriginal keeps seven; counter becomes"
+    },
+    {
+      "id": 31,
+      "start": null,
+      "end": null,
+      "text": "eight. If your output differs, check where\nyou assigned original, and whether you ran"
+    },
+    {
+      "id": 32,
+      "start": null,
+      "end": null,
+      "text": "the updated file. Changing one thing at a\ntime makes a bug easier to explain. Avoid"
+    },
+    {
+      "id": 33,
+      "start": null,
+      "end": null,
+      "text": "fixing several lines at once before you\nknow which one caused the mismatch."
+    },
+    {
+      "id": 34,
+      "start": null,
+      "end": null,
+      "text": "The checked exercise supplies its own\nstarting count and specifies a different"
+    },
+    {
+      "id": 35,
+      "start": null,
+      "end": null,
+      "text": "increase. Do not hard-code four, five,\nseven or eight from this demonstration."
+    },
+    {
+      "id": 36,
+      "start": null,
+      "end": null,
+      "text": "Read the brief and preserve the supplied\ninput while updating the separate counter."
+    },
+    {
+      "id": 37,
+      "start": null,
+      "end": null,
+      "text": "Use Run to investigate your code, then\nCheck drill for all listed cases. A"
+    },
+    {
+      "id": 38,
+      "start": null,
+      "end": null,
+      "text": "successful run for one input is not the\nsame as a passed task contract."
+    },
+    {
+      "id": 39,
+      "start": null,
+      "end": null,
+      "text": "Explain which expression was evaluated,\nwhich name was rebound, and which earlier"
+    },
+    {
+      "id": 40,
+      "start": null,
+      "end": null,
+      "text": "reference stayed unchanged. Complete both\nthe written reasoning and the coding"
+    },
+    {
+      "id": 41,
+      "start": null,
+      "end": null,
+      "text": "drill; they are separate requirements.\nNext, you will connect values to their"
+    },
+    {
+      "id": 42,
+      "start": null,
+      "end": null,
+      "text": "data types and supported operations.\nLater, lists introduce shared mutable"
+    },
+    {
+      "id": 43,
+      "start": null,
+      "end": null,
+      "text": "objects. Changing a shared list is a\ndifferent action from rebinding one name,"
+    },
+    {
+      "id": 44,
+      "start": null,
+      "end": null,
+      "text": "so keep this distinction as you continue."
+    }
+  ]
+}

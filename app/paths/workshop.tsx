@@ -167,7 +167,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
       </header>
 
       <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <main className="space-y-6">
+        <div className="space-y-6">
           <LearningNote id={module.id}/>
           <section className="panel" aria-label="Practice workflow"><h2 className="text-xl font-semibold">From explanation to your own evidence</h2><ol className="mt-3 list-decimal space-y-2 pl-6"><li>Predict the demonstration, then compare with its explanation.</li><li>Complete guided practice before your independent artifact.</li><li>{web ? 'Run / refresh the code workspace and compare actual behavior with your prediction.' : module.designCase ? 'Use the prototype and evidence fields. This is a local rehearsal, not a real backend or participant study.' : 'Write an evidence and test table in the notes workspace. Calculators use supplied synthetic rows only.'}</li><li>Test a typical case and a boundary or failure case, then save your own draft.</li><li>Answer concept checks and submit project evidence separately for review.</li></ol><div className="mt-4 flex flex-wrap gap-4"><a href="#workshop-workspace" className="text-primary underline">Go to independent workspace</a><a href="#workshop-checkpoint" className="text-primary underline">Go to concept checkpoint</a><a href={"/projects?module="+module.id} className="text-primary underline">Open project evidence</a></div></section>
           {video && <LessonVideo key={video.id} video={video}/>}
@@ -309,7 +309,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
             {notice && <p className="mt-4 text-emerald-300" role="status">{notice}</p>}
             {error && <p className="mt-4 text-orange-200" role="alert">{error}</p>}
           </section>
-        </main>
+        </div>
         <aside className="space-y-5 xl:sticky xl:top-24">
           <section className="panel">
             <p className="eyebrow">IN THIS MODULE</p>

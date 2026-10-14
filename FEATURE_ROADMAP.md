@@ -1,6 +1,6 @@
 # Feature roadmap
 
-Document version: 1.2 · 14 October 2026 · THE BLUES
+Document version: 1.3 · 14 October 2026 · THE BLUES
 
 Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e63`. Launch-sprint source changes are not deployed without owner approval. NathLab remains a replaceable codename; Nath AI keeps its name.
 
@@ -17,14 +17,14 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 | Data Analysis / Data Science / Cloud / SQL / GIS | Planned full paths | Introductions/sample discovery only. Do not advertise full authored courses |
 | New skills | Planned | Expand after validating current learning quality and launch reliability |
 | Structured learning progression | Completed | Lesson/practice/checkpoint gates, stable IDs and persisted drafts; actual signed-in production journey remains Blocked for acceptance |
-| Videos | Partial framework; Planned production | Hosted/YouTube metadata validation aligned, caption filename fix, workshop placements and transcript readability; 0 published, 30 planned briefs; three original unrecorded pilot scripts with narration, scenes, tested demos and draft captions |
-| Instructional diagrams | Partial | 19 supported teaching placements: five original diagrams plus 14 topic-specific SVG diagrams and explanations; learner/owner integration and mobile text alternatives; full coverage and real-device acceptance remain incomplete |
+| Videos | Partial framework; Planned production | Hosted/YouTube metadata validation aligned, caption filename fix, workshop placements and transcript readability; 0 published, 30 planned briefs; three original unrecorded pilot scripts; variables has eight original recording scenes, executable demo, measured-caption tooling and release instructions; no recording exists |
+| Instructional diagrams | Partial | 19 supported teaching placements: five original diagrams plus 14 topic-specific SVG diagrams and explanations; learner/owner integration, phone-accessible scrollable SVGs and text alternatives; full coverage and real-device acceptance remain incomplete |
 | Coding/playgrounds/labs | Partial | Real local Pyodide practice, sandboxed browser preview, deterministic defensive/AI/design labs; local Python is not a secure high-stakes assessment runner |
 | Projects / evidence / review | Completed foundation | Private drafts, immutable submissions, review criteria, owner feedback and revision workflow; human review capacity must be planned |
 | Private portfolio / career preparation | Partial | Reviewed-evidence summaries and manual LinkedIn-ready copies; edited descriptions session-only |
 | Public portfolio publishing | Planned | Consent-based snapshots, selective fields, revocable links and private default still required |
 | Certificates / verification | Planned | No issuing registry or public verification endpoint. Never label lesson visits as credentials |
-| Nath AI | Partial; live provider Blocked | Context resources, teaching modes, hints, privacy, retention, limits and usage foundations; provider inactive, no live model claims |
+| Nath AI | Partial; live provider Blocked | Context resources, teaching modes, hints, privacy, retention, limits and usage foundations; provider inactive, no live model claims; private-history retry and bounded requests preserve typed questions |
 | XP / streaks / goals / motivation | Completed | Recorded meaningful activities, idempotent rewards, timezone-sensitive streaks, dismissible encouragement |
 | Friendly reminders | Partial | On-site notices/updates exist; automated learning reminders and mobile push remain Planned |
 | Leaderboard | Partial | Owner-only rankings, public disabled, minimum 500 reported; manual public-enable toggle/public route not implemented |
@@ -43,7 +43,7 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 | Future mobile apps | Planned clients | Existing versioned backend/account data can be reused; no native Android/iOS app delivered |
 | Opportunity Checker | Partial | Optional configured data-free referral and preparation guidance; no account matching, shared login, private-data transfer or outcome guarantee |
 | Registration / onboarding | Partial verified; acceptance Blocked | Revision 38 buttons and OAuth entry visually checked; isolated routing/profile tests pass. Real sign-up, consent, return callback, save/focus/resume on authorized accounts still needed |
-| Mobile/accessibility | Partial | Responsive code, labels/focus/reduced motion; physical-device, full keyboard/screen-reader and low-bandwidth acceptance remain |
+| Mobile/accessibility | Partial | Responsive code, shared modal Python menu, skip targets/single main landmarks, coarse-pointer button sizing, phone code-input safeguards and labelled diagram scrollers; physical-device, full keyboard/screen-reader and low-bandwidth acceptance remain |
 | Legal / privacy / data rights | Partial | Accurate beta data notice, contact fallback, private evidence disclosures; final Terms, retention policy, verified export/deletion process, jurisdiction/eligibility review remain |
 | Backups / recovery | Partial source; data recovery Blocked | Persistent Sites Git source and validated code export. No verified production D1 export or restore; source is not learner-data backup |
 | Monitoring / operations | Partial | Application error handling and owner overview; complete alerting, incident procedure and recovery drills not verified |
@@ -51,7 +51,7 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 
 ## Launch blockers in dependency order
 
-1. **P0: source recovery.** Preserve complete history and readable source; connect the owner's private GitHub repository without force-pushing or overwriting history.
+1. **Preserved source prerequisite.** GitHub `main` was verified at the 44-commit Sprint 2 checkpoint. Continue additive commits with expected-head checks; compare complete ancestry after each synchronization. Source preservation does not complete learner-data recovery.
 2. **P0: authenticated acceptance.** Authorized fresh/returning learner and owner accounts; sign-up/login, profile/name, focus, first practice, checkpoint, XP, save/reload/logout/login, two-account isolation, project review and revision.
 3. **P0: learner-data recovery.** Provider-supported restorable production backup and isolated restore proof before risky data changes. Do not substitute a source archive.
 4. **P0: security/assessment integrity.** Authorization, direct API bypass, untrusted code/preview boundaries, private evidence and answer separation; do not use the browser Python worker for high-stakes credentials.
@@ -80,3 +80,7 @@ See `docs/SPRINT-1-LEARNER-EXPERIENCE.md` for the audit, fixes and evidence. Pro
 ## Sprint 2 checkpoint · source only
 
 See `docs/SPRINT-2-LEARNING-QUALITY.md` for the 14 reviewed targets, exact learner locations, teaching/practice fixes, three unrecorded pilot packages and manual acceptance checklist. All previous roadmap requirements are retained. Production remains revision 38. Lesson IDs, task cases and assessment banks are preserved. Visual coverage and pilot scripts do not establish complete curricula, published videos or launch readiness.
+
+## Sprint 3 checkpoint · source only
+
+See `docs/SPRINT-3-ACCEPTANCE-READINESS.md` for source-confirmed usability repairs, isolated test evidence and capability limits. `docs/OWNER-ACCEPTANCE-CHECKLIST.md` records pending authenticated/browser/device gates; `docs/DATA-RECOVERY-READINESS.md` identifies the exact backup/isolated-restore operator assistance required. The first recording kit is complete as artwork/instructions, not as a recorded video. No new course, provider, billing activation, production data change or deployment is included. All future requirements above remain tracked.

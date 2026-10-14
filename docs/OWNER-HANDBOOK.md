@@ -71,3 +71,15 @@ There are now 19 supported teaching-note placements: five original visuals plus 
 Run `node scripts/verify-instructional-content.mjs` for diagram geometry, placement, executed examples and pilot fixtures, then build before `node scripts/verify-teaching-feedback.mjs` and the existing owner/progression/project tests. Incorrect workshop feedback uses safe conceptual prompts in `lib/paths/teaching-feedback.ts`. Task-specific Python hints are in `lib/learning/practice-guidance.ts`; these do not change scoring.
 
 Three original recording packages are in `docs/video-pilot/`. They include narration, scene directions, demonstration fixtures, transcripts for planned narration and draft VTT timings. They are not actual recordings or published captions. Retiming, actual-media checks and separate publishing approval remain required. The media page correctly remains zero published / 30 planned. See the Sprint 2 handoff for exact lesson locations and the acceptance checklist.
+
+## Sprint 3 acceptance and recovery handoff
+
+Use `docs/OWNER-ACCEPTANCE-CHECKLIST.md` to record actual fresh/returning learner, two-account, owner, Android, keyboard/screen-reader and network acceptance. All manual checks remain pending. Local fixture identities do not test the real ChatGPT registration/OAuth flow. Use a separately provisioned test deployment and separate database; do not invent production learners.
+
+Python's mobile Lessons menu now uses the existing modal Sheet primitive; the desktop sidebar remains available. Shared learner pages have a skip link and one focusable main landmark. New diagrams can be scrolled on phones and retain full text explanations. Web code input disables automatic capitalization/correction. Nath AI private-history loading can be retried in the same dialog without discarding typed work; live AI remains inactive.
+
+Run `verify-learner-usability.mjs` (component fixtures), `verify-learner-page-structure.mjs` (after build) and `verify-video-pilot-kit.mjs`, alongside existing regressions. These checks do not establish physical-device, assistive-technology, authenticated browser or caption synchronization acceptance.
+
+The variables pilot now has eight original SVG scenes and an executable demo in `docs/video-pilot/variables-kit/`. Follow its `RECORDING.md` before recording; the caption tool requires measured timings and refuses overwriting. No voice/audio/video is supplied. The other two scripts remain queued until this pilot is recorded and reviewed.
+
+Production D1 backup and isolated restore are not available through the exposed inspection controls. `docs/DATA-RECOVERY-READINESS.md` gives the precise supported-operator handoff. Keep source backup distinct from learner-data backup. No deployment or production restore is authorized by this handbook or a passing test.

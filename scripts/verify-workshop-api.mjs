@@ -61,7 +61,7 @@ try {
   const preview = "/api/v1/owner/preview";
   assert.equal((await request(preview,"GET",undefined,{})).status,403);
   assert.equal((await request(preview)).status,403);
-  assert.equal((await request(preview,"POST",{},owner)).status,405);
+  assert.equal((await request(preview,"POST",{},owner)).status,400,"Owner preview supports the read-only lab-check POST; an empty action is rejected without writes.");
   const beforePreview = await db.prepare("SELECT count(*) AS n FROM lesson_progress").first();
   const inventory = await request(preview,"GET",undefined,owner);
   assert.equal(inventory.status,200);

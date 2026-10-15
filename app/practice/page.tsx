@@ -1,4 +1,5 @@
 "use client";
+import {GuidedProjectPlan} from '@/components/guided-project';
 import { useEffect, useState } from "react";
 import { PageFrame } from "@/app/site-shell";
 import { useLearning } from "@/lib/learning/use-learning";
@@ -238,6 +239,7 @@ export default function Practice() {
                 )}
                 <h2>{module.projectTitle}</h2>
                 <p>{project.content.assignment}</p>
+                <GuidedProjectPlan moduleId={module.id}/>
                 <h3>What to hand in to a reviewer</h3>
                 <ul>
                   <li>Your Python source file.</li>

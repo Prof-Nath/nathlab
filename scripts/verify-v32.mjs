@@ -11,7 +11,7 @@ for(const url of ['javascript:alert(1)','http://example.test','https://name:secr
 assert.equal(career.safeWorkLink('https://example.test/work'),'https://example.test/work');
 const notes = (await sourceModule('lib/learning/lesson-notes.ts')).lessonNotes;
 const workshops = JSON.parse(await readFile('lib/paths/workshops.json','utf8'));
-assert.equal(Object.keys(notes).length,19);
+assert.equal(Object.keys(notes).length,25);
 const visualKinds=new Set(['python-execution','cyber-risk','ai-evaluation','web-request','design-evidence']);
 for(const [id,note] of Object.entries(notes)) { assert.ok(curriculum.courseLessons.some(l=>l.id===id) || workshops.some(w=>w.id===id)); assert.ok(note.concepts.length>=2&&note.practice&&note.conclusion); assert.ok(note.diagram || visualKinds.has(note.visual)); }
 assert.deepEqual(notes['ai-workshop-5'].matrix,{tp:2,fp:1,fn:1,tn:6});
@@ -41,5 +41,5 @@ try {
  const text=career.careerDescription(result.data.projects[0],'Temporary platform',['Python']);assert.ok(text.includes('self-declared')&&text.includes('not an accredited certification'));
  await db.prepare("UPDATE project_submissions SET status='changes_requested' WHERE id='accepted-original'").run();assert.equal((await get()).data.projects.length,0,'Eligibility is rechecked each request');
  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM learning_rewards').first()).n,0);
- console.log('V32 passed: private career API, account isolation, accepted-version integrity, malformed/unknown evidence exclusion, no private code/feedback leakage, no credential fabrication or XP, safe external links and 19 teaching-note references.');
+ console.log('V32 passed: private career API, account isolation, accepted-version integrity, malformed/unknown evidence exclusion, no private code/feedback leakage, no credential fabrication or XP, safe external links and 25 teaching-note references.');
 } finally {await mf.dispose();}

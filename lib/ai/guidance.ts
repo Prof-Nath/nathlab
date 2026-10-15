@@ -1,3 +1,4 @@
+import {pythonErrorGuidance} from '../learning/error-guidance';
 import type { VerifiedContext } from './context';
 import type { TutorAction } from './policy';
 export function guidance(c: VerifiedContext, action: TutorAction, level: number, code: string, feedback: string) {
@@ -11,10 +12,10 @@ export function guidance(c: VerifiedContext, action: TutorAction, level: number,
             text = '1. Restate the goal: ' + c.task + '\n2. Identify the relevant concept: ' + (c.hints[0] ?? c.objectives[0] ?? c.concept) + '\n3. Try one small case, then a boundary case.\n4. Compare expected and observed behavior; record the difference.';
             break;
         case 'debug': {
-            const clues: string[] = [];
+            const clues: string[] = c.skill === 'python' ? pythonErrorGuidance(feedback) : [];
             if (!code)
                 clues.push('Share the exact attempt if you want static checks.');
-            if (/\bprint\(/.test(code) && c.task.includes('Return'))
+            if (/\bprint\s*\(/.test(code) && /\breturn\b/i.test(c.task) && !/\breturn\b/.test(code))
                 clues.push('The brief asks for a return value. Printing displays a value but does not return it to the caller.');
             if (/\bpass\b/.test(code))
                 clues.push('The attempt contains pass. Check whether the required behavior has been implemented.');

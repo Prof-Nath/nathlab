@@ -1,3 +1,4 @@
+import {projectGuides} from '../projects/guides';
 import { practiceHints } from '@/lib/learning/practice-guidance';
 import { courseLessons, modules } from '@/lib/learning/curriculum';
 import { workshopById } from '@/lib/paths/content';
@@ -25,7 +26,7 @@ export function curriculumContext(id: string, project = false): VerifiedContext 
         return { id, skill: 'python', title: lesson.lesson.title, stage: courseModule?.title ?? 'Python', objectives: lesson.lesson.objectives, concept: lesson.lesson.intro + '\n' + lesson.lesson.detail, example: lesson.lesson.code, task: lesson.drill.brief, hints: practiceHints(lesson.drill), rubric: lesson.content.rubric, restricted: false, source: 'verified_curriculum' };
     const w = workshopById(id);
     if (w)
-        return { id, skill: w.skillId, title: w.title, stage: w.stage, objectives: [w.outcome], concept: w.sections.slice(0, 2).map(s => s.text).join('\n'), example: w.demonstration, task: project ? w.project.brief : w.independent, hints: w.hints, rubric: w.project.rubric, restricted: project, source: 'verified_curriculum' };
+        return { id, skill: w.skillId, title: w.title, stage: w.stage, objectives: [w.outcome], concept: w.sections.slice(0, 2).map(s => s.text).join('\n'), example: w.demonstration, task: project ? w.project.brief : w.independent, hints: project && projectGuides[id] ? projectGuides[id].milestones.map(m=>m.hint) : w.hints, rubric: w.project.rubric, restricted: project, source: 'verified_curriculum' };
     const a = arena.find(a => a.id === id);
     if (a)
         return { id, skill: 'python', title: a.title, stage: 'Python Arena', objectives: a.concepts, concept: 'Independent programming practice. Local examples do not verify professional competence.', example: a.drill.starter, task: a.drill.brief, hints: a.drill.hints, rubric: ['Explain the reasoning and boundaries', 'Test normal and edge cases', 'Disclose assistance'], restricted: true, source: 'verified_curriculum' };
@@ -36,7 +37,7 @@ export function curriculumContext(id: string, project = false): VerifiedContext 
         return { id, skill: 'python', title: milestone7.title, stage: 'Cumulative project', objectives: [], concept: milestone7.brief, example: '', task: milestone7.brief, hints: ['Break the brief into inputs, behavior and evidence', 'Keep an expected/actual test log'], rubric: milestone7.rubric, restricted: true, source: 'verified_curriculum' };
     if (courseModule) {
         const last = courseModule.lessons.find(l => l.id === courseModule.projectLessonId) ?? courseModule.lessons[courseModule.lessons.length - 1];
-        return { id, skill: 'python', title: courseModule.title, stage: 'Python module project', objectives: last.lesson.objectives, concept: 'Approval requires owner review.', example: '', task: last.content.assignment, hints: last.drill.hints, rubric: last.content.rubric, restricted: true, source: 'verified_curriculum' };
+        return { id, skill: 'python', title: courseModule.title, stage: 'Python module project', objectives: last.lesson.objectives, concept: 'Approval requires owner review.', example: '', task: last.content.assignment, hints: projectGuides[id]?.milestones.map(m=>m.hint) ?? practiceHints(last.drill), rubric: last.content.rubric, restricted: true, source: 'verified_curriculum' };
     }
     return null;
 }

@@ -1,4 +1,5 @@
 "use client";
+import {pythonErrorGuidance} from '@/lib/learning/error-guidance';
 import { practiceHints } from "@/lib/learning/practice-guidance";
 import type { TutorContext } from '@/lib/ai/contract';
 import {NathTutor} from '@/app/nath-tutor';
@@ -275,8 +276,7 @@ export function Drill({
     a.href = url;
     a.download = drill.id + ".py";
     a.click();
-    setDirty(false);
-    onDirty(false);
+    setSaveMessage("Code downloaded to this device. This does not save your account draft; use Save draft before leaving.");
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   const busy = phase !== "idle" || saving;
@@ -519,7 +519,7 @@ export function Drill({
               <p className="mt-3 text-sm text-slate-400">Your output</p>
               <pre className="drill-output">{r.actual || "(no output)"}</pre>
               {r.error && (
-                <pre className="drill-output text-orange-200">{r.error}</pre>
+                <div><pre className="drill-output text-orange-200">{r.error}</pre>{pythonErrorGuidance(r.error).length>0&&<div className="mt-3 rounded-lg border border-cyan-300/20 p-3"><p className="font-semibold">Read the error, then try one small check</p><ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">{pythonErrorGuidance(r.error).map(hint=><li key={hint}>{hint}</li>)}</ul><p className="mt-2 text-xs text-slate-300">Local reading prompts, not a verified diagnosis or generated solution.</p></div>}</div>
               )}
               {r.issues.map((issue) => (
                 <p key={issue} className="mt-2 text-sm text-orange-200">

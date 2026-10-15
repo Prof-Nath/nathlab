@@ -1,4 +1,5 @@
 "use client";
+import {GuidedProjectPlan} from '@/components/guided-project';
 import {NathTutor} from '@/app/nath-tutor';
 import {AccessNotice} from "@/components/access-notice";
 import { useEffect, useRef, useState } from "react";
@@ -174,6 +175,7 @@ export default function Projects() {
       {data && (
         <div className="mt-7 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0 space-y-6">
+            <GuidedProjectPlan moduleId={moduleId}/>
             <section className="panel">
               <h2 className="text-xl font-semibold">Project draft</h2>
               <p className="mt-3 text-muted-foreground">
@@ -183,7 +185,7 @@ export default function Projects() {
               </p>
               {!data.canEdit && (
                 <p className="my-4">
-                  Choose Python and finish the earlier lesson checkpoints to
+                  Choose the project’s primary skill and finish the earlier lesson checkpoints to
                   unlock this workspace.{" "}
                   <a href={data.briefHref} className="text-primary underline">
                     View learning progress
@@ -211,6 +213,8 @@ export default function Projects() {
                       maxLength={max}
                       value={content[key]}
                       spellCheck={key !== "code"}
+                      autoCapitalize={key === "code" || key === "repository" ? "off" : "sentences"}
+                      autoCorrect={key === "code" || key === "repository" ? "off" : "on"}
                       onChange={(e) => {
                         setContent((c) => ({ ...c, [key]: e.target.value }));
                         setDirty(true);

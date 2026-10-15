@@ -1,4 +1,5 @@
 "use client";
+import {GuidedProjectPlan} from '@/components/guided-project';
 import { LearningNote } from '@/components/learning-note';
 import {AccessNotice} from "@/components/access-notice";
 import { assessmentLink } from "@/lib/learning/module-gates";
@@ -483,6 +484,7 @@ export default function Learn() {
                 </div>
               </section>
               <LearningNote id={lessonId(index)}/>
+              {module.projectLessonId===lessonId(index)&&<GuidedProjectPlan moduleId={module.id}/>}
               <DeepLesson
                 key={"concept-" + index}
                 index={index}

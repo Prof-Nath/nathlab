@@ -36,6 +36,7 @@ try {
 } finally { globalThis.fetch = originalFetch; }
 const tutorProps = [];
 const { Drill } = load(await readFile('app/learn/drill.tsx', 'utf8'), {
+  '@/lib/learning/error-guidance':await sourceModule('lib/learning/error-guidance.ts'),
   '@/lib/learning/practice-guidance': await sourceModule('lib/learning/practice-guidance.ts'), react: React, '@/app/nath-tutor': { NathTutor: p => { tutorProps.push(p); return null; } }, '@/lib/learning/arena': { arena: [] }, 'lucide-react': Object.fromEntries(['Play','Square','CheckCheck','Download','Lightbulb'].map(k => [k, element('svg')])), '@/components/ui/button': ui, '@/components/ui/alert-dialog': Object.fromEntries(['AlertDialog','AlertDialogTrigger','AlertDialogContent','AlertDialogHeader','AlertDialogTitle','AlertDialogDescription','AlertDialogFooter','AlertDialogCancel','AlertDialogAction'].map(k => [k, element()])), '@/lib/learning/curriculum': curriculum, '@/lib/learning/python-literal': { pythonLiteral: v => JSON.stringify(v) },
 });
 const drillProps = { readOnly: true, index: 0, customDrill: curriculum.courseLessons[0].drill, onDirty() {}, onPassed() {}, onSave() { throw Error('No save'); } };

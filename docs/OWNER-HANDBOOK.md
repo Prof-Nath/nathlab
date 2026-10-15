@@ -66,7 +66,7 @@ Build with `npm run build`. Publishing uses the existing Sites project ID in `.o
 
 ## Sprint 2 teaching and pilot controls
 
-There are now 19 supported teaching-note placements: five original visuals plus 14 focused topic diagrams. Learner and owner views use the same definitions. New diagram data lives in `lib/learning/concept-diagrams.ts`; `components/concept-diagram.tsx` renders labelled SVGs and text alternatives. Additive teaching notes, worked examples and traces live in `lib/learning/focused-lesson-notes.ts`. Preserve stable IDs and task contracts when editing.
+Sprint 2 delivered 19 teaching-note placements. The current learning-quality sprint extends this to 25: five original visuals plus 20 focused topic diagrams. Learner and owner views use the same definitions. New diagram data lives in `lib/learning/concept-diagrams.ts`; `components/concept-diagram.tsx` renders labelled SVGs and text alternatives. Additive teaching notes, worked examples and traces live in `lib/learning/focused-lesson-notes.ts`. Preserve stable IDs and task contracts when editing.
 
 Run `node scripts/verify-instructional-content.mjs` for diagram geometry, placement, executed examples and pilot fixtures, then build before `node scripts/verify-teaching-feedback.mjs` and the existing owner/progression/project tests. Incorrect workshop feedback uses safe conceptual prompts in `lib/paths/teaching-feedback.ts`. Task-specific Python hints are in `lib/learning/practice-guidance.ts`; these do not change scoring.
 
@@ -101,3 +101,9 @@ The proposed safest trial is card-free and non-renewing. It expires to Free; a l
 Read `docs/MONTHLY-SUBSCRIPTION-REVIEW.md`, `docs/BLUES-INTEGRATION-CONTRACT.md` and `docs/BLUES-FEATURE-REGISTER.md`. Optional linking is disabled; neither a matching email nor a schema-valid upload proves ownership or verified achievement. No new connection UI, shared account or certificate exists. The existing data-free referral link is preserved.
 
 Owner review checklist: confirm monthly disclosure and prepared 7-day terms in local `/billing`; inspect 30-day draft configuration without changing production; review the card-free opt-in proposal and chosen merchant sandbox plan; supply isolated staging and authorized two-learner/owner secure sessions; approve privacy, identity and revocation/retention policies; verify backup/restore; complete actual provider sandbox and authenticated cancellation/expiry/Free fallback tests before requesting any live activation. No new deployment is authorized.
+
+## Learning quality and guided projects · current source
+
+`docs/LEARNING-QUALITY-PROJECTS-SPRINT.md` lists the six new diagrams and six guided project plans with exact route/selection links. Plans are available in the real lesson/project flow and owner preview, without any additional XP, assessment or credential claim. Local error-reading prompts are deterministic; Nath AI still has no live model. Downloading Python now preserves the unsaved warning until an actual account save succeeds. Mobile project code/link fields disable autocorrection/capitalization; workshop notes use readable base-size text.
+
+A saved non-deployed Sites version has no new hosted learner/owner preview URL. For read-only owner content review without deployment, use a fresh local portable checkout and its existing loopback-only simulated sign-in. This is a local fixture identity, not actual OAuth acceptance; do not alter hosted owner authorization or inject browser identity headers. Exact steps and remaining authenticated staging/device checks are in the sprint report. Production stays revision 38.

@@ -1,6 +1,6 @@
 # Feature roadmap
 
-Document version: 1.4 · 14 October 2026 · THE BLUES
+Document version: 1.5 · 15 October 2026 · THE BLUES
 
 Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e63`. Launch-sprint source changes are not deployed without owner approval. NathLab remains a replaceable codename; Nath AI keeps its name.
 
@@ -88,3 +88,7 @@ See `docs/SPRINT-3-ACCEPTANCE-READINESS.md` for source-confirmed usability repai
 ## Sprint 4 gates · no runtime change
 
 `docs/SPRINT-4-READINESS-GATES.md` records fresh capability/live-metadata verification: **0 PASS, 1 FAIL, 6 BLOCKED** across the seven mandatory public-beta gates. Legal/operational readiness is unmet; real authenticated/device acceptance, security/privacy acceptance, production backup/isolated restore and deployment/rollback evidence remain blocked. Database overview confirms `DB` and 24 table names only. Provider-documented recovery features do not grant Sites administrative access. Use `docs/SITES-OPERATOR-HANDOFF.md` for the concrete owner/operator actions. No application defect was newly reproduced; no runtime change, regression-suite rerun, recording, paid activation or deployment is claimed. Production remains revision 38; all future requirements above are preserved.
+
+## TinyFish acceptance preparation · 15 October 2026
+
+TinyFish is connected, but paid automation remains unauthorized. Complete accessible owner/editor Site inventory found no identified NathLab staging target; production remains public revision 38. See `docs/TINYFISH-ACCEPTANCE-PREPARATION.md` for separate-storage/access requirements, three proposed smoke-test runs, authentication stop conditions and the unenforced dollar-cap limitation. No readiness gate changes to PASS, runtime changes, real-user test results or video publication are implied.

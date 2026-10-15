@@ -87,3 +87,7 @@ Production D1 backup and isolated restore are not available through the exposed 
 ## Sprint 4: current public-beta decision
 
 Read `docs/SPRINT-4-READINESS-GATES.md` before planning release: 0 mandatory gates PASS, 1 FAIL and 6 BLOCKED. No new application defect, recording or real-user/device acceptance is claimed. `docs/SITES-OPERATOR-HANDOFF.md` identifies the concrete supported-access, isolated testing and safe recovery assistance to request. The existing manual acceptance checklist remains pending; production remains revision 38.
+
+## TinyFish preparation · 15 October 2026
+
+TinyFish is now connected; no automation spending is authorized. Complete owner/editor inventory discovery found no identified NathLab staging Site. The existing production Site is public revision 38, with no preview URL; source declares D1 but no R2. `docs/TINYFISH-ACCEPTANCE-PREPARATION.md` records the minimal A/B sequence, authentication stop conditions and a $0.738 estimate under small step/time budgets. The tools expose no dollar cap, so the strict total $1 ceiling must be proven enforceable before a paid run. Request the concrete operator staging plan first. No login setup, account creation, test run or deployment was performed.

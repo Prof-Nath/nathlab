@@ -22,7 +22,7 @@ export async function POST(request:Request){
  if(v.action==='config'){
  if(!validPolicy(v.policy)||!Number.isInteger(v.revision)||v.revision<0)return json({error:'Invalid policy. Free foundations cannot be reduced below the V27 minimum. Prices are draft minor-unit integers or null.'},400);
  const current=await policyState();if(current.revision!==v.revision)return json({error:'A newer plan configuration exists. Reload before editing.'},409);
- const next:Policy={mode:v.policy.mode,protectedBefore:current.policy.protectedBefore??(v.policy.mode==='enforced'?now:null),freeModules:v.policy.freeModules,proFeatures:v.policy.proFeatures,prices:v.policy.prices,aiDaily:v.policy.aiDaily,aiMonthly:v.policy.aiMonthly};
+ const next:Policy={trialDays:v.policy.trialDays??current.policy.trialDays??7,mode:v.policy.mode,protectedBefore:current.policy.protectedBefore??(v.policy.mode==='enforced'?now:null),freeModules:v.policy.freeModules,proFeatures:v.policy.proFeatures,prices:v.policy.prices,aiDaily:v.policy.aiDaily,aiMonthly:v.policy.aiMonthly};
  // A browser cannot change the grandfathering boundary or enable billing/provider secrets.
  const encoded=JSON.stringify(next);
  const result=await db.batch([

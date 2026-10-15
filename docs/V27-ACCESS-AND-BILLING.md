@@ -37,3 +37,7 @@ verify-v27.mjs uses temporary Miniflare databases: meaningful Free checkpoint/XP
 Rolling back to revision 28 leaves the additive tables in place and resumes V26 behavior; no destructive down migration is required. Do not delete new audit/subscription records as a rollback mechanism. Existing large client chunks and repository-wide lint findings remain; targeted V27 lint is the checked scope.
 
 V28: preserve this central boundary for provider-approved Nath AI usage metering. Implement durable quotas/reservations, cost ceilings and abuse prevention before enabling a paid model. Billing activation is a separate approved integration task, not implicit in V28.
+
+## 15 October 2026 clarification (supersedes price/trial draft notes above)
+
+₦2,250/month is now owner-confirmed. Source defaults use 225000 kobo; existing stored prices are not overwritten. The introductory trial draft is 7 days, configurable to 30 through owner-only policy updates; trials are not activated. Internal test-only claims use the existing atomic billing ledger and stable one-use event per registered account. These never grant a real learner entitlement. No separate payment system, database table or migration was introduced. Invalid/unparseable subscription timestamps now fail closed with numerical time comparisons. See `MONTHLY-SUBSCRIPTION-REVIEW.md` for exact evidence and blocked operational work.

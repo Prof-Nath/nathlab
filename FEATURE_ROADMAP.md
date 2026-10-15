@@ -35,7 +35,7 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 | Owner analytics | Partial | Real recorded counts, consented activity, paths, projects, feedback, billing/tutor foundations; no invented revenue, retention or conversions |
 | Sponsorships / partnerships | Partial | Enquiry information and private owner queue; no funded-cohort allocation, scholarship administration, donation processing or existing-partner claims |
 | Free/Pro | Partial | Server entitlement rules, open-beta protection, administrative grants, subscription-state foundations; billing remains disabled |
-| Focus Pro proposal | Partial, source draft | ₦2,250/month = 225,000 kobo, Recommended for deeper study, not on sale; annual/international prices unset; stored owner configuration not overwritten |
+| Focus Pro monthly subscription | Partial, owner-confirmed price; launch disabled | ₦2,250/month = 225,000 kobo, Recommended for deeper study, not on sale; 7-day trial draft configurable to 30, issuance disabled; annual/international prices unset; stored owner configuration not overwritten |
 | Payments | Blocked | Disabled provider and checkout/webhooks; verification/HMAC/ledger primitives tested. Merchant eligibility, approved credentials, concrete adapter, sandbox acceptance, reconciliation/cancellation/refund testing and explicit live approval remain |
 | Public contact identity | Completed source; not deployed | General `thebluesinternational@gmail.com`, support `thebluessupport@gmail.com`, centralized reusable contact links; no mail delivery service activated |
 | Owner authorization | Preserved | Private `ajibolaseyi.62@gmail.com` remains server owner policy; public contact changes must never broaden authorization |
@@ -92,3 +92,7 @@ See `docs/SPRINT-3-ACCEPTANCE-READINESS.md` for source-confirmed usability repai
 ## TinyFish acceptance preparation · 15 October 2026
 
 TinyFish is connected, but paid automation remains unauthorized. Complete accessible owner/editor Site inventory found no identified NathLab staging target; production remains public revision 38. See `docs/TINYFISH-ACCEPTANCE-PREPARATION.md` for separate-storage/access requirements, three proposed smoke-test runs, authentication stop conditions and the unenforced dollar-cap limitation. No readiness gate changes to PASS, runtime changes, real-user test results or video publication are implied.
+
+## Monthly subscription and cross-product preparation · 15 October 2026
+
+Owner confirmed ₦2,250 per month, permanent Free and a proposed 7-day trial configurable to 30. `docs/MONTHLY-SUBSCRIPTION-REVIEW.md` separates CONFIGURED / TESTED / LIVE and records the invalid-expiry defect, test-only one-use ledger and outstanding merchant/staging gates. No checkout, live trial or renewal is enabled. `docs/BLUES-FEATURE-REGISTER.md` preserves both products' inventories, and `docs/BLUES-INTEGRATION-CONTRACT.md` documents the disabled consent prototype. Certificate issuance, actual linking, authenticated service transport and real Passport imports remain unavailable. Production stays revision 38.

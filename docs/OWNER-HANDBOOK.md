@@ -91,3 +91,13 @@ Read `docs/SPRINT-4-READINESS-GATES.md` before planning release: 0 mandatory gat
 ## TinyFish preparation · 15 October 2026
 
 TinyFish is now connected; no automation spending is authorized. Complete owner/editor inventory discovery found no identified NathLab staging Site. The existing production Site is public revision 38, with no preview URL; source declares D1 but no R2. `docs/TINYFISH-ACCEPTANCE-PREPARATION.md` records the minimal A/B sequence, authentication stop conditions and a $0.738 estimate under small step/time budgets. The tools expose no dollar cap, so the strict total $1 ceiling must be proven enforceable before a paid run. Request the concrete operator staging plan first. No login setup, account creation, test run or deployment was performed.
+
+## Monthly subscription and optional Opportunity Checker connection
+
+The owner-confirmed price is ₦2,250 **per month**. The introductory trial draft defaults to 7 days; `/admin/billing` can prepare 1–30 days using existing owner authorization and revision/audit protection. Old saved policies default to 7 days without a database rewrite; saving an omitted duration preserves the current saved duration. Source defaults do not overwrite saved prices. This page cannot enable billing or trials.
+
+The proposed safest trial is card-free and non-renewing. It expires to Free; a later paid monthly subscription requires a separate disclosed authorization. Cancellation of an eventual verified paid renewal must retain access through the verified period and preserve the Free account/progress. Real provider checkout, cancellation/refund and trial activation are blocked until tested and separately approved. Never describe the internal test-only claim helper as an available learner trial.
+
+Read `docs/MONTHLY-SUBSCRIPTION-REVIEW.md`, `docs/BLUES-INTEGRATION-CONTRACT.md` and `docs/BLUES-FEATURE-REGISTER.md`. Optional linking is disabled; neither a matching email nor a schema-valid upload proves ownership or verified achievement. No new connection UI, shared account or certificate exists. The existing data-free referral link is preserved.
+
+Owner review checklist: confirm monthly disclosure and prepared 7-day terms in local `/billing`; inspect 30-day draft configuration without changing production; review the card-free opt-in proposal and chosen merchant sandbox plan; supply isolated staging and authorized two-learner/owner secure sessions; approve privacy, identity and revocation/retention policies; verify backup/restore; complete actual provider sandbox and authenticated cancellation/expiry/Free fallback tests before requesting any live activation. No new deployment is authorized.

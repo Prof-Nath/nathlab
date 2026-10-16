@@ -4,10 +4,9 @@ import { access, cp, mkdir, rm } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { resolve } from "node:path";
 import type { Plugin } from "vite";
+import {localProfile} from "./local-identities";
 
-const localUserId = "local_seedy";
 const localEmail = "seedy@sites.test";
-const localFullName = "Seedy";
 const localCookieName = "__sites_local_auth";
 const localHosts = new Set(["localhost", "127.0.0.1", "::1"]);
 const localAddresses = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
@@ -29,7 +28,7 @@ async function exists(path: string): Promise<boolean> {
   }
 }
 
-export function sites({ mockAuth = true } = {}): Plugin {
+export function sites({ mockAuth = true, localLearners = false } = {}): Plugin {
   let root = process.cwd();
   let command: "build" | "serve" = "build";
 
@@ -105,13 +104,14 @@ export function sites({ mockAuth = true } = {}): Plugin {
         const signIn = url.pathname === "/signin-with-chatgpt";
         const signOut = url.pathname === "/signout-with-chatgpt";
         if (!signIn && !signOut) {
-          if (signInCookies.length === 1 && signInCookies[0] === "1") {
-            setHeader(request, "oai-authenticated-user-id", localUserId);
-            setHeader(request, "oai-authenticated-user-email", localEmail);
+          const profile=signInCookies.length===1?localProfile(signInCookies[0],localLearners):null;
+          if (profile) {
+            setHeader(request, "oai-authenticated-user-id", profile.userId);
+            setHeader(request, "oai-authenticated-user-email", profile.email);
             setHeader(
               request,
               "oai-authenticated-user-full-name",
-              localFullName,
+              profile.name,
             );
             setHeader(
               request,
@@ -155,6 +155,8 @@ export function sites({ mockAuth = true } = {}): Plugin {
           return;
         }
 
+        const selected = url.searchParams.get("profile") ?? "owner";
+        if(signIn && !localProfile(selected,localLearners)){respond(response,400);return;}
         response.statusCode = request.method === "POST" ? 303 : 302;
         response.setHeader("Cache-Control", "private, no-store");
         response.setHeader(
@@ -163,7 +165,7 @@ export function sites({ mockAuth = true } = {}): Plugin {
         );
         response.setHeader(
           "Set-Cookie",
-          `${localCookieName}=${signIn ? "1" : ""}; Path=/; ${
+          `${localCookieName}=${signIn ? selected : ""}; Path=/; ${
             signOut ? "Max-Age=0; " : ""
           }HttpOnly; SameSite=Lax${secure ? "; Secure" : ""}`,
         );

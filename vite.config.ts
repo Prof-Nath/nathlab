@@ -57,10 +57,12 @@ export default defineConfig(async () => {
     },
     plugins: [
       vinext(),
-      sites({ mockAuth: !managedLinux }),
+      sites({ mockAuth: !managedLinux, localLearners: !managedLinux && process.env.NATHLAB_LOCAL_ACCEPTANCE === "1" }),
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,
+        remoteBindings: !managedLinux && process.env.NATHLAB_LOCAL_ACCEPTANCE === "1" ? false : undefined,
+        persistState: !managedLinux && process.env.NATHLAB_LOCAL_ACCEPTANCE === "1" ? {path:".sites-runtime/local-acceptance/.wrangler/state"} : true,
         config: localBindingConfig,
       }),
     ],

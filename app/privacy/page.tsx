@@ -122,7 +122,8 @@ export default function Privacy() {
         <h2>Access and changes</h2>
         <p>
           Only the owner can open the analytics and subscriber dashboard. The
-          site is currently in open beta. You can edit your profile or withdraw
+          current access policy preserves Free learning while supervised beta
+          readiness is reviewed. You can edit your profile or withdraw
           consent at any time. For a data access, export or removal request, email{' '}
           <a href={`mailto:${contacts.support}`}>{contacts.support}</a>. Self-service
           account deletion and full data export are not available. Requests need

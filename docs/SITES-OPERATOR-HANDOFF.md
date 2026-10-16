@@ -1,6 +1,6 @@
 # Owner handoff: unblock NathLab acceptance and recovery
 
-Prepared 14 October 2026. This is an unsent request/checklist for the owner and authorized Sites operator. It does not authorize deployment, resource creation, production restore, migration, billing or paid-service activation.
+Updated 16 October 2026. This is an unsent request/checklist for the owner and authorized Sites operator. It does not authorize deployment, resource creation, production restore, migration, billing or paid-service activation.
 
 ## Where to take it
 
@@ -9,7 +9,7 @@ Use the existing Sites management/support channel. If no Sites operator route is
 - Existing project: `appgprj_6ab6ebb4d8348191af7ff384b69335c7`
 - Existing live URL: `https://nathlab.prof-nath.chatgpt.site`
 - Production: revision 38, `e4b21a81e8c5656b1300f19451790b6624a06e63`
-- Requested application acceptance baseline: `96537285c074f39b34dc8284349eb1905dcb3300` in `Prof-Nath/nathlab`. Later documentation-only commits do not change this application baseline.
+- Requested application acceptance baseline: current verified GitHub `main` in `Prof-Nath/nathlab`; this preparation began at `e09790567fedcf95e26cebdd4db4ae1ba587ec02` (saved development revision 39). Use the final SHA/version reported with this handoff; subsequent source changes include real teaching and local acceptance improvements.
 - Verified current control: `DB` binding with 24 application tables; overview/row inspection tools only. No export, restore or staging administration is exposed in the current session.
 
 ## Ask the operator for these concrete answers

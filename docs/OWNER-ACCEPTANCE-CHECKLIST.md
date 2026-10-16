@@ -1,6 +1,8 @@
 # Owner acceptance and launch gates
 
-Updated 14 October 2026; Sprint 4 capability review retains the Sprint 3 journey steps. Production stays revision 38. The source has improvements not deployed there. **Every manual item below is pending**, unless a tester records a date, source commit, environment, device/browser, steps, actual result and evidence. Automated checks are listed in the sprint report and do not complete these manual gates.
+Updated 16 October 2026; Sprint 4 capability review retains the Sprint 3 journey steps. Production stays revision 38. The source has improvements not deployed there. **Every manual item below is pending**, unless a tester records a date, source commit, environment, device/browser, steps, actual result and evidence. Automated checks are listed in the sprint report and do not complete these manual gates.
+
+For local preparation without publishing, use `WINDOWS-LOCAL-ACCEPTANCE.md`. The new middleware/CLI and isolated Worker checks are automated fixture evidence only. All human browser/device items below remain pending. `SAFE-ACCEPTANCE-READINESS.md` records the current NO-GO decision.
 
 ## Prepare an isolated session
 

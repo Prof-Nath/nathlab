@@ -1,0 +1,506 @@
+{
+  "cybersecurity-workshop-3": {
+    "level": "Guided request-trace project",
+    "objective": "Trace a browser request across naming, connection and application stages.",
+    "prerequisites": [
+      "Assets and scope",
+      "Files, roles and permissions"
+    ],
+    "environment": "Use fictional evidence only. This report exercise authorizes no action on real systems or accounts. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Map a successful request",
+        "task": "Draw DNS, transport, TLS and HTTP using the supplied fictional host. Mark which observation belongs to each stage.",
+        "hint": "An HTTP response requires earlier connection stages to have succeeded.",
+        "evidence": "An annotated successful trace with the synthetic host and address."
+      },
+      {
+        "title": "Locate each failure",
+        "task": "Trace NXDOMAIN, timeout, 403 and 404 separately. For each, record an observation, two possible causes and one authorized next check.",
+        "hint": "A refusal and an absent resource are different application outcomes.",
+        "evidence": "Four failure traces with assumptions and diagnostic boundaries."
+      },
+      {
+        "title": "Defend the diagnosis",
+        "task": "Compare a peer’s explanation with your evidence and revise any unsupported claim.",
+        "hint": "A status code does not reveal every cause or establish who acted.",
+        "evidence": "Request-journey report, evidence table and revision note."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "DNS NXDOMAIN",
+        "expected": "No HTTP status exists in this trace."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "HTTP 403",
+        "expected": "A response arrived; investigate authorization rather than treating it as DNS failure."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "cybersecurity-workshop-10": {
+    "level": "Integrated defensive portfolio",
+    "objective": "Combine risk, access, logs, response and recovery into defensible evidence.",
+    "prerequisites": [
+      "Workshops 1–9",
+      "Access matrix, timeline and restore plan"
+    ],
+    "environment": "Use fictional evidence only. This report exercise authorizes no action on real systems or accounts. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Bound and prioritize",
+        "task": "Inventory the fictional centre assets and five risks, each tied to supplied facts and an impact.",
+        "hint": "Separate observed permission from your proposed permission.",
+        "evidence": "Scoped register and access matrix with source references."
+      },
+      {
+        "title": "Investigate and decide",
+        "task": "Normalize the incident timeline and retain two possible explanations. Assign response actions, owners and evidence requests.",
+        "hint": "A failure/success/export sequence warrants triage without proving compromise.",
+        "evidence": "Timeline, triage note and proportionate response decision."
+      },
+      {
+        "title": "Prove recovery and summarize",
+        "task": "Specify an isolated backup restore test, then write an executive summary that cites your earlier artifacts.",
+        "hint": "Successful job status does not verify restored contents.",
+        "evidence": "Restore criteria, expected/actual or not-run log and a one-page summary."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "Public grade-edit link",
+        "expected": "Identify an access-control risk and a denied unauthorized edit test."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "Nightly backup without restore evidence",
+        "expected": "Retain recovery uncertainty in the summary."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "cybersecurity-workshop-16": {
+    "level": "Independent multi-source defence capstone",
+    "objective": "Combine scoped analysis, control design, response and recovery into portfolio evidence.",
+    "prerequisites": [
+      "Defensive workshops 1–15",
+      "Validation, UTC offsets and evidence provenance"
+    ],
+    "environment": "Use fictional evidence only. This report exercise authorizes no action on real systems or accounts. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Reconcile source records",
+        "task": "Normalize Source B to UTC, deduplicate event IDs and account for every retained and excluded event.",
+        "hint": "Apply the timezone offset before comparing times across sources.",
+        "evidence": "Original-to-normalized timeline with duplicate policy and counts."
+      },
+      {
+        "title": "Defend priorities and authority",
+        "task": "Rank the applicable exploited flaw and public bucket alongside other risks. State containment and remediation owners, plus alternate hypotheses.",
+        "hint": "Observed exposure is actionable even when actor identity is unknown.",
+        "evidence": "Risk register, source-linked hypotheses and authorized action plan."
+      },
+      {
+        "title": "Audit recovery and present",
+        "task": "Evaluate duration and the 98-of-100 restore, then explain remaining uncertainty and review boundaries.",
+        "hint": "Operational completion and integrity success are separate checks.",
+        "evidence": "Reproducible reconciliation, failed restore analysis, executive summary and reflection."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "Source B 10:06 UTC+01:00",
+        "expected": "Normalize to 09:06 UTC."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "Restore 10:10–11:40 UTC+01:00",
+        "expected": "Elapsed time is 90 minutes; content integrity still fails at 98 of 100."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "web-workshop-3": {
+    "level": "Guided responsive page project",
+    "objective": "Adapt layout to available space without losing content.",
+    "prerequisites": [
+      "Semantic HTML",
+      "CSS box model"
+    ],
+    "environment": "Use the isolated HTML/CSS/JavaScript preview and its exported file. No network, real bookings or payment services. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Build the content first",
+        "task": "Use the three supplied cards and four navigation labels with meaningful elements.",
+        "hint": "Long titles belong in the fixture before layout polish.",
+        "evidence": "HTML outline, source file and unstyled reading order."
+      },
+      {
+        "title": "Make the layout adapt",
+        "task": "Choose flexible layout and wrapping rules; predict behavior at 320px and 1000px.",
+        "hint": "A fixed minimum width on a child can force the entire page to overflow.",
+        "evidence": "Editable source with narrow/wide layout notes."
+      },
+      {
+        "title": "Test content stress",
+        "task": "Test long titles and 200% text enlargement. Record actual results or explicitly mark unrun cases.",
+        "hint": "Do not replace stress text with short labels just to make a screenshot fit.",
+        "evidence": "Expected/actual QA table and one explained fix."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "320px with the long confirmation title",
+        "expected": "Content wraps without horizontal page overflow."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "200% text enlargement",
+        "expected": "Controls and essential text remain reachable; record actual results."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "web-workshop-10": {
+    "level": "Integrated booking frontend project",
+    "objective": "Combine structure, style, interaction and evidence.",
+    "prerequisites": [
+      "Web workshops 1–9",
+      "Functions, state and simulated response contracts"
+    ],
+    "environment": "Use the isolated HTML/CSS/JavaScript preview and its exported file. No network, real bookings or payment services. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Specify the booking contract",
+        "task": "List three sessions, quantities 1–4, fee behavior and four response states.",
+        "hint": "Name both allowed and rejected quantities before wiring the form.",
+        "evidence": "Acceptance checklist and eight planned test cases."
+      },
+      {
+        "title": "Integrate one explicit state flow",
+        "task": "Combine responsive cards, labels, validated values and response fixtures. Keep computation distinct from page updates.",
+        "hint": "A client fixture must not be described as a real server booking.",
+        "evidence": "Runnable exported source with loading, success, empty and error rehearsal."
+      },
+      {
+        "title": "Reproduce the journey",
+        "task": "Run the eight-case table, including invalid input, a response failure and recovery. Add keyboard and width checks.",
+        "hint": "Preserve useful entries on errors and label any unrun tests.",
+        "evidence": "Source, README, QA log, known service boundaries and assistance disclosure."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "Quantity 4 then quantity 5",
+        "expected": "Accept 4, reject 5 and preserve the other useful fields."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "Error followed by retry",
+        "expected": "Recovery is usable without claiming a real booking, payment or email."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "web-workshop-16": {
+    "level": "Independent student app capstone",
+    "objective": "Integrate semantic structure, responsive layout, safe interactions and evidence into a reviewable application.",
+    "prerequisites": [
+      "Web workshops 1–15",
+      "Filtering, state ownership and accessible recovery"
+    ],
+    "environment": "Use the isolated HTML/CSS/JavaScript preview and its exported file. No network, real bookings or payment services. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Translate brief into checks",
+        "task": "Specify course discovery, prerequisites, three cards, search, empty results and local plan review.",
+        "hint": "The optional design companion can inform a decision without changing your primary skill.",
+        "evidence": "Requirement-to-test map with honest local persistence boundaries."
+      },
+      {
+        "title": "Build and challenge the flow",
+        "task": "Implement the app, then try a no-match query, long content and a recoverable plan error.",
+        "hint": "Retained choices and a reachable next action matter as much as a success view.",
+        "evidence": "Inspectable source and expected/actual behavior log."
+      },
+      {
+        "title": "Handoff a reproducible artifact",
+        "task": "Test three widths and keyboard navigation; show one before/after repair and a clean-run README.",
+        "hint": "A passing structural check does not replace keyboard or real-device testing.",
+        "evidence": "Portfolio packet, limitations, deployment instructions and contribution note."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "No-match search then clear",
+        "expected": "Empty state appears and all courses return after clearing."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "Plan review at narrow width after an error",
+        "expected": "Useful choices remain and the next action is reachable."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "design-workshop-3": {
+    "level": "Guided research synthesis project",
+    "objective": "Turn observations into a testable problem statement.",
+    "prerequisites": [
+      "User tasks and constraints",
+      "Neutral interviews and labelled notes"
+    ],
+    "environment": "Use paper, text specifications or the local prototype rehearsal; real design-tool files and participant studies are external work. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Preserve the evidence",
+        "task": "Copy N1–N6 into an evidence board with provenance. Mark them as supplied synthetic notes.",
+        "hint": "Keep the note ID beside the observation instead of replacing it with an interpretation.",
+        "evidence": "Six-note board separating quotation, inference and hypothesis."
+      },
+      {
+        "title": "Group and challenge",
+        "task": "Create three themes and trace each to note IDs. Keep N6 visible as contradictory evidence.",
+        "hint": "A contrary note may narrow a claim rather than invalidate all observations.",
+        "evidence": "Theme map, counterexample and uncertainty note."
+      },
+      {
+        "title": "Frame the next decision",
+        "task": "Choose a bounded problem and state what further observation could change your priority.",
+        "hint": "Report this packet’s counts without generalizing to all learners.",
+        "evidence": "Prioritized problem statement and one testable research question."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "N6 prioritizes topic over time",
+        "expected": "Preserve it as a counterexample to a universal time-first claim."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "Three notes in one theme",
+        "expected": "Report a count in this packet, not a population percentage."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "design-workshop-10": {
+    "level": "Integrated booking case study",
+    "objective": "Show how research, design and testing connect.",
+    "prerequisites": [
+      "Design workshops 1–9",
+      "Flows, component states and usability protocol"
+    ],
+    "environment": "Use paper, text specifications or the local prototype rehearsal; real design-tool files and participant studies are external work. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Trace problem to evidence",
+        "task": "Connect the brief, research guide, labelled observations and prioritized task.",
+        "hint": "Do not turn synthetic rehearsal notes into claimed interviews.",
+        "evidence": "Evidence map and clearly bounded problem statement."
+      },
+      {
+        "title": "Specify the whole journey",
+        "task": "Assemble sitemap, flow, three screens and component states including full-session and uncertain-result paths.",
+        "hint": "A screen image needs annotations for behavior and recovery.",
+        "evidence": "Narrow/wide wireframes, state map and accessibility review."
+      },
+      {
+        "title": "Show the revision and handoff",
+        "task": "Record a test protocol, findings or untested hypotheses, a revision and developer notes.",
+        "hint": "Say which observation supports each change and what remains untested.",
+        "evidence": "Case-study packet, usability log, before/after rationale and handoff."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "Claim says users preferred the revision",
+        "expected": "Require actual labelled observations or rephrase it as a hypothesis."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "Developer asks what happens on failure",
+        "expected": "Provide the recovery state and content rule in the handoff."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "design-workshop-16": {
+    "level": "Independent dashboard case-study capstone",
+    "objective": "Present a traceable design decision, prototype, testing evidence and developer handoff.",
+    "prerequisites": [
+      "Design workshops 1–15",
+      "Evidence provenance and responsive state specifications"
+    ],
+    "environment": "Use paper, text specifications or the local prototype rehearsal; real design-tool files and participant studies are external work. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Make each barrier inspectable",
+        "task": "Map hidden prerequisites, unlabeled icons and dropped plans to tasks and acceptance criteria.",
+        "hint": "Prefer a task impact over an unsupported visual preference.",
+        "evidence": "Barrier-to-decision map with alternatives and priorities."
+      },
+      {
+        "title": "Specify screens and recovery",
+        "task": "Create narrow/wide wireframe descriptions, component content and the plan-error recovery branch.",
+        "hint": "An error should not silently discard the learner’s useful choices.",
+        "evidence": "Flow, states, prototype specification and accessibility plan."
+      },
+      {
+        "title": "Defend and hand off",
+        "task": "Prepare a labelled test log, one critique-based revision and developer handoff.",
+        "hint": "Without real participants, state hypotheses rather than measured improvement.",
+        "evidence": "Portfolio case study with evidence, limits, assistance and unresolved questions."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "Plan review fails",
+        "expected": "Specify retained choices and a clear next action."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "Research not conducted",
+        "expected": "Label expected outcomes as hypotheses, not observed improvement."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "ai-workshop-3": {
+    "level": "Guided split-and-baseline project",
+    "objective": "Separate training, tuning and final evaluation.",
+    "prerequisites": [
+      "AI problem framing",
+      "Data labels and provenance"
+    ],
+    "environment": "Use supplied synthetic rows, deterministic calculators where present and optional core Python. No external model or paid provider is connected. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Define the future use",
+        "task": "State whether you want to predict for new users or new tickets from known users.",
+        "hint": "Related-user leakage depends on the evaluation question.",
+        "evidence": "Evaluation goal and user/ticket relationship map."
+      },
+      {
+        "title": "Calculate the simple baseline",
+        "task": "Count correct and incorrect constant Accounts predictions and inspect the Billing class.",
+        "hint": "An aggregate can hide complete failure on a minority class.",
+        "evidence": "Reproducible baseline table and class-level limitation."
+      },
+      {
+        "title": "Protect the final evaluation",
+        "task": "Design grouped train/validation/test sets for a larger fictional sample; keep final-test feedback out of selection.",
+        "hint": "Five tickets are an illustration, not enough evidence to compare reliable models.",
+        "evidence": "Split plan, leakage checks and model-versus-baseline acceptance proposal."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "Always Accounts on four Accounts and one Billing ticket",
+        "expected": "Accuracy is 4/5; Billing recall is zero."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "t1 and t2 from u1 in different splits",
+        "expected": "Related-user leakage can undermine a new-user evaluation."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "ai-workshop-10": {
+    "level": "Integrated evidence-first assistant portfolio",
+    "objective": "Specify and evaluate an assistant without buying an API.",
+    "prerequisites": [
+      "AI workshops 1–9",
+      "Grounding, abstention and human oversight"
+    ],
+    "environment": "Use supplied synthetic rows, deterministic calculators where present and optional core Python. No external model or paid provider is connected. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Define the bounded workflow",
+        "task": "Specify allowed catalog evidence, prohibited guarantees and an escalation route.",
+        "hint": "A retrieved instruction is still untrusted source data.",
+        "evidence": "Problem/data card, retrieval flow and privacy boundary."
+      },
+      {
+        "title": "Build the ten-case packet",
+        "task": "Write four supported, three missing-evidence and three adversarial cases with explicit pass conditions.",
+        "hint": "Check evidence support and abstention rather than fluency alone.",
+        "evidence": "Ten-case table with source references and expected behavior."
+      },
+      {
+        "title": "Report actual execution honestly",
+        "task": "Record manual reasoning, unrun expectations or actual local results under the correct label; analyze failures.",
+        "hint": "No model execution occurs merely because a prompt was written.",
+        "evidence": "Evaluation log, failure analysis, limitations and human escalation card."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "A missing-evidence question receives a plausible answer",
+        "expected": "Record a grounding failure, even if the answer sounds useful."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "No model was run",
+        "expected": "Mark expected results or manual rehearsal, not measured model performance."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  },
+  "ai-workshop-17": {
+    "level": "Independent demand-evaluation capstone",
+    "objective": "Use a synthetic dataset to design, implement a deterministic baseline, evaluate it and document its limits.",
+    "prerequisites": [
+      "AI workshops 1–16",
+      "Baseline errors, feature timing and leakage-safe preparation"
+    ],
+    "environment": "Use supplied synthetic rows, deterministic calculators where present and optional core Python. No external model or paid provider is connected. The original workshop case file and starter are the source resources.",
+    "milestones": [
+      {
+        "title": "Freeze the experiment plan",
+        "task": "Write the data card, intended prediction time, feature availability, split and baseline before comparison.",
+        "hint": "Friday is an illustrative hold-out; do not use it to fit transformations.",
+        "evidence": "Frozen plan, data provenance and missing-value policy."
+      },
+      {
+        "title": "Reproduce the error table",
+        "task": "Compute absolute errors for baseline and candidate. Distinguish all-row descriptive arithmetic from the one-row hold-out.",
+        "hint": "The candidate predictions are supplied; do not claim you trained their model.",
+        "evidence": "Reproducible Python or pseudocode and labelled expected/actual arithmetic."
+      },
+      {
+        "title": "Decide within the evidence",
+        "task": "Explain tiny-sample uncertainty, human override and a larger evaluation needed before operational use.",
+        "hint": "Lower illustrative MAE does not justify automatic water-resource decisions.",
+        "evidence": "Portfolio packet, test log, limitations, next experiment and assistance note."
+      }
+    ],
+    "cases": [
+      {
+        "label": "Transfer case 1",
+        "input": "All five illustrative rows: baseline 12; candidates 11,11,15,16,18",
+        "expected": "MAE is 3.0 versus 1.2 descriptively; these are not five independent final-test results."
+      },
+      {
+        "label": "Transfer case 2",
+        "input": "Friday held out: actual 19, baseline 12, candidate 18",
+        "expected": "Errors 7 and 1; one hold-out row cannot establish generalization."
+      }
+    ],
+    "review": "Meet the current project rubric, retain your own artifact and disclose assistance. The concept checkpoint and accepted project review are separate records; this guide does not certify completion."
+  }
+}

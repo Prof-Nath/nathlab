@@ -6,11 +6,14 @@ import { PageFrame } from "@/app/site-shell";
 import { LearningActivity } from "@/app/learning-activity";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { PathEvidence } from './path-evidence';
+import { pathPlans } from '@/lib/paths/practical';
 import { NathTutor } from "@/app/nath-tutor";
 
 export function PathRoadmap({ skill }: { skill: string }) {
   const { data, loading, error, reload } = useLearning(),
     rows = pathFor(skill),
+    plan = pathPlans[skill],
     name = skillById(skill)?.name || skill,
     done = new Set(
       data?.progress.filter((row) => row.completed_at).map((row) => row.lesson_id),
@@ -76,18 +79,22 @@ export function PathRoadmap({ skill }: { skill: string }) {
               value={rows.length ? (count / rows.length) * 100 : 0}
             />
           </section>
+          {plan && <section className="panel mt-6" aria-label="Path preparation and practice environment"><h2 className="text-xl font-semibold">Before you begin</h2><p className="mt-3 leading-7">{plan.preparation}</p><p className="mt-3 leading-7">{plan.environment}</p><p className="mt-3 text-sm leading-7">Introduction → fundamentals → guided lessons → practice → challenges → projects → assessment → completion → next step. Each stage below builds on the previous work; the module outcome states what you should be able to demonstrate.</p><a className="mt-3 inline-block text-primary underline" href={'/explore/' + skill}>Read the free skill introduction</a></section>}
           <div className="mt-6 space-y-4">
             {rows.map((module, index) => {
               const unlocked = rows
                 .slice(0, index)
                 .every((item) => done.has(item.id));
+              const stage = plan?.stages.find(stage => stage.from === index + 1);
               return (
-                <section className="panel" key={module.id}>
+                <div key={module.id}>
+                  {stage && <header className="px-2 pb-4 pt-6"><h2 className="text-2xl font-semibold">{stage.title}</h2><p className="mt-2 leading-7 text-muted-foreground">{stage.outcome}</p></header>}
+                <section className="panel">
                   <p className="eyebrow">
                     {module.stage} · Module {index + 1} · about {module.minutes}
                     min + project
                   </p>
-                  <h2 className="mt-3 text-xl font-semibold">{module.title}</h2>
+                  <h3 className="mt-3 text-xl font-semibold">{module.title}</h3>
                   <p className="mt-2 leading-7 text-muted-foreground">
                     {module.outcome}
                   </p>
@@ -113,10 +120,11 @@ export function PathRoadmap({ skill }: { skill: string }) {
                           : "Complete earlier checkpoints to save progress"}
                     </span>
                   </div>
-                </section>
+                </section></div>
               );
             })}
           </div>
+          <PathEvidence skill={skill}/>
           <LearningActivity />
         </>
       )}

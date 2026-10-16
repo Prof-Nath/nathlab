@@ -31,7 +31,7 @@ NathLab traces: `lib/learning`, `lib/paths`, `lib/labs`, `lib/portfolio`, `lib/b
 | NL-19 | nathlab · Friendly reminders | PARTIAL | Partial: On-site notices/updates exist; automated learning reminders and mobile push remain Planned |
 | NL-20 | nathlab · Leaderboard | PARTIAL | Partial: Owner-only rankings, public disabled, minimum 500 reported; manual public-enable toggle/public route not implemented |
 | NL-21 | nathlab · Profile / avatars / themes | IMPLEMENTED | Completed foundation: Profile preferences and code-rendered character choices; original supplied avatar references Blocked because assets are missing |
-| NL-22 | nathlab · LinkedIn | PARTIAL | Partial: Private validated profile URL + manual project preparation; no OAuth, auto-posting or credential synchronization |
+| NL-22 | nathlab · LinkedIn | PARTIAL | Partial: Private normalized URL/edit/removal; accepted-project manual drafts with private defaults and opt-in repository inclusion; consented on-site navigation counts only. OAuth/API posting, public portfolio/certificate sharing and external attribution remain unavailable |
 | NL-23 | nathlab · Newsletter | PARTIAL | Partial: Consent/subscription records and owner counts; email delivery is not connected |
 | NL-24 | nathlab · Owner Preview | IMPLEMENTED | Completed bounded sprint; authenticated browser acceptance Blocked: Server-authorized inventory for five authored paths, ten introductions, nine labs, Python Arena, assessments/project briefs and honest media status; local-only hints and no learning-state writes in isolated tests |
 | NL-25 | nathlab · Owner analytics | PARTIAL | Partial: Real recorded counts, consented activity, paths, projects, feedback, billing/tutor foundations; no invented revenue, retention or conversions |

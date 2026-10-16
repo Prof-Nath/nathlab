@@ -21,5 +21,6 @@ export function safeWorkLink(value: string): string {
   try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : ''; } catch { return ''; }
 }
 export function careerDescription(project: CareerProject, platform: string, tools: string[]): string {
-  return [project.title, `Learning project in ${project.skill} on ${platform}.`, `Objective: ${project.objective}`, project.description ? `My evidence summary: ${project.description}` : '', tools.length ? `Tools I used (self-declared): ${tools.join(', ')}` : '', `An owner review accepted submission ${project.submissionId} on ${project.reviewedAt.slice(0,10)} against its project rubric. This review is not an accredited certification.`, `Rubric criteria met: ${project.competencies.join('; ')}`, 'Describe your contribution, tests, limitations and assistance before publishing.'].filter(Boolean).join('\n\n');
+  // Private README excerpts, submission IDs and repository URLs are deliberately excluded.
+  return [project.title, `Learning project in ${project.skill} on ${platform}.`, `Objective: ${project.objective}`, tools.length ? `Tools I used (self-declared): ${tools.join(', ')}` : '', `An owner review accepted this project on ${project.reviewedAt.slice(0,10)} against its project rubric. This review is not an accredited certification.`, `Rubric criteria met: ${project.competencies.join('; ')}`, 'Describe your contribution, tests, limitations and assistance before publishing.'].filter(Boolean).join('\n\n');
 }

@@ -11,13 +11,13 @@ export default function Privacy() {
           Your account identifies you through the site’s sign-in service. When
           you save a profile, we store your learner name, account email,
           optional LinkedIn profile link and analytics preference. Your LinkedIn
-          link is private and does not connect your LinkedIn account.
+          link is private and does not connect your LinkedIn account. You can edit it or clear it and save your profile to remove it. A self-declared profile URL does not verify identity.
         </p>
         <h2>Optional activity analytics</h2>
         <p>
           Activity collection starts only if you opt in on your profile. The
           site records page visits and clicks on a fixed set of internal links,
-          with the time, learner name and account email available to the owner.
+          including navigation to portfolio preparation and LinkedIn URL settings, with the time, learner name and account email available to the owner.
           It does not collect your keystrokes, drill code, passwords or external
           browsing history.
         </p>
@@ -35,6 +35,9 @@ export default function Privacy() {
           the owner removes it; automated retention limits have not been
           configured.
         </p>
+        <h2>Learner-controlled LinkedIn preparation</h2>
+        <p>Your career panel is private. It prepares text from accepted project reviews; no public portfolio or issued certificate URL is available. Private README excerpts, repository URLs and internal submission identifiers are excluded from generated descriptions. Custom descriptions stay in the page session. A repository link is included in a post draft only when you explicitly choose it and confirm it is safe to share.</p>
+        <p>Copying text does not post it. Opening LinkedIn takes you to an external service where you choose what to paste, the audience and whether to publish. No LinkedIn API, embedded tracking script or automatic sharing is active. We do not track who views a LinkedIn profile, external posting or inbound LinkedIn referrals. Removing a saved URL here does not remove posts you publish on LinkedIn.</p>
         <h2>Newsletter</h2>
         <p>
           We store your account email, subscription status and the dates you

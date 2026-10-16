@@ -207,6 +207,16 @@ export default function Admin() {
               </p>
             )}
           </section>
+          <section className="panel mb-7" aria-labelledby="career-engagement-heading">
+            <h2 id="career-engagement-heading" className="text-xl font-semibold">Career preparation navigation today</h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">Aggregate clicks on these on-site links by learners who opted in to activity analytics. Repeat clicks count. These are not published posts, LinkedIn profile views, completed connections or verified referrals.</p>
+            <ul className="mt-4 space-y-2">{[
+              ['/portfolio', 'Portfolio navigation'],
+              ['/portfolio#career-profile', 'LinkedIn project preparation'],
+              ['/profile#linkedin-profile', 'LinkedIn URL settings'],
+            ].map(([target, label]) => <li key={target}>{label}: {data.links.find(link => link.target === target)?.clicks || 0}</li>)}</ul>
+            <p className="mt-3 text-sm text-muted-foreground">External LinkedIn actions and inbound referral attribution are not tracked.</p>
+          </section>
           <section className="panel mb-7">
             <h2 className="mb-4 text-xl font-semibold">Links clicked today</h2>
             {data.links.length ? (

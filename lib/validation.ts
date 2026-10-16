@@ -1,3 +1,4 @@
+import { linkedinProfileUrl } from "./portfolio/linkedin";
 import { skills } from "./learning/catalog";
 export const activityTargets = [
   "/",
@@ -12,6 +13,9 @@ export const activityTargets = [
   "/start#design",
   "/learn",
   "/profile",
+  "/profile#linkedin-profile",
+  "/portfolio",
+  "/portfolio#career-profile",
   "/newsletter",
   "/privacy",
   "/learn#coding-drill",
@@ -29,27 +33,10 @@ export function profileInput(value: unknown) {
     linkedin = v.linkedin.trim();
   if (name.length < 1 || name.length > 50 || /[\u0000-\u001f<>]/.test(name))
     throw new Error("Choose a name between 1 and 50 characters.");
-  if (linkedin) {
-    let url: URL;
-    try {
-      url = new URL(linkedin);
-    } catch {
-      throw new Error("Enter a full LinkedIn profile URL.");
-    }
-    if (
-      url.protocol !== "https:" ||
-      !["linkedin.com", "www.linkedin.com"].includes(url.hostname) ||
-      !/^\/in\/[^/]+\/?$/.test(url.pathname) ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash
-    )
-      throw new Error(
-        "Use a LinkedIn profile link such as https://www.linkedin.com/in/your-name",
-      );
-  }
-  return { name, linkedin, analyticsConsent: v.analyticsConsent };
+  const normalizedLinkedin = linkedinProfileUrl(linkedin);
+  if (linkedin && !normalizedLinkedin)
+    throw new Error("Use an HTTPS LinkedIn profile URL without tracking parameters, such as https://www.linkedin.com/in/your-name");
+  return { name, linkedin: normalizedLinkedin, analyticsConsent: v.analyticsConsent };
 }
 export function activityInput(value: unknown) {
   const v = value as Record<string, unknown>;

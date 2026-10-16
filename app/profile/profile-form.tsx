@@ -112,16 +112,23 @@ export function ProfileForm({ welcome = false }: { welcome?: boolean }) {
           <Input
             id="linkedin-profile"
             type="url"
+            maxLength={512}
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            aria-describedby="linkedin-help"
             value={linkedin}
             onChange={(e) => setLinkedin(e.target.value)}
             placeholder="https://www.linkedin.com/in/your-name"
             className="h-12 text-base"
           />
-          <p className="mt-2 text-sm text-slate-400">
+          <p id="linkedin-help" className="mt-2 text-sm text-slate-400">
             Saved privately with your profile. This does not connect to LinkedIn
-            or grant access to your account.
+            or grant access to your account. OAuth connection and automatic posting are disabled. Clear the field and save to remove your link.
           </p>
+          {linkedin && <Button type="button" variant="outline" className="mt-3" onClick={() => { setLinkedin(''); setMessage('Link cleared in this form. Save profile to remove it from your account.'); }}>Remove LinkedIn link</Button>}
         </div>
+        <p className="text-sm"><a href="/portfolio#career-profile" className="text-primary underline">Prepare an accepted project for LinkedIn</a></p>
         <div className="rounded-xl border border-foreground/10 p-4">
           <div className="flex gap-3">
             <Checkbox

@@ -1,6 +1,6 @@
 # Feature roadmap
 
-Document version: 1.5 · 15 October 2026 · THE BLUES
+Document version: 1.6 · 16 October 2026 · THE BLUES
 
 Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e63`. Launch-sprint source changes are not deployed without owner approval. NathLab remains a replaceable codename; Nath AI keeps its name.
 
@@ -29,7 +29,7 @@ Production baseline: revision 38, commit `e4b21a81e8c5656b1300f19451790b6624a06e
 | Friendly reminders | Partial | On-site notices/updates exist; automated learning reminders and mobile push remain Planned |
 | Leaderboard | Partial | Owner-only rankings, public disabled, minimum 500 reported; manual public-enable toggle/public route not implemented |
 | Profile / avatars / themes | Completed foundation | Profile preferences and code-rendered character choices; original supplied avatar references Blocked because assets are missing |
-| LinkedIn | Partial | Private validated profile URL + manual project preparation; no OAuth, auto-posting or credential synchronization |
+| LinkedIn | Partial | Private canonical validated/editable/removable URL; privacy-safe manual accepted-project drafts, explicit repository inclusion and consented on-site preparation counts; no OAuth, API posting, LinkedIn views/referral attribution or credential synchronization |
 | Newsletter | Partial | Consent/subscription records and owner counts; email delivery is not connected |
 | Owner Preview | Completed bounded sprint; authenticated browser acceptance Blocked | Server-authorized inventory for five authored paths, ten introductions, nine labs, Python Arena, assessments/project briefs and honest media status; local-only hints and no learning-state writes in isolated tests |
 | Owner analytics | Partial | Real recorded counts, consented activity, paths, projects, feedback, billing/tutor foundations; no invented revenue, retention or conversions |
@@ -104,3 +104,7 @@ Six additional learner-integrated diagrams cover dictionary validation, test des
 ## Safe acceptance preparation · 16 October 2026
 
 No identified hosted staging/preview is available. `docs/WINDOWS-LOCAL-ACCEPTANCE.md` and four `preview:*` scripts prepare loopback-only owner/A/B fixture sessions and separate local D1 storage, plus verified local SQL export/isolated restore. Production backup and genuine browser/device acceptance remain blocked; local fixtures do not mark them complete. Unapproved legal drafts are in `docs/legal/INVITED-BETA-REVIEW-PACKET.md`. `docs/SAFE-ACCEPTANCE-READINESS.md` records NO-GO for hosted invited beta and exact owner/operator actions. Production stays revision 38; all prior features, permanent Free, owner-confirmed proposed monthly plan and disabled paid/integration boundaries are retained.
+
+## LinkedIn sharing increment · 16 October 2026
+
+`docs/LINKEDIN-SHARING-SPRINT.md` records optional URL validation/removal, private-default sharing text, retained custom drafts, exact clipboard fallback and explicit repository selection. Owner counts describe consented on-site navigation only. Public portfolio snapshots, legitimate issued-credential sharing, OAuth, API posting and external referral attribution remain planned/blocked; no account is connected by URL or email matching. All existing pathways, billing safeguards, Nath AI, Opportunity Checker consent foundation and beta-readiness blockers remain intact. Production remains revision 38.

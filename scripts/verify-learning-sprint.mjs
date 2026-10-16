@@ -11,16 +11,18 @@ const {pythonErrorGuidance}=await sourceModule('lib/learning/error-guidance.ts')
 const {guidance}=await sourceModule('lib/ai/guidance.ts');
 const {practiceHints}=await sourceModule('lib/learning/practice-guidance.ts');
 function load(file,modules){const exports={};new Function('exports','require',ts.transpileModule(file,{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(exports,p=>p==='react/jsx-runtime'?jsx:modules[p]??(()=>{throw Error('Missing fixture import '+p)})());return exports;}
-const {GuidedProjectPlan}=load(await readFile('components/guided-project.tsx','utf8'),{'@/lib/projects/guides':{projectGuides}});
-assert.equal(Object.keys(projectGuides).length,6);
+const practical=await sourceModule('lib/paths/practical.ts');
+const {PathPractice}=load(await readFile('components/path-practice.tsx','utf8'),{'@/lib/paths/practical':practical});
+const {GuidedProjectPlan}=load(await readFile('components/guided-project.tsx','utf8'),{'@/lib/projects/guides':{projectGuides},'./path-practice':{PathPractice}});
+assert.equal(Object.keys(projectGuides).length,18);
 const workshops=JSON.parse(await readFile('lib/paths/workshops.json','utf8'));
-const {curriculumContext}=load(await readFile('lib/ai/context.ts','utf8'),{'../projects/guides':{projectGuides},'@/lib/learning/practice-guidance':{practiceHints},'@/lib/learning/curriculum':curriculum,'@/lib/paths/content':{workshopById:id=>workshops.find(w=>w.id===id)},'@/lib/learning/arena':{arena:[]},'@/lib/labs/catalog':{labById:()=>null},'@/lib/learning/milestone-7':{milestone7:{}}});
+const {curriculumContext}=load(await readFile('lib/ai/context.ts','utf8'),{'../projects/guides':{projectGuides},'../paths/practical':practical,'@/lib/learning/practice-guidance':{practiceHints},'@/lib/learning/curriculum':curriculum,'@/lib/paths/content':{workshopById:id=>workshops.find(w=>w.id===id)},'@/lib/learning/arena':{arena:[]},'@/lib/labs/catalog':{labById:()=>null},'@/lib/learning/milestone-7':{milestone7:{}}});
 for(const id of ['python-repetition-2','python-mappings-5','python-files-10','cybersecurity-workshop-2','cybersecurity-workshop-5','cybersecurity-workshop-8']){const c=curriculumContext(id,true);assert.ok(c.restricted);assert.deepEqual(c.hints,projectGuides[id].milestones.map(m=>m.hint));}
 
 for(const [id,g] of Object.entries(projectGuides)){
- assert.ok(curriculum.modules.some(m=>m.id===id)||id.startsWith('cybersecurity-workshop-'));
- assert.equal(g.milestones.length,3);assert.equal(g.cases.length,3);assert.ok(g.prerequisites.length>=2);
- for(const m of g.milestones)assert.ok(m.task.length>70&&m.hint.length>50&&m.evidence.length>40);
+ assert.ok(curriculum.modules.some(m=>m.id===id)||workshops.some(w=>w.id===id));
+ assert.equal(g.milestones.length,3);const legacy=id.startsWith('python-')||['cybersecurity-workshop-2','cybersecurity-workshop-5','cybersecurity-workshop-8'].includes(id);assert.equal(g.cases.length,legacy?3:2);assert.ok(g.prerequisites.length>=2);
+ for(const m of g.milestones)assert.ok(m.task.length>(legacy?70:40)&&m.hint.length>(legacy?50:35)&&m.evidence.length>40);
  const html=renderToStaticMarkup(React.createElement(GuidedProjectPlan,{moduleId:id}));
  for(const expected of ['data-guided-project="'+id+'"','scope="col"','scope="row"','tabindex="0"','aria-label="Project test packet"','expected/actual test log','do not award XP'])assert.ok(html.includes(expected),id+' '+expected);
  assert.equal((html.match(/Need a hint for this milestone/g)||[]).length,3);
@@ -65,4 +67,4 @@ try{
  await click(tree,'Save draft');render();assert.equal(saves,1);assert.equal(dirty,false,'Only account save clears dirty');
  assert.ok(drill.starter.length>0);
 }finally{globalThis.window=originals.window;globalThis.document=originals.document;globalThis.Worker=originals.Worker;URL.createObjectURL=originals.create;URL.revokeObjectURL=originals.revoke;}
-console.log('Learning sprint passed: six integrated guided projects, stable curriculum/rubrics, hint-first error guidance, drill-specific hints, download retains unsaved protection, Stop retains work, worker errors show prompts and explicit account save clears dirty. Component Worker is simulated; Python execution is checked separately.');
+console.log('Learning sprint passed: six preserved and twelve additional guided projects, stable source curriculum and snapshotted rubric contracts, hint-first error guidance, drill-specific hints, download retains unsaved protection, Stop retains work, worker errors show prompts and explicit account save clears dirty. Component Worker is simulated; Python execution is checked separately.');

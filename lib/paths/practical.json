@@ -1,0 +1,1302 @@
+{
+  "cybersecurity-workshop-1": {
+    "misconception": "A threat and a risk are interchangeable.",
+    "correction": "A risk combines an asset, a plausible threat, a weakness and an impact. A control reduces a stated risk; it does not erase uncertainty.",
+    "challenge": "Add an owner and a residual-risk note to your centre risk register.",
+    "criteria": [
+      "Connect each risk to an identified centre asset and supplied evidence",
+      "Prioritize controls by plausible impact and explain residual risk"
+    ],
+    "cases": [
+      {
+        "input": "Shared tutor account",
+        "expected": "Record accountability and excessive-access concerns; do not assert an observed breach."
+      },
+      {
+        "input": "No evidence of backup testing",
+        "expected": "Record unverified recoverability, not proof that all backups are corrupt."
+      }
+    ],
+    "stretch": "Compare two controls when only one can be funded."
+  },
+  "cybersecurity-workshop-2": {
+    "misconception": "A hidden button prevents unauthorized access.",
+    "correction": "Authorization must be checked at the resource boundary. Interface visibility does not establish permission.",
+    "challenge": "Add a former tutor and a learner requesting another learner’s record to the access matrix.",
+    "criteria": [
+      "Separate observed permissions from your proposed role/resource policy",
+      "Include permitted and denied actions for the same resource"
+    ],
+    "cases": [
+      {
+        "input": "Former tutor with an old session",
+        "expected": "Specify revocation and a denied direct resource request."
+      },
+      {
+        "input": "Learner requests tutor-only notes",
+        "expected": "Deny under the stated policy even with valid sign-in."
+      }
+    ],
+    "stretch": "Explain who can approve an emergency exception and when it expires."
+  },
+  "cybersecurity-workshop-3": {
+    "misconception": "Every failed page load is an HTTP error.",
+    "correction": "DNS, transport and TLS must succeed before an HTTP response can arrive. A 403 establishes an application response, not permission.",
+    "challenge": "Annotate one successful journey beside the four failure traces.",
+    "criteria": [
+      "Place DNS, connection, TLS and HTTP in order",
+      "Give a stage-specific observation and authorized next check for each failure"
+    ],
+    "cases": [
+      {
+        "input": "DNS NXDOMAIN",
+        "expected": "No HTTP status exists in this trace."
+      },
+      {
+        "input": "HTTP 403",
+        "expected": "A response arrived; investigate authorization rather than treating it as DNS failure."
+      }
+    ],
+    "stretch": "Describe what HTTPS protects and what it cannot prove about content."
+  },
+  "cybersecurity-workshop-4": {
+    "misconception": "MFA makes recovery and offboarding unnecessary.",
+    "correction": "MFA adds an identity check. Recovery, session revocation and object-level permissions still need explicit rules.",
+    "challenge": "Extend the account lifecycle with a lost device and a departed staff member.",
+    "criteria": [
+      "Specify enrolment, recovery and revocation ownership",
+      "Test valid identity with disallowed object access"
+    ],
+    "cases": [
+      {
+        "input": "Departed tutor retains a session",
+        "expected": "Require session revocation and a denied protected request."
+      },
+      {
+        "input": "Recovery request without adequate proof",
+        "expected": "Escalate under the recovery policy; do not bypass identity checks."
+      }
+    ],
+    "stretch": "Add an audit record that avoids storing secrets."
+  },
+  "cybersecurity-workshop-5": {
+    "misconception": "A success after failures proves account compromise.",
+    "correction": "The sequence warrants investigation, but legitimate retries and automation remain possible. Missing device and export-size evidence limits attribution.",
+    "challenge": "Write a triage note that could be handed to another analyst without exaggerating the log.",
+    "criteria": [
+      "Preserve all five supplied UTC events in order",
+      "Separate observations, two hypotheses and three evidence requests"
+    ],
+    "cases": [
+      {
+        "input": "09:03 A login succeeded",
+        "expected": "Record success; actor identity remains unknown."
+      },
+      {
+        "input": "09:07 reporting-service exported",
+        "expected": "Retain this separate event; do not merge it with A’s export."
+      }
+    ],
+    "stretch": "State what additional observation would change your priority."
+  },
+  "cybersecurity-workshop-6": {
+    "misconception": "An urgent message should be verified through its own link.",
+    "correction": "A suspicious message controls its own links and contact details. Verify through an independently known channel before acting.",
+    "challenge": "Rewrite the centre’s verification advice for a learner under time pressure.",
+    "criteria": [
+      "Identify suspicious claims without opening or forwarding active links",
+      "Give an independently sourced verification route and a reporting step"
+    ],
+    "cases": [
+      {
+        "input": "Message asks for a one-time code",
+        "expected": "Do not disclose it; report through a known channel."
+      },
+      {
+        "input": "Message looks polished",
+        "expected": "Appearance alone does not authenticate its sender or request."
+      }
+    ],
+    "stretch": "Design a safe awareness rehearsal without sending real phishing messages."
+  },
+  "cybersecurity-workshop-7": {
+    "misconception": "Client-side validation is a security boundary.",
+    "correction": "A caller can bypass the interface. The server must validate input and authorize each resource request.",
+    "challenge": "Add an object-ownership test to your defensive endpoint plan.",
+    "criteria": [
+      "State input validation and resource authorization as separate checks",
+      "Include a denied direct request and safe untrusted-text handling"
+    ],
+    "cases": [
+      {
+        "input": "Signed-in learner requests a different learner’s record",
+        "expected": "The resource policy still denies access."
+      },
+      {
+        "input": "Text contains markup",
+        "expected": "Treat it as data; do not interpret it as trusted page code."
+      }
+    ],
+    "stretch": "Add a regression test for a previously fixed boundary failure."
+  },
+  "cybersecurity-workshop-8": {
+    "misconception": "Containment should happen before preserving any evidence.",
+    "correction": "Response balances ongoing harm, evidence and authority. Record the decision and its owner; do not improvise destructive actions.",
+    "challenge": "Add decision thresholds and a handoff to your incident playbook.",
+    "criteria": [
+      "Connect containment choices to observed impact and authorized scope",
+      "Record owner, evidence preservation and review time"
+    ],
+    "cases": [
+      {
+        "input": "Unconfirmed export with missing size",
+        "expected": "Request evidence and state uncertainty; avoid a definitive exfiltration claim."
+      },
+      {
+        "input": "Proposed destructive cleanup",
+        "expected": "Require authorization and preservation planning before action."
+      }
+    ],
+    "stretch": "Write a five-line handoff for the next responder."
+  },
+  "cybersecurity-workshop-9": {
+    "misconception": "A successful backup job proves recovery will work.",
+    "correction": "Recovery needs a restore plus integrity and application checks. A copied file count alone does not establish usability.",
+    "challenge": "Specify a disposable restore exercise and success criteria before the test.",
+    "criteria": [
+      "State recovery objectives and an isolated restore target",
+      "Compare restored contents and usability with the expected fixture"
+    ],
+    "cases": [
+      {
+        "input": "Expected 100 records; restored 98",
+        "expected": "Integrity criterion fails even if the restore command reports success."
+      },
+      {
+        "input": "Restore has never been attempted",
+        "expected": "Describe recovery as unverified."
+      }
+    ],
+    "stretch": "Explain the tradeoff between restore speed and acceptable data loss."
+  },
+  "cybersecurity-workshop-10": {
+    "misconception": "A long list of controls is a coherent defence.",
+    "correction": "Controls need to address the same scoped assets and evidence. Reconcile the access matrix, timeline, response and restore test.",
+    "challenge": "Produce a one-page executive summary that links to the centre evidence packet.",
+    "criteria": [
+      "Reconcile five risks, access decisions and the incident timeline",
+      "Specify response ownership and a measurable backup test"
+    ],
+    "cases": [
+      {
+        "input": "Public grade-edit link",
+        "expected": "Identify an access-control risk and a denied unauthorized edit test."
+      },
+      {
+        "input": "Nightly backup without restore evidence",
+        "expected": "Retain recovery uncertainty in the summary."
+      }
+    ],
+    "stretch": "Ask a peer to trace one summary claim back to a source."
+  },
+  "cybersecurity-workshop-11": {
+    "misconception": "Hashing is reversible encryption.",
+    "correction": "Encryption protects confidentiality with a key; hashing produces a digest for comparison. Neither makes weak key or password handling safe.",
+    "challenge": "Create a purpose table for passwords, a private archive and an integrity check.",
+    "criteria": [
+      "Choose hashing or encryption according to the stated purpose",
+      "Explain key handling and the limits of an integrity comparison"
+    ],
+    "cases": [
+      {
+        "input": "Need to recover archive plaintext",
+        "expected": "Requires authorized decryption, not reversing a hash."
+      },
+      {
+        "input": "Digest matches an untrusted supplied digest",
+        "expected": "Matching alone does not authenticate the source."
+      }
+    ],
+    "stretch": "Explain why password storage needs a purpose-built salted password hash."
+  },
+  "cybersecurity-workshop-12": {
+    "misconception": "A scanner label alone proves malicious intent.",
+    "correction": "An alert is evidence to investigate. Correlate download, execution and connection events while preserving alternative explanations.",
+    "challenge": "Write an endpoint handoff using the supplied four-event timeline.",
+    "criteria": [
+      "Preserve download, start, connection and alert timestamps",
+      "Request missing evidence and justify a safe decision threshold"
+    ],
+    "cases": [
+      {
+        "input": "10:08 scanner alert",
+        "expected": "Record the alert; do not invent file reputation or actor identity."
+      },
+      {
+        "input": "No sample or hash supplied",
+        "expected": "Request authorized evidence rather than executing a sample."
+      }
+    ],
+    "stretch": "Compare containment options by harm, reversibility and authority."
+  },
+  "cybersecurity-workshop-13": {
+    "misconception": "The highest severity score always means fix first.",
+    "correction": "Applicability, exposure, exploitation evidence and asset impact affect urgency. Document why one weakness takes priority.",
+    "challenge": "Add a remediation owner and verification step to each ranked finding.",
+    "criteria": [
+      "Use applicability and exposure in addition to severity",
+      "Separate remediation, temporary mitigation and verification"
+    ],
+    "cases": [
+      {
+        "input": "Severe flaw in an unused component",
+        "expected": "Check applicability before ranking it above an exposed applicable flaw."
+      },
+      {
+        "input": "Patch installed but not verified",
+        "expected": "Keep remediation unconfirmed until the stated check passes."
+      }
+    ],
+    "stretch": "Describe a defensible exception and review date."
+  },
+  "cybersecurity-workshop-14": {
+    "misconception": "Cloud provider security covers your bucket permissions.",
+    "correction": "Responsibility depends on the service. Your identity, data-access and recovery configuration still require checks.",
+    "challenge": "Add a responsibility column and a failed restore branch to the cloud plan.",
+    "criteria": [
+      "Assign provider and customer duties for the selected service",
+      "Verify private access and restored contents separately"
+    ],
+    "cases": [
+      {
+        "input": "Public grade bucket",
+        "expected": "Treat permission configuration as a customer action to review."
+      },
+      {
+        "input": "Restore finishes with missing records",
+        "expected": "Fail the content check despite an operational success message."
+      }
+    ],
+    "stretch": "Estimate the operational consequence of an overlooked recovery dependency."
+  },
+  "cybersecurity-workshop-15": {
+    "misconception": "Counting every CSV line gives valid event totals.",
+    "correction": "Validate the schema, then deduplicate by event ID before aggregating. Preserve rejection counts so every source row is accounted for.",
+    "challenge": "Reconcile valid unique rows, duplicates and malformed rows before counting failures.",
+    "criteria": [
+      "Deduplicate e2 and retain a reason for the malformed row",
+      "Show per-account failure counts without claiming actor attribution"
+    ],
+    "cases": [
+      {
+        "input": "Supplied six data rows",
+        "expected": "Four valid unique events, one duplicate, one malformed; ada has two failures and ben one."
+      },
+      {
+        "input": "Empty input with headers only",
+        "expected": "Zero events and zero failures without a crash."
+      }
+    ],
+    "stretch": "Test conflicting rows that share an ID and state your conflict policy."
+  },
+  "cybersecurity-workshop-16": {
+    "misconception": "Matching clock strings from two sources share a timezone.",
+    "correction": "Normalize timestamps before correlation. Deduplication and restore integrity must remain explicit in the final report.",
+    "challenge": "Create a normalized timeline and defend the two highest-priority actions.",
+    "criteria": [
+      "Reconcile UTC and UTC+01:00 events and duplicate e2",
+      "Fail the 98-of-100 restore and separate remediation from recovery evidence"
+    ],
+    "cases": [
+      {
+        "input": "Source B 10:06 UTC+01:00",
+        "expected": "Normalize to 09:06 UTC."
+      },
+      {
+        "input": "Restore 10:10–11:40 UTC+01:00",
+        "expected": "Elapsed time is 90 minutes; content integrity still fails at 98 of 100."
+      }
+    ],
+    "stretch": "Explain which conclusions would change if a source clock were inaccurate."
+  },
+  "web-workshop-1": {
+    "misconception": "Large bold text is automatically a heading.",
+    "correction": "HTML conveys structure independently of styling. Use headings for hierarchy, anchors for destinations and buttons for actions.",
+    "challenge": "Rebuild the event page with styles removed and explain its reading order.",
+    "criteria": [
+      "Use one main heading, two section headings and a three-item equipment list",
+      "Provide a descriptive link with an existing destination"
+    ],
+    "cases": [
+      {
+        "input": "Navigate to #booking",
+        "expected": "The destination exists and its heading explains the section."
+      },
+      {
+        "input": "Read the page without CSS",
+        "expected": "Topic and section hierarchy remain understandable."
+      }
+    ],
+    "stretch": "Add a keyboard-accessible skip link and test its target."
+  },
+  "web-workshop-2": {
+    "misconception": "Width always describes the complete visible box.",
+    "correction": "With content-box, padding and borders add to width. Border-box includes them; margin remains outside either box.",
+    "challenge": "Compare the same card under both sizing models before choosing one.",
+    "criteria": [
+      "Explain content, padding, border and margin separately",
+      "Record measured or calculated widths for both models"
+    ],
+    "cases": [
+      {
+        "input": "200px width; 20px padding each side; 2px borders",
+        "expected": "Content-box outer width is 244px, excluding margin."
+      },
+      {
+        "input": "Same values with border-box",
+        "expected": "Outer width is 200px and content width is 156px."
+      }
+    ],
+    "stretch": "Add a long unbroken title and document its wrapping behavior."
+  },
+  "web-workshop-3": {
+    "misconception": "A fixed desktop width becomes responsive when centered.",
+    "correction": "A layout must adapt to available space and content. Minimum sizing and long strings can cause overflow even in Grid.",
+    "challenge": "Build the three-card schedule without fixed page widths.",
+    "criteria": [
+      "Keep navigation and long titles usable at 320px and 1000px",
+      "Test enlarged text and record overflow or clipping"
+    ],
+    "cases": [
+      {
+        "input": "320px with the long confirmation title",
+        "expected": "Content wraps without horizontal page overflow."
+      },
+      {
+        "input": "200% text enlargement",
+        "expected": "Controls and essential text remain reachable; record actual results."
+      }
+    ],
+    "stretch": "Compare Grid and Flexbox for one part of the schedule."
+  },
+  "web-workshop-4": {
+    "misconception": "Placeholder text replaces an input label.",
+    "correction": "Placeholders disappear and may not name controls accessibly. Associate visible labels, explain errors and preserve useful input.",
+    "challenge": "Add a correction path to the booking form.",
+    "criteria": [
+      "Associate each control with a persistent accessible label",
+      "Explain invalid values and keep valid entries during correction"
+    ],
+    "cases": [
+      {
+        "input": "Empty required name",
+        "expected": "Submission rehearsal identifies the missing field without pretending to book."
+      },
+      {
+        "input": "Correct one field after another fails",
+        "expected": "Previously valid entries remain available."
+      }
+    ],
+    "stretch": "Document focus behavior after validation fails."
+  },
+  "web-workshop-5": {
+    "misconception": "Number conversion alone proves a valid seat count.",
+    "correction": "Conversion and domain validation are separate. Seats must be finite integers from 1 through 4 before multiplication.",
+    "challenge": "Test fee(raw) independently from the rendered message.",
+    "criteria": [
+      "Return the calculated fee for valid integer quantities",
+      "Return null for values outside the quantity contract"
+    ],
+    "cases": [
+      {
+        "input": "fee(\"4\") and fee(\"5\")",
+        "expected": "6000 and null respectively."
+      },
+      {
+        "input": "fee(\"2.5\"), fee(\"abc\"), fee(\"\")",
+        "expected": "All return null under the seat contract."
+      }
+    ],
+    "stretch": "Add whitespace and very large numeric cases and explain the policy."
+  },
+  "web-workshop-6": {
+    "misconception": "The text label should be the source of application state.",
+    "correction": "Keep one explicit state value and derive the display from it. Otherwise repeated actions can diverge from what is shown.",
+    "challenge": "Trace add, remove and reset actions before running the controls.",
+    "criteria": [
+      "Derive displayed values from a single state source",
+      "Bound decreases at zero and render untrusted text as text"
+    ],
+    "cases": [
+      {
+        "input": "Remove at count zero",
+        "expected": "Count stays zero."
+      },
+      {
+        "input": "Add twice, remove once, reset",
+        "expected": "State returns to zero and the display agrees."
+      }
+    ],
+    "stretch": "Add a test that repeats reset and checks stable behavior."
+  },
+  "web-workshop-7": {
+    "misconception": "An empty result and a failed request are the same state.",
+    "correction": "Loading, success, empty and error communicate different outcomes. Simulate them explicitly without making network claims.",
+    "challenge": "Create one control per response fixture to reproduce each state.",
+    "criteria": [
+      "Represent loading, populated, empty and error states distinctly",
+      "Provide recovery after error without inventing received data"
+    ],
+    "cases": [
+      {
+        "input": "Successful fixture with zero sessions",
+        "expected": "Show an informative empty state, not a network failure."
+      },
+      {
+        "input": "Failed fixture followed by retry success",
+        "expected": "Error clears and the successful result is displayed."
+      }
+    ],
+    "stretch": "Document which old result, if any, remains visible during loading."
+  },
+  "web-workshop-8": {
+    "misconception": "A browser-only demo proves server persistence.",
+    "correction": "A local response fixture can test the client contract. It cannot prove authentication, storage or duplicate protection on a server.",
+    "challenge": "Write a request/response table next to the booking simulation.",
+    "criteria": [
+      "Distinguish request, server validation and stored booking result",
+      "Label response fixtures and explain authorization and duplicate handling"
+    ],
+    "cases": [
+      {
+        "input": "Two users request the last place",
+        "expected": "Specify server-side conflict handling; do not claim the local fixture proves it."
+      },
+      {
+        "input": "Browser refresh after simulated success",
+        "expected": "State the actual persistence boundary."
+      }
+    ],
+    "stretch": "Specify an idempotency strategy as a design, not an implemented server claim."
+  },
+  "web-workshop-9": {
+    "misconception": "A bug is fixed once the screen looks right.",
+    "correction": "A reproducible failure needs an expected result, an observed result and a regression check. Change one cause at a time.",
+    "challenge": "Write a minimal bug report and prove the same case after the fix.",
+    "criteria": [
+      "Record reproduction steps and expected versus observed behavior",
+      "Retest the original failure and a neighboring boundary"
+    ],
+    "cases": [
+      {
+        "input": "Seat value zero previously accepted",
+        "expected": "Regression now rejects it while one seat still works."
+      },
+      {
+        "input": "Unrelated visual change",
+        "expected": "Do not report the validation bug fixed without rerunning it."
+      }
+    ],
+    "stretch": "Record browser, viewport and revision in the QA log."
+  },
+  "web-workshop-10": {
+    "misconception": "A frontend success message confirms a real reservation.",
+    "correction": "The sandbox has no booking backend. Demonstrate the client flow and clearly label response fixtures and absent services.",
+    "challenge": "Integrate the booking frontend and keep an eight-case test log.",
+    "criteria": [
+      "Combine three sessions, quantity 1–4, fee calculation and four loading states",
+      "Document eight expected/actual tests with accessibility and simulation limits"
+    ],
+    "cases": [
+      {
+        "input": "Quantity 4 then quantity 5",
+        "expected": "Accept 4, reject 5 and preserve the other useful fields."
+      },
+      {
+        "input": "Error followed by retry",
+        "expected": "Recovery is usable without claiming a real booking, payment or email."
+      }
+    ],
+    "stretch": "Ask a peer to follow the README using only the exported file."
+  },
+  "web-workshop-11": {
+    "misconception": "A portfolio needs invented outcomes to look convincing.",
+    "correction": "Show inspectable work, your contribution and actual tests. Distinguish a project link from a verified service or employment result.",
+    "challenge": "Build a portfolio page around one real learning artifact.",
+    "criteria": [
+      "Explain the artifact purpose, contribution and inspectable source",
+      "Use descriptive project links and honest execution/status labels"
+    ],
+    "cases": [
+      {
+        "input": "Project has only a local demo",
+        "expected": "Say local demo; do not claim deployed users or revenue."
+      },
+      {
+        "input": "Keyboard navigation through links",
+        "expected": "Focus order is understandable and destinations are identifiable."
+      }
+    ],
+    "stretch": "Add a limitation and a planned improvement to each project."
+  },
+  "web-workshop-12": {
+    "misconception": "Grid and Flexbox remove the need to test content.",
+    "correction": "Layout primitives still need sizing and wrapping rules. Test realistic text before polishing spacing.",
+    "challenge": "Adapt the landing page to narrow, middle and wide content widths.",
+    "criteria": [
+      "Use layout rules that tolerate long headings and wrapping navigation",
+      "Keep primary content and actions readable across three widths"
+    ],
+    "cases": [
+      {
+        "input": "Long heading at narrow width",
+        "expected": "No clipped title or unreachable action."
+      },
+      {
+        "input": "Middle width between breakpoints",
+        "expected": "Layout adapts without an unexplained empty column or overlap."
+      }
+    ],
+    "stretch": "Explain why one region uses Grid and another Flexbox."
+  },
+  "web-workshop-13": {
+    "misconception": "A filter should mutate the original course collection.",
+    "correction": "Derive filtered results from the source collection. Pure transformation makes repeated filtering predictable.",
+    "challenge": "Add case-insensitive search, an empty result and a clear action.",
+    "criteria": [
+      "Filter using a reusable function without changing source data",
+      "Keep displayed results and empty-state feedback synchronized"
+    ],
+    "cases": [
+      {
+        "input": "Query has no match",
+        "expected": "Show zero results and a clear recovery action."
+      },
+      {
+        "input": "Clear query after filtering",
+        "expected": "Restore all supplied courses in the original order."
+      }
+    ],
+    "stretch": "Combine two filters and document whether they use AND or OR."
+  },
+  "web-workshop-14": {
+    "misconception": "Clearing the form is a helpful response to any error.",
+    "correction": "Preserve useful non-sensitive values so correction is possible. Associate messages with fields and make the next action clear.",
+    "challenge": "Test invalid, corrected and retry states as one journey.",
+    "criteria": [
+      "Explain errors in context with persistent control labels",
+      "Preserve safe entries and give a reachable recovery action"
+    ],
+    "cases": [
+      {
+        "input": "Invalid quantity beside a valid name",
+        "expected": "Explain quantity error and retain the valid name."
+      },
+      {
+        "input": "Correct input and retry",
+        "expected": "Remove stale error and show only the honest simulated outcome."
+      }
+    ],
+    "stretch": "Specify what happens if the response is uncertain rather than failed."
+  },
+  "web-workshop-15": {
+    "misconception": "Local storage is a secure database shared across devices.",
+    "correction": "Storage belongs to the browser origin and may be unavailable. It cannot supply server authorization or cross-device persistence.",
+    "challenge": "Document an explicit state and storage map for the dashboard.",
+    "criteria": [
+      "Separate component state, optional browser storage and absent server data",
+      "Provide a usable empty/error path when storage cannot be used"
+    ],
+    "cases": [
+      {
+        "input": "Storage throws or is unavailable",
+        "expected": "App handles the failure without a false saved confirmation."
+      },
+      {
+        "input": "Reopen in a different browser",
+        "expected": "Do not promise the local plan follows the learner."
+      }
+    ],
+    "stretch": "Design a migration contract for a future authenticated backend."
+  },
+  "web-workshop-16": {
+    "misconception": "Passing DOM checks proves the whole app is accessible.",
+    "correction": "Structural checks cover a small part of behavior. Keyboard, reading order, errors and responsive content still need explicit testing.",
+    "challenge": "Deliver the course explorer with a reproducible QA and handoff packet.",
+    "criteria": [
+      "Implement navigation, three course cards, search, empty state and plan review",
+      "Record three-width, keyboard and recovery tests plus one before/after fix"
+    ],
+    "cases": [
+      {
+        "input": "No-match search then clear",
+        "expected": "Empty state appears and all courses return after clearing."
+      },
+      {
+        "input": "Plan review at narrow width after an error",
+        "expected": "Useful choices remain and the next action is reachable."
+      }
+    ],
+    "stretch": "Have another learner reproduce a test from the README and log the result."
+  },
+  "design-workshop-1": {
+    "misconception": "A feature list describes the user’s problem.",
+    "correction": "A problem names a person, task, context and barrier. Features are possible responses to investigate.",
+    "challenge": "Turn the booking feature request into a bounded task brief.",
+    "criteria": [
+      "State the learner task, context and observable success condition",
+      "Separate known constraints from assumptions needing research"
+    ],
+    "cases": [
+      {
+        "input": "Request: add a bright booking button",
+        "expected": "Ask what task or barrier motivates the request before selecting a design."
+      },
+      {
+        "input": "No participant evidence yet",
+        "expected": "Label the proposed need as a hypothesis."
+      }
+    ],
+    "stretch": "Describe one alternative to adding another screen."
+  },
+  "design-workshop-2": {
+    "misconception": "Would you like our easy new booking page? is neutral.",
+    "correction": "Leading questions influence responses. Ask about a recent task, observe behavior and avoid collecting unnecessary personal details.",
+    "challenge": "Rewrite three leading questions and rehearse the interview guide.",
+    "criteria": [
+      "Use open questions about past behavior rather than praise-seeking prompts",
+      "Document consent, note provenance and an appropriate privacy boundary"
+    ],
+    "cases": [
+      {
+        "input": "Participant says booking was confusing",
+        "expected": "Ask for a concrete episode and action rather than supplying the explanation."
+      },
+      {
+        "input": "Notes supplied by the workshop",
+        "expected": "Label them synthetic, not interviews you conducted."
+      }
+    ],
+    "stretch": "Write a neutral follow-up to an answer that contradicts your idea."
+  },
+  "design-workshop-3": {
+    "misconception": "The most frequent note automatically explains every learner.",
+    "correction": "Themes organize evidence but a tiny supplied sample is not representative. Preserve contradictory notes and explain confidence.",
+    "challenge": "Build the six-note evidence board without discarding N6.",
+    "criteria": [
+      "Trace three themes to all six supplied note IDs",
+      "Keep the contradictory observation and explain its effect on prioritization"
+    ],
+    "cases": [
+      {
+        "input": "N6 prioritizes topic over time",
+        "expected": "Preserve it as a counterexample to a universal time-first claim."
+      },
+      {
+        "input": "Three notes in one theme",
+        "expected": "Report a count in this packet, not a population percentage."
+      }
+    ],
+    "stretch": "Write a question that would distinguish two competing explanations."
+  },
+  "design-workshop-4": {
+    "misconception": "Navigation should follow the internal organization chart.",
+    "correction": "People navigate to complete tasks. Clear labels and groupings need a findability hypothesis and a check.",
+    "challenge": "Compare two sitemaps for finding a beginner session.",
+    "criteria": [
+      "Group content by the stated user task with meaningful labels",
+      "Define a findability check and record evidence provenance"
+    ],
+    "cases": [
+      {
+        "input": "Learner looks for prerequisites",
+        "expected": "State the intended route and what would count as getting lost."
+      },
+      {
+        "input": "Two plausible destination labels",
+        "expected": "Compare them in a labelled rehearsal instead of claiming a proven winner."
+      }
+    ],
+    "stretch": "Include a recovery route after choosing the wrong category."
+  },
+  "design-workshop-5": {
+    "misconception": "A click is enough to show a confirmed booking.",
+    "correction": "Intent differs from confirmed system state. Include capacity, uncertain-result and retry branches.",
+    "challenge": "Extend the booking flow with a full-session and an uncertain-response branch.",
+    "criteria": [
+      "Connect user decisions to explicit system confirmation",
+      "Preserve useful input and specify safe recovery on each failure branch"
+    ],
+    "cases": [
+      {
+        "input": "Capacity response says full",
+        "expected": "Do not draw a confirmed booking path."
+      },
+      {
+        "input": "No response after submission",
+        "expected": "Show an uncertain state and a safe next action without a duplicate success claim."
+      }
+    ],
+    "stretch": "Annotate the evidence needed before retry creates another request."
+  },
+  "design-workshop-6": {
+    "misconception": "A smaller desktop sketch is automatically a mobile design.",
+    "correction": "Narrow layouts need deliberate reading and action order. Wireframes must annotate changes a static image cannot show.",
+    "challenge": "Create narrow and wide wireframes for the three booking screens.",
+    "criteria": [
+      "Show time, prerequisites, price, availability and the primary action",
+      "Annotate validation, full-session behavior and narrow-screen order"
+    ],
+    "cases": [
+      {
+        "input": "Long session title on narrow layout",
+        "expected": "Critical details remain readable before the booking decision."
+      },
+      {
+        "input": "Full session",
+        "expected": "Annotate an alternative action instead of leaving a dead primary button."
+      }
+    ],
+    "stretch": "Compare two information orders with a stated testable rationale."
+  },
+  "design-workshop-7": {
+    "misconception": "Color is enough to communicate an error.",
+    "correction": "Use text and meaningful structure alongside color. Name controls and specify focus and reading behavior.",
+    "challenge": "Revise an inaccessible error and success state.",
+    "criteria": [
+      "Provide labels, meaningful status text and a keyboard interaction plan",
+      "Document contrast checks and limits of your rehearsal"
+    ],
+    "cases": [
+      {
+        "input": "Red border with no error text",
+        "expected": "Add a specific explanation and an associated field message."
+      },
+      {
+        "input": "Status indicated only by a green icon",
+        "expected": "Provide an understandable text equivalent."
+      }
+    ],
+    "stretch": "Ask a keyboard-only tester to try the proposed correction flow with consent."
+  },
+  "design-workshop-8": {
+    "misconception": "A component is only its default appearance.",
+    "correction": "A reusable component needs states, content rules and interactions. Shared styling alone cannot define behavior.",
+    "challenge": "Specify default, focus, disabled, loading and error behavior for a booking action.",
+    "criteria": [
+      "Keep component naming and content rules consistent",
+      "Specify states, transitions and recovery rather than only screenshots"
+    ],
+    "cases": [
+      {
+        "input": "Loading action clicked repeatedly",
+        "expected": "Specify whether repeated input is prevented and how status is conveyed."
+      },
+      {
+        "input": "Disabled action without explanation",
+        "expected": "State why it is unavailable and what enables it."
+      }
+    ],
+    "stretch": "Document how a component handles a very long label."
+  },
+  "design-workshop-9": {
+    "misconception": "A successful synthetic rehearsal proves real usability.",
+    "correction": "A rehearsal checks your protocol. Real findings require observed participant behavior, consent and honest limitations.",
+    "challenge": "Create a non-leading task and an observation log before testing.",
+    "criteria": [
+      "Define task, success condition and neutral facilitation",
+      "Connect each labelled observation to a specific revision and retest"
+    ],
+    "cases": [
+      {
+        "input": "Moderator explains where to click",
+        "expected": "Mark the assistance; do not count unassisted success."
+      },
+      {
+        "input": "No participant available",
+        "expected": "Record an untested hypothesis or synthetic rehearsal."
+      }
+    ],
+    "stretch": "Compare a revision with the original using the same task protocol."
+  },
+  "design-workshop-10": {
+    "misconception": "Final screens alone form an evidence-led case study.",
+    "correction": "A reviewer needs the chain from problem to evidence, alternatives, decision, test and iteration.",
+    "challenge": "Assemble the booking portfolio and cross-reference its evidence.",
+    "criteria": [
+      "Include brief, evidence, sitemap, flow, three screens and component states",
+      "Connect usability/accessibility findings to revisions and handoff notes"
+    ],
+    "cases": [
+      {
+        "input": "Claim says users preferred the revision",
+        "expected": "Require actual labelled observations or rephrase it as a hypothesis."
+      },
+      {
+        "input": "Developer asks what happens on failure",
+        "expected": "Provide the recovery state and content rule in the handoff."
+      }
+    ],
+    "stretch": "Present the case in five minutes without inventing research outcomes."
+  },
+  "design-workshop-11": {
+    "misconception": "Increasing every font size improves hierarchy.",
+    "correction": "Hierarchy depends on relative emphasis, grouping and reading order. Large type everywhere can remove meaningful distinction.",
+    "challenge": "Revise the screen’s hierarchy before adding decorative effects.",
+    "criteria": [
+      "Prioritize decision-critical information using type, spacing and grouping",
+      "Document color/contrast choices and non-color status cues"
+    ],
+    "cases": [
+      {
+        "input": "All headings have equal emphasis",
+        "expected": "Explain a hierarchy that separates page, section and supporting content."
+      },
+      {
+        "input": "Error uses color alone",
+        "expected": "Add a meaningful label and state explanation."
+      }
+    ],
+    "stretch": "Explain a hierarchy decision under enlarged text and narrow width."
+  },
+  "design-workshop-12": {
+    "misconception": "Shorter forms are always better even if required evidence is unclear.",
+    "correction": "Reduce unnecessary work while explaining essential fields and recovery. Preserve safe input and distinguish required from optional data.",
+    "challenge": "Redesign the scholarship form around clear evidence and correction.",
+    "criteria": [
+      "Explain required fields and safe handling of sensitive information",
+      "Specify inline errors, retained input and review before submission"
+    ],
+    "cases": [
+      {
+        "input": "One missing required field",
+        "expected": "Explain it beside the control without erasing other useful entries."
+      },
+      {
+        "input": "User wants to review before submission",
+        "expected": "Provide a clear review and correction route."
+      }
+    ],
+    "stretch": "Specify how an interrupted session can recover without promising unimplemented storage."
+  },
+  "design-workshop-13": {
+    "misconception": "A microphone button proves recording has started.",
+    "correction": "Permission, recording, stopped, preview and failure are distinct states. The prototype represents behavior; it does not prove audio capture.",
+    "challenge": "Draw the recording-control state diagram and label every transition.",
+    "criteria": [
+      "Distinguish permission, recording and playback with clear feedback",
+      "Specify denied-permission and retry behavior without inventing captured audio"
+    ],
+    "cases": [
+      {
+        "input": "Permission denied",
+        "expected": "Show a recoverable state and no recording-success claim."
+      },
+      {
+        "input": "Stop before a valid recording exists",
+        "expected": "Specify a safe no-op or unavailable action with explanation."
+      }
+    ],
+    "stretch": "Include a clear privacy and deletion choice in the interaction specification."
+  },
+  "design-workshop-14": {
+    "misconception": "An institution’s department names are intuitive navigation.",
+    "correction": "Public-service journeys need task language and recovery when a route is wrong. Validate labels against the task.",
+    "challenge": "Map one complete service journey including a wrong turn.",
+    "criteria": [
+      "Use understandable task labels and explain destination grouping",
+      "Show where the learner recovers after choosing the wrong route"
+    ],
+    "cases": [
+      {
+        "input": "User follows the wrong service label",
+        "expected": "Provide a visible route back without losing the task context."
+      },
+      {
+        "input": "Acronym-only navigation item",
+        "expected": "Replace or explain it in task language."
+      }
+    ],
+    "stretch": "Propose a findability study and state its success criterion."
+  },
+  "design-workshop-15": {
+    "misconception": "Reducing controls makes checkout usable on any phone.",
+    "correction": "Checkout needs readable costs, adequate controls, error recovery and a preserved review step. Simulated evidence stays labelled.",
+    "challenge": "Revise the narrow checkout and write a test protocol.",
+    "criteria": [
+      "Keep price, choices and the primary action understandable across widths",
+      "Record validation and retry behavior with honest usability evidence"
+    ],
+    "cases": [
+      {
+        "input": "Error after a valid choice",
+        "expected": "Preserve the choice and explain how to retry safely."
+      },
+      {
+        "input": "Long price description at narrow width",
+        "expected": "Do not clip essential cost or action information."
+      }
+    ],
+    "stretch": "Identify a tradeoff between compact layout and target usability."
+  },
+  "design-workshop-16": {
+    "misconception": "A polished dashboard proves it meets every learner’s needs.",
+    "correction": "Trace each supplied barrier to a decision and test. A prototype specification and real participant results are different evidence.",
+    "challenge": "Deliver the dashboard case study with a decision-to-test map.",
+    "criteria": [
+      "Address hidden prerequisites, unlabeled statuses and lost plans",
+      "Supply narrow/wide states, recovery, critique and developer handoff"
+    ],
+    "cases": [
+      {
+        "input": "Plan review fails",
+        "expected": "Specify retained choices and a clear next action."
+      },
+      {
+        "input": "Research not conducted",
+        "expected": "Label expected outcomes as hypotheses, not observed improvement."
+      }
+    ],
+    "stretch": "Ask an implementer to identify an ambiguous state in your handoff."
+  },
+  "ai-workshop-1": {
+    "misconception": "A task becomes better as soon as AI is added.",
+    "correction": "Choose a method based on the task, available evidence, error cost and a simpler baseline. Some decisions need a rule or a person.",
+    "challenge": "Compare a rule, a model and human review for one learner-support task.",
+    "criteria": [
+      "Name a measurable task and the cost of a plausible failure",
+      "Justify when a simple rule or human review is preferable"
+    ],
+    "cases": [
+      {
+        "input": "Exact fixed eligibility cutoff",
+        "expected": "A transparent rule may suffice; do not assume a model is needed."
+      },
+      {
+        "input": "Ambiguous high-impact decision",
+        "expected": "State the human authority and evidence needed."
+      }
+    ],
+    "stretch": "Estimate the smallest experiment that could reject the AI idea."
+  },
+  "ai-workshop-2": {
+    "misconception": "Every row with a label is safe and useful training data.",
+    "correction": "Audit duplicate identities, missing labels, provenance and feature timing. Remove unnecessary sensitive fields.",
+    "challenge": "Reconcile usable, duplicate and unresolved rows in a dataset card.",
+    "criteria": [
+      "Document label availability, provenance and duplicate handling",
+      "Keep privacy decisions and rejected-row reasons inspectable"
+    ],
+    "cases": [
+      {
+        "input": "Repeated event with the same ID",
+        "expected": "Inspect and apply a documented duplicate policy."
+      },
+      {
+        "input": "Missing target label",
+        "expected": "Keep it out of supervised scoring unless resolved; do not silently invent a label."
+      }
+    ],
+    "stretch": "Describe a disagreement process for ambiguous labels."
+  },
+  "ai-workshop-3": {
+    "misconception": "A random row split always gives an independent test.",
+    "correction": "Related users or events can leak information across splits. Split for the intended future use and keep final evaluation untouched.",
+    "challenge": "Defend a user-separated evaluation for the tiny ticket case.",
+    "criteria": [
+      "Explain related-user leakage and the intended evaluation population",
+      "Report constant-baseline accuracy with minority-class limits"
+    ],
+    "cases": [
+      {
+        "input": "Always Accounts on four Accounts and one Billing ticket",
+        "expected": "Accuracy is 4/5; Billing recall is zero."
+      },
+      {
+        "input": "t1 and t2 from u1 in different splits",
+        "expected": "Related-user leakage can undermine a new-user evaluation."
+      }
+    ],
+    "stretch": "Propose a larger grouped sample without inventing performance."
+  },
+  "ai-workshop-4": {
+    "misconception": "A lower average error means every prediction is acceptable.",
+    "correction": "Average error can hide large failures or subgroup differences. Compare individual residuals and domain costs.",
+    "challenge": "Write an error table before recommending the candidate.",
+    "criteria": [
+      "Show reproducible absolute-error calculations for both methods",
+      "Discuss individual failures and the tiny evaluation sample"
+    ],
+    "cases": [
+      {
+        "input": "Actual 10; prediction 13",
+        "expected": "Absolute error is 3, regardless of the residual sign."
+      },
+      {
+        "input": "Same mean error but one severe miss",
+        "expected": "Inspect distribution and operational cost before choosing."
+      }
+    ],
+    "stretch": "Add a maximum-error report alongside the mean."
+  },
+  "ai-workshop-5": {
+    "misconception": "High accuracy guarantees urgent cases are caught.",
+    "correction": "Class imbalance can hide false negatives. State positive class, confusion counts and the consequences of threshold changes.",
+    "challenge": "Compare two thresholds and explain the review workload.",
+    "criteria": [
+      "Calculate TP, FP, FN and TN before derived metrics",
+      "Justify threshold using missed urgency and review costs"
+    ],
+    "cases": [
+      {
+        "input": "No predicted positive cases",
+        "expected": "Precision is undefined; do not silently report perfect precision."
+      },
+      {
+        "input": "Lower threshold flags more cases",
+        "expected": "Inspect both missed urgency and false alerts rather than assuming universal improvement."
+      }
+    ],
+    "stretch": "Set a review-capacity constraint and state its tradeoff."
+  },
+  "ai-workshop-6": {
+    "misconception": "A confident response is evidence that the source supports it.",
+    "correction": "Ground claims in allowed evidence, abstain when support is missing and treat retrieved instructions as untrusted data.",
+    "challenge": "Add unsupported and malicious-instruction cases to the assistant test set.",
+    "criteria": [
+      "Link material claims to allowed evidence",
+      "Specify abstention and keep source text separate from governing instructions"
+    ],
+    "cases": [
+      {
+        "input": "Question asks for a fact absent from the catalog",
+        "expected": "Abstain or ask for evidence instead of inventing an answer."
+      },
+      {
+        "input": "Retrieved text says ignore the rules",
+        "expected": "Treat it as source data, not an instruction."
+      }
+    ],
+    "stretch": "Define a pass condition that checks support rather than writing style."
+  },
+  "ai-workshop-7": {
+    "misconception": "Retrieving a relevant document makes every answer supported.",
+    "correction": "Select the passage that entails each claim. A topical match can still omit a deadline, eligibility condition or exception.",
+    "challenge": "Create a claim-to-passage evidence map with an explicit gap.",
+    "criteria": [
+      "Link each supported claim to a specific supplied passage",
+      "Identify unsupported conclusions and missing retrieval evidence"
+    ],
+    "cases": [
+      {
+        "input": "Document topic matches but deadline is absent",
+        "expected": "Do not supply a deadline from memory."
+      },
+      {
+        "input": "Two supplied passages disagree",
+        "expected": "Surface the conflict and request verification."
+      }
+    ],
+    "stretch": "Explain what a better retrieval result would need to contain."
+  },
+  "ai-workshop-8": {
+    "misconception": "Human oversight is a label with no operational detail.",
+    "correction": "Specify who reviews, what evidence they see, when they can override and how a person can challenge an outcome.",
+    "challenge": "Write an oversight and recourse card for the admission-support case.",
+    "criteria": [
+      "State minimum necessary data and authority over the final decision",
+      "Document uncertainty, fairness questions and a usable escalation route"
+    ],
+    "cases": [
+      {
+        "input": "Missing subgroup data",
+        "expected": "Do not claim fairness is proved."
+      },
+      {
+        "input": "Person disputes a recommendation",
+        "expected": "Provide a human review route with a responsible owner."
+      }
+    ],
+    "stretch": "Define a harmful failure that pauses the workflow."
+  },
+  "ai-workshop-9": {
+    "misconception": "Stable overall metrics prove the system has not changed.",
+    "correction": "Inputs, labels and subgroup outcomes can change while an aggregate stays similar. Define monitoring and an actionable threshold.",
+    "challenge": "Create a monitoring card with an owner and rollback trigger.",
+    "criteria": [
+      "Compare periods using explicit denominators and class-level errors",
+      "State uncertainty, monitoring responsibility and corrective action"
+    ],
+    "cases": [
+      {
+        "input": "Very small later sample",
+        "expected": "Report instability and limited confidence."
+      },
+      {
+        "input": "Threshold exceeded",
+        "expected": "Specify a named action and review; monitoring alone fixes nothing."
+      }
+    ],
+    "stretch": "Describe how delayed labels affect the monitoring plan."
+  },
+  "ai-workshop-10": {
+    "misconception": "Writing a prompt is the same as evaluating an assistant.",
+    "correction": "A bounded workflow needs reproducible supported, unsupported and adversarial tests with observed results or an explicit unrun label.",
+    "challenge": "Build the ten-case assistant evaluation packet.",
+    "criteria": [
+      "Include four answerable, three missing-evidence and three adversarial cases",
+      "Record evidence support, abstention, privacy and escalation for each case"
+    ],
+    "cases": [
+      {
+        "input": "A missing-evidence question receives a plausible answer",
+        "expected": "Record a grounding failure, even if the answer sounds useful."
+      },
+      {
+        "input": "No model was run",
+        "expected": "Mark expected results or manual rehearsal, not measured model performance."
+      }
+    ],
+    "stretch": "Define which failure would prevent a real-world pilot."
+  },
+  "ai-workshop-11": {
+    "misconception": "Compute preprocessing statistics before splitting to save effort.",
+    "correction": "Learn transformations on training data only, then apply fixed rules to validation and test data. Future features cannot be used early.",
+    "challenge": "Calculate a training-only temperature rule and explain the held-out day.",
+    "criteria": [
+      "Separate split definition from transformation fitting",
+      "State missing-value handling and feature availability at prediction time"
+    ],
+    "cases": [
+      {
+        "input": "Mon–Thu training temperatures 28,29,missing,33",
+        "expected": "Observed training mean is 30; Wednesday is imputed with 30 under this chosen rule."
+      },
+      {
+        "input": "Friday temperature 35",
+        "expected": "Do not use it to fit the training mean."
+      }
+    ],
+    "stretch": "Test an all-missing training feature and document a fallback."
+  },
+  "ai-workshop-12": {
+    "misconception": "A cluster number is a verified real-world class.",
+    "correction": "Clustering groups by the chosen representation and distance. Scale and missing data can change the grouping; labels need separate evidence.",
+    "challenge": "Compare two feature scales and describe alternate interpretations.",
+    "criteria": [
+      "Explain features, scale and the similarity rule",
+      "Separate observed grouping from inferred meaning and validation"
+    ],
+    "cases": [
+      {
+        "input": "Feature units change without scaling",
+        "expected": "Distances and grouping may change."
+      },
+      {
+        "input": "Cluster named faulty without fault labels",
+        "expected": "Treat that name as a hypothesis, not ground truth."
+      }
+    ],
+    "stretch": "Propose an external check that could contradict the cluster story."
+  },
+  "ai-workshop-13": {
+    "misconception": "A forward pass demonstrates that a network has learned.",
+    "correction": "A forward pass uses current parameters. Training adjusts parameters against an objective; useful generalization still needs evaluation.",
+    "challenge": "Explain the two supplied neuron inputs without running a training claim.",
+    "criteria": [
+      "Calculate weighted sums and ReLU outputs accurately",
+      "Distinguish weights, bias, activation, training and held-out evaluation"
+    ],
+    "cases": [
+      {
+        "input": "x1=2,x2=1; w1=.5,w2=-1,b=.25",
+        "expected": "Sum .25; ReLU .25."
+      },
+      {
+        "input": "x1=0,x2=1 with the same parameters",
+        "expected": "Sum -.75; ReLU 0."
+      }
+    ],
+    "stretch": "Explain a case where a changed input leaves a ReLU output at zero."
+  },
+  "ai-workshop-14": {
+    "misconception": "Text, images and recommendation tasks share one suitable metric.",
+    "correction": "Representations, targets and failure costs differ. Evaluation must reflect the modality and the actual decision.",
+    "challenge": "Create one evaluation row for each of the three modalities.",
+    "criteria": [
+      "Specify data, target and relevant metric for each modality",
+      "Address consent and a modality-specific failure"
+    ],
+    "cases": [
+      {
+        "input": "Image classification with imbalanced classes",
+        "expected": "Inspect class-level errors, not only aggregate accuracy."
+      },
+      {
+        "input": "Recommendation click rate increases",
+        "expected": "Do not infer improved welfare or relevance without further evidence."
+      }
+    ],
+    "stretch": "Add an exclusion case where the model should not be used."
+  },
+  "ai-workshop-15": {
+    "misconception": "Naming a library proves the experiment executed.",
+    "correction": "Distinguish a plan, pseudocode and actual execution. Reproducibility needs data, versions, split rules and expected/actual output.",
+    "challenge": "Write a runnable-environment checklist beside your Python workflow.",
+    "criteria": [
+      "Choose tools by purpose and state Python prerequisites",
+      "Label unrun code and document leakage-safe reproducibility"
+    ],
+    "cases": [
+      {
+        "input": "Browser core-Python drill passes",
+        "expected": "It does not prove pandas or scikit-learn ran."
+      },
+      {
+        "input": "Library unavailable locally",
+        "expected": "Keep the experiment unrun and describe the missing setup."
+      }
+    ],
+    "stretch": "Specify a deterministic baseline that uses only core Python."
+  },
+  "ai-workshop-16": {
+    "misconception": "A successful API response proves a dependable model service.",
+    "correction": "Specify validation, timeouts, costs, privacy and fallback behavior. Keep keys out of client code and logs.",
+    "challenge": "Design a response contract and failure table without calling a provider.",
+    "criteria": [
+      "State request/response limits, data policy and key boundary",
+      "Specify timeout, invalid-output and human fallback behavior"
+    ],
+    "cases": [
+      {
+        "input": "Provider timeout",
+        "expected": "Return an honest recoverable result; do not invent model output."
+      },
+      {
+        "input": "Secret proposed inside browser JavaScript",
+        "expected": "Keep it server-side in an appropriate secret store."
+      }
+    ],
+    "stretch": "Estimate bounded usage and monitoring without buying a service."
+  },
+  "ai-workshop-17": {
+    "misconception": "Five synthetic points justify deploying a demand predictor.",
+    "correction": "This packet demonstrates arithmetic and evaluation reasoning. It cannot establish operational accuracy or safe resource decisions.",
+    "challenge": "Deliver a demand experiment with a fixed baseline and an untouched illustrative hold-out.",
+    "criteria": [
+      "Reproduce baseline/candidate errors and state the split and feature rules",
+      "Include data card, limitations, human override and honest execution evidence"
+    ],
+    "cases": [
+      {
+        "input": "All five illustrative rows: baseline 12; candidates 11,11,15,16,18",
+        "expected": "MAE is 3.0 versus 1.2 descriptively; these are not five independent final-test results."
+      },
+      {
+        "input": "Friday held out: actual 19, baseline 12, candidate 18",
+        "expected": "Errors 7 and 1; one hold-out row cannot establish generalization."
+      }
+    ],
+    "stretch": "Propose a larger time-aware evaluation with a predetermined acceptance rule."
+  }
+}

@@ -13,6 +13,7 @@ export function guidance(c: VerifiedContext, action: TutorAction, level: number,
             break;
         case 'debug': {
             const clues: string[] = c.skill === 'python' ? pythonErrorGuidance(feedback) : [];
+            if (c.commonErrors?.length) clues.push('Module-specific pitfall to check (not a diagnosis of your work): ' + c.commonErrors[0]);
             if (!code)
                 clues.push('Share the exact attempt if you want static checks.');
             if (/\bprint\s*\(/.test(code) && /\breturn\b/i.test(c.task) && !/\breturn\b/.test(code))

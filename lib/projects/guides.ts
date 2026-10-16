@@ -1,6 +1,8 @@
+import pathGuides from "./path-guides.json";
 export type GuidedProject = {level:string;objective:string;prerequisites:string[];environment:string;milestones:{title:string;task:string;hint:string;evidence:string}[];cases:{label:string;input:string;expected:string}[];review:string};
 // Additive learning support: existing IDs, prerequisite gates and assessment rubrics are unchanged.
 export const projectGuides:Record<string,GuidedProject> = {
+  ...pathGuides,
   "python-repetition-2": {
     "level": "Guided beginner project",
     "objective": "Build a fictional expense tracker that counts only valid nonnegative whole-number expenses (including zero), follows the existing sentinel rule and compares spending with the fixed budget of 100.",

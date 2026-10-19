@@ -162,6 +162,7 @@ export function SiteHeader() {
     ["Beginner guide", "/start"],
     ["My profile", "/profile"],
     ["My portfolio", "/portfolio"],
+    ["Sharing & certificates", "/evidence"],
     ["Practical labs", "/labs"],
     ["Newsletter preferences", "/newsletter"],
     ["Privacy and data", "/privacy"],

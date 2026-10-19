@@ -17,7 +17,7 @@ export function CareerPanel() {
   const project = data?.projects.find(p => p.submissionId === selected);
   return <section className="panel mt-6" id="career-profile" aria-labelledby="career-heading">
     <p className="eyebrow">CAREER PROFILE · PRIVATE PREPARATION</p><h2 id="career-heading" className="mt-2 text-2xl font-bold sm:text-3xl">Give your work a clear, honest story.</h2>
-    <p className="mt-3 max-w-3xl leading-7">Choose an accepted project version, review its description and prepare text for LinkedIn. Copying is your choice; nothing is published automatically. Public portfolio links and issued credentials are not available.</p>
+    <p className="mt-3 max-w-3xl leading-7">Choose an accepted project version, review its description and prepare text for LinkedIn. Copying is your choice; nothing is published automatically. Use Evidence controls for a separate project snapshot or issued learning record. Public portfolio links and issued credentials are not available.</p>
     <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[
       ['Self-declared', 'Skills and tools you say you know. Add only what you can explain.'],
       ['Practised', 'Recorded learning and exercise activity. This does not prove mastery.'],
@@ -32,7 +32,7 @@ export function CareerPanel() {
       {project && <CareerDraft key={project.submissionId} project={project}/>}
     </>}
     <details className="mt-6 rounded-xl border p-4"><summary className="cursor-pointer font-semibold">How to add a project on LinkedIn</summary><ol className="mt-3 list-decimal space-y-2 pl-5 leading-7"><li>Open your own LinkedIn profile.</li><li>Choose Add section, then Add project. On mobile, look under Recommended.</li><li>Review the project name, description, skills and permitted media before saving.</li><li>Only add work you are allowed to publish. Leave private source code, feedback and other people’s data out.</li></ol><a className="mt-3 inline-block text-primary underline" href="https://www.linkedin.com/help/linkedin/answer/a8064614" target="_blank" rel="noopener noreferrer">LinkedIn’s current project instructions</a></details>
-    <div className="mt-5 rounded-xl border p-4"><h3 className="font-semibold">Credentials</h3><p className="mt-2 leading-7">There is no connected issued-credential registry. Accepted reviews are evidence of the stated rubric, not certificates. Do not put a practice result into LinkedIn’s Licenses & certifications section as a {brand.name} credential.</p></div>
+    <div className="mt-5 rounded-xl border p-4"><h3 className="font-semibold">Credentials</h3><a href="/evidence" className="mt-2 inline-block text-primary underline">Manage sharing and certificates</a><p className="mt-2 leading-7">Use the separate Evidence controls to inspect certificate eligibility, owner-issued records and sharing. Accepted project reviews alone are not certificates. Do not put a practice result into LinkedIn’s Licenses & certifications section as a {brand.name} credential.</p></div>
     <div className="mt-6"><OpportunitiesLink/></div>
   </section>;
 }

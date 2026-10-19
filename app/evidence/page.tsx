@@ -1,0 +1,3 @@
+import {PageFrame} from '@/app/site-shell';
+import {EvidenceCenter} from './evidence-center';
+export default function Evidence(){return <PageFrame><header className="panel"><p className="eyebrow">THE BLUES · YOUR EVIDENCE</p><h1 className="mt-3 text-3xl font-bold sm:text-4xl">Your work. Your choice to share.</h1><p className="mt-4 max-w-3xl leading-7">Keep your projects private, choose a reviewed snapshot to share, and inspect your learning certificates. This beta remains private: links follow the Site’s existing approved-viewer access. There is no world-public directory.</p><a className="mt-4 inline-block text-primary underline" href="/portfolio">Return to your portfolio</a></header><EvidenceCenter/></PageFrame>;}

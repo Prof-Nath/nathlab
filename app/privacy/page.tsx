@@ -36,9 +36,9 @@ export default function Privacy() {
           configured.
         </p>
         <h2>Learner-controlled LinkedIn preparation</h2>
-        <p>Your career panel is private. It prepares text from accepted project reviews; no public portfolio or issued certificate URL is available. Private README excerpts, repository URLs and internal submission identifiers are excluded from generated descriptions. Custom descriptions stay in the page session. A repository link is included in a post draft only when you explicitly choose it and confirm it is safe to share.</p>
+        <p>Your career panel is private. It prepares text from accepted project reviews; separate project snapshots and issued learning records require additional learner consent in Evidence controls. Private README excerpts, repository URLs and internal submission identifiers are excluded from generated descriptions. Custom descriptions stay in the page session. A repository link is included in a post draft only when you explicitly choose it and confirm it is safe to share.</p>
         <p>Copying text does not post it. Opening LinkedIn takes you to an external service where you choose what to paste, the audience and whether to publish. No LinkedIn API, embedded tracking script or automatic sharing is active. We do not track who views a LinkedIn profile, external posting or inbound LinkedIn referrals. Removing a saved URL here does not remove posts you publish on LinkedIn.</p>
-        <h2>Newsletter</h2>
+        <h2>Project sharing and certificate controls</h2><p>Private work is not published automatically. Evidence controls let you write a separate project title, summary and contribution tied to your accepted submitted version. Repository inclusion is off by default. Review the exact fields before consenting. Links follow the private Site’s approved-viewer policy; this beta has no world-public directory.</p><p>Removing a shared copy erases its shared text and disables its link. A minimal reference tombstone is retained to prevent replay. Removal cannot erase copies made elsewhere. Saved-draft removal is separate: submitted versions, reviews, progress and XP remain. Full account deletion/export still requires an authenticated support request and owner handling; no universal retention policy is claimed.</p><p>Certificate requests preserve your display name, evidence references and completion timestamps. Owner issuance and any revocation create an integrity record. Certificates remain private until you choose sharing. Valid verification exposes your display name, pathway, reference and issue date; invalid/revoked verification hides your name and private reason. You can withdraw sharing or permanently revoke a record. These are learning records, not externally accredited qualifications.</p><h2>Newsletter</h2>
         <p>
           We store your account email, subscription status and the dates you
           subscribe or change your preference. Newsletter consent is separate
@@ -104,7 +104,7 @@ export default function Privacy() {
         <h2>Nath AI guidance and privacy</h2>
         <p>
           Live AI tutoring is inactive. No external AI provider receives your
-          question, code or project information. Loading guidance while signed in
+          question, code or project information. Sending a guidance request while signed in
           saves your question and the curriculum resources returned, privately
           under your account. Shared attempts are processed only when you select
           the sharing option; they are not retained as a separate code transcript.

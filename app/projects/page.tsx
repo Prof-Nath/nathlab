@@ -183,6 +183,7 @@ export default function Projects() {
                 in your repository. Your draft and submission history are
                 private to you and the owner.
               </p>
+              {data.draft.revision > 0 && <div className="mt-4 rounded-xl border p-4"><p className="text-sm leading-7">Remove this saved draft without removing submitted versions, review history, checkpoints or XP. Download useful work first.</p><Button variant="outline" className="mt-3" disabled={busy || loading} onClick={async () => { if (!window.confirm('Remove your saved draft and clear the current editor? Download useful changes first. Submitted and reviewed versions remain unchanged.')) return; setBusy(true); setError(''); try { await clientAPI('/api/v1/evidence', {method:'POST',body:JSON.stringify({action:'delete_project_draft',confirm:true,moduleId,revision:data.draft.revision})}); setContent(emptyProject); setDirty(false); setNotice('Your saved draft was removed. Submitted versions, reviews, progress and XP are unchanged.'); await load(moduleId); } catch(e) {setError(e instanceof Error?e.message:'Could not remove the draft.');} finally {setBusy(false);} }}>Remove saved draft</Button></div>}
               {!data.canEdit && (
                 <p className="my-4">
                   Choose the project’s primary skill and finish the earlier lesson checkpoints to

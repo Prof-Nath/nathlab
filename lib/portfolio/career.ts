@@ -24,3 +24,9 @@ export function careerDescription(project: CareerProject, platform: string, tool
   // Private README excerpts, submission IDs and repository URLs are deliberately excluded.
   return [project.title, `Learning project in ${project.skill} on ${platform}.`, `Objective: ${project.objective}`, tools.length ? `Tools I used (self-declared): ${tools.join(', ')}` : '', `An owner review accepted this project on ${project.reviewedAt.slice(0,10)} against its project rubric. This review is not an accredited certification.`, `Rubric criteria met: ${project.competencies.join('; ')}`, 'Describe your contribution, tests, limitations and assistance before publishing.'].filter(Boolean).join('\n\n');
 }
+
+// Fixed SQL counterpart for aggregate counts. Guard JSON parsing for malformed historical rows.
+export const acceptedReviewSQL=`CASE WHEN status='approved' AND reviewed_at IS NOT NULL AND reviewed_at!='' AND json_valid(content) AND json_valid(rubric) AND json_valid(review_checks) THEN
+ json_type(rubric)='array' AND json_array_length(rubric)>0 AND json_type(review_checks)='array' AND json_array_length(review_checks)=json_array_length(rubric)
+ AND NOT EXISTS(SELECT 1 FROM json_each(rubric) WHERE type!='text') AND NOT EXISTS(SELECT 1 FROM json_each(review_checks) WHERE type!='true')
+ AND json_type(content,'$.code')='text' AND json_type(content,'$.repository')='text' AND json_type(content,'$.readme')='text' AND json_type(content,'$.tests')='text' AND json_type(content,'$.reflection')='text' ELSE 0 END`;

@@ -25,3 +25,9 @@ The new 0012 migration creates only two tables/indexes; no existing table altera
 See BEGINNER-BETA-PROTOCOL.md for four projects, J1–J12 pass/fail checks and feedback collection. Automated results and deployment receipt are appended after validation. No graphical browser/screen-reader, native hosted sign-in, physical Windows/Android or actual beginner observations are claimed. Python browser runtime startup needs actual device acceptance.
 
 Owner-testing candidate only. NO-GO for inviting real learners until sign-in/device/accessibility, privacy/legal/manual data operations and the four first-project smoke sessions pass. Public launch, payments and paid AI remain separate decisions. Revoked certificates have no automatic reissue; external ML execution, real network labs, backend hosting exercises and participant research remain broader curriculum gaps.
+
+## Final automated validation
+
+TypeScript, framework build and all 24 automated suites passed after restoration. `PRIVATE-BETA-TEST-RESULTS.json` contains the per-suite exit codes and durations. No unresolved automated failure remains. The multi-skill integration suite rendered all 65 workshops and checked the 285 preserved answer keys, gate order, wrong-answer no-write behavior, conflicts/retries and eight capstone review lifecycles. Three new suites cover evidence/privacy/issuance, four complete synthetic first-project journeys and consent/interruption component events. LinkedIn validation and the existing Python, billing, tutor, rewards and page-structure suites passed.
+
+No graphical browser infrastructure was available; no substitute browser or preview server was installed. Actual hosted authentication, physical devices, screen readers, contrast/rendered layout and observed beginner success remain pending. The signed-out/same-identity API sequence is not represented as native sign-out/sign-in.

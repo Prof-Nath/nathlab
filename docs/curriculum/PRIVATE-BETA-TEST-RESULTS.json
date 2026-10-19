@@ -1,0 +1,134 @@
+{
+  "date": "2026-10-19",
+  "typecheck": "passed",
+  "build": "passed",
+  "suites": [
+    {
+      "suite": "verify-workshops",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "suite": "verify-curriculum",
+      "exit": 0,
+      "seconds": 0.7
+    },
+    {
+      "suite": "verify-ai-labs",
+      "exit": 0,
+      "seconds": 0.4
+    },
+    {
+      "suite": "verify-instructional-content",
+      "exit": 0,
+      "seconds": 1.3
+    },
+    {
+      "suite": "verify-multi-skill",
+      "exit": 0,
+      "seconds": 0.8
+    },
+    {
+      "suite": "verify-multi-skill-components",
+      "exit": 0,
+      "seconds": 1.0
+    },
+    {
+      "suite": "verify-multi-skill-api",
+      "exit": 0,
+      "seconds": 14.0
+    },
+    {
+      "suite": "verify-workshop-api",
+      "exit": 0,
+      "seconds": 2.3
+    },
+    {
+      "suite": "verify-teaching-feedback",
+      "exit": 0,
+      "seconds": 3.1
+    },
+    {
+      "suite": "verify-learning-sprint",
+      "exit": 0,
+      "seconds": 1.8
+    },
+    {
+      "suite": "verify-learner-page-structure",
+      "exit": 0,
+      "seconds": 1.3
+    },
+    {
+      "suite": "verify-v32",
+      "exit": 0,
+      "seconds": 1.7
+    },
+    {
+      "suite": "verify-monthly-trial",
+      "exit": 0,
+      "seconds": 1.5
+    },
+    {
+      "suite": "verify-v28",
+      "exit": 0,
+      "seconds": 1.8
+    },
+    {
+      "suite": "verify-practical-v25",
+      "exit": 0,
+      "seconds": 0.3
+    },
+    {
+      "suite": "verify-preview-components",
+      "exit": 0,
+      "seconds": 0.7
+    },
+    {
+      "suite": "verify-linkedin",
+      "exit": 0,
+      "seconds": 1.6
+    },
+    {
+      "suite": "verify-rewards",
+      "exit": 0,
+      "seconds": 0.3
+    },
+    {
+      "suite": "verify-module-assessments",
+      "exit": 0,
+      "seconds": 1.5
+    },
+    {
+      "suite": "verify-staging-acceptance",
+      "exit": 0,
+      "seconds": 1.3
+    },
+    {
+      "suite": "verify-v26",
+      "exit": 0,
+      "seconds": 5.9
+    },
+    {
+      "suite": "verify-beta-evidence",
+      "exit": 0,
+      "seconds": 3.6
+    },
+    {
+      "suite": "verify-beta-journey",
+      "exit": 0,
+      "seconds": 2.7
+    },
+    {
+      "suite": "verify-beta-consent",
+      "exit": 0,
+      "seconds": 0.4
+    }
+  ],
+  "physical_windows": "pending",
+  "physical_android": "pending",
+  "browser_and_screen_reader": "pending",
+  "native_sign_in": "pending",
+  "real_learners": "pending",
+  "test_data": "isolated local synthetic fixtures; no hosted learner data seeded",
+  "production_mutations": false
+}

@@ -1,0 +1,123 @@
+{
+  "candidate": "work/curriculum-staging-acceptance-20261019",
+  "typescript": "passed",
+  "build": "passed",
+  "automated_suites": [
+    {
+      "suite": "verify-workshops",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "suite": "verify-curriculum",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "suite": "verify-ai-labs",
+      "exit": 0,
+      "seconds": 0.4
+    },
+    {
+      "suite": "verify-instructional-content",
+      "exit": 0,
+      "seconds": 1.1
+    },
+    {
+      "suite": "verify-multi-skill",
+      "exit": 0,
+      "seconds": 0.8
+    },
+    {
+      "suite": "verify-multi-skill-components",
+      "exit": 0,
+      "seconds": 0.9
+    },
+    {
+      "suite": "verify-multi-skill-api",
+      "exit": 0,
+      "seconds": 11.5
+    },
+    {
+      "suite": "verify-workshop-api",
+      "exit": 0,
+      "seconds": 2.2
+    },
+    {
+      "suite": "verify-teaching-feedback",
+      "exit": 0,
+      "seconds": 3.0
+    },
+    {
+      "suite": "verify-learning-sprint",
+      "exit": 0,
+      "seconds": 1.7
+    },
+    {
+      "suite": "verify-learner-page-structure",
+      "exit": 0,
+      "seconds": 1.1
+    },
+    {
+      "suite": "verify-v32",
+      "exit": 0,
+      "seconds": 1.5
+    },
+    {
+      "suite": "verify-monthly-trial",
+      "exit": 0,
+      "seconds": 1.4
+    },
+    {
+      "suite": "verify-v28",
+      "exit": 0,
+      "seconds": 1.6
+    },
+    {
+      "suite": "verify-practical-v25",
+      "exit": 0,
+      "seconds": 0.3
+    },
+    {
+      "suite": "verify-preview-components",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "suite": "verify-linkedin",
+      "exit": 0,
+      "seconds": 1.5
+    },
+    {
+      "suite": "verify-rewards",
+      "exit": 0,
+      "seconds": 0.3
+    },
+    {
+      "suite": "verify-module-assessments",
+      "exit": 0,
+      "seconds": 1.7
+    },
+    {
+      "suite": "verify-staging-acceptance",
+      "exit": 0,
+      "seconds": null,
+      "initial_exit": 1,
+      "rerun_note": "Passed after the HTTP fixture used redirect=manual so the ChatGPT sign-in redirect is tested rather than followed into an unavailable dispatch route."
+    }
+  ],
+  "physical_windows": "unverified",
+  "physical_android": "unverified",
+  "browser_and_screen_reader": "unverified",
+  "production_mutations": false,
+  "hosted": {
+    "native_deployment": "succeeded",
+    "staging_revision": 1,
+    "deployed_source_sha": "2157c028f5b08859e814cc94526eca2b457fe82b",
+    "service_reachability": "welcome, web workshop 1 and cyber workshop 15 returned 200 with staging notice",
+    "owner_guide": "307 to ChatGPT sign-in without visitor identity",
+    "account": "signedIn false for service-only request",
+    "private_projects": "401 without visitor identity",
+    "interactive_owner_session": "unverified"
+  }
+}

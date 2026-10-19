@@ -1,6 +1,7 @@
 import { PageFrame } from "@/app/site-shell";
 import { skills } from "@/lib/learning/catalog";
 import { ArrowUpRight } from "lucide-react";
+import { SkillArtwork } from "@/components/skill-artwork";
 export default function Explore() {
   return (
     <PageFrame>
@@ -24,6 +25,7 @@ export default function Explore() {
             key={s.id}
             className="panel group flex flex-col transition hover:-translate-y-1 hover:border-cyan-300/40 focus-visible:outline-2 focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
+            <SkillArtwork skill={s.id} className="mb-5" />
             <div className="flex items-center justify-between">
               <span
                 className="font-mono text-2xl text-cyan-300"

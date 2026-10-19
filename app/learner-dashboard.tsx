@@ -15,6 +15,7 @@ import { lessonLink, lessonStatus, resumeIndex } from "@/lib/learning/navigation
 import { hasPath, pathFor, pathHref } from "@/lib/paths/catalog";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { SkillArtwork } from "@/components/skill-artwork";
 import {
   Dialog,
   DialogContent,
@@ -122,6 +123,7 @@ export default function LearnerDashboard() {
       ) : (
         <>
           <section className="panel border-cyan-300/20 themed-hero">
+            <SkillArtwork skill={skill.id} className="focus-skill-artwork" eager />
             <p className="eyebrow">FOCUS MODE · YOUR PRIMARY PATH</p>
             <h1 className="mt-3 text-3xl font-bold sm:text-5xl">{skill.name}</h1>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">

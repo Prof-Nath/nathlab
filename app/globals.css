@@ -703,3 +703,12 @@ summary:focus-visible {
 .brand-directions footer { border-top: 1px solid #ffffff25; padding-top: 2rem; color: #9bb9bf; }
 @media (max-width: 900px) { .brand-direction-grid { grid-template-columns: 1fr; } .brand-swatches { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .brand-swatches { grid-template-columns: 1fr; }.public-partner-detail > section { padding: 1.5rem; } }
+
+/* Course artwork remains an actual image at every viewport width. */
+.skill-artwork { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 1rem; background: #0b1e30; }
+.public-skill .skill-artwork { margin-bottom: 1.25rem; }
+.focus-skill-artwork { margin-bottom: 1.5rem; max-width: 28rem; }
+@media (min-width: 768px) {
+  .focus-skill-artwork { float: right; width: min(36%, 28rem); margin: 0 0 1.5rem 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .skill-artwork { animation: none; transition: none; } }

@@ -1,0 +1,188 @@
+{
+  "date": "2026-10-19",
+  "typecheck": "passed",
+  "build": "passed",
+  "suites": [
+    {
+      "suite": "verify-workshops",
+      "exit": 0,
+      "seconds": 0.1,
+      "output": "65 workshops verified: 17 AI case files with 85 unique checks and five valid local calculators; 16 Cybersecurity and 32 Web/UIUX workshops; stable IDs and answer-free client catalog."
+    },
+    {
+      "suite": "verify-curriculum",
+      "exit": 0,
+      "seconds": 0.6,
+      "output": "Curriculum checks passed: 26 modules, 83 stable lessons, prerequisites, content requirements, drill mapping and saved positions.\nRoadmap checks passed: Start Here + 25 core modules, ordered preparation, references and explicit planned/published boundary."
+    },
+    {
+      "suite": "verify-ai-labs",
+      "exit": 0,
+      "seconds": 0.3,
+      "output": "AI local labs passed: data audit, regression errors, threshold confusion matrices, precision/recall/F1 and undefined denominators."
+    },
+    {
+      "suite": "verify-instructional-content",
+      "exit": 0,
+      "seconds": 1,
+      "output": "Instructional content passed: 20 concept diagrams / 25 note placements; geometry, IDs, mobile text, executed Python worked examples, three unrecorded pilots, task-specific hints and stable IDs/cases/assessments. Only the unrelated cryptography introduction was replaced."
+    },
+    {
+      "suite": "verify-multi-skill",
+      "exit": 0,
+      "seconds": 0.7,
+      "output": "Multi-skill content/unit checks PASS: 65 mapped transfer challenges, 130 self-check cases, 12 staged project guides, four complete ordered stage maps, evidence completion boundaries, answer-free projection, independently verified arithmetic, CSV validation/dedup/conflict/limits and two evidence-classification cases."
+    },
+    {
+      "suite": "verify-multi-skill-components",
+      "exit": 0,
+      "seconds": 0.8,
+      "output": "Multi-skill components PASS: 65 support renders, verified module-specific tutor contexts and restricted-project guidance; keyboard-native evidence controls, disabled incomplete checks, correct feedback/reset, CSV run/edit/error/reset and zero network requests. Event/markup fixtures, not a browser or screen reader."
+    },
+    {
+      "suite": "verify-multi-skill-api",
+      "exit": 0,
+      "seconds": 10.1,
+      "output": "Multi-skill API/render checks PASS: 65 actual workshop routes, 285 existing answer keys, ordering gates, wrong-answer no-write checks, draft persistence/conflicts, idempotent XP, 65 observable rubrics, eight immutable capstone review lifecycles, private portfolio evidence/isolation, malformed-review rejection and no credentials. Isolated D1 fixtures; no production or device/browser acceptance."
+    },
+    {
+      "suite": "verify-workshop-api",
+      "exit": 0,
+      "seconds": 1.9,
+      "output": "Workshop API passed: owner preview authorization/read-only, auth, isolation, draft CAS, checkpoint, XP, unlock, project gate and five track routes."
+    },
+    {
+      "suite": "verify-teaching-feedback",
+      "exit": 0,
+      "seconds": 3.5,
+      "output": "Teaching integration passed: 12 actual workshop routes render their diagrams and practice anchors, three guided cybersecurity project routes; incorrect/missing checkpoint attempts retain drafts, evidence and XP; concept-specific safe hints; owner-to-learner stable-ID query contract. Local tests only."
+    },
+    {
+      "suite": "verify-learning-sprint",
+      "exit": 0,
+      "seconds": 1.9,
+      "output": "Learning sprint passed: six preserved and twelve additional guided projects, stable source curriculum and snapshotted rubric contracts, hint-first error guidance, drill-specific hints, download retains unsaved protection, Stop retains work, worker errors show prompts and explicit account save clears dirty. Component Worker is simulated; Python execution is checked separately."
+    },
+    {
+      "suite": "verify-learner-page-structure",
+      "exit": 0,
+      "seconds": 1.3,
+      "output": "Learner page structure passed: 13 actual local learner/owner route renders, one focusable main landmark and valid skip target per page; no profile creation. Server markup checks, not authenticated browser or screen-reader acceptance."
+    },
+    {
+      "suite": "verify-v32",
+      "exit": 0,
+      "seconds": 1.6,
+      "output": "V32 passed: private career API, account isolation, accepted-version integrity, malformed/unknown evidence exclusion, no private code/feedback leakage, no credential fabrication or XP, safe external links and 25 teaching-note references."
+    },
+    {
+      "suite": "verify-monthly-trial",
+      "exit": 0,
+      "seconds": 1.7,
+      "output": "Monthly/trial passed: 225000 kobo, compatible 7/30-day owner configuration, invalid-time denial, registered-user eligibility, single-use durable claim, expiry/deletion replay, eight-way race, audit, data preservation, test/live separation, no AI usage, disabled trial/checkout/webhooks and owner/origin boundaries. Local Miniflare only."
+    },
+    {
+      "suite": "verify-v28",
+      "exit": 0,
+      "seconds": 2,
+      "output": "V28 passed: five-track answer-free context; honest guidance, static checks, hint/assessment boundaries; private persistence and deletion; explicit sharing; no XP/review mutation; durable throttles/replay; owner CAS/audit; atomic test reservations; budget/plan limits; usage settlement; mocked adapter, parsing/error/timeout and zero production activation. No real model requests made."
+    },
+    {
+      "suite": "verify-practical-v25",
+      "exit": 0,
+      "seconds": 0.4,
+      "output": "V25 practice checks passed: legacy draft round trip, bounded-loop detection, sandbox policy, diagnostic bridge unit execution, contrast arithmetic, design artifact validation, stable V24 content and cross-track references. Browser behavior requires the separate live checks."
+    },
+    {
+      "suite": "verify-preview-components",
+      "exit": 0,
+      "seconds": 0.7,
+      "output": "Preview components passed: local-only hint-first tutor, correct drill context, unique editor/label IDs, no preview Save, strict hosted/YouTube metadata, captions/transcript and no initial external video load. These are component checks, not browser acceptance."
+    },
+    {
+      "suite": "verify-linkedin",
+      "exit": 0,
+      "seconds": 2.1,
+      "output": "LinkedIn checks PASS: URL normalization/rejection/removal, identity isolation, origin and owner authorization, opt-in navigation counts/withdrawal, private defaults, clipboard failure fallback, custom draft retention, explicit repository permission and no XP. Component/API fixtures only; no LinkedIn OAuth, post or browser acceptance."
+    },
+    {
+      "suite": "verify-rewards",
+      "exit": 0,
+      "seconds": 0.3,
+      "output": "Reward date checks passed: repeat-day activity, current/longest streaks, gaps, weekly/monthly boundaries, timezone rollover, DST, leap day and future-event exclusion."
+    },
+    {
+      "suite": "verify-module-assessments",
+      "exit": 0,
+      "seconds": 1.6,
+      "output": "Module assessments: 25 solutions passed 76 real Python cases; blank submissions rejected; 200 trace variants have expected outputs."
+    },
+    {
+      "suite": "verify-staging-acceptance",
+      "exit": 0,
+      "seconds": 1.3,
+      "output": "Staging acceptance PASS: distinct Site identity/DB binding; owner-only guide with sign-in and nonowner boundaries; 26 internal links render; one focusable main; zero seeded learner/progress/award/project records; anonymous records denied and checkout inactive. Isolated HTTP fixtures, not hosted account or real-device acceptance."
+    },
+    {
+      "suite": "verify-v26",
+      "exit": 0,
+      "seconds": 6.3,
+      "output": "V26 integration passed: 9 lab save/check/submit/review/revise/accept workflows; immutable history, stale-check rejection, private portfolio, account isolation, no XP, primary-skill preservation and new Arena forged-pass rejection."
+    },
+    {
+      "suite": "verify-beta-evidence",
+      "exit": 0,
+      "seconds": 3.6,
+      "output": "Beta evidence PASS: non-destructive migration, full-path/Python proof gates, owner-only CAS issuance, learner consent/private defaults, verification/withdrawal/terminal revocation, immutable source/checkpoint binding, escaped no-PII projections, idempotent publishing, removal/replay protection, malformed review exclusion, revision-safe draft deletion, account/origin isolation and no extra XP. Isolated synthetic fixtures only."
+    },
+    {
+      "suite": "verify-beta-journey",
+      "exit": 0,
+      "seconds": 2.7,
+      "output": "Beginner journey PASS: four complete synthetic first-project API loops, Explore read-only, Focus, saved/reloaded/interrupted work, wrong-answer no reward, correct/retry XP, tutor context, immutable submit/owner review, private portfolio/feedback, same-identity restoration and account isolation. No automatic certificates/publications. Not native sign-in, graphical practice execution or observed learners."
+    },
+    {
+      "suite": "verify-beta-consent",
+      "exit": 0,
+      "seconds": 0.4,
+      "output": "Beta consent components PASS: empty private defaults, no auto repository, disabled ineligible request, explicit consent, edits renew consent, exact repository preview, escaped text, interruption preserves form/idempotency reference, no learner issuance control and native associated labels. Event harness, not graphical browser QA."
+    },
+    {
+      "suite": "verify-entry-navigation",
+      "exit": 0,
+      "seconds": 1.7,
+      "output": "Entry navigation passed: native landing links, dispatch sign-in return, fresh/profile/focused routing across five tracks, no account-query bypass, private no-store redirects, no writes and seven destination renders."
+    },
+    {
+      "suite": "verify-skill-artwork",
+      "exit": 0,
+      "seconds": 1,
+      "output": "Skill artwork PASS: five same-origin accessible SVGs in six actual course pages; exact assets in deployment build; no external media dependencies; five mobile-visible, keyboard-scrollable introductory diagrams with text alternatives. Markup/build checks, not visual browser acceptance."
+    },
+    {
+      "suite": "verify-drills",
+      "exit": 0,
+      "seconds": 1.8,
+      "output": "Passed: 270 real Python test cases and 22 teaching examples; wrong/blank solutions, types, boundaries, input, errors, output limits and worker termination."
+    },
+    {
+      "suite": "verify-themes",
+      "exit": 0,
+      "seconds": 0.2,
+      "output": "Theme checks passed: saved choices, system preference, storage failure and primary reading colours in all four palettes."
+    }
+  ],
+  "browser": "pending; control-browser unavailable",
+  "physicalWindows": "pending",
+  "physicalAndroid": "pending",
+  "nativeSignIn": "pending",
+  "productionMutations": false,
+  "svgRasterizer": "Five SVG files successfully rasterized and visually inspected; not browser layout acceptance",
+  "pythonRuntime": {
+    "engine": "real local Pyodide production worker, Node transport adapter",
+    "cases": 270,
+    "teachingExamples": 22,
+    "browserStartup": "pending"
+  },
+  "curriculumChanged": false
+}

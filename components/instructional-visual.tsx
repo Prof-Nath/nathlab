@@ -52,7 +52,8 @@ export function InstructionalVisual({ kind }: { kind: InstructionalVisualKind })
 
   return (
     <figure className="my-5 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
-      <div className="hidden overflow-x-auto sm:block" tabIndex={0} aria-label={`${visual.title} diagram`}>
+      <p className="mb-3 text-sm text-muted-foreground sm:hidden">Scroll the diagram sideways to follow each step.</p>
+      <div className="max-w-full overflow-x-auto rounded-xl focus-visible:outline-2 focus-visible:outline-primary" tabIndex={0} aria-label={`${visual.title} diagram`}>
         <svg
           viewBox="0 0 760 210"
           className="h-auto w-full min-w-[620px]"
@@ -90,7 +91,7 @@ export function InstructionalVisual({ kind }: { kind: InstructionalVisualKind })
         })}
         </svg>
       </div>
-      <ol className="space-y-3 sm:hidden" aria-label={visual.title}>{visual.labels.map((label, index) => <li key={label} className="flex items-center gap-3 rounded-xl border border-primary/30 bg-background p-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{index + 1}</span><span className="font-semibold">{label}</span></li>)}</ol>
+      <ol className="mt-4 space-y-3 sm:hidden" aria-label={visual.title}>{visual.labels.map((label, index) => <li key={label} className="flex items-center gap-3 rounded-xl border border-primary/30 bg-background p-3"><span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{index + 1}</span><span className="font-semibold">{label}</span></li>)}</ol>
       <figcaption className="mt-2 text-sm leading-6 text-muted-foreground">
         <strong className="text-foreground">{visual.title}.</strong> {visual.caption}
         <span className="block sm:hidden">Read the steps in numbered order.</span>

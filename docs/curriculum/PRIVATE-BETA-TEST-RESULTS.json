@@ -130,5 +130,60 @@
   "native_sign_in": "pending",
   "real_learners": "pending",
   "test_data": "isolated local synthetic fixtures; no hosted learner data seeded",
-  "production_mutations": false
+  "production_mutations": false,
+  "hosted": {
+    "revision": 2,
+    "deployed_source_sha": "c81ad57093e4138be20a0ad43a149bf1e6b9d6d4",
+    "url": "https://nathlab-private-staging.prof-nath.chatgpt.site/acceptance",
+    "native_deployment": "succeeded",
+    "access": "owner only; one allowed user, no groups",
+    "checks": [
+      {
+        "path": "/welcome",
+        "status": 200,
+        "signInRedirect": false,
+        "stagingNotice": true
+      },
+      {
+        "path": "/evidence",
+        "status": 200,
+        "signInRedirect": false,
+        "stagingNotice": true
+      },
+      {
+        "path": "/api/v1/evidence",
+        "status": 401,
+        "signInRedirect": false,
+        "stagingNotice": false
+      },
+      {
+        "path": "/api/v1/evidence/verify?kind=certificate&id=11111111-1111-4111-8111-111111111111",
+        "status": 404,
+        "signInRedirect": false,
+        "stagingNotice": false
+      },
+      {
+        "path": "/api/v1/evidence/verify?kind=project&id=11111111-1111-4111-8111-111111111111",
+        "status": 404,
+        "signInRedirect": false,
+        "stagingNotice": false
+      },
+      {
+        "path": "/acceptance",
+        "status": 307,
+        "signInRedirect": true,
+        "stagingNotice": false
+      },
+      {
+        "path": "/api/account",
+        "status": 200,
+        "signInRedirect": false,
+        "stagingNotice": false,
+        "signedIn": false
+      }
+    ],
+    "worker_errors_in_inspected_window": 0,
+    "interactive_owner_session": "pending",
+    "hosted_test_records_seeded": false
+  }
 }

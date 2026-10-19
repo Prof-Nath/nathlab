@@ -31,3 +31,13 @@ Owner-testing candidate only. NO-GO for inviting real learners until sign-in/dev
 TypeScript, framework build and all 24 automated suites passed after restoration. `PRIVATE-BETA-TEST-RESULTS.json` contains the per-suite exit codes and durations. No unresolved automated failure remains. The multi-skill integration suite rendered all 65 workshops and checked the 285 preserved answer keys, gate order, wrong-answer no-write behavior, conflicts/retries and eight capstone review lifecycles. Three new suites cover evidence/privacy/issuance, four complete synthetic first-project journeys and consent/interruption component events. LinkedIn validation and the existing Python, billing, tutor, rewards and page-structure suites passed.
 
 No graphical browser infrastructure was available; no substitute browser or preview server was installed. Actual hosted authentication, physical devices, screen readers, contrast/rendered layout and observed beginner success remain pending. The signed-out/same-identity API sequence is not represented as native sign-out/sign-in.
+
+## Private staging receipt
+
+Staging revision 2 deployed successfully on 19 October 2026 at https://nathlab-private-staging.prof-nath.chatgpt.site . Owner guide: https://nathlab-private-staging.prof-nath.chatgpt.site/acceptance . Sharing/certificate controls: https://nathlab-private-staging.prof-nath.chatgpt.site/evidence .
+
+Exact pushed Sites source: `c81ad57093e4138be20a0ad43a149bf1e6b9d6d4`; archive was built from that source. Saved version: `appgprj_6ad5e0b84d788191a766219cf25f0b98~appgver_ac18d1763d688191a521ca921f05ecff`; deployment: `appgdep_6ad62a56539c8191a8109545b3e389d0`. Access rechecked as custom, one allowed owner and no groups. Production remains untouched; its latest saved version still reports 41, which is distinct from the protected owner-reported live revision38.
+
+Read-only hosted service checks returned 200 for /welcome and /evidence with the staging notice, 401 for unauthenticated evidence management, 404 for missing certificate/project verification references and 307 to native ChatGPT sign-in for /acceptance. These checks exercised the new database-backed verification routes without creating records. Service access supplies no visitor identity; it does not establish native owner sign-in or real learner acceptance. No errors appeared in the inspected recent Worker error log window.
+
+This receipt is a post-deployment documentation checkpoint. GitHub source has identical application files plus this receipt. Do not merge the staging manifest into production. Candidate is GO for owner acceptance only and NO-GO for learner invitations pending the admission gates above.

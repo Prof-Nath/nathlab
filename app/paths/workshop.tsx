@@ -234,6 +234,7 @@ export function Workshop({ module }: { module: PublicPathModule }) {
               <Button
                 variant="outline"
                 onClick={() => {
+                  if (draft !== module.starter && !window.confirm('Reset the current workspace? Download or save useful changes first. Your saved account draft is not deleted.')) return;
                   setDraft(module.starter);
                   setWorkspaceKey(value=>value+1);
                 }}

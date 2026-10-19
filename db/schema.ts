@@ -3,6 +3,7 @@ import {
   text,
   integer,
   index,
+  uniqueIndex,
   primaryKey,
 } from "drizzle-orm/sqlite-core";
 export const aiSettings = sqliteTable('ai_settings',{id:text('id').primaryKey(),policy:text('policy').notNull(),revision:integer('revision').notNull().default(0),updatedAt:text('updated_at').notNull()});
@@ -218,3 +219,11 @@ export const billingEvents = sqliteTable('billing_events', {
 export const billingLegacyAccess = sqliteTable('billing_legacy_access', {
  userId:text('user_id').primaryKey(), protectedAt:text('protected_at').notNull(),
 });
+
+// Private beta evidence lifecycle. Existing learner tables and records are unchanged.
+export const learningCertificates=sqliteTable('learning_certificates',{
+ id:text('id').primaryKey(),userId:text('user_id').notNull(),skill:text('skill').notNull(),status:text('status').notNull().default('requested'),displayName:text('display_name').notNull(),evidence:text('evidence').notNull(),requestedAt:text('requested_at').notNull(),issuedAt:text('issued_at'),revokedAt:text('revoked_at'),revocationReason:text('revocation_reason').notNull().default(''),shared:integer('shared').notNull().default(0),revision:integer('revision').notNull().default(0),actorId:text('actor_id'),
+},t=>[uniqueIndex('certificates_user_skill').on(t.userId,t.skill)]);
+export const projectPublications=sqliteTable('project_publications',{
+ id:text('id').primaryKey(),userId:text('user_id').notNull(),submissionId:text('submission_id').notNull(),title:text('title').notNull(),summary:text('summary').notNull(),contribution:text('contribution').notNull(),repository:text('repository').notNull().default(''),createdAt:text('created_at').notNull(),revokedAt:text('revoked_at'),
+},t=>[index('publications_user_date').on(t.userId,t.createdAt)]);

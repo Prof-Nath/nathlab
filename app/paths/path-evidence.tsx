@@ -29,7 +29,7 @@ function EvidenceSession({ skill }: { skill: string }) {
       <ul className="mt-4 space-y-3">{evidence!.capstones.map(id => <li key={id} className="flex flex-wrap gap-3"><a className="text-primary underline" href={pathHref(skill, id)}>Review capstone {id.split('-').at(-1)}</a><a className="text-primary underline" href={'/projects?module=' + id}>Open evidence workspace</a><span>{snapshot.approved.includes(id) ? 'Accepted submitted version' : 'Review not yet recorded'}</span></li>)}</ul>
     </>}
     <p className="mt-5 leading-7">{plan.next}</p>
-    <p className="mt-3 text-sm leading-6 text-muted-foreground">Accepted project versions can appear in your private portfolio and career preparation. NathLab learning records and any future completion certificates are not externally accredited qualifications. Public portfolios and certificate issuance remain unavailable.</p>
-    <a className="mt-3 inline-block text-primary underline" href="/portfolio#career-profile">Review accepted portfolio evidence</a>
+    <p className="mt-3 text-sm leading-6 text-muted-foreground">Accepted project versions can appear in your private portfolio and career preparation. NathLab learning records and completion certificates are not externally accredited qualifications. Certificate requests require the full evidence chain and owner issuance; sharing is a separate learner choice.</p>
+    <a className="mt-3 inline-block text-primary underline" href="/portfolio#career-profile">Review accepted portfolio evidence</a><a className="ml-4 mt-3 inline-block text-primary underline" href="/evidence">Sharing and certificates</a>
   </section>;
 }

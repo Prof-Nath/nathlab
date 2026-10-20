@@ -235,6 +235,13 @@ export async function POST(request: Request) {
         .run();
     } else if (v.action === "drill") {
       // Browser practice evidence only. Never use this report to award verified credentials or public rankings.
+      // New first-lesson pass reports must include a learner attempt. Old
+      // completion records and saved drafts are retained; no migration resets them.
+      if (record.drill.id === "first-hello-v1" &&
+          (typeof v.code !== "string" || !v.code.trim() ||
+           v.code.trim() === record.drill.starter.trim())) {
+        return json({ error: "Add the requested message between the quotation marks, then run Check drill again." }, 422);
+      }
       const cases = record.drill.cases,
         reports = v.results;
       if (

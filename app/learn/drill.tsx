@@ -234,6 +234,10 @@ export function Drill({
             setMessage(
               good === total && total > 0
                 ? "Drill passed. Explain why your code works, then continue."
+                : drill.id === "first-hello-v1"
+                  ? data.results[0]?.actual === ""
+                    ? "No text was displayed. Type the requested message between the quotation marks, then check again."
+                    : "Your message does not match yet. Check the spelling, capital letter and spaces inside the quotation marks, then try again."
                 : good +
                     " of " +
                     total +

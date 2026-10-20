@@ -310,7 +310,7 @@ try{
  for(const lesson of intro.lessons){
   assert.equal((await starterPost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct})).status,422);
   for(let q=0;q<lesson.content.checks.length;q++)assert.equal((await starterPost({action:"reasoning",lessonId:lesson.id,question:q,answer:lesson.content.checks[q].answer})).status,200);
-  assert.equal((await starterPost({action:"drill",lessonId:lesson.id,results:lesson.drill.cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}))})).status,200);
+  assert.equal((await starterPost({action:"drill",lessonId:lesson.id,...(lesson.id==='python-start-hello'?{code:'print("Hello")',revision:0}:{}),results:lesson.drill.cases.map(c=>({passed:true,error:null,issues:[],actual:c.expected}))})).status,200);
   assert.equal((await starterPost({action:"checkpoint",lessonId:lesson.id,choice:lesson.lesson.correct})).data.earnedXP,50);
  }
  assert.equal((await request(api,"GET",undefined,starterUser)).data.state.resume_lesson_id,"python-foundations-1-1");

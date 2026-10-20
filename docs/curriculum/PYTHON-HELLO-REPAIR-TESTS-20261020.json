@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-20",
+  "typecheck": "passed",
+  "build": "passed",
+  "suites": [
+    {
+      "suite": "verify-drills",
+      "exit": 0,
+      "detail": "270 real Python cases; all 83 untouched starters rejected; 22 teaching examples"
+    },
+    {
+      "suite": "verify-hello-repair",
+      "exit": 0,
+      "detail": "Real worker, component events and isolated HTTP/D1 progress and XP checks"
+    },
+    {
+      "suite": "verify-curriculum",
+      "exit": 0,
+      "seconds": 0.6,
+      "output": "Curriculum checks passed: 26 modules, 83 stable lessons, prerequisites, content requirements, drill mapping and saved positions.\nRoadmap checks passed: Start Here + 25 core modules, ordered preparation, references and explicit planned/published boundary."
+    },
+    {
+      "suite": "verify-platform",
+      "exit": 0,
+      "seconds": 13.2,
+      "output": "Feedback checks passed: identity-derived email, private reports, owner-only status/reply, idempotent retry, recipient-only notifications, read isolation, announcements and report limit.\nReported checkpoint flow passed: atomic drill save, stale draft protection, lost-response retry, partial reasoning gate, reload, checkpoint and next lesson.\nProject checks passed: authenticated private workspaces, stage gates, durable/conflict-safe drafts, URL validation, immutable versions, single pending submission, owner-only rubric review, resubmission and private idempotent notices.\nMilestone API checks passed: seven-module preparation, account isolation, saved challenge conflicts/retries, project submission gate, dedicated rubric and owner approval.\nPython Arena API passed: gated access, origin, CAS drafts, case report, retry and account isolation.\nPlatform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints 25 module assessments and 22 page renders."
+    },
+    {
+      "suite": "verify-learning-sprint",
+      "exit": 0,
+      "seconds": 2.1,
+      "output": "Learning sprint passed: six preserved and twelve additional guided projects, stable source curriculum and snapshotted rubric contracts, hint-first error guidance, drill-specific hints, download retains unsaved protection, Stop retains work, worker errors show prompts and explicit account save clears dirty. Component Worker is simulated; Python execution is checked separately."
+    },
+    {
+      "suite": "verify-learning-ui-state",
+      "exit": 0,
+      "seconds": 0.3,
+      "output": "Progress ordering, failure recovery and valid Python downloads passed."
+    },
+    {
+      "suite": "verify-preview-components",
+      "exit": 0,
+      "seconds": 0.7,
+      "output": "Preview components passed: local-only hint-first tutor, correct drill context, unique editor/label IDs, no preview Save, strict hosted/YouTube metadata, captions/transcript and no initial external video load. These are component checks, not browser acceptance."
+    },
+    {
+      "suite": "verify-rewards",
+      "exit": 0,
+      "seconds": 0.3,
+      "output": "Reward date checks passed: repeat-day activity, current/longest streaks, gaps, weekly/monthly boundaries, timezone rollover, DST, leap day and future-event exclusion."
+    },
+    {
+      "suite": "verify-instructional-content",
+      "exit": 0,
+      "seconds": 0.9,
+      "output": "Instructional content passed: 20 concept diagrams / 25 note placements; geometry, IDs, mobile text, executed Python worked examples, three unrecorded pilots, task-specific hints and stable IDs/cases/assessments. Only the unrelated cryptography introduction was replaced."
+    }
+  ],
+  "physicalDevices": "not tested",
+  "browserUI": "not tested; component events + real Pyodide Node transport",
+  "hostedLearnerDataChanged": false
+}

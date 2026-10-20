@@ -41,6 +41,8 @@ try{
   assert.equal(good.results.length,drills[i].cases.length);
   assert.ok(good.results.every(r=>r.passed),JSON.stringify(good));
   tests+=good.results.length;
+  const untouched=await run(i,drills[i].starter);
+  assert.ok(untouched.error || (untouched.results.length>0 && untouched.results.some(r=>!r.passed)),"Untouched assessed starter must not pass: "+drills[i].id);
   const blank=await run(i,"# no solution");
   assert.ok(blank.results.every(r=>!r.passed),"A blank solution must fail");
  }
@@ -88,5 +90,5 @@ try{
   });
   worker.postMessage({id:drills[0].id,code:"while True: pass",mode:"run",inputs:[]});
  });
- console.log("Passed: "+tests+" real Python test cases and "+teachingExamples+" teaching examples; wrong/blank solutions, types, boundaries, input, errors, output limits and worker termination.");
+ console.log("Passed: "+tests+" real Python test cases; all "+drills.length+" untouched starters rejected; and "+teachingExamples+" teaching examples; wrong/blank solutions, types, boundaries, input, errors, output limits and worker termination.");
 }finally{await worker.terminate()}

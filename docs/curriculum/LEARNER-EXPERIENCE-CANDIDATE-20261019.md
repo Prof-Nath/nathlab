@@ -47,3 +47,11 @@ Use https://nathlab-private-staging.prof-nath.chatgpt.site/acceptance with the o
 GO for owner acceptance only. NO-GO for learner invitations until real owner/learner sign-in, Windows/Android runtime/layout/accessibility acceptance, observed beginner project sessions and privacy/legal/manual account-data procedures pass. A successful automated identity fixture is not real authentication acceptance. Access remains owner-only; inviting learners requires a separate explicit owner decision.
 
 Future multilingual support, including Yoruba, remains in the roadmap. Broader live security labs, external ML execution, participant research and backend hosting projects remain separately scoped curriculum gaps.
+
+## Private staging receipt
+
+Revision 3 deployed successfully at the existing private address. Deployed Sites source: `395a54e31ff90d035b1164348f576741d31b64fa`. GitHub application commit: `c79741e4125bc51635c6c3205dce22c0f5fe2935`. Both identify source tree `271801a7ed4603792d5a5736bf5ad2023199f096`; this receipt is a later documentation-only checkpoint. Draft PR #4 is stacked on unchanged PR #3.
+
+All 13 hosted image/runtime/worker files returned HTTP 200, the expected MIME types and byte-for-byte matches with local tested files. Catalogue and five introduction pages returned 200 with actual image elements. Anonymous evidence management returned 401 and the owner guide redirected to native sign-in. Access remains one owner, no groups and no external visitors. `LEARNER-EXPERIENCE-HOSTED.json` records these read-only service checks.
+
+The deployment crawler logged two 404 responses on the platform-owned native sign-in path. This does not prove the real owner flow fails, but it reinforces the outstanding real sign-in acceptance gate. The application uses the documented Sites auth helper; Sites owns this route, and no replacement auth route was added. If reproduced by the owner, it requires platform authentication repair before invitations. No learner credentials or signed-in browser session were exercised.

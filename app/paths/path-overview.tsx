@@ -9,6 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { PathEvidence } from './path-evidence';
 import { pathPlans } from '@/lib/paths/practical';
 import { NathTutor } from "@/app/nath-tutor";
+import { SkillArtwork } from "@/components/skill-artwork";
 
 export function PathRoadmap({ skill }: { skill: string }) {
   const { data, loading, error, reload } = useLearning(),
@@ -39,6 +40,7 @@ export function PathRoadmap({ skill }: { skill: string }) {
       ) : (
         <>
           <section className="panel themed-hero mt-6">
+            <SkillArtwork skill={skill} className="focus-skill-artwork" eager />
             <p className="eyebrow">
               {data?.state?.primary_skill === skill
                 ? "YOUR FOCUS"

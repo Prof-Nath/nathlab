@@ -1,0 +1,175 @@
+{
+  "date": "2026-10-19T20:07:56.416Z",
+  "siteRevision": 3,
+  "source": "395a54e31ff90d035b1164348f576741d31b64fa",
+  "serviceOnly": true,
+  "realSignIn": "pending",
+  "files": [
+    {
+      "path": "images/skills/python.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": 2351,
+      "exactMatch": true
+    },
+    {
+      "path": "images/skills/cybersecurity.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": 2689,
+      "exactMatch": true
+    },
+    {
+      "path": "images/skills/ai.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": 2763,
+      "exactMatch": true
+    },
+    {
+      "path": "images/skills/web.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": 2740,
+      "exactMatch": true
+    },
+    {
+      "path": "images/skills/design.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": 3047,
+      "exactMatch": true
+    },
+    {
+      "path": "images/welcome-guide.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 1321917,
+      "exactMatch": true
+    },
+    {
+      "path": "images/python-lesson-preview.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 104118,
+      "exactMatch": true
+    },
+    {
+      "path": "vendor/pyodide/pyodide.js",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 14913,
+      "exactMatch": true
+    },
+    {
+      "path": "vendor/pyodide/pyodide.asm.js",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 1255688,
+      "exactMatch": true
+    },
+    {
+      "path": "vendor/pyodide/pyodide.asm.wasm",
+      "status": 200,
+      "type": "application/wasm",
+      "bytes": 10105545,
+      "exactMatch": true
+    },
+    {
+      "path": "vendor/pyodide/python_stdlib.zip",
+      "status": 200,
+      "type": "application/zip",
+      "bytes": 2360737,
+      "exactMatch": true
+    },
+    {
+      "path": "vendor/pyodide/pyodide-lock.json",
+      "status": 200,
+      "type": "application/json",
+      "bytes": 112205,
+      "exactMatch": true
+    },
+    {
+      "path": "drills/python-worker.js",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 1782,
+      "exactMatch": true
+    }
+  ],
+  "routes": [
+    {
+      "path": "/explore",
+      "status": 200,
+      "courseImages": [
+        "python",
+        "cybersecurity",
+        "web",
+        "ai",
+        "design"
+      ],
+      "signInRedirect": false
+    },
+    {
+      "path": "/explore/python",
+      "status": 200,
+      "courseImages": [
+        "python"
+      ],
+      "signInRedirect": false
+    },
+    {
+      "path": "/explore/cybersecurity",
+      "status": 200,
+      "courseImages": [
+        "cybersecurity"
+      ],
+      "signInRedirect": false
+    },
+    {
+      "path": "/explore/ai",
+      "status": 200,
+      "courseImages": [
+        "ai"
+      ],
+      "signInRedirect": false
+    },
+    {
+      "path": "/explore/web",
+      "status": 200,
+      "courseImages": [
+        "web"
+      ],
+      "signInRedirect": false
+    },
+    {
+      "path": "/explore/design",
+      "status": 200,
+      "courseImages": [
+        "design"
+      ],
+      "signInRedirect": false
+    },
+    {
+      "path": "/api/v1/evidence",
+      "status": 401,
+      "courseImages": [],
+      "signInRedirect": false
+    },
+    {
+      "path": "/acceptance",
+      "status": 307,
+      "courseImages": [],
+      "signInRedirect": true
+    }
+  ],
+  "deploymentId": "appgdep_6ad67842f3b081919b4931e28b612fb6",
+  "savedVersionId": "appgprj_6ad5e0b84d788191a766219cf25f0b98~appgver_138ddd742ae48191ad4f3d55ad802ec9",
+  "githubApplicationCommit": "c79741e4125bc51635c6c3205dce22c0f5fe2935",
+  "audience": {
+    "ownerCount": 1,
+    "groupCount": 0,
+    "externalVisitors": 0
+  },
+  "signInProbeNote": "Two CloudflareBrowserRenderingCrawler requests to dispatch-owned /signin-with-chatgpt returned 404 around 2026-10-19T20:07:37Z\u201320:07:40Z. These are not real user sessions. The application uses the documented native helper and does not own that route. Real owner sign-in remains an acceptance gate; if the owner reproduces 404, native Sites authentication needs platform repair. No substitute authentication was introduced."
+}

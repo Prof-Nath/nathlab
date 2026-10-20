@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { PageFrame } from "@/app/site-shell";
 import { skillById } from "@/lib/learning/catalog";
 import { FocusChoice } from "../focus-choice";
+import { SkillArtwork } from "@/components/skill-artwork";
 import { LessonVideo } from "@/app/lesson-video";
 import { videoFor } from "@/lib/learning/media";
 import { hasPath, pathFor, pathHref } from "@/lib/paths/catalog";
@@ -78,6 +79,7 @@ export default async function SkillPage({
           {video && <LessonVideo video={video} />}
         </article>
         <aside className="space-y-5 lg:sticky lg:top-24">
+          <SkillArtwork skill={s.id} eager />
           <FocusChoice skill={s.id} />
           <section className="panel">
             <p className="eyebrow">LEARN → TRY → BUILD</p>

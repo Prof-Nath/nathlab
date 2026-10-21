@@ -17,6 +17,7 @@ import {
   adjacentLessonIndex,
 } from "@/lib/learning/curriculum";
 import { CHECKPOINT_XP } from "@/lib/learning/rewards";
+import { writeThrottle } from '@/lib/request-limit';
 export const dynamic = "force-dynamic";
 async function snapshot(userId: string) {
   const db = database();
@@ -180,6 +181,8 @@ export async function POST(request: Request) {
     }
     if (!["draft", "reasoning", "drill", "checkpoint"].includes(v.action))
       return json({ error: "Unknown learning action." }, 400);
+    const limited = await writeThrottle(uid, 'learning:' + id);
+    if (limited) return limited;
     await db
       .prepare(
         "INSERT OR IGNORE INTO lesson_progress (user_id,lesson_id,updated_at) VALUES (?,?,?)",

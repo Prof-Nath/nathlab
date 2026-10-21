@@ -2,6 +2,7 @@ import { PageFrame } from "@/app/site-shell";
 import { ProfileForm } from "./profile-form";
 import { LearningActivity } from "@/app/learning-activity";
 import { AvatarPicker } from "./avatar-picker";
+import { DataControls } from './data-controls';
 export default function Profile() {
   return (
     <PageFrame>
@@ -13,6 +14,7 @@ export default function Profile() {
       <ProfileForm />
       <AvatarPicker />
       <LearningActivity preferences />
+      <DataControls />
       <div className="mt-6 flex flex-wrap gap-5 text-cyan-300 underline">
         <a href="/welcome">Replay the welcome</a>
         <a href="/newsletter">Newsletter preferences</a>

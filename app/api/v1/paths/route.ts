@@ -1,4 +1,5 @@
 import { workshopHint } from "@/lib/paths/teaching-feedback";
+import { writeThrottle } from '@/lib/request-limit';
 import { enforce } from '@/lib/billing/server';
 import {
   database,
@@ -73,6 +74,8 @@ export async function POST(request: Request) {
         { error: "Complete the earlier module checkpoints first." },
         403,
       );
+    const limited = await writeThrottle(user.userId, 'path:' + module.id);
+    if (limited) return limited;
     if (value.action === "checkpoint") {
       if(module.designCase && Number(module.id.split("-").at(-1))>=11){
         let artifact;

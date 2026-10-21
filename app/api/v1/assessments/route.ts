@@ -1,4 +1,5 @@
 import { enforce } from '@/lib/billing/server';
+import { writeThrottle } from '@/lib/request-limit';
 import {
   database,
   identity,
@@ -85,6 +86,8 @@ export async function POST(request: Request) {
         403,
       );
     if (v.action === "start") {
+      const limited = await writeThrottle(uid, 'assessment:' + v.moduleId);
+      if (limited) return limited;
       const name = typeof v.name === "string" ? v.name.trim() : "Dev";
       if (!name || name.length > 50 || /[\r\n\x00-\x1f\x7f]/.test(name))
         return json(
@@ -101,6 +104,8 @@ export async function POST(request: Request) {
         .run();
     } else {
       if (!c.row) return json({ error: "Start this assessment first." }, 409);
+      const limited = await writeThrottle(uid, 'assessment:' + v.moduleId);
+      if (limited) return limited;
       let bit = 0;
       if (v.action === "answer") {
         if (!Number.isInteger(v.task) || v.task < 0 || v.task > 3)

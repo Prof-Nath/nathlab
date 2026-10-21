@@ -227,3 +227,8 @@ export const learningCertificates=sqliteTable('learning_certificates',{
 export const projectPublications=sqliteTable('project_publications',{
  id:text('id').primaryKey(),userId:text('user_id').notNull(),submissionId:text('submission_id').notNull(),title:text('title').notNull(),summary:text('summary').notNull(),contribution:text('contribution').notNull(),repository:text('repository').notNull().default(''),createdAt:text('created_at').notNull(),revokedAt:text('revoked_at'),
 },t=>[index('publications_user_date').on(t.userId,t.createdAt)]);
+
+export const requestLimits = sqliteTable('request_limits', {
+ userId:text('user_id').notNull(), scope:text('scope').notNull(),
+ bucket:integer('bucket').notNull(), requests:integer('requests').notNull(),
+},t=>[primaryKey({columns:[t.userId,t.scope,t.bucket]}),index('request_limits_expiry').on(t.bucket)]);

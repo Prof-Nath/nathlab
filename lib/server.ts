@@ -31,7 +31,8 @@ export function sameOrigin(request: Request) {
 export function unavailable(error: unknown) {
   console.error(
     brand.name + " data request failed",
-    error instanceof Error ? error.message : "Unknown error",
+    // Raw error messages can contain learner code, SQL values or provider secrets.
+    error instanceof TypeError ? "TypeError" : error instanceof SyntaxError ? "SyntaxError" : "Error",
   );
   return json(
     { error: "This information is temporarily unavailable. Please try again." },

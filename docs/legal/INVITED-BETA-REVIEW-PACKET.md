@@ -18,7 +18,7 @@ Public general contact: `thebluesinternational@gmail.com`. Support/data requests
 
 **Free and proposed paid access.** Permanent Free learning is preserved. The owner-confirmed proposed Focus Pro price is **₦2,250 per month** (225000 kobo), not a one-time price. A 7-day introductory trial is proposed, configurable up to 30 days; neither trial issuance nor billing is live. The prepared trial design is card-free and non-renewing. No checkout, direct debit mandate, card authorization or automatic charge is created by using this beta. Any later paid subscription needs separate clear price/renewal/cancellation disclosures and valid authorization. Annual/international prices, merchant, tax treatment, refund decisions and cancellation operations are not finalized. Do not publish paid purchase terms until the chosen sandbox lifecycle, support and legal review pass. Canceling a future verified renewal should preserve eligible access to its verified end date and retain the Free account/progress; actual provider cancellation/refunds remain unimplemented.
 
-**Credentials and opportunities.** No credential issuance/verification registry is available. XP, streaks, lesson completion, local checks and an approved project do not become accredited certificates. Opportunity Checker remains independent. Existing links are referrals without account/profile transfer. Linking and evidence imports remain disabled. There is no employment, internship, scholarship, admission, earnings or selection guarantee; official opportunity requirements always need checking.
+**Credentials and opportunities.** A private owner-reviewed learning-record registry supports eligibility, issuance, verification, sharing withdrawal and revocation. XP, streaks, lesson completion, local checks and an approved project do not become accredited certificates. Opportunity Checker remains independent. Existing links are referrals without account/profile transfer. Linking and evidence imports remain disabled. There is no employment, internship, scholarship, admission, earnings or selection guarantee; official opportunity requirements always need checking.
 
 **Availability and changes.** Beta functionality may have defects and limitations. Important changes should be communicated without silently removing earned records or overriding approved privacy choices. The owner/legal reviewer must define lawful service-change, suspension, liability, complaints and governing-law provisions. This draft intentionally does not invent enforceable exclusions, waiver of statutory rights or a dispute jurisdiction.
 
@@ -51,7 +51,7 @@ Public general contact: `thebluesinternational@gmail.com`. Support/data requests
 | External instructional references | Source links, not ownership claims | Review attribution and any quoted/adapted excerpts; avoid copying full third-party lessons |
 | Pyodide and vendored dependencies | LICENSE/lock files present | Complete dependency/version/notice inventory and redistribution obligations review; preserve licenses |
 | Learner projects | Private drafts and reviewed immutable submissions | No public reuse/marketing without a separate explicit permission and removal process |
-| Certificates/achievement claims | No issuer/verification registry | Do not issue or advertise accredited/verified credentials; distinguish reviewed learning artifacts |
+| Certificates/achievement claims | Private owner-reviewed learning registry; no accreditation | Do not issue or advertise accredited/verified credentials; distinguish reviewed learning artifacts |
 
 ## D. Required owner/legal decisions before invited beta
 
@@ -63,3 +63,14 @@ Public general contact: `thebluesinternational@gmail.com`. Support/data requests
 6. Keep payment/trial/provider flags disabled. Confirm Free value and owner review capacity; require a separate sandbox and live-billing approval before collecting payments.
 
 Official references checked 16 October 2026: https://ndpc.gov.ng/ (data-subject rights and regulator); https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf (GAID). These inform questions for Nigerian legal review; they do not establish that every obligation has been identified or met. Applicability elsewhere, lawful bases, child protections, cross-border transfers and notification/registration obligations need qualified review of the actual operator and processing.
+
+
+## 21 October 2026 implementation addendum — still unapproved
+
+The Hello starter requires learner input. Browser checks and XP remain practice evidence; certificates require the full evidence chain and owner-reviewed projects. No accreditation or arbitrary server-side Python verification is claimed.
+
+Profile now offers an authenticated private learning-data copy, with the bounds/exclusions in FINAL-BETA-DATA-OPERATIONS.md. It is not a full provider backup or a completeness claim for legal access requests. Full-account deletion and larger requests require an authenticated manual operator process; that process has not been demonstrated on real learner records.
+
+Learning, workshop and assessment writes have durable per-account/resource burst limits; exports allow five requests per fifteen-minute window. Operational counters contain account ID, scope, window and count, not learner code/email. Expired windows stop restricting retries; counters older than 24 hours are removed opportunistically by later protected requests. No paid AI/payment provider was activated.
+
+Owner decisions remain: legal controller/address, applicable regions and eligible ages/minors, purpose-based retention and backup/deletion exceptions, handling of immutable reviews/certificate revocation, support/incident owner and capacity, final policy approval/version/acceptance records, provider/subprocessor/storage facts and verified hosted recovery. These drafts were not published as approved policies. Existing public policies are unchanged.

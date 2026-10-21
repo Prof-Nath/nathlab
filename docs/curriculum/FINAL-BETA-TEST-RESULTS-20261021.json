@@ -1,0 +1,240 @@
+{
+  "date": "2026-10-21",
+  "typecheck": "passed",
+  "build": "passed",
+  "complete": true,
+  "suites": [
+    {
+      "suite": "verify-workshops",
+      "exit": 0,
+      "seconds": 0.1,
+      "output": "65 workshops verified: 17 AI case files with 85 unique checks and five valid local calculators; 16 Cybersecurity and 32 Web/UIUX workshops; stable IDs and answer-free client catalog."
+    },
+    {
+      "suite": "verify-curriculum",
+      "exit": 0,
+      "seconds": 0.8,
+      "output": "Curriculum checks passed: 26 modules, 83 stable lessons, prerequisites, content requirements, drill mapping and saved positions.\nRoadmap checks passed: Start Here + 25 core modules, ordered preparation, references and explicit planned/published boundary."
+    },
+    {
+      "suite": "verify-ai-labs",
+      "exit": 0,
+      "seconds": 0.4,
+      "output": "AI local labs passed: data audit, regression errors, threshold confusion matrices, precision/recall/F1 and undefined denominators."
+    },
+    {
+      "suite": "verify-instructional-content",
+      "exit": 0,
+      "seconds": 1.4,
+      "output": "Instructional content passed: 20 concept diagrams / 25 note placements; geometry, IDs, mobile text, executed Python worked examples, three unrecorded pilots, task-specific hints and stable IDs/cases/assessments. Only the unrelated cryptography introduction was replaced."
+    },
+    {
+      "suite": "verify-multi-skill",
+      "exit": 0,
+      "seconds": 0.9,
+      "output": "Multi-skill content/unit checks PASS: 65 mapped transfer challenges, 130 self-check cases, 12 staged project guides, four complete ordered stage maps, evidence completion boundaries, answer-free projection, independently verified arithmetic, CSV validation/dedup/conflict/limits and two evidence-classification cases."
+    },
+    {
+      "suite": "verify-multi-skill-components",
+      "exit": 0,
+      "seconds": 1.1,
+      "output": "Multi-skill components PASS: 65 support renders, verified module-specific tutor contexts and restricted-project guidance; keyboard-native evidence controls, disabled incomplete checks, correct feedback/reset, CSV run/edit/error/reset and zero network requests. Event/markup fixtures, not a browser or screen reader."
+    },
+    {
+      "suite": "verify-multi-skill-api",
+      "exit": 0,
+      "seconds": 15.6,
+      "output": "Multi-skill API/render checks PASS: 65 actual workshop routes, 285 existing answer keys, ordering gates, wrong-answer no-write checks, draft persistence/conflicts, idempotent XP, 65 observable rubrics, eight immutable capstone review lifecycles, private portfolio evidence/isolation, malformed-review rejection and no credentials. Isolated D1 fixtures; no production or device/browser acceptance."
+    },
+    {
+      "suite": "verify-workshop-api",
+      "exit": 0,
+      "seconds": 2.8,
+      "output": "Workshop API passed: owner preview authorization/read-only, auth, isolation, draft CAS, checkpoint, XP, unlock, project gate and five track routes."
+    },
+    {
+      "suite": "verify-teaching-feedback",
+      "exit": 0,
+      "seconds": 4.4,
+      "output": "Teaching integration passed: 12 actual workshop routes render their diagrams and practice anchors, three guided cybersecurity project routes; incorrect/missing checkpoint attempts retain drafts, evidence and XP; concept-specific safe hints; owner-to-learner stable-ID query contract. Local tests only."
+    },
+    {
+      "suite": "verify-learning-sprint",
+      "exit": 0,
+      "seconds": 1.9,
+      "output": "Learning sprint passed: six preserved and twelve additional guided projects, stable source curriculum and snapshotted rubric contracts, hint-first error guidance, drill-specific hints, download retains unsaved protection, Stop retains work, worker errors show prompts and explicit account save clears dirty. Component Worker is simulated; Python execution is checked separately."
+    },
+    {
+      "suite": "verify-learner-page-structure",
+      "exit": 0,
+      "seconds": 1.6,
+      "output": "Learner page structure passed: 13 actual local learner/owner route renders, one focusable main landmark and valid skip target per page; no profile creation. Server markup checks, not authenticated browser or screen-reader acceptance."
+    },
+    {
+      "suite": "verify-v32",
+      "exit": 0,
+      "seconds": 2,
+      "output": "V32 passed: private career API, account isolation, accepted-version integrity, malformed/unknown evidence exclusion, no private code/feedback leakage, no credential fabrication or XP, safe external links and 25 teaching-note references."
+    },
+    {
+      "suite": "verify-monthly-trial",
+      "exit": 0,
+      "seconds": 1.9,
+      "output": "Monthly/trial passed: 225000 kobo, compatible 7/30-day owner configuration, invalid-time denial, registered-user eligibility, single-use durable claim, expiry/deletion replay, eight-way race, audit, data preservation, test/live separation, no AI usage, disabled trial/checkout/webhooks and owner/origin boundaries. Local Miniflare only."
+    },
+    {
+      "suite": "verify-v28",
+      "exit": 0,
+      "seconds": 2.1,
+      "output": "V28 passed: five-track answer-free context; honest guidance, static checks, hint/assessment boundaries; private persistence and deletion; explicit sharing; no XP/review mutation; durable throttles/replay; owner CAS/audit; atomic test reservations; budget/plan limits; usage settlement; mocked adapter, parsing/error/timeout and zero production activation. No real model requests made."
+    },
+    {
+      "suite": "verify-practical-v25",
+      "exit": 0,
+      "seconds": 0.4,
+      "output": "V25 practice checks passed: legacy draft round trip, bounded-loop detection, sandbox policy, diagnostic bridge unit execution, contrast arithmetic, design artifact validation, stable V24 content and cross-track references. Browser behavior requires the separate live checks."
+    },
+    {
+      "suite": "verify-preview-components",
+      "exit": 0,
+      "seconds": 0.9,
+      "output": "Preview components passed: local-only hint-first tutor, correct drill context, unique editor/label IDs, no preview Save, strict hosted/YouTube metadata, captions/transcript and no initial external video load. These are component checks, not browser acceptance."
+    },
+    {
+      "suite": "verify-linkedin",
+      "exit": 0,
+      "seconds": 2.2,
+      "output": "LinkedIn checks PASS: URL normalization/rejection/removal, identity isolation, origin and owner authorization, opt-in navigation counts/withdrawal, private defaults, clipboard failure fallback, custom draft retention, explicit repository permission and no XP. Component/API fixtures only; no LinkedIn OAuth, post or browser acceptance."
+    },
+    {
+      "suite": "verify-rewards",
+      "exit": 0,
+      "seconds": 0.4,
+      "output": "Reward date checks passed: repeat-day activity, current/longest streaks, gaps, weekly/monthly boundaries, timezone rollover, DST, leap day and future-event exclusion."
+    },
+    {
+      "suite": "verify-module-assessments",
+      "exit": 0,
+      "seconds": 2,
+      "output": "Module assessments: 25 solutions passed 76 real Python cases; blank submissions rejected; 200 trace variants have expected outputs."
+    },
+    {
+      "suite": "verify-staging-acceptance",
+      "exit": 0,
+      "seconds": 1.7,
+      "output": "Staging acceptance PASS: distinct Site identity/DB binding; owner-only guide with sign-in and nonowner boundaries; 26 internal links render; one focusable main; zero seeded learner/progress/award/project records; anonymous records denied and checkout inactive. Isolated HTTP fixtures, not hosted account or real-device acceptance."
+    },
+    {
+      "suite": "verify-v26",
+      "exit": 0,
+      "seconds": 8.2,
+      "output": "V26 integration passed: 9 lab save/check/submit/review/revise/accept workflows; immutable history, stale-check rejection, private portfolio, account isolation, no XP, primary-skill preservation and new Arena forged-pass rejection."
+    },
+    {
+      "suite": "verify-beta-evidence",
+      "exit": 0,
+      "seconds": 5,
+      "output": "Beta evidence PASS: non-destructive migration, full-path/Python proof gates, owner-only CAS issuance, learner consent/private defaults, verification/withdrawal/terminal revocation, immutable source/checkpoint binding, escaped no-PII projections, idempotent publishing, removal/replay protection, malformed review exclusion, revision-safe draft deletion, account/origin isolation and no extra XP. Isolated synthetic fixtures only."
+    },
+    {
+      "suite": "verify-beta-journey",
+      "exit": 0,
+      "seconds": 3.8,
+      "output": "Beginner journey PASS: four complete synthetic first-project API loops, Explore read-only, Focus, saved/reloaded/interrupted work, wrong-answer no reward, correct/retry XP, tutor context, immutable submit/owner review, private portfolio/feedback, same-identity restoration and account isolation. No automatic certificates/publications. Not native sign-in, graphical practice execution or observed learners."
+    },
+    {
+      "suite": "verify-beta-consent",
+      "exit": 0,
+      "seconds": 0.5,
+      "output": "Beta consent components PASS: empty private defaults, no auto repository, disabled ineligible request, explicit consent, edits renew consent, exact repository preview, escaped text, interruption preserves form/idempotency reference, no learner issuance control and native associated labels. Event harness, not graphical browser QA."
+    },
+    {
+      "suite": "verify-entry-navigation",
+      "exit": 0,
+      "seconds": 2,
+      "output": "Entry navigation passed: native landing links, dispatch sign-in return, fresh/profile/focused routing across five tracks, no account-query bypass, private no-store redirects, no writes and seven destination renders."
+    },
+    {
+      "suite": "verify-skill-artwork",
+      "exit": 0,
+      "seconds": 1.3,
+      "output": "Skill artwork PASS: five same-origin accessible SVGs in six actual course pages; exact assets in deployment build; no external media dependencies; five mobile-visible, keyboard-scrollable introductory diagrams with text alternatives. Markup/build checks, not visual browser acceptance."
+    },
+    {
+      "suite": "verify-drills",
+      "exit": 0,
+      "seconds": 2.4,
+      "output": "Passed: 270 real Python test cases; all 83 untouched starters rejected; and 22 teaching examples; wrong/blank solutions, types, boundaries, input, errors, output limits and worker termination."
+    },
+    {
+      "suite": "verify-themes",
+      "exit": 0,
+      "seconds": 0.4,
+      "output": "Theme checks passed: saved choices, system preference, storage failure and primary reading colours in all four palettes."
+    },
+    {
+      "suite": "verify-hello-repair",
+      "exit": 0,
+      "seconds": 4.4,
+      "output": "Hello repair PASS: real Python empty/wrong/correct/run; production component untouched/wrong/Run cannot report a pass, correct code reports once; saved drafts restored; API starter/missing-code rejection, gated completion, one XP award, retries, account isolation and old completions preserved. UI transport and identities are fixtures, not browser sign-in tests."
+    },
+    {
+      "suite": "verify-platform",
+      "exit": 0,
+      "seconds": 21.8,
+      "output": "Feedback checks passed: identity-derived email, private reports, owner-only status/reply, idempotent retry, recipient-only notifications, read isolation, announcements and report limit.\nReported checkpoint flow passed: atomic drill save, stale draft protection, lost-response retry, partial reasoning gate, reload, checkpoint and next lesson.\nProject checks passed: authenticated private workspaces, stage gates, durable/conflict-safe drafts, URL validation, immutable versions, single pending submission, owner-only rubric review, resubmission and private idempotent notices.\nMilestone API checks passed: seven-module preparation, account isolation, saved challenge conflicts/retries, project submission gate, dedicated rubric and owner approval.\nPython Arena API passed: gated access, origin, CAS drafts, case report, retry and account isolation.\nPlatform checks passed: migrations, identity isolation, onboarding preference preservation, media access, path switching, prerequisite and answer validation, draft persistence/conflicts, repeat checkpoints, legacy imports, owner aggregates, consent, newsletter, all new course checkpoints 25 module assessments and 22 page renders."
+    },
+    {
+      "suite": "verify-acceptance-boundaries",
+      "exit": 0,
+      "seconds": 1.7,
+      "output": "Acceptance boundaries passed: isolated fixture A/B onboarding/focus/draft reads and writes, payload/query identity ignored, stale-write denial, owner authorization and no-write preview, production rejection of local fixture identity/cookie, disabled billing/trials/AI usage and honest privacy text. Synthetic built-Worker API tests; no real OAuth/browser acceptance."
+    },
+    {
+      "suite": "verify-connection-contract",
+      "exit": 0,
+      "seconds": 0.5,
+      "output": "Connection prototype passed: strict selected fields, no credentials/private fields, account binding, expiry, scope, version, revoked evidence and idempotent disconnect. Synthetic models only; no transport, signatures or real linking tested."
+    },
+    {
+      "suite": "verify-owner-preview",
+      "exit": 0,
+      "seconds": 3.4,
+      "output": "Owner Preview passed: server owner checks, 83 lessons, 65 workshops, nine labs, ten introductions, honest media status, cross-path/forged-selection rejection and unchanged rows in 27 isolated tables."
+    },
+    {
+      "suite": "verify-final-beta-security",
+      "exit": 0,
+      "seconds": 2.3,
+      "output": "Final security PASS: sanitized logs, authenticated same-origin private export, fixed identity and support joins, no peer/config leakage, limits/oversize refusal, atomic concurrent write throttle, preserved XP/progress on refusal and cooldown recovery. Synthetic HTTP/D1, not hosted sign-in."
+    },
+    {
+      "suite": "verify-local-acceptance",
+      "exit": 0,
+      "seconds": 15.8,
+      "output": "⛅️ wrangler 4.92.0\n───────────────────\nResource location: local \n\nUse --remote if you want to access the remote instance.\n\nMigrations to be applied:\n┌────────────────────────────────┐\n│ name                           │\n├────────────────────────────────┤\n│ 0000_bright_virginia_dare.sql  │\n├────────────────────────────────┤\n│ 0001_flaky_timeslip.sql        │\n├────────────────────────────────┤\n│ 0002_harsh_gorgon.sql          │\n├────────────────────────────────┤\n│ 0003_smart_secret_warriors.sql │\n├────────────────────────────────┤\n│ 0004_gifted_doomsday.sql       │\n├────────────────────────────────┤\n│ 0005_last_the_call.sql         │\n├────────────────────────────────┤\n│ 0006_dapper_marauders.sql      │\n├────────────────────────────────┤\n│ 0007_cynical_johnny_storm.sql  │\n├────────────────────────────────┤\n│ 0008_woozy_nemesis.sql         │\n├────────────────────────────────┤\n│ 0009_spotty_randall.sql        │\n├────────────────────────────────┤\n│ 0010_polite_aaron_stack.sql    │\n├────────────────────────────────┤\n│ 0011_amusing_bulldozer.sql     │\n├────────────────────────────────┤\n│ 0012_stale_johnny_storm.sql    │\n├────────────────────────────────┤\n│ 0013_final_beta_limits.sql     │\n└────────────────────────────────┘\n? About to apply 14 migration(s)\nYour database may not be available to serve requests during the migration, continue?\n🤖 Using fallback value in non-interactive context: yes\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 6 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 3 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 4 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 2 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 9 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 4 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 5 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 2 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 9 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 2 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 7 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 2 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ 🕒️    │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 5 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ 🕒️    │\n└────────────────────────────────┴────────┘\n🌀 Executing on local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To execute on your remote database, add a --remote flag to your wrangler command.\n🚣 3 commands executed successfully.\n┌────────────────────────────────┬────────┐\n│ name                           │ status │\n├────────────────────────────────┼────────┤\n│ 0000_bright_virginia_dare.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0001_flaky_timeslip.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0002_harsh_gorgon.sql          │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0003_smart_secret_warriors.sql │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0004_gifted_doomsday.sql       │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0005_last_the_call.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0006_dapper_marauders.sql      │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0007_cynical_johnny_storm.sql  │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0008_woozy_nemesis.sql         │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0009_spotty_randall.sql        │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0010_polite_aaron_stack.sql    │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0011_amusing_bulldozer.sql     │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0012_stale_johnny_storm.sql    │ ✅     │\n├────────────────────────────────┼────────┤\n│ 0013_final_beta_limits.sql     │ ✅     │\n└────────────────────────────────┴────────┘\n\nLocal schema ready. Production bindings and learner records were not accessed.\n\n ⛅️ wrangler 4.92.0\n───────────────────\nResource location: local \n\nUse --remote if you want to access the remote instance.\n\n🌀 Exporting local database DB (00000000-0000-4000-8000-000000000000) from .sites-runtime/local-acceptance/.wrangler/state/v3/d1:\n🌀 To export your remote database, add a --remote flag to your wrangler command.\n🌀 Exporting SQL to /workspace/scratch/099a38edcff0/nathlab/.sites-runtime/local-acceptance/backups/2026-10-21T10-40-06-470Z-6f22b718-ee4e-412b-97a0-a60887da2328.sql...\nDone!\n\nLocal fixture export verified: /workspace/scratch/099a38edcff0/nathlab/.sites-runtime/local-acceptance/backups/2026-10-21T10-40-06-470Z-6f22b718-ee4e-412b-97a0-a60887da2328.sql (not encrypted; keep synthetic data only).\n{\"localOnly\":true,\"verified\":true,\"sourceHash\":\"11749b72a6d675d3fd367bfdcb8541bf9553927358a0ba68f3bdfb6e3b52ac09\",\"target\":\"/workspace/scratch/099a38edcff0/nathlab/.sites-runtime/local-acceptance/restores/d4509c06-601d-4f88-9254-b8147b3def94\",\"tableCount\":28,\"foreignKeyViolations\":0,\"verifiedAt\":\"2026-10-21T10:40:13.670Z\"}\nLocal acceptance passed: three predefined development identities, cookie return/logout behavior, forged identity stripping, loopback/origin/redirect boundaries, opt-in fixture mode, idempotent local migrations, Unicode/newline project export and isolated restore across all local tables, checksum rejection and unchanged source database. Middleware/CLI checks only; no browser, OAuth, production backup or real accounts."
+    }
+  ],
+  "physicalDevices": "pending",
+  "nativeSignIn": "pending",
+  "hostedRestore": "blocked; no supported administration tools",
+  "productionChanged": false,
+  "browser": {
+    "environment": "local anonymous managed preview; actual graphical browser and Pyodide",
+    "hello": [
+      "untouched print-empty fails",
+      "Helo fails",
+      "Hello passes",
+      "Reset restores print-empty after confirmation",
+      "Run prints Welcome independently",
+      "Hint 1 guides syntax without filling answer"
+    ],
+    "profile": "data controls rendered; signed-out download shows sign-in feedback",
+    "limitations": [
+      "hosted native sign-in not exercised",
+      "physical mobile not exercised",
+      "signed-in browser return and project journey pending"
+    ],
+    "historicalPass": "Previously passed remains after reset; no new completion awarded"
+  }
+}

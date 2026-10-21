@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFile,readdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import ts from 'typescript';
+const exports={},oldLog=console.error,logs=[];
+new Function('exports','require',ts.transpileModule(await readFile('lib/server.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(exports,p=>p==='cloudflare:workers'?{env:{}}:p==='@/app/chatgpt-auth'?{getChatGPTUser:()=>null}:p==='@/lib/site-config'?{brand:{name:'NathLab'}}:(()=>{throw Error(p)})());
+console.error=(...args)=>logs.push(args);try{for(const e of[new Error('PRIVATE_CODE_SECRET'),new TypeError('PRIVATE_EMAIL'),'PRIVATE_SQL']){const r=exports.unavailable(e);assert.equal(r.status,503);assert.ok(!(await r.text()).includes('PRIVATE'));}}finally{console.error=oldLog;}assert.ok(!JSON.stringify(logs).includes('PRIVATE'));
+const require=createRequire(import.meta.url),{Miniflare}=createRequire(require.resolve('wrangler/package.json'))('miniflare');
+const files=(await readdir('dist/server',{recursive:true})).filter(p=>/\.m?js$/.test(p)&&p!=='index.js');
+const mf=new Miniflare({modulesRoot:resolve('dist/server'),modules:['index.js',...files].map(path=>({type:'ESModule',path:resolve('dist/server',path)})),compatibilityDate:'2026-05-15',compatibilityFlags:['nodejs_compat'],d1Databases:['DB'],cf:false});
+const root='https://security.test',uid='export-a',other='export-b',identity=id=>id?{'oai-authenticated-user-id':id,'oai-authenticated-user-email':id+'@example.test'}:{};
+async function request(path,body,id=uid,origin=root){const r=await mf.dispatchFetch(root+path,{method:body===undefined?'GET':'POST',headers:{...identity(id),...(body===undefined?{}:{'Content-Type':'application/json',Origin:origin})},body:body===undefined?undefined:JSON.stringify(body)});const text=await r.text();return{status:r.status,data:JSON.parse(text),text,headers:r.headers};}
+try{
+ const db=await mf.getD1Database('DB');for(const f of(await readdir('drizzle')).filter(f=>f.endsWith('.sql')).sort())for(const s of(await readFile('drizzle/'+f,'utf8')).split('--> statement-breakpoint').map(s=>s.trim()).filter(Boolean))await db.prepare(s).run();
+ for(const id of[uid,other]){await request('/api/account',{name:id===uid?'Learner A':'OTHER_PRIVATE_NAME',linkedin:'',analyticsConsent:false},id);await request('/api/v1/learning',{action:'focus',skill:'python'},id);}
+ await request('/api/v1/learning',{action:'draft',lessonId:'python-start-hello',code:'print("")',revision:0});await request('/api/v1/learning',{action:'draft',lessonId:'python-start-hello',code:'OTHER_PRIVATE_CODE',revision:0},other);
+ await request('/api/v1/feedback',{action:'create',id:crypto.randomUUID(),kind:'problem',subject:'Data request',body:'Synthetic private request',context:'/profile'});
+ for(const[id,owner]of[['notice-a',uid],['notice-b',other]])await db.prepare('INSERT INTO notices(id,user_id,title,body,href,created_at) VALUES(?,?,?,?,?,?)').bind(id,owner,owner===uid?'Private reply':'OTHER_PRIVATE_NOTICE','Reply','/feedback','2026-10-21').run();
+ assert.equal((await request('/api/v1/account/export',{},null)).status,401);assert.equal((await request('/api/v1/account/export',{},uid,'https://outside.test')).status,403);
+ const a=await request('/api/v1/account/export',{});assert.equal(a.status,200);assert.equal(a.data.format,'learner-data-v1');assert.match(a.headers.get('cache-control'),/private, no-store/);assert.match(a.headers.get('content-disposition'),/attachment/);assert.equal(a.headers.get('x-content-type-options'),'nosniff');assert.equal(a.data.data.feedback_messages.length,1);assert.equal(a.data.data.notices.length,1);assert.ok(a.data.data.lesson_progress.some(p=>p.draft==='print("")'));assert.ok(!a.text.includes('OTHER_PRIVATE'));assert.equal(a.data.data.billing_audit,undefined);assert.equal(a.data.data.request_limits,undefined);
+ const forged=await request('/api/v1/account/export?userId='+other,{userId:other});assert.equal(forged.status,200);assert.ok(!forged.text.includes('OTHER_PRIVATE'));
+ for(let i=0;i<3;i++)assert.equal((await request('/api/v1/account/export',{})).status,200);const limited=await request('/api/v1/account/export',{});assert.equal(limited.status,429);assert.ok(Number(limited.headers.get('retry-after'))>0);assert.equal((await request('/api/v1/account/export',{},other)).status,200);
+ const bucket=Math.floor(Date.now()/60000)*60;await db.prepare('INSERT OR REPLACE INTO request_limits(user_id,scope,bucket,requests) VALUES(?,?,?,59)').bind(uid,'learning:python-start-hello',bucket).run();
+ const wrong={action:'reasoning',lessonId:'python-start-hello',question:0,answer:'wrong'};const burst=await Promise.all([request('/api/v1/learning',wrong),request('/api/v1/learning',wrong)]);assert.deepEqual(burst.map(r=>r.status).sort(),[422,429]);
+ const before=(await db.prepare('SELECT * FROM lesson_progress WHERE user_id=?').bind(uid).all()).results;assert.equal(before[0].drill_passed,0);assert.equal(before[0].completed_at,null);assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM learning_rewards').first()).n,0);
+ const correct={action:'drill',lessonId:'python-start-hello',code:'print("Hello")',revision:1,results:[{actual:'Hello',error:null,issues:[],passed:true}]};assert.equal((await request('/api/v1/learning',correct)).status,429);assert.deepEqual((await db.prepare('SELECT * FROM lesson_progress WHERE user_id=?').bind(uid).all()).results,before);
+ await db.prepare('UPDATE request_limits SET bucket=? WHERE user_id=? AND scope=?').bind(bucket-120,uid,'learning:python-start-hello').run();assert.equal((await request('/api/v1/learning',correct)).status,200);
+ await db.prepare("WITH RECURSIVE n(x) AS(SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<2001) INSERT INTO learning_rewards(user_id,activity_id,points,created_at) SELECT ?, 'fixture-'||x, 1, '2026-10-21' FROM n").bind(other).run();const large=await request('/api/v1/account/export',{},other);assert.equal(large.status,413);assert.match(large.data.error,/assisted export/);assert.ok(!large.text.includes('OTHER_PRIVATE'));
+ assert.equal((await request('/api/v1/owner/preview',undefined,uid)).status,403);
+ console.log('Final security PASS: sanitized logs, authenticated same-origin private export, fixed identity and support joins, no peer/config leakage, limits/oversize refusal, atomic concurrent write throttle, preserved XP/progress on refusal and cooldown recovery. Synthetic HTTP/D1, not hosted sign-in.');
+}finally{await mf.dispose();}

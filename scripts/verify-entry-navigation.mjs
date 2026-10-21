@@ -50,17 +50,24 @@ try {
   assert.equal(await destination(user('named-learner')),'/explore');
   for(const skill of ['python','cybersecurity','ai','web','design']) {
     await db.prepare('INSERT INTO learning_state(user_id,primary_skill,updated_at) VALUES(?,?,?)').bind(`focused-${skill}`,skill,'2026-10-13').run();
-    assert.equal(await destination(user(`focused-${skill}`)),'/');
+    assert.equal(await destination(user(`focused-${skill}`)),'/dashboard');
   }
   // Forged selectors cannot redirect a fresh user as if they owned another account.
   assert.equal(await destination(user('new-learner'),'?userId=focused-python&primarySkill=python'),'/welcome');
   await db.prepare('INSERT INTO learning_state(user_id,primary_skill,updated_at) VALUES(?,?,?)').bind('named-learner','invalid-skill','2026-10-13').run();
   assert.equal(await destination(user('named-learner')),'/explore');
   const counts=async()=>Promise.all(['profiles','learning_state','lesson_progress','learning_rewards','project_submissions'].map(t=>db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first()));
+  for (const headers of [{}, user('focused-python')]) {
+    const response=await mf.dispatchFetch(root+'/',{headers});
+    assert.equal(response.status,200);
+    const body=await response.text();
+    for(const text of ['Learn the skill.','how-it-works','id="skills"','id="projects"','id="about"','id="faq"','id="contact"','LEARN → BUILD → PROVE → CONNECT → GROW','THE BLUES']) assert.ok(body.includes(text),text+' must be present in root server output');
+    assert.ok(!body.includes('Loading your learning space…'),'Landing does not wait for account fetch');
+  }
   const before=await counts();
   await destination(user('named-learner')); await destination(user('focused-python')); await destination(user('new-learner'));
   assert.deepEqual(await counts(),before,'Entry navigation must not create profiles or change learning/evidence records');
-  for(const path of ['/welcome','/explore','/start','/billing','/partners','/feedback','/learn?sample=1']) {
+  for(const path of ['/dashboard','/welcome','/explore','/start','/billing','/partners','/feedback','/learn?sample=1']) {
     const r=await mf.dispatchFetch(root+path); assert.equal(r.status,200,path); await r.text();
   }
   console.log('Entry navigation passed: native landing links, dispatch sign-in return, fresh/profile/focused routing across five tracks, no account-query bypass, private no-store redirects, no writes and seven destination renders.');

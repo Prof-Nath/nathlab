@@ -150,7 +150,7 @@ export function SiteHeader() {
     [open, setOpen] = useState(false),
     path = usePathname();
   const primary = [
-    ["Dashboard", "/"],
+    ["Dashboard", "/dashboard"],
     ["Explore", "/explore"],
     ["My Learning", "/my-learning"],
     ["Practice & Projects", "/practice"],

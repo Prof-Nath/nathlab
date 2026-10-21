@@ -16,7 +16,7 @@ export function FocusChoice({ skill }: { skill: string }) {
     setMessage("");
     try {
       await mutate({ action: "focus", skill });
-      window.location.assign("/");
+      window.location.assign("/dashboard");
     } catch (e) {
       setMessage(
         e instanceof Error ? e.message : "Could not save your choice.",
@@ -79,7 +79,7 @@ export function FocusChoice({ skill }: { skill: string }) {
         </Button>
       )}
       {selected && (
-        <a className="mt-4 block text-cyan-300 underline" href="/">
+        <a className="mt-4 block text-cyan-300 underline" href="/dashboard">
           Open my dashboard
         </a>
       )}

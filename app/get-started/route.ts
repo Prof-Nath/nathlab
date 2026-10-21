@@ -26,7 +26,7 @@ export async function GET() {
         .bind(user.userId).first<{ name: string }>(),
     ]);
 
-    if (skillById(state?.primary_skill)) return goTo('/');
+    if (skillById(state?.primary_skill)) return goTo('/dashboard');
     return goTo(profile?.name?.trim() ? '/explore' : '/welcome');
   } catch (error) {
     return unavailable(error);

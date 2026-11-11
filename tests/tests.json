@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Send a message and receive a live AI response",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "chat composer",
+      "new conversation",
+      "live AI backend integration",
+      "conversation history",
+      "AI usage limit error handling"
+    ],
+    "description": "Verifies a new conversation sends the prompt to the server-side AI service and renders its response.",
+    "steps": [
+      "Click New chat",
+      "Enter 'Help me plan a project' in the message composer",
+      "Send the message and wait for Nath AI to reply"
+    ],
+    "expected": "The user's message appears and Nath AI returns a response from the connected AI service without a SIMULATED label."
+  },
+  {
+    "name": "Create and retain a note",
+    "viewport": "desktop",
+    "covers": [
+      "notes create",
+      "notes edit",
+      "local persistence after reload"
+    ],
+    "description": "Verifies a note can be created and saved locally for later use.",
+    "steps": [
+      "Open Notes",
+      "Create a note titled 'Project idea' with body 'Build a small prototype'",
+      "Save the note and refresh the page"
+    ],
+    "expected": "The Project idea note and its body remain visible after refresh."
+  },
+  {
+    "name": "Save a reusable prompt and use it in chat on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "saved prompts",
+      "use prompt",
+      "mobile responsive navigation"
+    ],
+    "description": "Verifies saved prompts can be reused from the mobile layout.",
+    "steps": [
+      "Open the sidebar and choose Saved prompts",
+      "Save a prompt titled 'Study plan' with text 'Create a study plan for this week'",
+      "Use the saved prompt"
+    ],
+    "expected": "The prompt is added to the library and its text is placed into the chat composer."
+  },
+  {
+    "name": "Search conversations and notes",
+    "viewport": "desktop",
+    "covers": [
+      "search conversations",
+      "search notes",
+      "open search results"
+    ],
+    "description": "Verifies the search view finds matching local conversations and notes.",
+    "steps": [
+      "Open Search",
+      "Search for 'learning'",
+      "Open a matching conversation result"
+    ],
+    "expected": "Matching results appear and selecting a conversation opens it in the chat workspace."
+  },
+  {
+    "name": "Switch language and reset local data with confirmation",
+    "viewport": "mobile",
+    "covers": [
+      "English and Yoruba language selector",
+      "language persistence",
+      "destructive action confirmation",
+      "workspace reset"
+    ],
+    "description": "Verifies language selection works and local workspace reset requires confirmation.",
+    "steps": [
+      "Open Settings",
+      "Choose Yorùbá from the language selector",
+      "Click Reset workspace and confirm"
+    ],
+    "expected": "The interface switches to Yoruba and reset clears local chats and notes after confirmation."
+  }
+]

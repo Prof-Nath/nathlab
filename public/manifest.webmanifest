@@ -1,0 +1,19 @@
+{
+  "name": "Nath AI — Think Beyond",
+  "short_name": "Nath AI",
+  "description": "Your bilingual AI thinking space for learning, writing, and planning.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b1c",
+  "theme_color": "#080b1c",
+  "icons": [
+    {
+      "src": "/nath-ai-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

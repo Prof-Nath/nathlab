@@ -1,1 +1,0 @@
-export { lessons } from "./curriculum";

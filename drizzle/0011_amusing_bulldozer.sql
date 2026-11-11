@@ -1,1 +1,0 @@
-ALTER TABLE `profiles` ADD `avatar` text DEFAULT 'neutral' NOT NULL;
